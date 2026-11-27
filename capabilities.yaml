@@ -163,6 +163,21 @@ capabilities:
         path: src/components/TnDetailDrawer/src/TnDetailDrawer.vue
         registered: true
 
+  # 2026-11-27 新增：操作日志与审计 S3 确认轮需求方否决 TnButton 拼分段切换器，登记页签切换能力
+  - id: ui.tabs
+    name: 页签切换
+    layer: frontend
+    kind: component
+    reuse: mandatory
+    prd_required: false
+    aliases: [页签, Tab 切换, 多视图切换]
+    stages: [S3]
+    providers:
+      - ref: TnTabs
+        status: available
+        path: src/components/TnTabs/src/TnTabs.vue
+        registered: true
+
   - id: io.import
     name: 导入
     layer: frontend

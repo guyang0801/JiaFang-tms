@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>交付说明-操作日志与审计 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>操作日志与审计 交付说明（S7）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>首版：S0~S7 全程交付收口（后端 4 改动 + 前端毕业 + 种子 SQL + 三门禁 + S6 测试闭环）</td><td>待验收</td></tr>
+</tbody></table>
+<ul>
+<li>菜单：系统管理 13 操作日志与审计（MOD-009 / FEAT-M-SYS-013，REQ-083、REQ-101）</li>
+<li>路由：<code>/system/audit</code>（菜单 21，单页三 Tab 只读）；需求基线：产品需求 V1.0（DEC-LOG-001~004）</li>
+</ul>
+<h3>1. 交付范围与实现形态（贴芋道原生）</h3>
+<table><thead><tr><th>能力</th><th>实现</th><th>说明</th></tr></thead><tbody>
+<tr><td>Tab1 操作日志</td><td>复用原生 `/system/operate-log/page</td><td>get`，RespVO @Trans 昵称翻译零改动</td><td>查询=原生 PageReqVO 平铺字段</td></tr>
+<tr><td>Tab2 登录日志</td><td>复用原生 <code>/system/login-log/page</code>；result=LoginResultEnum，布尔映射 TnStatusTag（S4 结案：不接字典）</td><td>status 布尔查询参数</td></tr>
+<tr><td>Tab3 导出审计</td><td>通用导出任务泛化（DEC-LOG-003）：<code>ExportTaskController</code> 四端点 <code>/system/export-task/*</code>，租户过滤 + 审计跨 owner 口径</td><td>字典侧同步补传 sourceModule/filterCondition/masked，页面行为不变</td></tr>
+<tr><td>keyword 多列搜索</td><td>改动1：两 PageReqVO 加 keyword + Mapper <code>applyKeyword</code> 白名单（operate: type/subType/action；login: username/userIp）</td><td>原生平铺条件一行未动</td></tr>
+<tr><td>系统管理域埋点</td><td>改动3（DEC-LOG-002）：10 个 Service 补 @LogRecord（租户/部门/组织/岗位/菜单/字典类型/字典数据/公告/通知模板/企业信息），常量收口 LogRecordConstants</td><td>照 RoleServiceImpl 先例，bizNo 纯数字口径</td></tr>
+<tr><td>越权留痕</td><td>改动4（G-LOG-02 结案）：web starter <code>AccessDeniedAuditEvent</code> + GlobalExceptionHandler 发布（防御式，返回逻辑不变）+ system <code>AccessDeniedAuditListener</code> 落 OperateLog</td><td>userId 非空才落；bizId=操作人编号；未登录拦截不落库</td></tr>
+<tr><td>敏感脱敏</td><td><code>PhoneMaskUtils</code>（138****5678 正则集中一处），导出文件 username/action 脱敏，masked=true 落审计</td><td>REQ-083</td></tr>
+<tr><td>日志不可删</td><td>三层口径（DEC-LOG-004）：接口无 delete 端点 + 页面无入口 + DB 不授权 DELETE</td><td>AT-09 天然满足</td></tr>
+</tbody></table>
+<h3>2. 代码变更清单</h3>
+<p><strong>后端（tms-backend，mvn 编译 PASS，新 jar 已重启生效）</strong></p>
+<ul>
+<li>改：<code>OperateLogPageReqVO</code>/<code>LoginLogPageReqVO</code>/<code>OperateLogMapper</code>/<code>LoginLogMapper</code>（keyword）</li>
+<li>改：<code>ExportTask</code>/<code>ExportTaskVO</code>/<code>ExportSpec</code>/<code>ExportTaskService</code>/<code>ExportTaskStore</code>/<code>InMemoryExportTaskStore</code>（审计字段泛化）</li>
+<li>改：<code>DictExportTaskService</code>（补传审计字段）</li>
+<li>新：<code>controller/admin/logger/ExportTaskController</code> + <code>vo/exporttask/</code> 六件</li>
+<li>新：<code>service/logger/AuditExportTaskService</code>、<code>AccessDeniedAuditListener</code>、<code>util/PhoneMaskUtils</code></li>
+<li>新：<code>yudao-spring-boot-starter-web</code>：<code>web/core/event/AccessDeniedAuditEvent</code></li>
+<li>改：<code>GlobalExceptionHandler</code>/<code>YudaoWebAutoConfiguration</code>（事件发布）</li>
+<li>改：<code>LogRecordConstants</code>（十组常量 + SYSTEM_AUDIT 组）；10 个 ServiceImpl 埋点</li>
+<li>SQL：<code>sql/mysql/tms-upgrade/2026-11-27-audit-menu.sql</code>（21 挂 audit、12/22 隐藏、63 随迁，已执行核对）</li>
+</ul>
+<p><strong>前端（tms-frontend）</strong></p>
+<ul>
+<li>毕业：删 <code>src/mock/audit.ts</code>；registry AUDIT 作用域移除；<code>.env.local</code> VITE_MOCK_AUDIT 移除（三件对账）</li>
+<li>改：<code>src/views/system/audit/index.vue</code>（选人接 <code>/system/user/simple-list</code>；导出任务 query/download id 改 String）</li>
+<li>改：<code>src/api/system/audit/index.ts</code>（id 类型 String）</li>
+<li>改：<code>contract-audit.yaml</code> V1.1（apis 移除 operateGet/loginGet，详情抽屉贴原生消费行数据）</li>
+<li>改：<code>project-allow.txt</code>（登记 @/api/system/user）</li>
+</ul>
+<h3>3. 质量证据链</h3>
+<table><thead><tr><th>阶段</th><th>证据</th><th>结果</th></tr></thead><tbody>
+<tr><td>S5</td><td>mvn 编译 / code_layout_gate / ui_smoke_gate（storage_state=true）/ prototype_gate graduated</td><td>全 PASS</td></tr>
+<tr><td>S6</td><td>测试记录（ui-smoke 契约 6 API 覆盖 + 逐屏 9 屏一致 + form_validate 只读适配）</td><td>全 PASS</td></tr>
+<tr><td>缺陷</td><td>BUG-AUDIT-S6-01（导出任务 id Number 残留转 NaN + 兜底掩盖失败）已修复复验</td><td>闭环</td></tr>
+</tbody></table>
+<h3>4. 遗留清单</h3>
+<table><thead><tr><th>#</th><th>项</th><th>状态</th><th>去向</th></tr></thead><tbody>
+<tr><td>G-LOG-01</td><td>日志物理归档与历史清理（保留≥3 年口径仅为文本声明，本期无归档实现）</td><td>挂账（P1）</td><td>归菜单 14「定时任务与数据归档」</td></tr>
+<tr><td>G-LOG-02</td><td>越权拦截写审计（auth_denied 留痕）</td><td><strong>已结案</strong></td><td>S5 改动4 落地，S6 走查确认</td></tr>
+<tr><td>业务模块埋点</td><td>运输/结算等业务模块写操作埋点</td><td>未开始</td><td>随各自菜单毕业补齐（DEC-LOG-002 范围口径）</td></tr>
+<tr><td>旧原生页面处置</td><td><code>views/system/operatelog</code>、<code>views/system/loginlog</code> 旧目录</td><td>保留</td><td>菜单入口已隐藏（12/22 visible=0）；目录零引用不打包进菜单，后续大版本清理</td></tr>
+<tr><td>越权留痕压测</td><td>AccessDeniedAuditListener 高频拦截下的写入量评估</td><td>未评估</td><td>运维观察项：<code>system_operate_log</code> 中 type=SYSTEM 权限拦截 占比监控</td></tr>
+</tbody></table>
+<h3>5. 验收口径</h3>
+<ul>
+<li>三 Tab 只读视图真接口可用（查询/关键字/高级搜索/详情/列设置）</li>
+<li>导出走任务中心异步 .xlsx（禁同步、禁 .csv），全程留痕可核</li>
+<li>系统管理域写操作全留痕（10 Service），日志不可删三层口径成立</li>
+</ul>
+</div>
+</body>
+</html>

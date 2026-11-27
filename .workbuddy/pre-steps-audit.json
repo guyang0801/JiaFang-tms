@@ -1,0 +1,9 @@
+[
+  { "action": "fill", "selector": "input[placeholder='请输入分公司编码']", "value": "JH-HEAD" },
+  { "action": "fill", "selector": "input[placeholder='请输入账号']", "value": "admin" },
+  { "action": "fill", "selector": "input[placeholder='请输入密码']", "value": "admin123" },
+  { "action": "click", "selector": "button.login-submit-btn" },
+  { "action": "wait", "ms": 6000 },
+  { "action": "goto", "path": "/system/audit" },
+  { "action": "wait", "ms": 8000 }
+]

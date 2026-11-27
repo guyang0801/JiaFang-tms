@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>开发设计-操作日志与审计 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>开发设计 · 13 操作日志与审计（MOD-009）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>首版：契约对账（三 Tab 三数据源）、复用对账、keyword 轻量扩展、通用导出任务泛化设计（DEC-LOG-003）、系统管理域 @LogRecord 补埋点清单（DEC-LOG-002）、G-LOG-02 越权留痕评估落地、种子 SQL、代码落位清单</td><td>待评审</td></tr>
+<tr><td>V1.1</td><td>2026-11-27</td><td>S5 实施对账：契约 apis 移除 operateGet/loginGet（详情抽屉按原生 operatelog 同款直接消费行数据，不发 /get；原生端点保留）；G-LOG-02 落地形态=GlobalExceptionHandler 发布 AccessDeniedAuditEvent + system 模块 AccessDeniedAuditListener 落 OperateLog（userId 非空才落，bizId=操作人编号）；@LogRecord 埋点扩展至 10 个 Service（租户/部门/组织/岗位/菜单/字典类型/字典数据/公告/通知模板/企业信息）</td><td>实施中</td></tr>
+</tbody></table>
+<table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody>
+<tr><td>需求编号</td><td>FEAT-M-SYS-013（REQ-083、REQ-101）</td></tr>
+<tr><td>上游</td><td><code>产品需求-操作日志与审计.md</code> V1.2（DEC-LOG-001~004）；<code>tms-frontend/src/views/system/audit/contract-audit.yaml</code>（menu=audit，S3 已过 prototype_gate）</td></tr>
+<tr><td>实现基座</td><td>S3 已冻结原型：<code>tms-frontend/src/views/system/audit/</code>（index.vue 三 Tab + audit-columns.ts + 三详情抽屉 + AuditExport.vue + project-allow.txt）+ <code>src/mock/audit.ts</code>（S5 毕业=删）</td></tr>
+<tr><td>贴原生基调</td><td>用户 2026-11-27 指示「尽量和芋道原生的逻辑保持一致」：查询参数=原生 PageReqVO 平铺字段、API 复用原生 operatelog/loginLog、权限串沿用原生、埋点走原生 @LogRecord 机制；本设计<strong>不新造权限串、不新建业务表</strong></td></tr>
+</tbody></table>
+<h3>1. 契约对齐</h3>
+<p>契约 <code>contract-audit.yaml</code>（menu=audit）三 Tab 合并 fields 对账三个数据源：Tab1=<code>OperateLogDO</code>（表 <code>system_operate_log</code>，原生）、Tab2=<code>LoginLogDO</code>（表 <code>system_login_log</code>，原生）、Tab3=公共导出任务模型 <code>ExportTask</code>（<code>service/common/ExportTask.java</code>，<strong>内存态、非 DB 表</strong>，S4 补审计字段，见 §5.2 改动 2）。</p>
+<h4>1.1 Tab1 操作日志</h4>
+<table><thead><tr><th>契约字段</th><th>doField</th><th>OperateLogDO / OperateLogRespVO</th><th>差异申报</th></tr></thead><tbody>
+<tr><td>userId（查询）</td><td>userId</td><td>OperateLogDO.userId（Long）</td><td>无；前端选人下拉，S5 接 <code>/system/user/simple-list</code> 真接口</td></tr>
+<tr><td>id</td><td>id</td><td>DO.id</td><td>无</td></tr>
+<tr><td>userName</td><td>userName</td><td><strong>原生 RespVO 已带</strong>：<code>userId</code> 上 <code>@Trans(type=SIMPLE, target=AdminUserDO, fields=&quot;nickname&quot;, ref=&quot;userName&quot;)</code> 自动翻译昵称</td><td>无（原生能力，S5 零改动）</td></tr>
+<tr><td>type / subType / action / bizId</td><td>同名</td><td>DO 同名字段</td><td>无</td></tr>
+<tr><td>userIp / createTime / userAgent / traceId / requestMethod / requestUrl / extra</td><td>同名</td><td>DO 同名字段</td><td>无；userAgent 列表展示、其余详情抽屉展示</td></tr>
+</tbody></table>
+<p>查询参数口径=原生 <code>OperateLogPageReqVO</code> 平铺字段（userId/bizId eq、type/subType/action like、createTime between，仓库实态 <code>OperateLogMapper.selectPage</code> 已按此实现）+ <code>keyword</code> 项目扩展（改动 1）。<strong>无需 conditions</strong>：S3 前端高级搜索将条件折叠进平铺字段（<code>index.vue buildParams</code> eq/range），不发 conditions 数组。</p>
+<h4>1.2 Tab2 登录日志</h4>
+<table><thead><tr><th>契约字段</th><th>doField</th><th>LoginLogDO / LoginLogPageReqVO</th><th>差异申报</th></tr></thead><tbody>
+<tr><td>logType</td><td>logType</td><td>DO.logType（登录/登出/失败类型）</td><td>无</td></tr>
+<tr><td>username</td><td>username</td><td>DO.username</td><td>无</td></tr>
+<tr><td>result</td><td>result</td><td><strong>DO.result 存 <code>LoginResultEnum</code> 枚举值</strong>（非布尔）；查询参数用原生 <code>LoginLogPageReqVO.status</code>（Boolean），Mapper 内与 <code>LoginResultEnum.SUCCESS</code> 比较（仓库实态 <code>LoginLogMapper</code>）</td><td>语义对齐：列表 result 渲染成功/失败 TnStatusTag（布尔映射，<strong>无需字典编码，G 项结案</strong>）；查询发 status</td></tr>
+<tr><td>userIp / createTime / userAgent / id</td><td>同名</td><td>DO 同名字段</td><td>无</td></tr>
+</tbody></table>
+<p>查询参数口径=原生 <code>LoginLogPageReqVO</code>（username/userIp like、status 布尔、createTime between）+ <code>keyword</code>（改动 1）。</p>
+<h4>1.3 Tab3 导出审计</h4>
+<table><thead><tr><th>契约字段</th><th>doField</th><th>公共 <code>ExportTask</code>（现状）</th><th>差异申报</th></tr></thead><tbody>
+<tr><td>id / taskStatus / fileName</td><td>id / status / fileName</td><td>已有（status=中文枚举「处理中/成功/失败」，与 S3 mock 口径一致）</td><td>无</td></tr>
+<tr><td>exporterName</td><td>新增 <code>exporterName</code></td><td><strong>缺</strong></td><td>S5 补（提交时从登录态取昵称，任务落 store 时快照，禁查询时逐行翻译）</td></tr>
+<tr><td>sourceModule / filterCondition / exportCount / masked / finishTime / failReason</td><td>新增同名字段</td><td><strong>缺</strong>（现状仅 id/status/fileName/summary/bytes/ownerKey）</td><td>S5 补（改动 2）；failReason 与 summary 并存：failReason 存异常消息、summary 维持人话文案</td></tr>
+<tr><td>createTime</td><td>新增 <code>createTime</code></td><td><strong>缺</strong>（提交时间未记）</td><td>S5 补</td></tr>
+</tbody></table>
+<p>审计视图查询参数（page 端点）：exporterName/sourceModule/taskStatus eq + createTime between + keyword，平铺风格与原生一致。<strong>租户隔离</strong>：ExportTask 补 <code>tenantId</code> 字段（提交时捕获），审计分页按当前租户过滤——内存 store 是进程级全局，不加租户过滤会跨租户串数据。</p>
+<h3>2. UI 一致性承诺</h3>
+<ul>
+<li>单页三 Tab（DEC-LOG-001）：路由 <code>/system/audit</code>（菜单 21，S3 已挂载，S5 种子 SQL 固化），Tab 切换调用登记件 <code>TnTabs</code>（ui.tabs，2026-11-27 新增，kernel=ElTabs），禁裸 el-tabs、禁按钮拼页签；Tab 切换清空查询条件并按新 Tab 重查、回第 1 页。</li>
+<li>公共块全部为登记件：<code>TnSearch</code>/<code>TnQueryDrawer</code>/<code>TnColumnSetting</code>/<code>TnTableToolbar</code>/<code>TnPagination</code>/<code>TnDetailDrawer</code>×3/<code>TnDialog</code>+<code>useConfirm</code>/<code>useExportTask</code>/<code>TnStatusTag</code>；prototype_gate 已 PASS（gates：auditTabs/auditSearch/auditAdvanced/auditColumns/auditExport/operateDetail/loginDetail/exportDetail）。</li>
+<li>只读豁免（PRD §5/§6 登记）：三 Tab 无表单，<code>in_form</code> 全 false → 豁免 <code>TnDrawer</code>/<code>TnFormSection</code>/<code>useDirtyCheck</code>/form_validate_gate；无删除类危险动作。</li>
+<li>页签提示文案（需求方 2026-11-27 裁决）：「全系统操作留痕 · 只读视图 · 日志不可删除」——<strong>不含「保留≥3 年」字样</strong>；年限口径仅存在于 PRD/AT 文本层。</li>
+<li>登录结果/任务状态标签：<code>TnStatusTag</code>（登录结果=布尔成功/失败映射；任务状态=处理中/成功/失败三态映射），登录结果<strong>不接字典</strong>（原生 result 为 LoginResultEnum，S4 结案）。</li>
+</ul>
+<h3>3. 按钮与状态</h3>
+<table><thead><tr><th>位置</th><th>按钮</th><th>权限串（实测开发库）</th><th>行为</th></tr></thead><tbody>
+<tr><td>页面进入</td><td>—</td><td>菜单 21 路由级（<code>system_menu</code> id=21，无 permission 串，type=2）</td><td>三 Tab 只读视图</td></tr>
+<tr><td>三 Tab 工具条</td><td>导出</td><td><code>system:operate-log:export</code>（<strong>原生 63 号按钮</strong>「日志导出」，id=21 子级随迁，S4 不新造权限串）</td><td>useConfirm 二次确认 → 通用导出任务 create → 任务中心轮询 → 下载 .xlsx</td></tr>
+<tr><td>列表行点击</td><td>详情</td><td>随页面进入权限</td><td>TnDetailDrawer 只读抽屉</td></tr>
+<tr><td>任何位置</td><td>新增/编辑/删除</td><td><strong>无</strong>（三层口径 DEC-LOG-004：接口原生无 delete 端点 + 页面无删除入口 + DB 账号不授权 DELETE）</td><td>不存在</td></tr>
+</tbody></table>
+<blockquote>权限串订正登记：开发库实态（2026-11-27 查证）——id=21 操作日志与审计（parent=1，path=audit，component=system/audit/index，visible=1）；id=12 审计日志（隐藏）、id=22 登录日志（隐藏）；id=63 日志导出 <code>system:operate-log:export</code>。种子 SQL（§5.3）固化此形态，不新增菜单行。</blockquote>
+<p>状态：三 Tab 均无状态机；任务状态「处理中→成功/失败」由公共 <code>ExportTaskService</code> 异步流转（终态不可逆）。</p>
+<h3>4. 前端设计</h3>
+<ul>
+<li><strong>S3 冻结产物即实现基座，S5 页面代码零改动</strong>（贴原生 V1.1 调整已回归：平铺查询参数、status 布尔、原生 api 文件复用）。</li>
+<li>S5 毕业动作清单：</li>
+</ul>
+<ol>
+<li>删 <code>src/mock/audit.ts</code> + <code>src/mock/registry.ts</code> AUDIT 作用域记录 + <code>.env.local</code> 的 <code>VITE_MOCK_AUDIT=true</code>（三件对账，漏一件 mock 幽灵数据）。</li>
+<li><code>USER_OPTIONS</code> 静态选人（index.vue）换原生 <code>/system/user/simple-list</code> 真接口（原生 operatelog 页同款交互）。</li>
+<li>API 层不动：<code>src/api/system/operatelog</code>、<code>src/api/system/loginLog</code> 原生复用；<code>src/api/system/audit/index.ts</code> 四端点路径即 S5 新 Controller 契约（§5.2 改动 2）。</li>
+</ol>
+<ul>
+<li>keyword 交互保持 S3 冻结态：TnSearch 关键字逗号分词语义由后端 keyword 多列 OR like 承接（改动 1），前端不拆词。</li>
+</ul>
+<h3>5. 后端设计</h3>
+<h4>5.1 复用对账（v2.21 先查存量）</h4>
+<table><thead><tr><th>能力</th><th>原生实现（仓库实态）</th><th>结论</th></tr></thead><tbody>
+<tr><td>操作日志查询</td><td><code>OperateLogController</code>（/get、/page、/export-excel，<code>@PreAuthorize system:operate-log:*</code>）+ <code>OperateLogMapper.selectPage</code> + RespVO <code>@Trans</code> 昵称翻译</td><td><strong>复用，零改动</strong>（除 keyword 扩展）；原生 /export-excel 同步导出端点<strong>不消费</strong>（导出走任务中心铁律），不删</td></tr>
+<tr><td>登录日志查询</td><td><code>LoginLogController</code> + <code>LoginLogMapper</code>（status→LoginResultEnum 比较）</td><td><strong>复用，零改动</strong>（除 keyword 扩展）；原生 /export-excel 同上不消费</td></tr>
+<tr><td>日志不可删</td><td>原生两 Controller 均无 delete 端点</td><td>天然满足，S5 只做对账确认</td></tr>
+<tr><td>埋点机制</td><td><code>@LogRecord</code>（framework operatelog，仓库实态位于 <code>yudao-spring-boot-starter-security</code> 内 <code>framework/operatelog/core</code>）；常量收口 <code>system/enums/LogRecordConstants</code>（<code>SYSTEM_ROLE_TYPE=&quot;SYSTEM 角色&quot;</code> 风格）；<strong>模块内现状仅 RoleServiceImpl(3 处)+AdminUserServiceImpl(4 处)</strong>（CRM/HRM/FMS 业务模块已大量埋点，不在本菜单域）</td><td>补埋点=改动 3</td></tr>
+<tr><td>通用导出任务</td><td>公共 <code>ExportTaskService.submit/get/download</code> + <code>ExportSpec</code>（fileName/sheetName/head/fetcher/downloadUrlPrefix/ownerKey/submitGuard/readGuard）+ <code>InMemoryExportTaskStore</code>（put/get，<strong>无分页查询</strong>）；status 中文枚举「处理中/成功/失败」；ownerKey 归属校验在 <code>readableTask</code>（越权抛 <code>IllegalArgumentException(&quot;无任务访问权限&quot;)</code>）</td><td>Tab3 直接查这套（改动 2 泛化）；字典 <code>DictExportTaskService</code> 已是它的适配器，Q03 结论成立</td></tr>
+<tr><td>越权拦截</td><td><code>GlobalExceptionHandler.accessDeniedExceptionHandler</code>（framework web starter，L301）：仅 log.warn + 返回 FORBIDDEN，<strong>无留痕</strong>；filter 层另有 <code>AccessDeniedHandlerImpl</code>（security starter）</td><td>G-LOG-02 落地=改动 4</td></tr>
+</tbody></table>
+<h4>5.2 项目侧改动（S5 改动清单，共 4 点）</h4>
+<h5>改动 1：keyword 轻量扩展（2 VO + 2 Mapper）</h5>
+<ul>
+<li><code>OperateLogPageReqVO</code>/<code>LoginLogPageReqVO</code> 增加可选 <code>keyword</code> 字段（沿用岗位/角色/字典 PageReqVO 先例）。</li>
+<li><code>OperateLogMapper</code>/<code>LoginLogMapper</code> 的 <code>selectPage</code> 叠加 <code>QueryConditionResolver.applyKeyword(query, keyword, fieldMetas)</code>（仓库实态单方法入口，PostMapper 为标准样板），原生平铺条件一行不动。</li>
+<li>keyword 匹配列白名单（FieldMeta <code>keyword(true)</code>，与契约 in_search 同源）：</li>
+<li>operate：<code>type</code>、<code>subType</code>、<code>action</code>（userId/bizId 是精确数字语义，不进 keyword；userName 不落库不可搜）；</li>
+<li>login：<code>username</code>、<code>userIp</code>。</li>
+<li>逗号多关键字分词由 <code>QueryConditionResolver</code> 公共实现承接，禁在 Mapper 手写 OR 拼接。</li>
+</ul>
+<h5>改动 2：通用导出任务泛化（DEC-LOG-003，Tab3 数据源）</h5>
+<p>公共模型与存储扩展（禁把 audit/字典语义写进公共类）：</p>
+<ol>
+<li><code>ExportTask</code>/<code>ExportTaskVO</code> 补审计字段：<code>tenantId</code>、<code>exporterName</code>、<code>sourceModule</code>、<code>filterCondition</code>、<code>exportCount</code>、<code>masked</code>、<code>createTime</code>、<code>finishTime</code>、<code>failReason</code>。</li>
+<li><code>ExportSpec</code> 补可选声明：<code>sourceModule</code>、<code>filterCondition</code>、<code>masked</code>（submit 时随任务快照落 store；缺省 null 不影响字典等存量调用方——字段全可选，行为不变）。</li>
+<li><code>ExportTaskService.submit</code>：任务落 store 时记 <code>tenantId</code>（沿用现有 TenantContextHolder 捕获模式）、<code>createTime</code>；异步完成后回填 <code>exportCount</code>（fetcher list size）、<code>finishTime</code>、失败时 <code>failReason=ex.getMessage()</code>（summary 人话文案维持）。</li>
+<li><code>ExportTaskStore</code> 接口增加 <code>List&lt;ExportTask&gt; list()</code>；<code>InMemoryExportTaskStore</code> 返回快照副本（禁暴露内部 Map）。</li>
+</ol>
+<p>新端点（<code>ExportTaskController</code>，<code>/system/export-task</code>，贴原生 Controller 风格 CommonResult + <code>@PreAuthorize</code>）：</p>
+<table><thead><tr><th>端点</th><th>权限串</th><th>语义</th></tr></thead><tbody>
+<tr><td><code>GET /system/export-task/page</code></td><td><code>system:operate-log:query</code></td><td>审计视图：按当前租户过滤 + exporterName/sourceModule/taskStatus eq + createTime between + keyword，内存过滤分页、createTime 倒序</td></tr>
+<tr><td><code>GET /system/export-task/get</code></td><td><code>system:operate-log:query</code></td><td>详情（审计取证口径，<strong>不校验 ownerKey</strong>——设计决策：审计视图跨提交人可读，权限由 <code>system:operate-log:query</code> 收口；与字典「下载仅本人」的 ownerKey 口径分层登记）</td></tr>
+<tr><td><code>POST /system/export-task/create</code></td><td><code>system:operate-log:export</code></td><td>提交日志导出任务：reqVO 携带 <code>tab</code>(operate/login) + 对应 Tab 平铺查询参数 + fileName；服务侧按 tab 走 <code>OperateLogService</code>/<code>LoginLogService</code> 分页拉全量 → 文本字段手机号脱敏（规则集中一处：<code>138****5678</code> 正则工具，REQ-083）→ <code>ExportTaskService.submit</code>（sourceModule=操作日志/登录日志，masked=true）</td></tr>
+<tr><td><code>GET /system/export-task/download</code></td><td><code>system:operate-log:export</code></td><td>审计取证下载（同 get 的跨 owner 口径）；文件名 xlsx，禁 .csv、禁同步导出</td></tr>
+</tbody></table>
+<p>字典侧收尾（DEC-LOG-003 闭环）：<code>DictExportTaskService</code> 提交处补传 <code>sourceModule=&quot;字典管理&quot;</code>、<code>filterCondition</code>、<code>masked</code>（可选字段，行为不变，页面零改动）。旧 <code>/system/dict/export-task</code> 三端点保留（已毕业菜单不回改）。</p>
+<h5>改动 3：系统管理域 @LogRecord 补埋点（DEC-LOG-002）</h5>
+<ul>
+<li>常量收口 <code>system/enums/LogRecordConstants</code>：新增 <code>SYSTEM_TENANT_TYPE</code>/<code>SYSTEM_DEPT_TYPE</code>/<code>SYSTEM_ORG_TYPE</code>/<code>SYSTEM_POST_TYPE</code>/<code>SYSTEM_MENU_TYPE</code>/<code>SYSTEM_DICT_TYPE_TYPE</code>/<code>SYSTEM_DICT_DATA_TYPE</code>/<code>SYSTEM_NOTICE_TYPE</code>/<code>SYSTEM_NOTIFY_TEMPLATE_TYPE</code>/<code>SYSTEM_COMPANY_TYPE</code> 及对应 <code>_SUB_TYPE</code> 常量（照 <code>SYSTEM_ROLE_TYPE=&quot;SYSTEM 角色&quot;</code> 风格，禁裸字符串）。</li>
+<li>埋点清单（方法名均为仓库实态，<code>bizNo</code> 取主键、<code>action</code> 模板人话含关键变更值，写法照 RoleServiceImpl 先例）：</li>
+</ul>
+<table><thead><tr><th>Service</th><th>埋点方法</th><th>覆盖动作</th></tr></thead><tbody>
+<tr><td><code>TenantServiceImpl</code></td><td>createTenant / updateTenant / updateTenantStatus / deleteTenant / deleteTenantList</td><td>租户增改停删</td></tr>
+<tr><td><code>DeptServiceImpl</code></td><td>createDept / updateDept / deleteDept / deleteDeptList</td><td>部门增改删</td></tr>
+<tr><td><code>OrganizationServiceImpl</code></td><td>createOrganization / updateOrganization / updateOrganizationStatus / deleteOrganization / moveOrganization</td><td>组织增改停删移</td></tr>
+<tr><td><code>PostServiceImpl</code></td><td>createPost / updatePost / deletePost / deletePostList</td><td>岗位增改删</td></tr>
+<tr><td><code>MenuServiceImpl</code></td><td>createMenu / updateMenu / deleteMenu / deleteMenuList</td><td>菜单增改删</td></tr>
+<tr><td><code>DictTypeServiceImpl</code></td><td>createDictType / updateDictType / deleteDictType / deleteDictTypeList</td><td>字典类型增改删</td></tr>
+<tr><td><code>DictDataServiceImpl</code></td><td>createDictData / updateDictData / deleteDictData / deleteDictDataList</td><td>字典数据增改删</td></tr>
+<tr><td><code>NoticeServiceImpl</code></td><td>createNotice / updateNotice / deleteNotice / deleteNoticeList</td><td>公告增改删</td></tr>
+<tr><td><code>NotifyTemplateServiceImpl</code></td><td>createNotifyTemplate / updateNotifyTemplate / deleteNotifyTemplate / deleteNotifyTemplateList</td><td>通知模板增改删</td></tr>
+<tr><td><code>CompanyInfoServiceImpl</code></td><td>createCompanyInfo / updateCompanyInfo / deleteCompanyInfo / deleteCompanyInfoList</td><td>企业信息增改删</td></tr>
+<tr><td>（已有）<code>RoleServiceImpl</code> / <code>AdminUserServiceImpl</code></td><td>—</td><td>角色 3 处、用户 4 处原生已埋，不重做</td></tr>
+<tr><td>（覆盖说明）承运商账号</td><td>—</td><td>无独立后端 Service（仓库无 CarrierAccount Java 类），账号即 AdminUser 记录，<strong>用户域埋点天然覆盖</strong></td></tr>
+</tbody></table>
+<blockquote>deleteList 类方法埋点 action 模板记「批量删除 N 条，ids=...」；<code>validTenant</code>/<code>handleTenantMenu</code>/<code>handleTenantInfo</code> 等内部/读方法不埋。</blockquote>
+<h5>改动 4：G-LOG-02 越权拦截写审计（评估结论：改动可控，随 S5 顺带落地）</h5>
+<ul>
+<li>现状：方法级 <code>@PreAuthorize</code> 拦截走 <code>GlobalExceptionHandler.accessDeniedExceptionHandler</code>（framework web starter），仅 log.warn+返回 FORBIDDEN；web starter 不依赖 security starter 的 operatelog 服务，<strong>不能直接注入写日志</strong>。</li>
+<li>方案（Spring 事件解耦，改动面 3 文件）：</li>
+</ul>
+<ol>
+<li>web starter 新增 <code>AccessDeniedAuditEvent</code>（userId/userType/requestUrl/userIp/异常时间，<code>ApplicationEventPublisher</code> 发布）；</li>
+<li><code>GlobalExceptionHandler.accessDeniedExceptionHandler</code> 发布事件（原返回逻辑不变，仅加一行发布；发布动作 try-catch 防御，留痕失败不影响 403 返回）；</li>
+<li>yudao-module-system 新增监听器（<code>@EventListener</code>）注入 <code>OperateLogFrameworkService</code> 写一条 OperateLogDO：type=<code>权限拦截</code>、subType=<code>auth_denied</code>、action=<code>越权访问 {requestUrl}</code>、userIp/requestUrl 落库。</li>
+</ol>
+<ul>
+<li>边界：仅<strong>已认证</strong>用户（userId 非空）落审计；未认证 401 走 TokenAuthenticationFilter/AccessDeniedHandlerImpl，不属本口径（登录日志已承接）。filter 层 URL 级拦截本期不接（改动面失控），缺口登记 §5.5。</li>
+</ul>
+<h4>5.3 校验与数据</h4>
+<ul>
+<li>无新建业务表：操作/登录日志原生表齐备；导出任务内存态（现状事实），<strong>持久化不属本期</strong>——挂账 D-LOG-01（与字典 D-DICT-02 同一公共持久化里程碑，服务重启后任务记录清空是已知边界，页面空态已覆盖）。</li>
+<li>种子 SQL：<code>sql/mysql/tms-upgrade/2026-11-27-audit-menu.sql</code>（幂等，照 <code>2026-11-27-carrier-account-menu.sql</code> 风格，UPDATE 天然幂等 + INSERT 走 WHERE NOT EXISTS）：</li>
+</ul>
+<ol>
+<li><code>UPDATE system_menu SET parent_id=1, path=&#x27;audit&#x27;, component=&#x27;system/audit/index&#x27;, component_name=&#x27;SystemAudit&#x27;, name=&#x27;操作日志与审计&#x27;, sort=99 WHERE id=21</code>（开发库临时改动固化）；</li>
+<li><code>UPDATE system_menu SET visible=b&#x27;0&#x27; WHERE id IN (12,22)</code>；</li>
+<li>id=63（日志导出，<code>system:operate-log:export</code>）parent 已随 21 随迁，SQL 内断言 parent_id=21，无则修正。</li>
+</ol>
+<ul>
+<li>审计留痕自检：本菜单自己的 Controller 查询为只读不埋点；export create 动作本身落 Tab3 一条任务记录（日志导出行为也被审计，PRD §5 小项口径）。</li>
+</ul>
+<h4>5.4 公共能力调用清单（S5 必读）</h4>
+<table><thead><tr><th>能力 id</th><th>名称</th><th>状态</th><th>S5 调用落点</th><th>不调用/约束说明</th></tr></thead><tbody>
+<tr><td><code>backend.page</code></td><td>后端分页原语</td><td>available</td><td>原生两 Mapper 已是 <code>BaseMapperX.selectPage</code> 形态；Tab3 分页在 <code>ExportTaskService</code> 内存过滤分页实现</td><td>禁为内存 store 造 DB 分页</td></tr>
+<tr><td><code>backend.query.advanced</code></td><td>后端高级搜索条件解析</td><td>available</td><td>仅 <code>applyKeyword</code> 入口（两日志 Mapper）；<strong>不接 conditions</strong>（前端不发，见 §1.1）</td><td>FieldMeta 白名单见改动 1</td></tr>
+<tr><td><code>backend.user.lookup</code></td><td>用户批量查询映射</td><td>available</td><td>仅前端选人下拉 <code>/system/user/simple-list</code>；列表操作人列走原生 <code>@Trans</code> 昵称翻译，不另查</td><td>禁逐行查用户</td></tr>
+<tr><td><code>backend.creator.nickname</code></td><td>创建人昵称填充</td><td>available</td><td>Tab3 <code>exporterName</code> 提交时快照昵称（<code>AdminUserApi.getUser</code> 单次取提交人，非列表循环翻译）</td><td>列表展示直接读快照</td></tr>
+<tr><td><code>backend.excel.write</code></td><td>Excel 导出写出</td><td>available</td><td><code>ExportTaskService</code> 内部统一 <code>FesodSheet.write</code>；audit create 只传 head/fetcher</td><td>禁在 Controller 直接写响应流</td></tr>
+<tr><td><code>backend.excel.read</code></td><td>Excel 导入读取</td><td>available</td><td><strong>不调用</strong>：三 Tab 全只读无导入</td><td>理由登记：PRD 非目标</td></tr>
+<tr><td><code>backend.export.task</code></td><td>异步导出任务中心</td><td>available</td><td>Tab3 本体 + 三 Tab 导出按钮均走 <code>ExportTaskService</code>（改动 2 泛化后）</td><td>ownerKey 口径分层见改动 2</td></tr>
+<tr><td><code>backend.import.failure</code></td><td>导入失败明细下载</td><td>planned</td><td><strong>不调用</strong>：无导入</td><td>理由登记</td></tr>
+<tr><td><code>backend.record.status</code></td><td>记录状态变更</td><td>planned</td><td><strong>不调用</strong>：日志只读无启停动作</td><td>理由登记</td></tr>
+<tr><td><code>backend.record.unique-check</code></td><td>planned</td><td><strong>不调用</strong>：无表单无唯一性场景</td><td>理由登记</td></tr>
+<tr><td><code>backend.audit.log</code></td><td>审计与操作日志</td><td>available</td><td>改动 3 埋点（@LogRecord 原生机制）+ 改动 4 越权留痕</td><td>禁拼假时间线、禁绕过切面手写 OperateLogDO（改动 4 监听器走 OperateLogFrameworkService 公共入口）</td></tr>
+</tbody></table>
+<h4>5.5 缺口登记</h4>
+<table><thead><tr><th>gap_id</th><th>缺口</th><th>处理</th><th>归属</th></tr></thead><tbody>
+<tr><td>G-LOG-01</td><td>物理归档/历史清理（保留≥3 年）</td><td>PRD V1.0 已裁决挂账</td><td>菜单 14（数据归档，P1）</td></tr>
+<tr><td>G-LOG-02</td><td>越权拦截写审计</td><td><strong>S4 结案、S5 落地</strong>：事件解耦方案改动面 3 文件可控（§5.2 改动 4）；filter 层 URL 级拦截不接，登记为遗留</td><td>S5 落地 + S7 遗留清单留痕</td></tr>
+<tr><td>D-LOG-01</td><td>ExportTaskStore 内存态持久化（重启清空）</td><td>页面空态覆盖；与字典 D-DICT-02 同里程碑，不重复立项</td><td>公共持久化里程碑</td></tr>
+<tr><td>D-LOG-02</td><td>登录结果字典编码</td><td><strong>结案</strong>：result 为 LoginResultEnum，前端 TnStatusTag 布尔映射，无需字典</td><td>已闭环</td></tr>
+</tbody></table>
+<h3>6. 代码文件落位清单</h3>
+<table><thead><tr><th>产物</th><th>固定路径</th><th>状态</th></tr></thead><tbody>
+<tr><td>页面三 Tab</td><td><code>tms-frontend/src/views/system/audit/index.vue</code></td><td>S3 冻结，S5 仅换选人接口</td></tr>
+<tr><td>契约/列定义/抽屉/导出</td><td><code>contract-audit.yaml</code>、<code>audit-columns.ts</code>、<code>OperateLogDetail/LoginLogDetail/ExportTaskDetail.vue</code>、<code>AuditExport.vue</code></td><td>S3 冻结</td></tr>
+<tr><td>前端 API</td><td><code>src/api/system/operatelog</code>、<code>src/api/system/loginLog</code>（原生复用）、<code>src/api/system/audit/index.ts</code></td><td>已冻结，S5 复验端点对齐</td></tr>
+<tr><td>页面级 Mock</td><td><code>src/mock/audit.ts</code> + registry AUDIT 作用域 + <code>.env.local</code></td><td>S5 毕业=三件齐删</td></tr>
+<tr><td>后端 VO</td><td><code>OperateLogPageReqVO.java</code>、<code>LoginLogPageReqVO.java</code>、<code>vo/exporttask/ExportTaskPageReqVO.java</code>（新增）、<code>ExportTaskCreateReqVO.java</code>（新增）</td><td>修改/新增</td></tr>
+<tr><td>后端 Mapper</td><td><code>OperateLogMapper.java</code>、<code>LoginLogMapper.java</code></td><td>修改（applyKeyword）</td></tr>
+<tr><td>后端公共件</td><td><code>service/common/ExportTask.java</code>、<code>ExportTaskVO.java</code>、<code>ExportSpec.java</code>、<code>ExportTaskStore.java</code>、<code>InMemoryExportTaskStore.java</code>、<code>ExportTaskService.java</code></td><td>修改（审计字段/list/回填，禁菜单语义入内）</td></tr>
+<tr><td>后端 Controller</td><td><code>controller/admin/logger/ExportTaskController.java</code>（新增）</td><td>新增（四端点）</td></tr>
+<tr><td>后端埋点</td><td>§5.2 改动 3 十个 ServiceImpl + <code>enums/LogRecordConstants.java</code></td><td>修改</td></tr>
+<tr><td>越权留痕</td><td>framework web starter <code>GlobalExceptionHandler.java</code> + <code>AccessDeniedAuditEvent.java</code>（新增）+ system 模块监听器（新增）</td><td>修改/新增</td></tr>
+<tr><td>脱敏工具</td><td>文本手机号脱敏（规则集中一处，落 system 模块 util 或公共 util，随实现定名）</td><td>新增</td></tr>
+<tr><td>字典收尾</td><td><code>DictExportTaskService.java</code>（补传 sourceModule/filterCondition/masked）</td><td>修改</td></tr>
+<tr><td>种子 SQL</td><td><code>sql/mysql/tms-upgrade/2026-11-27-audit-menu.sql</code></td><td>新增（幂等）</td></tr>
+</tbody></table>
+<h3>7. 测试要点</h3>
+<ul>
+<li>Tab1：6 条件查询（userId 选人、type/subType/action like、bizId eq、createTime 范围）+ keyword 命中 type/subType/action 任一列 + 重置回第 1 页；操作人列显示昵称（原生 @Trans）；详情抽屉含 requestUrl/userAgent/traceId/extra。</li>
+<li>Tab2：username/userIp like + status 布尔（成功/失败与 LoginResultEnum 对账一致）+ keyword 命中 username/userIp；登录结果 TnStatusTag 正确渲染成功/失败。</li>
+<li>Tab3：exporterName/sourceModule/taskStatus/createTime 查询；任务状态流转（提交→处理中→成功/失败）；成功任务可下载 .xlsx，失败任务 failReason 展示；<strong>跨租户隔离</strong>：B 租户任务在 A 租户审计页不可见。</li>
+<li>埋点（DEC-LOG-002）：抽查租户创建/停用、菜单修改、字典值删除、公告新增、组织移动等动作 → Tab1 出现对应流水（type/subType/action/bizId 正确）；deleteList 批量删除一条流水记全 ids。</li>
+<li>越权留痕（G-LOG-02）：无 <code>system:operate-log:query</code> 权限账号直接调 page 接口被拒 403，且 Tab1 出现 subType=auth_denied 留痕；未认证请求不产生留痕。</li>
+<li>导出（REQ-083）：三 Tab 导出 → 二次确认 → 任务中心轮询 → 下载；文件内容与当前筛选一致；文本中手机号 <code>138****5678</code> 脱敏；masked=true 落审计记录；导出行为本身在 Tab3 生成新记录；越权用例：无导出权限账号调 create 被拒。</li>
+<li>只读对账（DEC-LOG-004）：两原生 Controller 无 delete 端点代码对账 + 页面无删除入口 + DB 账号无 DELETE 授权确认。</li>
+<li>序号跨页连续、Tab 切换清条件回第 1 页；S5 毕业三件（mock/registry/env）删净无幽灵数据。</li>
+</ul>
+<h3>8. 开发自检</h3>
+<ul>
+<li>[ ] 契约字段与 DO/RespVO/ExportTask 映射逐条对账（§1 三表无未申报差异）</li>
+<li>[ ] 权限串沿用原生（page/get=<code>system:operate-log:query</code>、create/download=<code>system:operate-log:export</code>），无新造权限串；种子 SQL 与开发库实态一致（21/12/22/63）</li>
+<li>[ ] keyword 仅 applyKeyword 扩展，原生平铺条件零改动；FieldMeta 白名单与契约 in_search 同源</li>
+<li>[ ] 通用导出任务公共件扩展全部可选字段、存量字典调用方行为不变；无 audit/字典语义写进公共类</li>
+<li>[ ] Tab3 审计 get/download 跨 owner 口径 + 租户过滤已实现并有测试覆盖</li>
+<li>[ ] 埋点清单 10 个 Service 逐方法落地，常量收口 LogRecordConstants，无裸字符串</li>
+<li>[ ] G-LOG-02 事件发布防御性 try-catch，留痕失败不影响 403；仅已认证落审计</li>
+<li>[ ] 手机号脱敏规则集中一处实现（禁散落正则）</li>
+<li>[ ] seed SQL 幂等可重放</li>
+<li>[ ] S5 毕业：mock 三件删净 + graduation 门禁 PASS + 三 Tab 真接口走查 PASS</li>
+</ul>
+</div>
+</body>
+</html>

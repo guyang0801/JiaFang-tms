@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>产品需求-操作日志与审计 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>操作日志与审计 · 产品需求（PRD · S2 单文档）</h2>
+<blockquote>v2.25：S2 全部内容并入本文件——需求沟通、人话评审、正式 PRD、决策记录、交付清单都是本文的章节，不再拆成多份文档。 落盘名：<code>产品需求-操作日志与审计.md</code>；两次 <code>await S2</code> 均用本文件同时作为 <code>--artifact</code> 和 <code>--delivery-list</code>。 来源基线：<code>FEAT-M-SYS-013</code> / <code>REQ-083</code> + <code>REQ-101</code>。</blockquote>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>2026-11-27</td><td>沟通 + 人话评审稿（§1~§7）：存量盘点完成，四项异议待需求方裁决</td><td>草稿</td></tr>
+<tr><td>V1.0</td><td>2026-11-27</td><td>并入 Q01~Q04 裁决（均按推荐 A 通过）；正式 PRD §8~§17</td><td>已冻结</td></tr>
+<tr><td>V1.1</td><td>2026-11-27</td><td>S3 确认轮用户指示「尽量和芋道原生的逻辑保持一致」：查询参数改为原生 PageReqVO 平铺字段（操作人=userId 选人、登录结果=原生 status 布尔），API 层复用原生 operatelog/loginLog api 文件；keyword 保留为 TnSearch 既定扩展（S5 后端在原生 VO 上轻量支持，与岗位/字典先例一致）</td><td>待冻结（随 S3 原型确认）</td></tr>
+<tr><td>V1.2</td><td>2026-11-27</td><td>S3 确认轮需求方否决「TnButton 拼页签」：新增登记件 <code>TnTabs</code>（ui.tabs，kernel=ElTabs），单页三 Tab 改用真页签交互；契约 gates 三合一为 <code>auditTabs</code></td><td>待冻结（随 S3 原型确认）</td></tr>
+</tbody></table>
+<table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody>
+<tr><td>需求编号</td><td>FEAT-M-SYS-013（REQ-083、REQ-101）</td></tr>
+<tr><td>版本</td><td>V1.2</td></tr>
+<tr><td>来源</td><td>用户 2026-11-27 指令「操作日志与审计开发」；<code>features.yaml</code> FEAT-M-SYS-013；<code>requirements.yaml</code> REQ-083/REQ-101；<code>禾丰客户需求/PRD-30-系统管理.md</code>（审计节）；<code>禾丰客户需求/佳禾TMS菜单清单.md</code>（「数据导出与操作审计 M8-07 ❌拆分：导出＝各列表页按钮，审计＝09 系统管理操作日志与审计」）</td></tr>
+<tr><td>提出人</td><td>需求方（用户）</td></tr>
+<tr><td>冻结状态</td><td>未冻结（V1.0 提请冻结，待用户确认）</td></tr>
+</tbody></table>
+<h3>0. 交付清单（本文件内）</h3>
+<blockquote>每次必停点更新一行；<code>state.py</code> 按 basename 匹配本文件名并校验 <code>[x]</code> 与真实推送时间。 推送给用户的是本文件的 HTML 镜像 + <code>导航脑图.html</code>，不是 md 路径。</blockquote>
+<table><thead><tr><th>轮次</th><th>产出物</th><th>是否已推送</th><th>推送时间</th><th>用户确认原话</th></tr></thead><tbody>
+<tr><td>S2 沟通</td><td><code>产品需求-操作日志与审计.md</code> §1~§7</td><td>[x]</td><td>2026-11-27 12:40</td><td>「单页三 Tab／补齐系统管理域／泛化通用表／三层口径+归档挂账」（Q01~Q04 均按推荐 A 通过）</td></tr>
+<tr><td>S2 冻结</td><td><code>产品需求-操作日志与审计.md</code> §8~§17（V1.0）</td><td>[x]</td><td>2026-11-27 12:52</td><td>待确认</td></tr>
+<tr><td>S2 冻结</td><td><code>产品需求-操作日志与审计.md</code> §8~§17</td><td>[ ]</td><td>待推送</td><td>待确认</td></tr>
+</tbody></table>
+<h3>1. 用户原始需求（S2 第 1 步）</h3>
+<blockquote>用户原话照录，不加工：</blockquote>
+<ul>
+<li>「操作日志与审计开发」（2026-11-27）</li>
+</ul>
+<blockquote>需求基线原文（不重建第二份需求源）：</blockquote>
+<ul>
+<li><code>MD文档/00-系统级规划/registries/features.yaml</code>：<code>FEAT-M-SYS-013</code> / 操作日志与审计 / <code>管理端 / 09 系统管理 / 操作日志与审计</code> / P0 / 一期 / requirements <code>[REQ-083, REQ-101]</code> / actions「含导出审计」。</li>
+<li><code>MD文档/00-系统级规划/registries/requirements.yaml</code>：</li>
+<li><code>REQ-101 操作日志与审计</code> / P0 / 角色「系统管理员」/ 来源「客户原始清单 V3.0/M11-02」/ 验收「关键操作 100% 留痕；日志不可删除，保留≥3 年」。</li>
+<li><code>REQ-083 数据导出与操作审计</code> / P0 / 角色「全部角色」/ 来源「客户原始清单 V3.0/M8-07」/ 验收「导出内容与筛选一致；敏感字段（手机号）按权限脱敏」。</li>
+<li><code>禾丰客户需求/PRD-30-系统管理.md</code>：「审计日志：操作人/IP/前后值/条数/筛选条件，不可删、保留≥3 年；导出敏感字段脱敏」；「登录/增删改/审核/导出/改价/出账 100% 留痕含 IP 前后值」；「越权拦截写审计」；「租户/账号/角色/数据权限/字典/消息/审计 P0 一期」。</li>
+<li><code>禾丰客户需求/佳禾TMS菜单清单.md</code>：M8-07 拆分裁决——「导出＝各列表页按钮（按筛选导出、敏感字段脱敏）；审计＝09 系统管理『操作日志与审计』（M11-02、M8-07，🔧扩展）」。</li>
+</ul>
+<h3>2. 存量盘点（v2.21 先查存量）与助手复述的理解</h3>
+<blockquote>芋道原生已有成套日志能力，本菜单定位是「复用原生 + 按甲方审计口径补齐」，不是从零造轮子。</blockquote>
+<p><strong>后端（原生齐备）</strong>：</p>
+<ul>
+<li><code>OperateLogController</code>：<code>/system/operate-log/get</code>、<code>/page</code>、<code>/export-excel</code>；<code>OperateLogDO</code>（表 <code>system_operate_log</code>）字段：id、traceId、userId、userType、type（操作模块）、subType、bizId（业务编号）、action（操作内容）、extra、requestMethod、requestUrl、userIp、userAgent、createTime。</li>
+<li><code>LoginLogController</code>：<code>/system/login-log/get</code>、<code>/page</code>、<code>/export-excel</code>；<code>LoginLogDO</code>（表 <code>system_login_log</code>）字段：id、logType（登录类型）、traceId、userId、userType、username、result（登录结果）、userIp、userAgent、createTime。</li>
+<li>埋点机制：芋道 <code>@LogRecord</code> 注解式埋点（<code>framework/operatelog/core</code> 提供 AdminUser/Dept/Area 等解析函数），<strong>当前仅 <code>AdminUserServiceImpl</code>、<code>RoleServiceImpl</code> 两处埋了点</strong>——租户/组织/岗位/菜单/字典等写操作均未留痕，距「关键操作 100% 留痕」验收有明确缺口。</li>
+<li>原生日志接口<strong>无 delete 端点</strong>——「日志不可删除」天然满足接口层。</li>
+<li>项目侧已有导出任务三件套先例（字典管理 <code>DictExportTaskController</code> + Service，页面级表，记录提交人/条数/状态/文件），是「导出审计」可泛化的现成模式。</li>
+</ul>
+<p><strong>前端（原生齐备、未过 UI 规范）</strong>：</p>
+<ul>
+<li><code>src/views/system/operatelog/index.vue</code>：搜索（操作人/模块/操作名/内容/时间/业务编号）+ 列表（编号/操作人/模块/操作名/内容/时间/业务编号/IP/详情）+ 导出；<strong>裸 <code>el-form</code>/<code>el-table</code>，未接入项目 Tn 公共块</strong>，数据源为真接口 <code>@/api/system/operatelog</code>。</li>
+<li><code>src/views/system/loginlog/index.vue</code>：搜索（用户名称/登录地址/日期）+ 列表（编号/登录类型/用户名称/登录地址/浏览器/登录结果/登录日期）+ 导出；同为裸 el-*、真接口。</li>
+</ul>
+<p><strong>助手复述的理解</strong>：</p>
+<ul>
+<li>要做的是：把操作日志、登录日志两个原生页面按项目 UI 正本（<code>DESIGN.md</code>）重做装配，纳入「操作日志与审计」单菜单；按 REQ-101 补齐系统管理域写操作埋点，实现「关键操作 100% 留痕」；按 REQ-083/M8-07 新增「导出审计」视图（操作人/条数/筛选条件/脱敏标记），并把「导出走任务中心」模式泛化。</li>
+<li>不在这次范围内的：定时任务与数据归档（独立菜单 14，保留≥3 年的物理归档由其承接）、系统监控与告警（15）、账号安全锁定/异地提醒（REQ-100，M11-01）、各业务模块（运输/结算）的埋点随各自菜单毕业补齐。</li>
+</ul>
+<h3>3. 字段作用预检</h3>
+<blockquote>字段以芋道原生 <code>OperateLogDO</code> / <code>LoginLogDO</code> 与导出任务先例为基线；讲不清作用的字段不写进正式 PRD。</blockquote>
+<table><thead><tr><th>页面</th><th>字段</th><th>谁填</th><th>干什么用</th><th>不填会怎样</th><th>结论</th></tr></thead><tbody>
+<tr><td>操作日志</td><td>日志编号 <code>id</code></td><td>系统</td><td>唯一标识、详情定位</td><td>无法定位</td><td>保留</td></tr>
+<tr><td>操作日志</td><td>操作人（userId→昵称）</td><td>系统</td><td>追溯谁干的（审计第一要素）</td><td>无法追责</td><td>保留</td></tr>
+<tr><td>操作日志</td><td>操作模块 <code>type</code></td><td>系统</td><td>按模块筛查（如「租户」「字典」）</td><td>只能翻全量</td><td>保留</td></tr>
+<tr><td>操作日志</td><td>操作名 <code>subType</code></td><td>系统</td><td>模块内具体动作（如「新增」「停用」）</td><td>只能看内容猜动作</td><td>保留</td></tr>
+<tr><td>操作日志</td><td>操作内容 <code>action</code></td><td>系统</td><td>人话描述改了什么（含前后值）</td><td>审计无证据</td><td>保留</td></tr>
+<tr><td>操作日志</td><td>业务编号 <code>bizId</code></td><td>系统</td><td>关联到具体业务对象（如租户 id）</td><td>无法回查对象</td><td>保留</td></tr>
+<tr><td>操作日志</td><td>操作时间 <code>createTime</code></td><td>系统</td><td>追溯何时发生</td><td>时间线断裂</td><td>保留</td></tr>
+<tr><td>操作日志</td><td>操作 IP <code>userIp</code></td><td>系统</td><td>PRD-30 明确要求留痕 IP</td><td>违反甲方口径</td><td>保留</td></tr>
+<tr><td>操作日志</td><td>浏览器/请求信息 <code>userAgent</code>/<code>requestMethod</code>/<code>requestUrl</code></td><td>系统</td><td>异常行为排查（如异常客户端）</td><td>排查缺线索</td><td>保留，详情抽屉展示</td></tr>
+<tr><td>操作日志</td><td>链路追踪 <code>traceId</code></td><td>系统</td><td>与后端日志联动排查</td><td>跨日志无法串联</td><td>保留，详情展示</td></tr>
+<tr><td>登录日志</td><td>日志编号 <code>id</code></td><td>系统</td><td>唯一标识</td><td>无法定位</td><td>保留</td></tr>
+<tr><td>登录日志</td><td>登录类型 <code>logType</code></td><td>系统</td><td>区分登录/登出/失败原因</td><td>无法筛异常登录</td><td>保留</td></tr>
+<tr><td>登录日志</td><td>用户名称 <code>username</code></td><td>系统</td><td>追溯哪个账号在登录</td><td>无法追责</td><td>保留</td></tr>
+<tr><td>登录日志</td><td>登录结果 <code>result</code></td><td>系统</td><td>成功/失败一眼可见（PRD-30：连续失败锁定依据）</td><td>异常登录不可见</td><td>保留</td></tr>
+<tr><td>登录日志</td><td>登录地址 <code>userIp</code></td><td>系统</td><td>异地登录排查依据</td><td>异地识别无从谈起</td><td>保留</td></tr>
+<tr><td>登录日志</td><td>浏览器 <code>userAgent</code></td><td>系统</td><td>登录环境排查</td><td>排查缺线索</td><td>保留</td></tr>
+<tr><td>登录日志</td><td>登录日期 <code>createTime</code></td><td>系统</td><td>时间线</td><td>无法按时段审计</td><td>保留</td></tr>
+<tr><td>导出审计</td><td>任务编号 <code>id</code></td><td>系统</td><td>唯一标识</td><td>无法定位</td><td>保留（新增）</td></tr>
+<tr><td>导出审计</td><td>导出人</td><td>系统</td><td>M8-07：记录操作人</td><td>导出无主</td><td>保留（新增）</td></tr>
+<tr><td>导出审计</td><td>来源模块/菜单</td><td>系统</td><td>定位导出来源页面</td><td>无法定位导出行为</td><td>保留（新增）</td></tr>
+<tr><td>导出审计</td><td>筛选条件</td><td>系统</td><td>M8-07：记录筛选条件，与导出内容对账</td><td>无法核「导出内容与筛选一致」</td><td>保留（新增）</td></tr>
+<tr><td>导出审计</td><td>导出条数</td><td>系统</td><td>M8-07：记录条数</td><td>无法核数据量</td><td>保留（新增）</td></tr>
+<tr><td>导出审计</td><td>任务状态/文件</td><td>系统</td><td>成功失败与下载入口</td><td>任务结果不可见</td><td>保留（新增）</td></tr>
+<tr><td>导出审计</td><td>脱敏标记</td><td>系统</td><td>敏感字段（手机号）是否脱敏的留痕</td><td>脱敏无审计证据</td><td>保留（新增）</td></tr>
+<tr><td>导出审计</td><td>提交/完成时间</td><td>系统</td><td>任务时间线</td><td>无法核时效</td><td>保留（新增）</td></tr>
+</tbody></table>
+<h3>4. 异议清单（抬杠留痕，待裁决）</h3>
+<table><thead><tr><th>编号</th><th>维度</th><th>异议</th><th>依据</th><th>建议方案＋不采纳后果</th><th>用户裁决</th><th>落点</th></tr></thead><tbody>
+<tr><td>Q01</td><td>范围边界</td><td>菜单页面构成：单页多 Tab，还是操作日志/登录日志/导出审计各自独立菜单项？</td><td>菜单清单把 M11-02+M8-07 合成一个菜单「操作日志与审计」；三者都是只读日志视图，拆三项菜单冗余</td><td>推荐 A：单页三 Tab（操作日志 / 登录日志 / 导出审计），路由 <code>/system/audit</code>，Tab 切换不跳路由；不采纳则菜单树膨胀、与基线菜单清单不一致</td><td>A（通过）</td><td>§16 DEC-LOG-001</td></tr>
+<tr><td>Q02</td><td>完整性遗漏</td><td>REQ-101「关键操作 100% 留痕」：原生仅 user/role 两处埋点，本期补不补、补到什么范围？</td><td>PRD-30「登录/增删改/审核/导出/改价/出账 100% 留痕」；实测 tenant/dept/post/menu/dict/notify 等写操作均无埋点，页面做得再好也是空表</td><td>推荐 A：本期补齐<strong>系统管理域</strong>全部写操作 <code>@LogRecord</code> 埋点（租户/组织/岗位/菜单/字典/角色/用户/承运商账号），业务模块埋点随各自菜单毕业补齐；不采纳则审计页空转、验收 AT 不成立</td><td>A（通过）</td><td>§16 DEC-LOG-002</td></tr>
+<tr><td>Q03</td><td>一致性冲突</td><td>导出审计（M8-07）：新建通用导出任务表，还是沿用字典页面级私有表？</td><td>字典已建页面级 <code>DictExportTask</code> 三件套（记录提交人/条数/状态/文件）；各菜单各建一套会碎片化，审计 tab 无处汇总；REQ-083 要求「导出内容与筛选一致」可核</td><td>推荐 A：把字典已验证的导出任务模式泛化为<strong>通用导出任务记录</strong>（记录导出人/来源菜单/筛选条件/条数/状态/文件/脱敏标记），导出审计 Tab 汇总只读展示；字典管理切换到通用实现（其页面行为不变）；不采纳则每个菜单重复建表、审计无法汇总</td><td>A（通过）</td><td>§16 DEC-LOG-003</td></tr>
+<tr><td>Q04</td><td>可测试性</td><td>「日志不可删除、保留≥3 年」本期做到什么程度？物理归档做不做？</td><td>原生接口本无 delete 端点；归档/定时任务属菜单 14（P1）；REQ-101 验收原文是「不可删除，保留≥3 年」</td><td>推荐 A：本期落实「接口无删除 + 页面无删除入口 + 数据库账号不授权 DELETE」三层口径，PRD 声明保留年限；<strong>物理归档与历史清理挂账菜单 14</strong>（G-LOG-01）；不采纳则本期被迫做定时任务域、范围失控</td><td>A（通过）</td><td>§16 DEC-LOG-004</td></tr>
+</tbody></table>
+<h3>5. 按默认方案处理的小项</h3>
+<table><thead><tr><th>小项</th><th>默认怎么处理</th><th>理由</th></tr></thead><tbody>
+<tr><td>页面只读</td><td>三 Tab 全部只读视图，无新增/编辑/删除表单</td><td>日志是系统写入的审计证据，不允许人工干预；天然豁免脏检查/表单校验类门禁</td></tr>
+<tr><td>越权拦截写审计（PRD-30/REQ-009）</td><td>本期不专做「越权审计」流，挂账 G-LOG-02：S4 评估在全局异常处理补 <code>auth_denied</code> 留痕的改动面，若改动可控随 S5 顺带落地</td><td>越权拦截主体是权限域（REQ-009/角色管理），本菜单只承接「写审计」的展示侧</td></tr>
+<tr><td>操作人列口径</td><td>与系统管理其他菜单一致：列表与详情展示操作人（后端翻译昵称）</td><td>用户 2026-11-26 裁决「系统管理菜单补操作人列」</td></tr>
+<tr><td>详情抽屉</td><td>点日志行/详情打开只读抽屉：上部关键字段、下部原始报文信息（requestUrl/userAgent/traceId/extra）</td><td>排查需要原始线索；沿用 TnDetailDrawer 三段式</td></tr>
+<tr><td>登录日志字典渲染</td><td>登录类型/结果用 <code>DictTag</code> 渲染（原生字典 <code>login_type</code>/<code>login_result</code>? 以 S4 核实的字典编码为准）</td><td>与原生一致、免造轮子</td></tr>
+<tr><td>导出</td><td>三 Tab 均提供「导出当前筛选结果」按钮，走通用导出任务中心异步（禁前端同步导出、禁 .csv）——日志本身也该被审计地导出</td><td>导出走任务中心铁律；字典管理同款交互</td></tr>
+<tr><td>敏感字段脱敏</td><td>导出文件中手机号默认脱敏（如 <code>138****5678</code>），脱敏规则集中一处实现并在导出审计留「脱敏标记」</td><td>REQ-083 验收原文；规则集中才可审计</td></tr>
+<tr><td>序号跨页连续</td><td>三 Tab 列表序号均跨页连续、搜索重置回 <code>pageNum=1</code></td><td>字典/岗位管理已定口径</td></tr>
+<tr><td>公共块</td><td>见 §6「公共块口径」，一律调用 <code>capabilities.yaml</code> 登记件，锚点见 <code>DESIGN.md</code> §六</td><td>需求方公共块铁律</td></tr>
+</tbody></table>
+<h3>6. 公共块口径</h3>
+<blockquote>正本锚点来自 <code>tms-frontend/DESIGN.md</code> §六，公共能力实现来自 <code>capabilities.yaml</code>；清单内强制能力一律调用登记件，页面不手搓。本节随沟通稿预置，冻结稿如范围变更则同步更新。</blockquote>
+<table><thead><tr><th>项</th><th>本菜单口径</th><th>正本锚点（DESIGN.md 章节/文件名）</th><th>差异或裁决来源</th></tr></thead><tbody>
+<tr><td>关键字搜索</td><td>调用 <code>TnSearch</code> 做关键字查询，与高级搜索同源</td><td><code>DESIGN.md</code> §三、§六；<code>capabilities.yaml</code> → <code>query.keyword</code></td><td>项目公共块铁律 2026-11-26</td></tr>
+<tr><td>高级搜索</td><td>调用 <code>TnQueryDrawer</code>，条件一字段一行、清空按钮接线、与列同源</td><td><code>DESIGN.md</code> §三、§六；<code>capabilities.yaml</code> → <code>query.advanced</code></td><td>同上</td></tr>
+<tr><td>列设置</td><td>调用 <code>TnColumnSetting</code>，序号/操作列恒冻结，业务列可显隐与排序</td><td><code>DESIGN.md</code> §四、§六；<code>capabilities.yaml</code> → <code>table.columns</code></td><td>项目公共块铁律 2026-11-26</td></tr>
+<tr><td>批量操作条</td><td>调用 <code>TnTableToolbar</code>；本菜单无批量删除（只读），工具条仅承载导出与列设置</td><td><code>DESIGN.md</code> §四、§六；<code>capabilities.yaml</code> → <code>table.toolbar</code></td><td>只读视图裁剪，冻结稿确认</td></tr>
+<tr><td>分页</td><td>调用 <code>TnPagination</code>，默认每页 10 条，六段 layout 右下角</td><td><code>DESIGN.md</code> §四、§六；<code>capabilities.yaml</code> → <code>table.pagination</code></td><td>正本基线</td></tr>
+<tr><td>脏检查</td><td>只读视图无表单，整体豁免 <code>useDirtyCheck</code>（详情抽屉只读豁免同口径）</td><td><code>DESIGN.md</code> §六、§八；<code>capabilities.yaml</code> → <code>ui.dirty-check</code></td><td>只读豁免</td></tr>
+<tr><td>二次确认</td><td>导出提交等动作调用 <code>TnDialog</code> + <code>useConfirm</code>（无删除类危险动作）</td><td><code>DESIGN.md</code> §六、§八；<code>capabilities.yaml</code> → <code>ui.confirm</code></td><td>正本基线</td></tr>
+<tr><td>详情抽屉</td><td>调用 <code>TnDetailDrawer</code>：上部关键字段、下部原始报文信息（只读）</td><td><code>DESIGN.md</code> §五、§六；<code>capabilities.yaml</code> → <code>ui.detail-drawer</code></td><td>正本基线</td></tr>
+<tr><td>表单抽屉</td><td>本菜单三 Tab 全只读、无新增/编辑表单，整体豁免 <code>TnDrawer</code>；后续若引入表单必须调用 <code>TnDrawer</code> 三段式、宽度按契约 <code>form.width</code></td><td><code>DESIGN.md</code> §五、§六；<code>capabilities.yaml</code> → <code>form.drawer</code></td><td>只读视图裁剪，豁免登记</td></tr>
+<tr><td>表单抽屉分组</td><td>本菜单无表单故无分组；后续若有分组必须用 <code>TnFormSection</code>，不手写分组标题</td><td><code>DESIGN.md</code> §五、§六；<code>capabilities.yaml</code> → <code>form.drawer-group</code></td><td>只读视图裁剪，豁免登记</td></tr>
+<tr><td>导入导出</td><td>导出调用通用导出任务中心异步（泛化自字典 <code>useExportTask</code>，Q03/DEC-LOG-003），禁前端同步下载、禁 .csv；导入不做</td><td><code>DESIGN.md</code> §六；<code>capabilities.yaml</code> → <code>io.export</code></td><td>导出走任务中心铁律</td></tr>
+<tr><td>状态标签</td><td>登录类型/登录结果/任务状态调用 <code>TnStatusTag</code>/<code>DictTag</code>（已登记组件）</td><td><code>DESIGN.md</code> §八、§九</td><td>正本基线</td></tr>
+<tr><td>页面骨架</td><td>三 Tab 均接入当前 UI Profile 页面骨架（缺省 PageLayout）；Tab 切换调用登记件 <code>TnTabs</code>（<code>ui.tabs</code>，2026-11-27 S3 确认轮新增登记件，kernel=ElTabs，见 <code>registry/TnTabs.yaml</code>），禁裸 el-tabs、禁按钮拼页签</td><td><code>DESIGN.md</code> §六；<code>capabilities.yaml</code> → <code>ui.tabs</code></td><td>需求方 2026-11-27 否决 TnButton 分段器</td></tr>
+</tbody></table>
+<h3>7. 人话评审卡（S2 第 1 步给用户看）</h3>
+<blockquote>页面级卡片，业务语言；本卡不是验收依据，正式口径见冻结稿 §8~§16。</blockquote>
+<h4>卡片 1：操作日志 Tab</h4>
+<ul>
+<li><strong>谁会用到</strong>：系统管理员（主用）、集团管理层（只读追责）。</li>
+<li><strong>一进来能看到什么</strong>：全系统写操作流水——操作人、操作模块、操作名、操作内容（改了什么、前后值）、业务编号、操作 IP、操作时间；默认按时间倒序；顶部可按操作人/模块/操作名/内容/时间范围/业务编号查询。</li>
+<li><strong>能做什么操作</strong>：查询、筛选、点行看详情（含请求地址、浏览器、链路号）、导出当前筛选结果；<strong>没有新增/编辑/删除——谁也改不了日志</strong>。</li>
+<li><strong>做完之后变成什么状态</strong>：管理员的每一次增删改（建租户、开账号、配权限、改字典……）都会在这里多一行，随时可查「谁在什么时候把什么从 A 改成了 B」。</li>
+<li><strong>没数据/出错时看到什么</strong>：空列表提示；筛不到结果给空态。</li>
+<li><strong>有疑问的地方</strong>：埋点覆盖范围见 Q02（推荐补齐系统管理域）。</li>
+</ul>
+<h4>卡片 2：登录日志 Tab</h4>
+<ul>
+<li><strong>谁会用到</strong>：系统管理员、安全管理口径的追责场景。</li>
+<li><strong>一进来能看到什么</strong>：登录/登出/登录失败流水——登录类型、用户名称、登录结果（成功/失败标签）、登录地址 IP、浏览器、登录日期；可按用户名称/登录地址/日期范围查询。</li>
+<li><strong>能做什么操作</strong>：查询、筛选、点行看详情、导出当前筛选结果；同样只读。</li>
+<li><strong>做完之后变成什么状态</strong>：异常登录（连续失败、异地 IP）一眼可筛，为后续账号安全策略（REQ-100）提供数据底座。</li>
+<li><strong>没数据/出错时看到什么</strong>：空列表提示；筛不到结果给空态。</li>
+<li><strong>有疑问的地方</strong>：无（原生数据齐全，本期主要是页面规范化 + 纳入菜单）。</li>
+</ul>
+<h4>卡片 3：导出审计 Tab</h4>
+<ul>
+<li><strong>谁会用到</strong>：系统管理员、集团管理层（核对「谁导走了什么数据」）。</li>
+<li><strong>一进来能看到什么</strong>：全系统导出任务流水——导出人、来源模块/菜单、筛选条件、导出条数、任务状态、文件下载入口、脱敏标记、提交/完成时间。</li>
+<li><strong>能做什么操作</strong>：查询、筛选、点行看详情（完整筛选条件与任务参数）、重新下载任务文件、导出本 Tab 流水；只读，不能删记录。</li>
+<li><strong>做完之后变成什么状态</strong>：每次从任何列表页点「导出」，这里都会留一条可核对记录——导出内容与筛选一致（REQ-083）、手机号已脱敏，出了数据外泄可倒查。</li>
+<li><strong>没数据/出错时看到什么</strong>：尚无导出记录给空态引导；任务失败行标红并可看失败原因。</li>
+<li><strong>有疑问的地方</strong>：通用导出任务表与字典私有表的关系见 Q03（推荐泛化通用表、字典切换接入）。</li>
+</ul>
+<h3>8. 背景与目标</h3>
+<p>系统管理第 13 个菜单是操作日志与审计，是甲方审计口径（PRD-30「关键操作留痕率 100%」）的落地视图。芋道原生已具备操作日志/登录日志的采集、存储与查询链路，但页面未过 UI 规范、埋点覆盖率低（仅用户/角色两处）、且没有导出审计能力（M8-07）。本期：①两个原生日志页面按项目 UI 正本重做装配，与导出审计合并为单页三 Tab（DEC-LOG-001）；②补齐系统管理域全部写操作 <code>@LogRecord</code> 埋点，实现「关键操作 100% 留痕」（DEC-LOG-002）；③把字典管理已验证的导出任务模式泛化为通用导出任务记录，导出审计 Tab 汇总只读展示，满足「导出人/条数/筛选条件可核、敏感字段脱敏」（DEC-LOG-003）；④落实日志不可删三层口径（DEC-LOG-004）。</p>
+<h3>9. 非目标</h3>
+<ul>
+<li>不做日志物理归档与历史清理（挂账 G-LOG-01，归菜单 14 定时任务与数据归档，P1）。</li>
+<li>不做越权拦截的专用审计流（挂账 G-LOG-02：S4 评估全局异常处补 <code>auth_denied</code> 留痕的改动面，改动可控则随 S5 顺带落地；越权拦截主体归角色管理 REQ-009）。</li>
+<li>不做账号安全策略（连续失败锁定、异地登录提醒，REQ-100/M11-01，独立需求）；本菜单只提供登录日志数据底座。</li>
+<li>不做运输/结算等业务模块的埋点（随各自菜单毕业补齐，见 DEC-LOG-002 范围口径）。</li>
+<li>不做日志的新增/编辑/删除（任何端都不提供；只读是本菜单的存在意义）。</li>
+<li>不做前端同步导出（铁律）；导入无诉求，不做。</li>
+<li>不新建日志业务表（操作/登录日志复用 <code>system_operate_log</code> / <code>system_login_log</code>）；唯一新表是通用导出任务表（DEC-LOG-003，S4 定名）。</li>
+</ul>
+<h3>10. 角色与权限</h3>
+<table><thead><tr><th>角色</th><th>可见范围</th><th>可操作</th><th>禁止操作</th></tr></thead><tbody>
+<tr><td>系统管理员</td><td>全部日志（操作/登录/导出审计）</td><td>查询、筛选、查看详情、发起导出任务、下载任务文件</td><td>增删改日志（系统不提供该能力）</td></tr>
+<tr><td>集团管理层</td><td>全部日志只读</td><td>查询、筛选、查看详情</td><td>导出（按角色裁权，S4 定）、任何写操作</td></tr>
+<tr><td>分公司管理员/普通员工</td><td>不进本菜单</td><td>—</td><td>查看审计数据（菜单权限不分配即不可见）</td></tr>
+</tbody></table>
+<p>接口权限串沿用芋道原生：<code>system:operate-log:query</code>、<code>system:login-log:query</code> 及导出权限；通用导出任务查询/下载权限串 S4 定（新能力，原生无对应串）。数据层面日志本身不按租户隔离展示口径（审计视角全局可见），与 DEC-DICT-003 同款裁决逻辑——审计若按租户截断，集团无法跨分公司追责。</p>
+<h3>11. 页面与切片</h3>
+<table><thead><tr><th>页面</th><th>路由</th><th>形态</th><th>冻结原型出处</th><th>首期/后续</th></tr></thead><tbody>
+<tr><td>操作日志与审计主页面（<strong>单页三 Tab</strong>）</td><td><code>/system/audit</code></td><td>Tab 1 操作日志 / Tab 2 登录日志 / Tab 3 导出审计，切换不跳路由；每 Tab 独立查询区/列表/分页/列设置</td><td><code>FEAT-M-SYS-013</code>、本文 §3/§5/§6</td><td>首期</td></tr>
+<tr><td>操作日志详情抽屉</td><td>Tab 1 行「详情」</td><td>上部关键字段（操作人/模块/名/内容/业务编号/IP/时间），下部原始报文（requestMethod/requestUrl/userAgent/traceId/extra）</td><td><code>DESIGN.md</code> §五/§六</td><td>首期</td></tr>
+<tr><td>登录日志详情抽屉</td><td>Tab 2 行「详情」</td><td>上部关键字段（账号/类型/结果/IP/时间），下部原始报文（userAgent/traceId/userType）</td><td><code>DESIGN.md</code> §五/§六</td><td>首期</td></tr>
+<tr><td>导出任务详情抽屉</td><td>Tab 3 行「详情」</td><td>上部任务信息（导出人/来源/状态/条数/脱敏标记），下部完整筛选条件与任务参数</td><td><code>DESIGN.md</code> §五/§六</td><td>首期</td></tr>
+<tr><td>导出任务中心</td><td>三 Tab 卡头「导出」</td><td>通用导出任务中心异步提交+轮询下载（泛化自字典 <code>useExportTask</code>），禁直接下载</td><td><code>DESIGN.md</code> §六；<code>capabilities.yaml</code> → <code>io.export</code></td><td>首期</td></tr>
+</tbody></table>
+<blockquote>落位口径：新页面 <code>src/views/system/audit/</code>（三 Tab 壳 + 三子组件），API 复用 <code>src/api/system/operatelog</code>、<code>src/api/system/loginLog</code> 并新增通用导出任务 api；原生 <code>views/system/operatelog</code>、<code>views/system/loginlog</code> 两个裸 el-* 页面在本菜单上线后由菜单 SQL 指向新路由取代，旧目录处置（删除/保留）S4 裁决并登记。</blockquote>
+<h3>12. 业务流程</h3>
+<ul>
+<li>留痕流程：管理员在系统管理域任何写操作（建租户/建组织/开号/配权限/改菜单/改字典/启停/重置密码/承运商账号管理）→ 后端 <code>@LogRecord</code> 切面捕获 → 写 <code>system_operate_log</code>（含模块/动作/业务编号/前后值描述/IP）→ 操作日志 Tab 即刻可查。</li>
+<li>查询流程：进入 <code>/system/audit</code> → 默认操作日志 Tab、按时间倒序 → 按条件筛选 → 点行看详情。</li>
+<li>登录流程：登录/登出/登录失败由框架原生埋点写 <code>system_login_log</code> → 登录日志 Tab 查询（异常登录可按结果+IP 筛）。</li>
+<li>导出流程：任意 Tab 卡头「导出」→ 通用导出任务中心提交异步任务（带筛选条件快照）→ 后端生成文件（手机号脱敏）→ 记录导出人/来源/条数/脱敏标记 → 轮询完成下载；同时导出审计 Tab 多一条记录。</li>
+<li>异常：导出任务失败标红可看原因，可重新提交；筛选无结果给空态；查询接口只读无副作用。</li>
+<li>状态流转：导出任务有 进行中/成功/失败 三态（复用字典导出任务先例口径）；日志本身无状态机。</li>
+<li>数据归属：日志为审计证据，平台级全局（§10）；不提供任何删除路径（DEC-LOG-004）。</li>
+</ul>
+<h3>13. 字段字典</h3>
+<h4>13.1 操作日志（OperateLogDO / <code>system_operate_log</code>，复用原生）</h4>
+<table><thead><tr><th>中文标签</th><th>key</th><th>doField</th><th>类型</th><th>inList</th><th>inSearch</th><th>作用</th></tr></thead><tbody>
+<tr><td>日志编号</td><td>id</td><td>id</td><td>number</td><td>是</td><td>否</td><td>唯一标识、详情定位</td></tr>
+<tr><td>操作人</td><td>userName</td><td>user_name</td><td>text</td><td>是</td><td>是（选人）</td><td>追溯谁干的；后端 <code>@Trans</code> 已翻译昵称</td></tr>
+<tr><td>操作模块</td><td>type</td><td>type</td><td>text</td><td>是</td><td>是（模拟匹配）</td><td>按模块筛查</td></tr>
+<tr><td>操作名</td><td>subType</td><td>sub_type</td><td>text</td><td>是</td><td>是（模拟匹配）</td><td>模块内具体动作</td></tr>
+<tr><td>操作内容</td><td>action</td><td>action</td><td>text</td><td>是</td><td>是（模拟匹配）</td><td>人话描述改了什么（含前后值）</td></tr>
+<tr><td>业务编号</td><td>bizId</td><td>biz_id</td><td>number</td><td>是</td><td>是</td><td>关联具体业务对象</td></tr>
+<tr><td>操作 IP</td><td>userIp</td><td>user_ip</td><td>text</td><td>是</td><td>否</td><td>审计留痕 IP（PRD-30 明确要求）</td></tr>
+<tr><td>操作时间</td><td>createTime</td><td>create_time</td><td>datetime</td><td>是</td><td>是（时间范围）</td><td>时间线</td></tr>
+<tr><td>链路追踪</td><td>traceId</td><td>trace_id</td><td>text</td><td>否（仅详情）</td><td>否</td><td>与后端日志串联排查</td></tr>
+<tr><td>原始报文</td><td>requestMethod/requestUrl/userAgent/extra</td><td>同名</td><td>text</td><td>否（仅详情）</td><td>否</td><td>异常行为排查线索</td></tr>
+</tbody></table>
+<blockquote>Tab 1 列序固定：序号（跨页连续）、日志编号、操作人、操作模块、操作名、操作内容、业务编号、操作 IP、操作时间、操作（详情）。查询条件恰好 6 个：操作人（userId 选人下拉）、操作模块、操作名、操作内容、业务编号、操作时间范围——与原生 <code>OperateLogPageReqVO</code> 平铺字段一致（V1.1 贴原生裁决）。</blockquote>
+<h4>13.2 登录日志（LoginLogDO / <code>system_login_log</code>，复用原生）</h4>
+<table><thead><tr><th>中文标签</th><th>key</th><th>doField</th><th>类型</th><th>inList</th><th>inSearch</th><th>作用</th></tr></thead><tbody>
+<tr><td>日志编号</td><td>id</td><td>id</td><td>number</td><td>是</td><td>否</td><td>唯一标识</td></tr>
+<tr><td>登录类型</td><td>logType</td><td>log_type</td><td>dict</td><td>是</td><td>否</td><td>登录/登出/异常分类</td></tr>
+<tr><td>用户账号</td><td>username</td><td>username</td><td>text</td><td>是</td><td>是</td><td>追溯哪个账号</td></tr>
+<tr><td>登录结果</td><td>result</td><td>result</td><td>dict</td><td>是</td><td>是</td><td>成功/失败一眼可见；字典编码 S4 核实（<code>LOGIN_RESULT</code>）</td></tr>
+<tr><td>登录 IP</td><td>userIp</td><td>user_ip</td><td>text</td><td>是</td><td>是</td><td>异地/异常登录排查</td></tr>
+<tr><td>浏览器 UA</td><td>userAgent</td><td>user_agent</td><td>text</td><td>是</td><td>否</td><td>登录环境线索</td></tr>
+<tr><td>登录时间</td><td>createTime</td><td>create_time</td><td>datetime</td><td>是</td><td>是（时间范围）</td><td>时间线</td></tr>
+<tr><td>链路追踪</td><td>traceId</td><td>trace_id</td><td>text</td><td>否（仅详情）</td><td>否</td><td>排查串联</td></tr>
+</tbody></table>
+<blockquote>Tab 2 列序固定：序号、日志编号、登录类型、用户账号、登录结果、登录 IP、浏览器 UA、登录时间、操作（详情）。查询条件恰好 4 个：用户账号、登录 IP、登录结果（原生 <code>status</code> 布尔：true=成功/false=失败）、登录时间范围——与原生 <code>LoginLogPageReqVO</code> 一致（V1.1 贴原生裁决）。</blockquote>
+<h4>13.3 导出任务记录（通用导出任务表，新表，S4 定名/落位）</h4>
+<table><thead><tr><th>中文标签</th><th>key</th><th>类型</th><th>inList</th><th>inSearch</th><th>作用</th></tr></thead><tbody>
+<tr><td>任务编号</td><td>id</td><td>number</td><td>是</td><td>否</td><td>唯一标识</td></tr>
+<tr><td>导出人</td><td>exporterName</td><td>text</td><td>是</td><td>是</td><td>M8-07：记录操作人</td></tr>
+<tr><td>来源模块</td><td>sourceModule</td><td>text</td><td>是</td><td>是</td><td>定位导出来源页面/菜单</td></tr>
+<tr><td>筛选条件</td><td>filterCondition</td><td>json</td><td>否（仅详情）</td><td>否</td><td>与导出内容对账（REQ-083）</td></tr>
+<tr><td>导出条数</td><td>exportCount</td><td>number</td><td>是</td><td>否</td><td>M8-07：记录条数</td></tr>
+<tr><td>任务状态</td><td>taskStatus</td><td>dict</td><td>是</td><td>是</td><td>进行中/成功/失败（字典导出先例口径）</td></tr>
+<tr><td>文件名</td><td>fileName</td><td>text</td><td>是</td><td>否</td><td>下载入口与留档</td></tr>
+<tr><td>脱敏标记</td><td>masked</td><td>bool</td><td>是</td><td>否</td><td>敏感字段是否脱敏的审计证据</td></tr>
+<tr><td>失败原因</td><td>failReason</td><td>text</td><td>否（仅详情）</td><td>否</td><td>失败排查</td></tr>
+<tr><td>提交/完成时间</td><td>createTime/finishTime</td><td>datetime</td><td>是</td><td>是（提交时间范围）</td><td>任务时间线</td></tr>
+</tbody></table>
+<blockquote>Tab 3 列序固定：序号、任务编号、导出人、来源模块、导出条数、任务状态、文件名、脱敏标记、提交时间、完成时间、操作（详情/下载）。查询条件恰好 4 个：导出人、来源模块、任务状态、提交时间范围。</blockquote>
+<h3>14. 验收口径</h3>
+<table><thead><tr><th>编号</th><th>验收点</th><th>判定标准</th><th>证据</th></tr></thead><tbody>
+<tr><td>AT-01</td><td>原生逻辑复用</td><td>操作/登录日志接口路径、权限串与芋道原生一致，不新建日志表；唯一差异为 UI 改造与埋点补齐</td><td>S4 设计对账 + S6 走查</td></tr>
+<tr><td>AT-02</td><td>单页三 Tab</td><td><code>/system/audit</code> 单页三 Tab，切换不跳路由；各 Tab 独立查询/列表/分页/列设置</td><td>S6 逐屏对照清单</td></tr>
+<tr><td>AT-03</td><td>操作日志查询与详情</td><td>6 个查询条件全通；详情抽屉含关键字段+原始报文；序号跨页连续、搜索重置回 <code>pageNum=1</code></td><td>测试用例 + S6 走查</td></tr>
+<tr><td>AT-04</td><td>登录日志查询与详情</td><td>4 个查询条件全通；登录类型/结果字典标签渲染正确</td><td>测试用例 + S6 走查</td></tr>
+<tr><td>AT-05</td><td>埋点覆盖（REQ-101 核心）</td><td>系统管理域每个写操作（租户/组织/岗位/菜单/字典/角色/用户/承运商账号的增删改/启停/授权/重置）均产生操作日志，含操作人/IP/前后值描述</td><td>集成测试：逐模块触发写操作后查列表</td></tr>
+<tr><td>AT-06</td><td>导出审计完整（M8-07）</td><td>每次导出留记录：导出人/来源模块/条数/状态/文件/脱敏标记齐全；筛选条件快照与导出内容一致</td><td>集成测试 + 详情抽查</td></tr>
+<tr><td>AT-07</td><td>敏感字段脱敏（REQ-083）</td><td>导出文件中手机号呈现为 <code>138****5678</code> 形态；脱敏标记=是</td><td>下载文件实核</td></tr>
+<tr><td>AT-08</td><td>导出走任务中心</td><td>三 Tab 导出均为任务中心异步；无前端同步下载请求、无 .csv</td><td>S6 请求记录断言</td></tr>
+<tr><td>AT-09</td><td>日志不可删（REQ-101）</td><td>三 Tab 均无删除入口；后端无日志删除端点；通用导出任务记录亦不可删</td><td>页面走查 + 接口清单核对</td></tr>
+<tr><td>AT-10</td><td>公共块合规</td><td>查询/列设置/工具条/分页/详情抽屉/导出均为登记件，无裸 el-*</td><td>原型门禁 + S6 走查</td></tr>
+<tr><td>AT-11</td><td>操作人列</td><td>三 Tab 列表与详情展示操作人（昵称）</td><td>S6 走查</td></tr>
+<tr><td>AT-12</td><td>权限边界</td><td>无菜单权限的角色不可见本菜单；集团管理层只读无导出权（按 §10 口径）</td><td>角色权限用例</td></tr>
+</tbody></table>
+<h3>15. 开放问题与裁决</h3>
+<table><thead><tr><th>问题</th><th>结论</th><th>裁决人</th><th>日期</th></tr></thead><tbody>
+<tr><td>Q01 页面构成</td><td>已裁决：A，单页三 Tab（<code>/system/audit</code>）</td><td>用户</td><td>2026-11-27</td></tr>
+<tr><td>Q02 埋点范围</td><td>已裁决：A，补齐系统管理域写操作，业务模块随各自菜单毕业补</td><td>用户</td><td>2026-11-27</td></tr>
+<tr><td>Q03 导出审计实现</td><td>已裁决：A，泛化通用导出任务表，字典切换接入（页面行为不变）</td><td>用户</td><td>2026-11-27</td></tr>
+<tr><td>Q04 不可删与保留</td><td>已裁决：A，接口+页面+DB 三层口径；物理归档挂账菜单 14（G-LOG-01）</td><td>用户</td><td>2026-11-27</td></tr>
+<tr><td>G-LOG-01 物理归档</td><td>挂账：归菜单 14「定时任务与数据归档」（P1），本期 PRD 只声明保留≥3 年口径</td><td>挂账</td><td>2026-11-27</td></tr>
+<tr><td>G-LOG-02 越权留痕</td><td>挂账：S4 评估全局异常处补 <code>auth_denied</code> 留痕改动面，可控则随 S5 落地</td><td>挂账（S4）</td><td>2026-11-27</td></tr>
+<tr><td>登录结果字典编码</td><td>挂账：<code>LOGIN_RESULT</code> 对应字典编码 S4 核实</td><td>挂账（S4）</td><td>2026-11-27</td></tr>
+<tr><td>keyword 扩展口径</td><td>挂账：keyword 非原生 VO 字段，S5 后端在原生 PageReqVO 上轻量加 <code>keyword</code>（与岗位/字典先例一致），前端 TnSearch 公共块保留</td><td>挂账（S4）</td><td>2026-11-27</td></tr>
+<tr><td>通用导出任务后端风格</td><td>挂账：S5 后端按原生 Controller/VO 风格实现（平铺分页参数），不引入 keyword+conditions 通用结构</td><td>挂账（S4）</td><td>2026-11-27</td></tr>
+<tr><td>旧原生页面处置</td><td>挂账：<code>views/system/operatelog</code>、<code>views/system/loginlog</code> 旧目录删除或保留，S4 裁决</td><td>挂账（S4）</td><td>2026-11-27</td></tr>
+</tbody></table>
+<h3>16. 决策记录（S2 全程裁决台账）</h3>
+<table><thead><tr><th>编号</th><th>阶段</th><th>议题</th><th>结论</th><th>裁决人</th><th>日期</th><th>落点</th></tr></thead><tbody>
+<tr><td>DEC-LOG-001</td><td>S2</td><td>页面构成</td><td>A：单页三 Tab（操作日志/登录日志/导出审计），路由 <code>/system/audit</code>，Tab 切换不跳路由</td><td>用户</td><td>2026-11-27</td><td>本文 §11/§14 AT-02</td></tr>
+<tr><td>DEC-LOG-002</td><td>S2</td><td>埋点范围</td><td>A：本期补齐系统管理域全部写操作 <code>@LogRecord</code> 埋点；业务模块随各自菜单毕业补齐</td><td>用户</td><td>2026-11-27</td><td>本文 §8/§9/§12/§14 AT-05</td></tr>
+<tr><td>DEC-LOG-003</td><td>S2</td><td>导出审计实现</td><td>A：字典导出任务模式泛化为通用导出任务记录（导出人/来源/筛选/条数/文件/脱敏标记），导出审计 Tab 汇总只读；字典管理切换接入、页面行为不变</td><td>用户</td><td>2026-11-27</td><td>本文 §11/§12/§13.3/§14 AT-06</td></tr>
+<tr><td>DEC-LOG-004</td><td>S2</td><td>不可删与保留</td><td>A：接口无删除端点+页面无删除入口+DB 不授权 DELETE 三层口径，保留≥3 年入 PRD；物理归档挂账菜单 14</td><td>用户</td><td>2026-11-27</td><td>本文 §9/§10/§14 AT-09</td></tr>
+</tbody></table>
+<h3>17. 变更记录</h3>
+<table><thead><tr><th>版本</th><th>变更内容</th><th>影响</th><th>是否重新冻结</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>沟通稿（§1~§7）：存量盘点、人话卡、公共块口径预置、四项裁决待定</td><td>无</td><td>否</td></tr>
+<tr><td>V1.0</td><td>并入 Q01~Q04 裁决（均 A）：单页三 Tab、系统管理域埋点补齐、通用导出任务表泛化、不可删三层口径+归档挂账；正式 PRD §8~§17</td><td>页面结构、埋点范围、导出链路、保留口径落档</td><td>待冻结</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

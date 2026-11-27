@@ -1,0 +1,51 @@
+{
+  "name": "操作日志与审计-S5毕业冒烟（真接口·三Tab·导出任务全链·注入登录态）",
+  "storage_state": "C:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\pw\\audit-grad-storage-state.json",
+  "pageerror_whitelist": [
+    "ResizeObserver loop"
+  ],
+  "expect_requests": [
+    "GET /admin-api/system/operate-log/page",
+    "GET /admin-api/system/login-log/page",
+    "GET /admin-api/system/export-task/page",
+    "GET /admin-api/system/user/simple-list",
+    "POST /admin-api/system/export-task/create",
+    "GET /admin-api/system/export-task/get",
+    "GET /admin-api/system/export-task/download"
+  ],
+  "forbid_requests": [],
+  "assert_no_mock": true,
+  "steps": [
+    { "action": "goto", "path": "/system/audit" },
+    { "action": "wait", "ms": 8000 },
+    { "action": "assert_visible", "selector": ".el-tabs__item:has-text('操作日志')" },
+    { "action": "assert_text", "selector": "body", "contains": "操作日志" },
+    { "action": "screenshot", "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/操作日志与审计/s5-01-operate.png" },
+
+    { "action": "click", "selector": ".el-tabs__item:has-text('登录日志')" },
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert_text", "selector": "body", "contains": "登录/登出/登录失败流水" },
+    { "action": "screenshot", "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/操作日志与审计/s5-02-login.png" },
+
+    { "action": "click", "selector": ".el-tabs__item:has-text('导出审计')" },
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert_text", "selector": "body", "contains": "导出审计" },
+    { "action": "screenshot", "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/操作日志与审计/s5-03-export.png" },
+
+    { "action": "click", "selector": ".el-tabs__item:has-text('操作日志')" },
+    { "action": "wait", "ms": 3000 },
+    { "action": "click", "selector": "button:has-text('导出') >> visible=true" },
+    { "action": "wait", "ms": 1500 },
+    { "action": "assert_visible", "selector": ".el-dialog:has-text('导出当前筛选结果')" },
+    { "action": "screenshot", "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/操作日志与审计/s5-04-export-confirm.png" },
+    { "action": "click", "selector": ".el-dialog button:has-text('确定') >> visible=true" },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert_visible", "selector": "text=导出任务中心" },
+    { "action": "wait", "ms": 4000 },
+    { "action": "assert_text", "selector": "body", "contains": "成功" },
+    { "action": "screenshot", "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/操作日志与审计/s5-05-task-center.png" },
+    { "action": "click", "selector": "button:has-text('下载') >> visible=true" },
+    { "action": "wait", "ms": 3000 },
+    { "action": "screenshot", "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/操作日志与审计/s5-06-downloaded.png" }
+  ]
+}

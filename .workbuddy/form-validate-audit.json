@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "tool": "form_validate_gate.mjs",
+  "generated_at": "2026-11-27T11:14:55.085Z",
+  "pass": true,
+  "url": "http://localhost/system/audit",
+  "submit": ".audit-card--query button:has-text('高级搜索') >> visible=true",
+  "pre_steps": 7,
+  "forbid": [
+    "/admin-api/"
+  ],
+  "error_selector": ".el-form-item__error",
+  "min_errors": 0,
+  "checks": [
+    {
+      "name": "页面标题",
+      "ok": true,
+      "detail": "document.title=\"宝奇平台 - 操作日志与审计\" 需包含「宝奇平台」"
+    },
+    {
+      "name": "空提交不发请求",
+      "ok": true,
+      "detail": "窗口期内未命中 [\"/admin-api/\"]（共 0 个请求）"
+    },
+    {
+      "name": "校验提示 ≥0 条",
+      "ok": true,
+      "detail": "「.el-form-item__error」未命中任何提示节点"
+    },
+    {
+      "name": "pageerror=0",
+      "ok": true,
+      "detail": "无 pageerror"
+    }
+  ],
+  "error_texts": [],
+  "requests_after_submit": [],
+  "pageerrors": []
+}

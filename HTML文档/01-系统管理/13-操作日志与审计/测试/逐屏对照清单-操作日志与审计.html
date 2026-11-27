@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>逐屏对照清单-操作日志与审计 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>操作日志与审计 逐屏对照清单（S6 视觉证据登记件）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>首版：S6 逐屏对照登记（9 屏全一致，0 应用缺陷）</td><td>已冻结</td></tr>
+</tbody></table>
+<blockquote>用于 <code>state.py visual-evidence S6 --checklist &lt;本文件&gt;</code> 登记，是 <code>complete S6</code> 的硬前置。 对照对象：S3 冻结原型（<code>contract-audit.yaml</code> + <code>prototype_approval</code> 人工确认记录，2026-11-27）与 S5 毕业后的真接口实现。 证据来自真实浏览器（Playwright/Edge 无头 + 真实登录 JH-HEAD/admin + storage_state 注入）实际操作：三 Tab 切换、关键字搜索、高级搜索抽屉、三详情抽屉、列设置逐一真实点击。</blockquote>
+<ul>
+<li>项目/菜单：天枢甲方 TMS / 操作日志与审计（系统管理 13，MOD-009）</li>
+<li>冻结页面/路由：<code>src/views/system/audit/index.vue</code>、路由 <code>/system/audit</code>（菜单 21）</li>
+<li>契约：<code>tms-frontend/src/views/system/audit/contract-audit.yaml</code>（V1.1：apis 移除 operateGet/loginGet）</li>
+<li>黄金实现登记：<code>project.config.yaml</code>（天枢平台设计系统黄金件，component-registry.json）</li>
+<li>浏览器实测环境：ui_smoke_gate.mjs + form_validate_gate.mjs + audit-s6-walk.mjs（Playwright + Edge 无头）</li>
+<li>对照日期：2026-11-27</li>
+</ul>
+<h3>1. 逐屏结论</h3>
+<table><thead><tr><th>#</th><th>屏/组件</th><th>打开方式（真实操作）</th><th>结论</th><th>契约/令牌核对</th><th>说明</th></tr></thead><tbody>
+<tr><td>1</td><td>Tab1 操作日志列表</td><td>登录态 goto /system/audit，列表渲染后截图</td><td>一致</td><td>TnTabs 三页签 + TnSearch + TnTable 9 列与契约 in_list 对应；页签提示「全系统操作留痕 · 只读视图 · 日志不可删」（不含保留年限口径）</td><td>GET /admin-api/system/operate-log/page 200 真实数据；<strong>S5 新埋点真实可见</strong>（SYSTEM 菜单 创建/更新/删除留痕 13 条）</td></tr>
+<tr><td>2</td><td>Tab1 关键字搜索</td><td>输入「角色」回车</td><td>一致</td><td>keyword 逗号分词由后端 applyKeyword 白名单（type/subType/action）承接，前端不拆词</td><td>列表按关键字过滤刷新</td></tr>
+<tr><td>3</td><td>高级搜索抽屉</td><td>点击「高级搜索」真实打开</td><td>一致</td><td>TnQueryDrawer + OP_DATE/OP_ENUM/OP_TEXT 操作符；字段随 Tab 切换（operate 6 条件）</td><td>条件以标签胶囊回显在查询区</td></tr>
+<tr><td>4</td><td>Tab1 详情抽屉</td><td>点击行内「详情」真实打开</td><td>一致</td><td>operateDetail 令牌：id/操作人/模块/操作名/业务编号/IP/时间/操作内容 + 原始报文（traceId/requestMethod/requestUrl/UA/指纹）+ 日志信息</td><td>「删除了菜单【29027】」真实埋点数据全字段可读</td></tr>
+<tr><td>5</td><td>Tab2 登录日志列表</td><td>切换页签「登录日志」</td><td>一致</td><td>TnTabs 切换清条件回第 1 页；loginLogColumns 8 列；登录结果=TnStatusTag 布尔映射（不接字典）</td><td>GET /admin-api/system/login-log/page 200</td></tr>
+<tr><td>6</td><td>Tab2 详情抽屉</td><td>点击行内「详情」</td><td>一致</td><td>loginDetail 令牌：logType/username/result/userIp/UA/时间</td><td></td></tr>
+<tr><td>7</td><td>Tab3 导出审计列表</td><td>切换页签「导出审计」</td><td>一致</td><td>exportTaskColumns 10 列（含导出人/来源模块/条数/筛选条件/脱敏标记）；任务状态三态 TnStatusTag</td><td>GET /admin-api/system/export-task/page 200；租户过滤生效</td></tr>
+<tr><td>8</td><td>Tab3 详情抽屉</td><td>点击行内「详情」</td><td>一致</td><td>exportDetail 令牌：id/exporterName/sourceModule/filterCondition/exportCount/taskStatus/fileName/masked/createTime/finishTime/failReason</td><td>S5 泛化审计字段全展示</td></tr>
+<tr><td>9</td><td>列设置</td><td>点击「列设置」真实打开</td><td>一致</td><td>TnColumnSetting 显隐/排序/固定，持久化</td><td></td></tr>
+</tbody></table>
+<h3>2. 差异清单</h3>
+<table><thead><tr><th>#</th><th>屏</th><th>差异内容</th><th>豁免类别</th><th>原因/依据</th><th>处理</th></tr></thead><tbody>
+<tr><td>D1</td><td>全局</td><td>数据源为真接口（S3 为 mock），数据内容/量级不同</td><td>无缺陷</td><td>S5 毕业标准动作（契约「真接口数据 S5 换真接口」已登记降级闭环）</td><td>无需处理</td></tr>
+<tr><td>D2</td><td>Tab1</td><td>Tab1 出现 S3 原型期不存在的真实埋点数据（SYSTEM 菜单/角色操作留痕）</td><td>无缺陷</td><td>S5 改动3（DEC-LOG-002）埋点落库的预期结果，非视觉偏差</td><td>无需处理</td></tr>
+</tbody></table>
+<h3>3. 截图引用</h3>
+<blockquote>S3 冻结原型截图：<code>.workbuddy/pw/audit-s3-tab1-operate.png</code> ~ <code>audit-s3-export-task.png</code>；S6 当前实现截图（本轮真实浏览器）：<code>测试证据/操作日志与审计/</code></blockquote>
+<ul>
+<li>屏 1：<code>测试证据/操作日志与审计/s6-01-operate-list.png</code>（冒烟轮 <code>s5-01-operate.png</code> 同源）</li>
+<li>屏 2：<code>测试证据/操作日志与审计/s6-02-operate-keyword.png</code></li>
+<li>屏 3：<code>测试证据/操作日志与审计/s6-03-advanced.png</code></li>
+<li>屏 4：<code>测试证据/操作日志与审计/s6-04-operate-detail.png</code></li>
+<li>屏 5：<code>测试证据/操作日志与审计/s6-05-login-list.png</code></li>
+<li>屏 6：<code>测试证据/操作日志与审计/s6-06-login-detail.png</code></li>
+<li>屏 7：<code>测试证据/操作日志与审计/s6-07-export-list.png</code></li>
+<li>屏 8：<code>测试证据/操作日志与审计/s6-08-export-detail.png</code></li>
+<li>屏 9：<code>测试证据/操作日志与审计/s6-09-columns.png</code></li>
+<li>导出任务中心：<code>测试证据/操作日志与审计/s5-05-task-center.png</code>（ui-smoke 轮真实提交/轮询/下载）</li>
+</ul>
+<h3>4. pageerror 与控制台</h3>
+<ul>
+<li>浏览器 pageerror 计数：0（ui-smoke PASS 轮、逐屏走查轮、form_validate_gate 轮均为 0）</li>
+<li>控制台相关报错：无（ResizeObserver 已入白名单但未出现）</li>
+</ul>
+<h3>5. 只读页 form_validate_gate 适配口径（登记）</h3>
+<ul>
+<li>本页三 Tab 无表单（契约 <code>in_form</code> 全 false，S3 已豁免表单三件套），v2.19 表单校验必达按只读语义适配执行：</li>
+</ul>
+<p><code>--submit 高级搜索按钮 --min-errors 0</code>——判据实质=「空输入下点击最强动作按钮不得发出业务请求 + 标题吻合 + pageerror=0」</p>
+<ul>
+<li>报告：<code>.workbuddy/form-validate-audit.json</code>（PASS，窗口期 0 个 /admin-api/ 请求）</li>
+</ul>
+<h3>6. 登记回执</h3>
+<ul>
+<li>登记命令：<code>python scripts/gates/state.py visual-evidence S6 --checklist MD文档/01-系统管理/13-操作日志与审计/测试/逐屏对照清单-操作日志与审计.md</code></li>
+<li>豁免仅可由用户本人提出；本轮差异清单 D1/D2 均为「无缺陷」项，未申请豁免。</li>
+<li>未登记本清单时，<code>complete S6</code> 必须拒绝。</li>
+</ul>
+</div>
+</body>
+</html>
