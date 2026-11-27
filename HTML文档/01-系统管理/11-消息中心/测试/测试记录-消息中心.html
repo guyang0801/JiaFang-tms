@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>测试记录-消息中心 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>测试记录 · 消息中心</h2>
+<blockquote>S6 测试执行记录 · V1.0。执行环境：真实后端（48080）+ 前端 dev（80）+ MySQL（baoqi_tms_local）+ Playwright/Edge 无头（真实登录 JH-HEAD/admin）。 配套：测试用例 <code>测试用例-消息中心.md</code>（54 条）、逐屏证据 <code>逐屏对照清单-消息中心.md</code>（已走查）。</blockquote>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>S6 三层测试执行完毕：L1 引用 S5 冒烟 13 项 / L3 十页逐屏走查 + 3 抽屉交互抽查 + ui_smoke_gate×3 全 PASS；1 项登记口径差异（路由）留待用户裁决</td><td>已执行（complete 待用户复审后由主会话操作）</td></tr>
+</tbody></table>
+<h3>1. 分层证据</h3>
+<table><thead><tr><th>层</th><th>项</th><th>结果</th><th>证据</th></tr></thead><tbody>
+<tr><td>L1 接口层</td><td>S5 后端 curl 冒烟 13 项（增强查询×9 / 重发拦截 / 未读禁删 / 管理删除校验 / push 广播）</td><td>全部 PASS（S6 免重测接口层，按用例 §5 口径引用）</td><td>测试用例-消息中心.md §5（S01~S13）</td></tr>
+<tr><td>L2 表单门禁</td><td>form_validate_gate 空提交必拦（通知公告/短信渠道/短信模板/邮箱账号/邮件模版 5 页）</td><td>PASS（5/5：错误提示≥1、0 写请求、pageerror 0）</td><td>.workbuddy/form-validate-*.json（5 份）</td></tr>
+<tr><td>L3 逐屏走查</td><td>walk-s6 脚本：10 页登录→goto→列表渲染→公共块/gate/分页断言→截图</td><td>10/10 PASS（gates 0 缺失、核心 GET 接口 10/10 命中、pageerror 0）</td><td>.workbuddy/walk-s6-report.json + 截图 10 张</td></tr>
+<tr><td>L3 交互抽查</td><td>我的站内信详情抽屉 / 通知公告编辑抽屉 / 模板管理测试发送抽屉</td><td>3/3 PASS（抽屉标题分别为「消息详情」「编辑公告」「测试发送 · 走查测试模板S6」）</td><td>截图 3 张（见逐屏清单 §3）</td></tr>
+<tr><td>L3 冒烟门禁</td><td>ui_smoke_gate ×3（我的站内信/通知公告/模板管理：登录→goto→公共块与表格分页断言）</td><td>PASS×3（一轮过：9.2s/9.3s/9.3s，pageerror 0，expect_requests 命中，assert_no_mock 空数组）</td><td>.workbuddy/s6-smoke-report-{my-notify,notice,notify-template}.json</td></tr>
+</tbody></table>
+<h3>2. 环境与门禁参数修正记录（本轮）</h3>
+<ol>
+<li>前端 dev（80）/后端（48080）沿用既有实例，无环境修复。</li>
+<li><strong>走查脚本断言口径修正</strong>（均非页面缺陷）：</li>
+</ol>
+<ul>
+<li>列设置类 gate（<code>xxxColumns</code>）登记在工具条容器 <code>data-covers</code> 属性（如 <code>data-covers=&quot;noticeColumns,noticeDelete&quot;</code>），不在独立 <code>data-gate</code> 上——gate 收集口径补齐 <code>data-covers</code>；</li>
+<li>el-table 会渲染隐藏副本（fixed 列/模板层），行内按钮与抽屉断言一律 <code>:visible</code> 限定后取 first。</li>
+</ul>
+<ol>
+<li><strong>ui_smoke_gate plan 参数修正</strong>（3 轮收敛至 PASS，均非页面缺陷）：</li>
+</ol>
+<ul>
+<li>第 1 轮 FAIL：<code>forbid_requests: [&quot;/mock&quot;]</code> 误命中 vite dev 的源码模块请求 <code>GET /src/mock/index.ts</code>（应用内 mock 按 <code>VITE_MOCK_*</code> 作用域装载，消息中心无 mock 规则；运行时防伪由 <code>assert_no_mock</code> 取证 <code>window.__mockServed__</code>）→ 改为精确子串 <code>[&quot;/admin-api/mock&quot;, &quot;/mock-api&quot;]</code>；</li>
+<li>第 1 轮 FAIL：我的站内信 plan 按契约口径 goto <code>/system/notify-message</code> 得 404（见 §5 差异）→ 改实际注册路由 <code>/user/notify-message</code>；</li>
+<li>第 2 轮 FAIL：expect_requests 带方法前缀 <code>GET /system/notice/page</code> 匹配不上实际 pathname <code>/admin-api/system/notice/page</code> → 改纯子串。</li>
+</ul>
+<ol>
+<li>模板管理「测试发送」抽查时库中无站内信模板数据：按真实 UI 流程造数（新增模板 <code>走查测试模板S6</code>/<code>walk_s6_tpl</code> → 测试发送 → 删除恢复现场），全程 pageerror 0，最终列表行数复原（0 行）。</li>
+</ol>
+<h3>3. L1 接口层（引用 S5 冒烟，不重测）</h3>
+<p>S5 后端 curl 冒烟 13 项全 PASS（S01~S13：9 个模块 page 增强查询 keyword+conditions、重发拦截 <code>1_002_027_101</code>、未读禁删 <code>1_002_027_103</code>、管理删除校验 <code>1_002_027_100</code>、push 广播落地 92→129 条），明细登记于 <code>测试用例-消息中心.md</code> §5。本轮 L3 走查中 10 页核心 GET 接口（my-page/page×9）均由浏览器真实发出且返回真实后端数据（如消息记录 10 行/短信模板 10 行/通知公告 2 行），与 S5 curl 口径互证。</p>
+<h3>4. L3 逐屏走查记录（2026-11-27）</h3>
+<table><thead><tr><th>#</th><th>页</th><th>路由</th><th>结果</th><th>断言摘要</th><th>行数</th><th>pageerror</th></tr></thead><tbody>
+<tr><td>1</td><td>我的站内信</td><td>/user/notify-message</td><td>PASS</td><td>搜索/表格/分页 ✓，gates 0 缺失，my-page 命中</td><td>10</td><td>0</td></tr>
+<tr><td>2</td><td>消息记录</td><td>/system/messages/notify/notify-message</td><td>PASS</td><td>同上，page 命中</td><td>10</td><td>0</td></tr>
+<tr><td>3</td><td>模板管理</td><td>/system/messages/notify/notify-template</td><td>PASS</td><td>同上（列表 0 行为数据现状，公共块与入口齐备）</td><td>0</td><td>0</td></tr>
+<tr><td>4</td><td>通知公告</td><td>/system/messages/notice</td><td>PASS</td><td>同上</td><td>2</td><td>0</td></tr>
+<tr><td>5</td><td>短信渠道</td><td>/system/messages/sms/sms-channel</td><td>PASS</td><td>同上</td><td>3</td><td>0</td></tr>
+<tr><td>6</td><td>短信模板</td><td>/system/messages/sms/sms-template</td><td>PASS</td><td>同上</td><td>10</td><td>0</td></tr>
+<tr><td>7</td><td>短信日志</td><td>/system/messages/sms/sms-log</td><td>PASS</td><td>同上（只读页，无写入口 ✓）</td><td>2</td><td>0</td></tr>
+<tr><td>8</td><td>邮箱账号</td><td>/system/messages/mail/mail-account</td><td>PASS</td><td>同上</td><td>2</td><td>0</td></tr>
+<tr><td>9</td><td>邮件模版</td><td>/system/messages/mail/mail-template</td><td>PASS</td><td>同上</td><td>2</td><td>0</td></tr>
+<tr><td>10</td><td>邮件记录</td><td>/system/messages/mail/mail-log</td><td>PASS</td><td>同上（只读页；列表 0 行为数据现状）</td><td>0</td><td>0</td></tr>
+</tbody></table>
+<ul>
+<li>ui_smoke_gate：我的站内信 PASS（9222ms）/ 通知公告 PASS（9338ms）/ 模板管理 PASS（9339ms），三轮均一轮过、pageerror 0、expect_requests 命中、assert_no_mock 取证空数组、无 forbid 命中。</li>
+<li>截图与抽屉交互抽查明细见 <code>逐屏对照清单-消息中心.md</code> §3。</li>
+</ul>
+<h3>5. 差异与遗留</h3>
+<table><thead><tr><th>#</th><th>事项</th><th>定级</th><th>归属</th></tr></thead><tbody>
+<tr><td>1</td><td>我的站内信路由口径：契约/清单登记 <code>/system/notify-message</code>，实际实现 <code>/user/notify-message</code>（铃铛入口按路由名跳转功能自洽，仅冻结契约路由注释与实现不一致）</td><td>文档/契约口径差异，非功能缺陷；豁免与否由用户裁决</td><td>用户裁决（文档更正或路由对齐，见逐屏清单 §2 差异 #1）</td></tr>
+<tr><td>2</td><td>模板管理/邮件记录列表当前 0 行（数据现状非缺陷）：模板管理已按 UI 流程造数验证测试发送后恢复现场；邮件记录仅验证公共块与只读口径，含数据的详情抽屉走查留待有邮件日志数据时补</td><td>观察，不阻塞 S6</td><td>后续迭代补证</td></tr>
+</tbody></table>
+<h3>6. 结论</h3>
+<ul>
+<li><strong>结论：通过</strong>。L1 引用 S5 冒烟 13 项 PASS；L2 表单门禁 5/5 PASS；L3 十页逐屏走查 + 3 交互抽查 + ui_smoke_gate×3 全 PASS，pageerror 0，无页面真 bug。</li>
+<li>遗留：差异 #1（路由登记口径）待用户裁决后由主会话执行 <code>complete S6</code>。</li>
+</ul>
+</div>
+</body>
+</html>

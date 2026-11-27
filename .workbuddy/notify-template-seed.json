@@ -1,0 +1,9 @@
+{
+  "page": "模板管理",
+  "action": "点测试发送开抽屉",
+  "status": "PASS",
+  "detail": "抽屉打开，标题「测试发送 · 走查测试模板S6」；测试模板已删除恢复现场",
+  "screenshot": ".workbuddy/pw/screenshot-S6/03-模板管理-测试发送抽屉.png",
+  "cleanup": "OK",
+  "pageerrors": []
+}

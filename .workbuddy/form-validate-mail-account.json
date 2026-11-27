@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "tool": "form_validate_gate.mjs",
+  "generated_at": "2026-11-27T11:12:11.733Z",
+  "pass": true,
+  "url": "http://localhost:80/system/messages/mail/mail-account",
+  "submit": ".el-drawer__footer button.el-button--primary:visible",
+  "pre_steps": 10,
+  "forbid": [
+    "[\"/admin-api/\"]"
+  ],
+  "error_selector": ".el-form-item__error",
+  "min_errors": 1,
+  "checks": [
+    {
+      "name": "空提交不发请求",
+      "ok": true,
+      "detail": "窗口期内未命中 [\"[\\\"/admin-api/\\\"]\"]（共 0 个请求）"
+    },
+    {
+      "name": "校验提示 ≥1 条",
+      "ok": true,
+      "detail": "命中选择器「.el-form-item__error」：邮箱不能为空 / 用户名不能为空 / 密码不能为空 / SMTP 服务器域名不能为空"
+    },
+    {
+      "name": "pageerror=0",
+      "ok": true,
+      "detail": "无 pageerror"
+    }
+  ],
+  "error_texts": [
+    "邮箱不能为空",
+    "用户名不能为空",
+    "密码不能为空",
+    "SMTP 服务器域名不能为空"
+  ],
+  "requests_after_submit": [],
+  "pageerrors": []
+}

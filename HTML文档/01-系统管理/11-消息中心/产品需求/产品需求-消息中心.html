@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>产品需求-消息中心 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>消息中心 · 产品需求（PRD · S2 单文档）</h2>
+<blockquote>v2.25：S2 全部内容并入本文件——需求沟通、人话评审、正式 PRD、决策记录、交付清单都是本文的章节，不再拆成多份文档。 落盘名：<code>产品需求-消息中心.md</code>；两次 <code>await S2</code> 均用本文件同时作为 <code>--artifact</code> 和 <code>--delivery-list</code>。 来源基线：<code>FEAT-M-SYS-011</code> / <code>REQ-004</code>。</blockquote>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>2026-11-27</td><td>沟通 + 人话评审稿（§1~§7）：存量盘点完成，三项异议待需求方裁决</td><td>草稿</td></tr>
+<tr><td>V1.0</td><td>2026-11-27</td><td>并入 Q01~Q03 裁决（均按推荐 A 通过）；正式 PRD §8~§17</td><td>已冻结（2026-11-27 12:52，用户原话「确认冻结，进入 S3 三页签原型阶段」）</td></tr>
+<tr><td>V1.1</td><td>2026-11-27</td><td>DEC-MSG-004（用户裁决「B」）：页面组织改为芋道原生目录结构——消息中心目录 → 站内信管理（模板管理/消息记录）+ 我的站内信（静态路由铃铛入口），三页就地 Tn 化；单页三页签方案作废，重切原型</td><td>已冻结（2026-11-27，用户原话「原型冻结」）</td></tr>
+<tr><td>V1.2</td><td>2026-11-27</td><td>DEC-MSG-005（用户裁决「其他的都做了吧」）：通知公告/短信管理（渠道/模板/日志）/邮箱管理（账号/模版/记录）全部纳入本期 Tn 化，种子 SQL v3 全子树恢复可见；我的站内信去「详情」按钮、消息内容即超链接（用户原话）。Tn 化 ≠ 通道开通（DEC-005 口径不破）</td><td>已冻结（2026-11-27，用户原话「原型冻结」）</td></tr>
+</tbody></table>
+<table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody>
+<tr><td>需求编号</td><td>FEAT-M-SYS-011（REQ-004）</td></tr>
+<tr><td>版本</td><td>V1.0</td></tr>
+<tr><td>来源</td><td>用户 2026-11-27 指令「消息中心开发」及裁决「按推荐方案通过 Q01~Q03，继续补全 §8~§17 冻结稿」；<code>features.yaml</code>；<code>requirements.yaml</code> REQ-004；<code>禾丰客户需求/PRD-30-系统管理.md</code>；模块公共决策记录 DEC-002/DEC-005；芋道原生盘点（v2.21 先查存量）</td></tr>
+<tr><td>提出人</td><td>需求方（用户）</td></tr>
+<tr><td>冻结状态</td><td>已冻结（2026-11-27 12:52；V1.2 含 DEC-MSG-004/005 于 S3 原型复审时一并冻结：用户原话「原型冻结」）</td></tr>
+</tbody></table>
+<h3>0. 交付清单（本文件内）</h3>
+<blockquote>每次必停点更新一行；<code>state.py</code> 按 basename 匹配本文件名并校验 <code>[x]</code> 与真实推送时间。 推送给用户的是本文件的 HTML 镜像 + <code>导航脑图.html</code>，不是 md 路径。</blockquote>
+<table><thead><tr><th>轮次</th><th>产出物</th><th>是否已推送</th><th>推送时间</th><th>用户确认原话</th></tr></thead><tbody>
+<tr><td>S2 沟通</td><td><code>产品需求-消息中心.md</code> §1~§7</td><td>[x]</td><td>2026-11-27 12:34</td><td>「按推荐方案通过 Q01~Q03」（Q01 单页三页签 / Q02 订阅挂账异常切片 / Q03 重发纳入本期）</td></tr>
+<tr><td>S2 冻结</td><td><code>产品需求-消息中心.md</code> §8~§17（V1.0）</td><td>[x]</td><td>2026-11-27 12:52</td><td>「确认冻结，进入 S3 三页签原型阶段」</td></tr>
+</tbody></table>
+<h3>1. 用户原始需求（S2 第 1 步）</h3>
+<blockquote>用户原话照录，不加工：</blockquote>
+<ul>
+<li>「消息中心开发」（2026-11-27）</li>
+</ul>
+<blockquote>需求基线原文（不重建第二份需求源）：</blockquote>
+<ul>
+<li><code>MD文档/00-系统级规划/registries/features.yaml</code>：<code>FEAT-M-SYS-011</code> / 消息中心 / <code>管理端 / 09 系统管理 / 消息中心</code> / P0 / 一期 / requirements <code>[REQ-004]</code> / 备注「短信/企微/站内消息」。</li>
+<li><code>MD文档/00-系统级规划/registries/requirements.yaml</code>：<code>REQ-004 统一消息中心</code> / P0 / 角色「物流部管理员」/ 来源「客户原始清单 V3.0/M0-04」/ 验收「预警事件发生后企微群 10 秒内收到消息；消息含单号与超限值；发送记录可查可重发」。</li>
+<li>客户原始清单 <code>M0-04</code>（<code>禾丰客户需求/功能清单_提取.md</code> R8）：「短信、企业微信群机器人、APP 推送、站内消息统一出口；按&#x27;事件+角色&#x27;配置接收人，支持 @指定人」；验收要点「预警事件发生后企微群 10 秒内收到消息；消息含单号与超限值；发送记录可查可重发」。</li>
+<li><code>禾丰客户需求/PRD-30-系统管理.md</code>：「消息统一出口按事件+角色」。</li>
+<li>既有裁决（<code>MD文档/01-系统管理/模块公共/决策记录/决策记录.md</code>）：</li>
+<li><strong>DEC-002</strong>：本期范围 = 12 项 + 任务注册位，消息中心列 P0 一期。</li>
+<li><strong>DEC-005</strong>（Q04 验收口径）：消息通道 <strong>A 站内信为主</strong>，本期不接企微/短信，REQ-004「企微群 10 秒」验收相应降级。</li>
+<li>芋道原生盘点（v2.21 先查存量，2026-11-27 实测）：</li>
+<li>后端 <code>yudao-module-system</code> notify 全套齐备：<code>NotifyMessageController</code>（<code>/admin-api/system/notify-message/*</code>：管理侧分页/删除）+ <code>NotifyMessageMyController</code>（我的站内信：my-page、update-read、update-all-read、已读数/未读列表）+ <code>NotifyTemplateController</code>（<code>/admin-api/system/notify-template/*</code>：模板 CRUD + <code>send-notify</code> 测试发送）；<code>NotifySendService</code> 支持按模板编码向管理后台用户单发/批量发送；DO：<code>NotifyMessageDO</code>（含 userId、userType、templateId、templateCode、templateNickname、templateContent、templateType、templateParams、readStatus、readTime）与 <code>NotifyTemplateDO</code>（name、code、nickname、content、type、params、status、remark），均继承 <code>BaseDO</code> <strong>平台级全局、无 tenant_id</strong>。</li>
+<li>前端原生三页齐备：<code>src/views/system/notify/my/index.vue</code>（我的站内信：是否已读/发送时间查询、标记已读、全部已读、详情）、<code>src/views/system/notify/message/index.vue</code>（管理侧消息记录：用户编号/用户类型/模板编码/模板类型/创建时间查询、详情、删除）、<code>src/views/system/notify/template/</code>（模板管理：CRUD + 测试发送 + <code>NotifyTemplateSelect</code> 选模板组件）。</li>
+<li>顶栏存量沿用：<code>src/layout/components/Message/src/Message.vue</code> 消息铃铛已接 <code>getUnreadNotifyMessageCount</code> / <code>getUnreadNotifyMessageList</code>，点击跳「我的站内信」——本菜单改造后铃铛跳转目标需同步指向消息中心「我的消息」页签。</li>
+</ul>
+<h3>2. 助手复述的理解</h3>
+<ul>
+<li>要做的是：在芋道原生站内信能力上做项目侧口径对齐，形成系统管理下的「消息中心」单菜单——我的消息（全员收件箱）、消息记录（管理侧发送记录）、模板管理三块；页面按项目 UI 正本（<code>DESIGN.md</code>）重做装配，后端复用原生接口为主，仅在缺口处少量补点；发送记录可查可重发承接 REQ-004 第三句验收；顶栏铃铛与未读数沿用原生链路。</li>
+<li>不在这次范围内的：短信/企微群机器人/APP 推送通道（DEC-005 已裁决站内信为主，本期不接）；「按事件+角色配置接收人」的订阅配置（事件源归异常管理 MOD-006，本期事件系统未建，见 Q02）；消息的自动生成（业务模块何时发什么消息，归各业务模块接入，本菜单只管发出去的记录与通道底座）。</li>
+<li>三个问题已于 2026-11-27 由用户裁决「按推荐方案通过 Q01~Q03」，Q01~Q03 全部按推荐 A 通过（详见 §4、§15、§16），冻结稿 §8~§17 已按裁决补齐。</li>
+</ul>
+<h3>3. 字段作用预检</h3>
+<blockquote>字段以芋道原生 <code>NotifyMessageDO</code> / <code>NotifyTemplateDO</code> 为基线；讲不清作用的字段不写进正式 PRD。</blockquote>
+<table><thead><tr><th>页面</th><th>字段</th><th>谁填</th><th>干什么用</th><th>不填会怎样</th><th>结论</th></tr></thead><tbody>
+<tr><td>模板管理</td><td>模板名称</td><td>物流部管理员</td><td>列表与发送时识别模板（如「运单异常预警」）</td><td>无法识别，禁止提交</td><td>保留</td></tr>
+<tr><td>模板管理</td><td>模板编码 <code>code</code></td><td>物流部管理员</td><td>业务模块代码调用发送接口的引用键（<code>NotifySendApi.sendSingleNotifyToAdmin(userId, code, params)</code>），全局唯一</td><td>业务侧无法稳定引用，禁止提交</td><td>保留（唯一性校验原生已有）</td></tr>
+<tr><td>模板管理</td><td>发送人名称 <code>nickname</code></td><td>物流部管理员</td><td>收件人消息列表里显示的发送者名字（如「系统」「物流部」）</td><td>显示空白</td><td>保留</td></tr>
+<tr><td>模板管理</td><td>模板内容 <code>content</code></td><td>物流部管理员</td><td>消息正文，支持 <code>{xxx}</code> 占位符，发送时按 <code>params</code> 渲染</td><td>发出去是生模板，禁止提交</td><td>保留</td></tr>
+<tr><td>模板管理</td><td>模板类型 <code>type</code></td><td>物流部管理员</td><td>消息分类标签（字典 <code>system_notify_template_type</code>：通知公告/系统消息），收件箱按类型筛选与渲染</td><td>默认无类型</td><td>保留</td></tr>
+<tr><td>模板管理</td><td>参数 <code>params</code></td><td>系统</td><td>模板占位符清单（保存时从 content 自动解析），发送前校验必传参数</td><td>发送时参数缺失提示</td><td>保留（自动解析，不手填）</td></tr>
+<tr><td>模板管理</td><td>状态 <code>status</code></td><td>物流部管理员</td><td>启停；停用的模板不可再发新消息</td><td>默认启用</td><td>保留</td></tr>
+<tr><td>消息记录</td><td>模板编码 / 模板内容 / 模板参数</td><td>发送时快照</td><td>消息发出那一刻的模板与参数快照（重发依据）；快照与模板后续修改解耦</td><td>无法追溯当时发了什么、无法重发</td><td>保留</td></tr>
+<tr><td>消息记录</td><td>用户编号 / 用户类型</td><td>发送时写入</td><td>收件人定位（管理后台/会员两类）；管理侧按收件人查询</td><td>无法定向重发</td><td>保留</td></tr>
+<tr><td>消息记录</td><td>是否已读 / 阅读时间</td><td>收件人动作</td><td>追踪消息触达（未读数驱动顶栏铃铛红点）</td><td>无触达反馈</td><td>保留</td></tr>
+<tr><td>消息记录</td><td>发送人名称 / 发送时间</td><td>系统</td><td>收件箱展示与查询</td><td>列表不可读</td><td>保留</td></tr>
+<tr><td>我的消息</td><td>（同上快照字段 + 已读操作）</td><td>—</td><td>全员收件箱视图，只读自己的消息</td><td>—</td><td>保留（复用原生 my-page）</td></tr>
+</tbody></table>
+<h3>4. 异议清单（抬杠留痕）</h3>
+<table><thead><tr><th>编号</th><th>维度</th><th>异议</th><th>依据</th><th>建议方案＋不采纳后果</th><th>用户裁决</th><th>落点</th></tr></thead><tbody>
+<tr><td>Q01</td><td>一致性冲突</td><td>消息中心是 1 个二级菜单，但芋道原生是 3 个独立页面（我的站内信/消息记录/模板管理），单菜单怎么组织？</td><td>FEAT-M-SYS-011 是单个菜单项；原生三页齐备；普通用户不应看到管理侧功能</td><td>推荐 A：单页三页签——「我的消息」（默认页签，全员可见）/「消息记录」「模板管理」（按按钮权限显隐，仅授权管理员）；页面路由 <code>/system/message-center</code>，落位 <code>src/views/system/message-center/</code>，原生三页由菜单 SQL 下线改挂新页面。不采纳（B 只做我的消息、管理侧另挂隐藏菜单）会多出无归属菜单项、铃铛跳转链路分裂</td><td>A（通过，2026-11-27）</td><td>§16 DEC-MSG-001</td></tr>
+<tr><td>Q02</td><td>范围边界</td><td>REQ-004 前半句「按&#x27;事件+角色&#x27;配置接收人，支持 @指定人」是否本期做订阅配置？</td><td>原生无此能力，属新增；事件源是异常/预警（MOD-006 异常管理本期未建），没有事件源的订阅配置等于空表</td><td>推荐 A：订阅配置挂账到异常管理切片（其规则配置天然带&quot;事件+接收角色&quot;语义），本期消息发送入口=模板「测试发送」手动指定用户 + 后续业务模块经 <code>NotifySendApi</code> 接入；不采纳则本期交付一张无数据来源的空配置页。降级须在原型确认时按降级表逐条过（v2.22 规则）</td><td>A（通过，2026-11-27）</td><td>§16 DEC-MSG-002</td></tr>
+<tr><td>Q03</td><td>完整性遗漏</td><td>REQ-004 验收「发送记录可查可重发」，原生消息记录只有查询/详情/删除、<strong>没有重发</strong>，重发做不做？</td><td>REQ-004 验收原文；后端 <code>NotifySendService</code> 已有按模板编码+参数发送的原子能力，重发≈按记录快照（templateCode+templateParams+userId）重调，改造量小</td><td>推荐 A：纳入本期——「消息记录」行操作加「重发」（按原收件人、原模板快照重新发送，生成一条新消息记录，原记录不动）；不采纳则 REQ-004 验收句在本菜单永久缺口，后续预警场景只能重造</td><td>A（通过，2026-11-27）</td><td>§16 DEC-MSG-003</td></tr>
+</tbody></table>
+<blockquote>一次最多 3 条，按影响排序；裁决后写入本文 §16，不再反复追究。</blockquote>
+<h3>5. 按默认方案处理的小项</h3>
+<table><thead><tr><th>小项</th><th>默认怎么处理</th><th>理由</th></tr></thead><tbody>
+<tr><td>消息通道</td><td>站内信为主（DEC-005 既有裁决）；短信/企微/APP 推送本期不做、仅登记占位</td><td>DEC-005；通道依赖外部配置（企微机器人 webhook、短信渠道），未采购到位前不建假 UI</td></tr>
+<tr><td>顶栏铃铛</td><td>沿用原生（未读数+未读列表），跳转目标从原生「我的站内信」改为消息中心「我的消息」页签</td><td>存量已接 notify 接口；菜单改造后避免跳 404</td></tr>
+<tr><td>消息删除权限</td><td>我的消息：原生支持本人删除自己的已读消息（沿用量级，裁不砍待 S4 核对原生端点）；消息记录（管理侧）删除保留原生能力、仅授权管理员</td><td>原生已有；删除属危险操作一律二次确认</td></tr>
+<tr><td>全部已读/标记已读</td><td>沿用原生（我的消息页签批量操作条）</td><td>REQ 无新增诉求，原生够用</td></tr>
+<tr><td>消息记录导出</td><td>默认纳入：导出走 <code>useExportTask</code> 任务中心异步（禁前端同步导出、禁 .csv）</td><td>岗位管理/字典管理先例（用户两次裁决导出纳入）；发送记录留档核对诉求同源；不需要可裁决时砍</td></tr>
+<tr><td>模板删除保护</td><td>模板被消息引用过禁删（有发送记录禁删，禁停用不禁删同理待 S4 定口径）；删除/停用一律二次确认</td><td>防历史记录追溯断链；与字典预置锁定同思路</td></tr>
+<tr><td>数据归属</td><td>平台级全局（DO 无 tenant_id，沿用不改）；收件人本身在各自租户内可见自己的消息</td><td>与字典管理 DEC-DICT-003 同判：底座配置不按租户隔离</td></tr>
+<tr><td>操作人列</td><td>模板列表展示操作人（<code>creatorName</code> 后端翻译昵称）；消息记录展示「发送人名称」即模板 nickname，不再单列操作人</td><td>用户 2026-11-26 裁决「系统管理菜单补操作人列」；消息记录的发送人已是追溯主体</td></tr>
+<tr><td>公共块</td><td>见 §6「公共块口径」，一律调用 <code>capabilities.yaml</code> 登记件，锚点见 <code>DESIGN.md</code> §六</td><td>需求方公共块铁律</td></tr>
+<tr><td>页签形态</td><td>页签壳按 UI 正本核对（DESIGN.md 若无页签口径，S3 以 <code>el-tabs</code>+全局白名单方式登记或改用既有登记件，S3 前定稿）</td><td>正本未覆盖页签块，不臆造口径</td></tr>
+</tbody></table>
+<h3>6. 公共块口径</h3>
+<blockquote>正本锚点来自 <code>tms-frontend/DESIGN.md</code> §六，公共能力实现来自 <code>capabilities.yaml</code>；清单内强制能力一律调用登记件，页面不手搓。本节随沟通稿预置，冻结稿如范围变更则同步更新。</blockquote>
+<table><thead><tr><th>项</th><th>本菜单口径</th><th>正本锚点（DESIGN.md 章节/文件名）</th><th>差异或裁决来源</th></tr></thead><tbody>
+<tr><td>关键字搜索</td><td>调用 <code>TnSearch</code> 做关键字查询（模板名称/编码、消息模板编码等），与高级搜索同源</td><td><code>DESIGN.md</code> §三、§六；<code>capabilities.yaml</code> → <code>query.keyword</code></td><td>项目公共块铁律 2026-11-26</td></tr>
+<tr><td>高级搜索</td><td>调用 <code>TnQueryDrawer</code>，条件一字段一行、清空按钮接线、与列同源</td><td><code>DESIGN.md</code> §三、§六；<code>capabilities.yaml</code> → <code>query.advanced</code></td><td>同上</td></tr>
+<tr><td>列设置</td><td>调用 <code>TnColumnSetting</code>，序号/操作列恒冻结，业务列可显隐与排序</td><td><code>DESIGN.md</code> §四、§六；<code>capabilities.yaml</code> → <code>table.columns</code></td><td>项目公共块铁律 2026-11-26</td></tr>
+<tr><td>批量操作条</td><td>调用 <code>TnTableToolbar</code>，「标记已读/全部已读」放我的消息页签，删除类危险动作置最右，选中计数放标题区</td><td><code>DESIGN.md</code> §四、§六；<code>capabilities.yaml</code> → <code>table.toolbar</code></td><td>需求方公共块裁决 2026-11-26</td></tr>
+<tr><td>分页</td><td>调用 <code>TnPagination</code>，默认每页 10 条，六段 layout 右下角；搜索重置回 <code>pageNum=1</code></td><td><code>DESIGN.md</code> §四、§六；<code>capabilities.yaml</code> → <code>table.pagination</code></td><td>正本基线</td></tr>
+<tr><td>脏检查</td><td>调用 <code>useDirtyCheck</code>，模板编辑抽屉未保存关闭前拦截并二次确认；只读详情豁免</td><td><code>DESIGN.md</code> §六、§八；<code>capabilities.yaml</code> → <code>ui.dirty-check</code></td><td>正本基线</td></tr>
+<tr><td>二次确认</td><td>调用 <code>TnDialog</code> + <code>useConfirm</code>，删除/停用/重发与未保存离开均需确认</td><td><code>DESIGN.md</code> §六、§八；<code>capabilities.yaml</code> → <code>ui.confirm</code></td><td>正本基线</td></tr>
+<tr><td>表单抽屉</td><td>调用 <code>TnDrawer</code> 三段式（模板新增/编辑、测试发送），必填星号与校验规则一一对应</td><td><code>DESIGN.md</code> §五、§六；<code>capabilities.yaml</code> → <code>form.drawer</code></td><td>正本基线</td></tr>
+<tr><td>表单抽屉分组</td><td>本菜单字段少，单组即可；若分组必须用 <code>TnFormSection</code>，不手写分组标题</td><td><code>DESIGN.md</code> §五、§六；<code>capabilities.yaml</code> → <code>form.drawer-group</code></td><td>正本基线；本期单组</td></tr>
+<tr><td>详情抽屉</td><td>调用 <code>TnDetailDrawer</code>：消息详情上部快照信息（模板编码/内容/参数渲染结果）、下部发送与阅读记录字段；无真实审计时写「待接入」</td><td><code>DESIGN.md</code> §五、§六；<code>capabilities.yaml</code> → <code>ui.detail-drawer</code></td><td>与字典管理 V1.1 同口径</td></tr>
+<tr><td>状态/类型标签</td><td>模板状态调用 <code>TnStatusTag</code>；模板类型/是否已读渲染沿用字典标签（<code>system_notify_template_type</code>、布尔字典）</td><td><code>DESIGN.md</code> §八、§九</td><td>正本基线</td></tr>
+<tr><td>导入导出</td><td>导出（消息记录，默认纳入随冻结生效）调用 <code>useExportTask</code> 走任务中心异步，禁前端同步下载、禁 .csv；导入不做</td><td><code>DESIGN.md</code> §六；<code>capabilities.yaml</code> → <code>io.export</code></td><td>§5 默认方案；导出走任务中心铁律</td></tr>
+</tbody></table>
+<h3>7. 人话评审卡（S2 第 1 步给用户看）</h3>
+<blockquote>页面级卡片，业务语言；本卡不是验收依据，正式口径见冻结稿 §8~§16。</blockquote>
+<h4>卡片 1：消息中心主页面（页签一·我的消息）</h4>
+<ul>
+<li><strong>谁会用到</strong>：所有登录用户（管理员、分公司对接人、承运商账号）。</li>
+<li><strong>一进来能看到什么</strong>：默认页签是自己的收件箱——发送人、发送时间、类型（通知公告/系统消息）、消息内容、是否已读、阅读时间；顶栏铃铛红点数字与这里未读一致；可按是否已读、发送时间范围查询。</li>
+<li><strong>能做什么操作</strong>：点开看详情（未读的点开自动标记已读）、勾选标记已读、一键全部已读；（沿原生）删除自己的已读消息；列可显隐排序、分页浏览。</li>
+<li><strong>做完之后变成什么状态</strong>：已读后铃铛红点减少；全部已读后红点消失。</li>
+<li><strong>没数据/出错时看到什么</strong>：空列表提示「暂无消息」；未读数为 0 时铃铛不显示红点。</li>
+<li><strong>有疑问的地方</strong>：无（删除已读消息沿原生默认保留，见 §5；如需砍掉在评审时提出）。</li>
+</ul>
+<h4>卡片 2：消息中心主页面（页签二·消息记录，仅授权管理员可见）</h4>
+<ul>
+<li><strong>谁会用到</strong>：物流部管理员（查全局发送记录、重发）。</li>
+<li><strong>一进来能看到什么</strong>：全系统站内信发送记录——用户编号、用户类型、模板编码、发送人名称、模板内容、模板参数、模板类型、是否已读、阅读时间、发送时间；可按用户编号、用户类型、模板编码、模板类型、发送时间范围查询。</li>
+<li><strong>能做什么操作</strong>：查看详情、<strong>重发</strong>（按原收件人、原模板快照重新发送一条新消息，原记录不动，二次确认后执行）；管理侧删除（二次确认）；导出发送记录（走任务中心异步）。</li>
+<li><strong>做完之后变成什么状态</strong>：重发成功后新记录出现在列表顶部（收件人铃铛出现红点）；导出任务完成后任务中心可下载。</li>
+<li><strong>没数据/出错时看到什么</strong>：空列表提示；重发的模板已被停用/删除时提示并拦截。</li>
+<li><strong>有疑问的地方</strong>：无（重发口径见 Q03）。</li>
+</ul>
+<h4>卡片 3：消息中心主页面（页签三·模板管理，仅授权管理员可见）</h4>
+<ul>
+<li><strong>谁会用到</strong>：物流部管理员（维护消息模板）。</li>
+<li><strong>一进来能看到什么</strong>：模板列表——模板名称、编码、发送人名称、模板内容（含 <code>{占位符}</code>）、类型、状态、备注、操作人、创建时间；可按名称/编码等查询。</li>
+<li><strong>能做什么操作</strong>：新增、编辑（占位符自动解析成参数清单）、启用/停用、删除（有发送记录的禁删，二次确认）、<strong>测试发送</strong>（选模板填参数、指定接收用户，发出真实站内信）。</li>
+<li><strong>做完之后变成什么状态</strong>：启用的模板即可被业务模块调用发送；停用的模板不可再发新消息。</li>
+<li><strong>没数据/出错时看到什么</strong>：编码重复提示；模板内容无占位符时参数清单为空；测试发送参数缺漏提示。</li>
+<li><strong>有疑问的地方</strong>：无。</li>
+</ul>
+<blockquote>降级登记（REQ-004 → 本期落点，原型确认时按降级表逐条过）：</blockquote>
+<table><thead><tr><th>原始验收/功能点</th><th>本期落点</th><th>理由</th></tr></thead><tbody>
+<tr><td>预警事件后企微群 10 秒内收到</td><td>降级：本期仅站内信（顶栏铃铛即时未读），企微通道不接</td><td>DEC-005 用户裁决（Q04）；企微依赖机器人 webhook 配置</td></tr>
+<tr><td>短信 / APP 推送通道</td><td>降级：不做，登记占位</td><td>同上；短信渠道未采购</td></tr>
+<tr><td>按&quot;事件+角色&quot;配置接收人</td><td>降级：挂账异常管理切片（Q02）</td><td>事件源未建，空配置页无价值</td></tr>
+<tr><td>支持 @指定人</td><td>降级：随事件订阅挂账；本期「测试发送」可手动指定接收用户</td><td>同上</td></tr>
+<tr><td>消息含单号与超限值</td><td>降级：由业务模块组装模板参数承载（模板支持占位符），本菜单提供通道；具体消息样例随异常管理切片</td><td>消息内容由事件源产生</td></tr>
+<tr><td>发送记录可查可重发</td><td><strong>本期承接</strong>：消息记录页签 + 重发（Q03 推荐 A）</td><td>原生有查、缺重发，补齐</td></tr>
+</tbody></table>
+<h3>8. 背景与目标</h3>
+<p>系统管理第 11 个菜单是消息中心。消息是全系统的触达底座——业务模块（异常预警、账单到期、合同续签、审批待办等）产生的通知经统一出口送达用户。客户原始需求（M0-04/REQ-004）要求短信/企微/APP/站内信多通道统一出口，但通道依赖外部配置（企微机器人 webhook、短信渠道），模块公共决策 <strong>DEC-005 已裁决「站内信为主」</strong>。本期复用芋道原生站内信全套能力（消息 DO/模板 DO/发送服务/收发接口），页面按项目 UI 正本重做装配为单页三页签（DEC-MSG-001），补齐原生缺口「重发」承接 REQ-004「发送记录可查可重发」验收（DEC-MSG-003）；「事件+角色」订阅配置挂账异常管理切片（DEC-MSG-002）。</p>
+<h3>9. 非目标</h3>
+<ul>
+<li>不接短信 / 企业微信群机器人 / APP 推送通道，仅登记占位（DEC-005 既有裁决；通道未采购到位前不建假 UI）。</li>
+<li>不做「事件+角色」订阅配置页，挂账异常管理切片（DEC-MSG-002）。</li>
+<li>不做消息的自动生成逻辑（业务模块何时发什么消息归各业务模块接入，本菜单只提供模板、发送服务与记录查询；消息含单号与超限值由业务侧组装模板参数承载）。</li>
+<li>不新建消息业务表，复用 <code>system_notify_message</code> / <code>system_notify_template</code>。</li>
+<li>不做导入；导出仅消息记录（走任务中心异步，禁前端同步导出、禁 .csv）。</li>
+<li>不改顶栏铃铛的取数链路（未读数/未读列表接口沿用），仅把跳转目标指向消息中心「我的消息」页签。</li>
+<li>不做消息已读回执的推送通知（websocket 弹窗等增强不在本期，铃铛轮询原生机制沿用）。</li>
+</ul>
+<h3>10. 角色与权限</h3>
+<table><thead><tr><th>角色</th><th>可见范围</th><th>可操作</th><th>禁止操作</th></tr></thead><tbody>
+<tr><td>物流部管理员</td><td>我的消息（本人）+ 消息记录（全系统）+ 模板管理（全部模板）</td><td>查询、查看详情、标记已读/全部已读、删除本人已读消息；消息记录查询/详情/重发/删除/导出；模板增删改、启停、测试发送</td><td>伪造发送人、删除被引用模板</td></tr>
+<tr><td>分公司管理员 / 普通员工 / 承运商账号</td><td>仅「我的消息」页签（本人消息）</td><td>查询、查看详情、标记已读/全部已读、删除本人已读消息</td><td>看到「消息记录」「模板管理」页签（按钮权限隐藏 + 直连路由服务端拦截）</td></tr>
+</tbody></table>
+<p>接口权限串沿用芋道原生：<code>system:notify-template:query/create/update/delete</code>、<code>system:notify-message:query/delete</code>（管理侧）、<code>system:notify-message:query/create/update/delete</code>（测试发送）与我的站内信自助接口（本人数据，无需额外权限）；新增端点（重发、导出）权限串在 S4 设计定义并对账原生风格。页签显隐用按钮权限（<code>v-hasPermi</code>）控制；数据归属平台级全局（DO 无 tenant_id，同字典管理 DEC-DICT-003 口径），收件人只见本人消息（my-page 服务端按登录人过滤）。</p>
+<h3>11. 页面与切片</h3>
+<table><thead><tr><th>页面</th><th>路由</th><th>形态</th><th>冻结原型出处</th><th>首期/后续</th></tr></thead><tbody>
+<tr><td>消息中心（目录）</td><td><code>/system/messages</code></td><td>芋道原生目录（DEC-MSG-004，772 恢复目录形态）；子菜单=站内信管理；通知公告/短信/邮箱保持隐藏（G-MSG-03）</td><td>菜单种子 SQL v2</td><td>首期（壳）</td></tr>
+<tr><td>模板管理</td><td><code>/system/notify-template</code>（原生菜单 333）</td><td>单列表页：查询/新增/编辑（占位符自动解析）/启停/删除（发送记录禁删）/测试发送</td><td><code>FEAT-M-SYS-011</code>、本文 §13.2</td><td>首期</td></tr>
+<tr><td>消息记录</td><td><code>/system/notify-message</code>（原生菜单 339）</td><td>单列表页：5 条件查询/详情快照/<strong>重发</strong>/删除/导出（任务中心异步）</td><td><code>FEAT-M-SYS-011</code>、本文 §13.1 记录列</td><td>首期</td></tr>
+<tr><td>我的站内信</td><td><code>/system/notify-message</code>（前端静态路由 <code>MyNotifyMessage</code>，铃铛入口，无菜单行）</td><td>单列表页（本人收件箱）：是否已读/发送时间查询、详情自动已读、标记已读/全部已读、删除已读</td><td><code>FEAT-M-SYS-011</code>、本文 §13.1 我的列</td><td>首期</td></tr>
+<tr><td>消息详情抽屉（我的站内信/消息记录共用形态）</td><td>各页面内抽屉</td><td>上部消息快照信息（发送人/模板编码/类型/渲染后内容/参数），下部阅读状态字段；未读打开自动已读</td><td><code>DESIGN.md</code> §五/§六</td><td>首期</td></tr>
+<tr><td>模板新增/编辑抽屉（D1）</td><td>模板管理页内抽屉</td><td>三段式表单：名称/编码（编辑只读）/发送人名称/内容/类型/状态/备注；占位符自动解析参数清单只读展示</td><td><code>DESIGN.md</code> §五/§六</td><td>首期</td></tr>
+<tr><td>测试发送抽屉（D2）</td><td>模板管理页内抽屉</td><td>选模板（带入）、填参数、指定接收用户，提交发真实站内信</td><td><code>DESIGN.md</code> §五/§六</td><td>首期</td></tr>
+<tr><td>导出任务中心抽屉</td><td>消息记录卡头「导出」</td><td><code>useExportTask</code> 任务中心，提交任务后轮询下载，禁直接下载</td><td><code>DESIGN.md</code> §六；<code>capabilities.yaml</code> → <code>io.export</code></td><td>首期</td></tr>
+<tr><td>顶栏消息铃铛</td><td>全局布局（存量沿用）</td><td>未读数红点 + 未读列表，点击跳静态路由「我的站内信」（原生跳转目标不变，DEC-MSG-004 后无需改造）</td><td>原生 <code>Message.vue</code> 沿用</td><td>首期（沿用）</td></tr>
+</tbody></table>
+<blockquote>页面落位（v2.24 代码文件落位，DEC-MSG-004 后就地改造原生页）：<code>src/views/system/notify/{template,message,my}/index.vue</code>，契约同目录 <code>contract-notify-template.yaml</code> / <code>contract-notify-message.yaml</code> / <code>contract-my-notify.yaml</code>，API 沿用 <code>src/api/system/notify/{template,message}/</code>（补重发、删除、导出任务端点）；页面级 mock <code>src/mock/{notify-template,notify-message,my-notify}.ts</code>；code_layout 门禁菜单名映射（notify-* 目录两级）在 S4 核对，若门禁按 <code>src/api/system/&lt;menu&gt;/</code> 推导则建薄封装转发。</blockquote>
+<h3>12. 业务流程</h3>
+<ul>
+<li>我的消息主流程：登录 → 顶栏铃铛显示未读数 → 点铃铛或菜单进入消息中心「我的消息」页签 → 按是否已读/发送时间查询 → 点开未读消息详情（自动已读，readTime 写入）→ 铃铛红点同步减少；支持勾选标记已读、一键全部已读。</li>
+<li>消息记录流程（管理员）：切「消息记录」页签 → 按用户编号/用户类型/模板编码/模板类型/发送时间范围查询 → 查看详情（快照）→ <strong>重发</strong>：按记录快照（原收件人 userId/userType + 原模板编码 + 原参数）经 <code>NotifySendService</code> 重新发送，生成一条新消息记录（原记录不动），新记录出现在收件人铃铛；模板已停用/删除时拦截并提示。</li>
+<li>模板管理流程（管理员）：切「模板管理」页签 → 新增模板（内容含 <code>{xxx}</code> 占位符，保存时自动解析参数清单）→ 启用后即可被测试发送与业务模块调用 → 编辑/停用/删除（有发送记录禁删）。</li>
+<li>测试发送流程：选模板 → 填占位参数 → 指定接收用户 → 提交 → 对方铃铛与「我的消息」立即可见。</li>
+<li>导出流程：消息记录卡头「导出」→ 任务中心抽屉提交异步任务 → 轮询完成后下载（禁前端同步导出、禁 .csv；导出查询条件与列表同源，敏感字段按 REQ-083 口径脱敏）。</li>
+<li>异常：模板编码全局唯一重复拦截；空表单提交不发业务请求且字段级提示；删除/停用/重发一律二次确认；收件人只见本人消息（服务端过滤，越权接口拦截）。</li>
+<li>状态流转：模板仅启用/停用两态（<code>CommonStatusEnum</code>）；消息仅未读/已读两态，已读不可逆。</li>
+<li>数据归属：平台级全局（消息与模板 DO 无 tenant_id）；权限控制入口与按钮可见性，授权归角色管理。</li>
+</ul>
+<h3>13. 字段字典</h3>
+<h4>13.1 我的消息 / 消息记录（NotifyMessageDO / <code>system_notify_message</code>）</h4>
+<table><thead><tr><th>中文标签</th><th>key</th><th>doField</th><th>类型</th><th>必填</th><th>inList</th><th>inForm</th><th>inSearch</th><th>默认值</th><th>作用</th></tr></thead><tbody>
+<tr><td>编号</td><td>id</td><td>id</td><td>number</td><td>否</td><td>是</td><td>否</td><td>否</td><td>系统生成</td><td>唯一标识（重发与删除的定位键）</td></tr>
+<tr><td>用户编号</td><td>userId</td><td>user_id</td><td>number</td><td>系统</td><td>是（仅消息记录）</td><td>否</td><td>是（仅消息记录）</td><td>发送时写入</td><td>收件人定位；管理侧按收件人查询与定向重发</td></tr>
+<tr><td>用户类型</td><td>userType</td><td>user_type</td><td>dict</td><td>系统</td><td>是（仅消息记录）</td><td>否</td><td>是（仅消息记录）</td><td>发送时写入</td><td>区分管理后台/会员收件端</td></tr>
+<tr><td>模板编号</td><td>templateId</td><td>template_id</td><td>number</td><td>系统</td><td>否（仅详情）</td><td>否</td><td>否</td><td>发送时写入</td><td>追溯来源模板</td></tr>
+<tr><td>模板编码</td><td>templateCode</td><td>template_code</td><td>text</td><td>系统</td><td>是</td><td>否</td><td>是</td><td>发送时写入</td><td>业务引用键快照；重发依据之一</td></tr>
+<tr><td>发送人名称</td><td>templateNickname</td><td>template_nickname</td><td>text</td><td>系统</td><td>是</td><td>否</td><td>否</td><td>发送时写入</td><td>收件箱展示发送者（模板 nickname 快照）</td></tr>
+<tr><td>模板内容</td><td>templateContent</td><td>template_content</td><td>text</td><td>系统</td><td>是（渲染后）</td><td>否</td><td>否</td><td>发送时写入</td><td>消息正文（按参数渲染后快照）</td></tr>
+<tr><td>模板参数</td><td>templateParams</td><td>template_params</td><td>json</td><td>系统</td><td>否（仅详情）</td><td>否</td><td>否</td><td>发送时写入</td><td>占位符实参 JSON；重发依据之一</td></tr>
+<tr><td>模板类型</td><td>templateType</td><td>template_type</td><td>dict</td><td>系统</td><td>是</td><td>否</td><td>是</td><td>发送时写入</td><td>消息分类（<code>system_notify_template_type</code>），筛选与标签渲染</td></tr>
+<tr><td>是否已读</td><td>readStatus</td><td>read_status</td><td>bool</td><td>系统</td><td>是</td><td>否</td><td>是（仅我的消息）</td><td>否</td><td>触达追踪；驱动铃铛红点</td></tr>
+<tr><td>阅读时间</td><td>readTime</td><td>read_time</td><td>datetime</td><td>系统</td><td>是</td><td>否</td><td>否</td><td>已读时写入</td><td>追溯阅读时间</td></tr>
+<tr><td>发送时间</td><td>createTime</td><td>create_time</td><td>datetime</td><td>系统</td><td>是</td><td>否</td><td>是（时间范围）</td><td>系统写入</td><td>列表排序与时间范围查询</td></tr>
+</tbody></table>
+<blockquote>我的消息列表列序（固定）：序号（跨页连续）、选择框、发送人名称、发送时间、类型、消息内容、是否已读、阅读时间、操作（详情/删除）；查询条件恰好 2 个：是否已读、发送时间范围。 消息记录列表列序（固定）：序号（跨页连续）、编号、用户类型、用户编号、模板编码、发送人名称、模板内容、模板类型、是否已读、阅读时间、发送时间、操作（详情/重发/删除）；查询条件恰好 5 个：用户编号、用户类型、模板编码、模板类型、发送时间范围。两页签查询条件数在 S3 原型与契约固化。</blockquote>
+<h4>13.2 模板（NotifyTemplateDO / <code>system_notify_template</code>）</h4>
+<table><thead><tr><th>中文标签</th><th>key</th><th>doField</th><th>类型</th><th>必填</th><th>inList</th><th>inForm</th><th>inSearch</th><th>默认值</th><th>作用</th></tr></thead><tbody>
+<tr><td>模板编号</td><td>id</td><td>id</td><td>number</td><td>否</td><td>是</td><td>否</td><td>否</td><td>系统生成</td><td>唯一标识</td></tr>
+<tr><td>模板名称</td><td>name</td><td>name</td><td>text</td><td>是</td><td>是</td><td>是</td><td>是</td><td>空</td><td>列表与发送选择器识别模板</td></tr>
+<tr><td>模板编码</td><td>code</td><td>code</td><td>text</td><td>是</td><td>是</td><td>是（新增可填/编辑只读）</td><td>是</td><td>空</td><td>业务模块发送调用键（<code>NotifySendApi</code>），全局唯一、创建后不可改</td></tr>
+<tr><td>发送人名称</td><td>nickname</td><td>nickname</td><td>text</td><td>是</td><td>是</td><td>是</td><td>否</td><td>空</td><td>收件人消息列表显示的发送者名</td></tr>
+<tr><td>模板内容</td><td>content</td><td>content</td><td>text</td><td>是</td><td>是</td><td>是</td><td>否</td><td>空</td><td>消息正文，支持 <code>{xxx}</code> 占位符</td></tr>
+<tr><td>模板类型</td><td>type</td><td>type</td><td>dict</td><td>是</td><td>是</td><td>是</td><td>是</td><td>通知公告</td><td>消息分类标签（<code>system_notify_template_type</code>）</td></tr>
+<tr><td>参数</td><td>params</td><td>params</td><td>text[]</td><td>系统</td><td>否（仅详情）</td><td>是（只读展示）</td><td>否</td><td>自动解析</td><td>保存时从 content 解析占位符清单；发送前校验必传</td></tr>
+<tr><td>状态</td><td>status</td><td>status</td><td>dict</td><td>是</td><td>是</td><td>是</td><td>是</td><td>启用</td><td>启停；停用模板不可再发新消息</td></tr>
+<tr><td>备注</td><td>remark</td><td>remark</td><td>text</td><td>否</td><td>是</td><td>是</td><td>否</td><td>空</td><td>说明模板用途</td></tr>
+<tr><td>操作人</td><td>creatorName</td><td>creator_name</td><td>text</td><td>否</td><td>是</td><td>否</td><td>否</td><td>当前登录人昵称</td><td>追溯维护者；后端返回值补 <code>creatorName</code>（同岗位/字典口径）</td></tr>
+<tr><td>创建时间</td><td>createTime</td><td>create_time</td><td>datetime</td><td>否</td><td>是</td><td>否</td><td>是（时间范围）</td><td>系统写入</td><td>追溯创建时间</td></tr>
+</tbody></table>
+<blockquote>模板列表列序（固定）：序号（跨页连续）、模板编号、模板名称、模板编码、发送人名称、模板内容、模板类型、状态、备注、操作人、创建时间、操作（编辑/测试发送/启停/删除）；查询条件恰好 4 个：模板名称、模板编码、模板类型、状态。</blockquote>
+<h3>14. 验收口径</h3>
+<table><thead><tr><th>编号</th><th>验收点</th><th>判定标准</th><th>证据</th></tr></thead><tbody>
+<tr><td>AT-01</td><td>原生逻辑复用</td><td>收发接口、权限串、my-page 过滤逻辑与芋道原生一致，唯一差异为 UI 装配、页签合并、重发/导出补点，不新建消息表</td><td>S4 设计对账 + S6 走查</td></tr>
+<tr><td>AT-02</td><td>我的消息</td><td>查询/详情/标记已读/全部已读全通；未读打开详情自动已读且 readTime 写入；本人只见本人消息</td><td>测试用例 + S6 真浏览器走查</td></tr>
+<tr><td>AT-03</td><td>消息记录</td><td>5 条查询条件与列表列序一致；详情展示快照字段；管理侧删除二次确认</td><td>测试用例 + 接口记录</td></tr>
+<tr><td>AT-04</td><td>重发（DEC-MSG-003）</td><td>按原收件人+原模板快照重发生成新记录、原记录不动；收件人铃铛出现未读；模板停用/删除时重发被拦截并说明</td><td>S6 真浏览器实测（REQ-004「可重发」验收）</td></tr>
+<tr><td>AT-05</td><td>模板 CRUD 与唯一校验</td><td>新增/编辑/启停全通；<code>code</code> 全局重复被拦；编辑时 <code>code</code> 只读；占位符自动解析参数清单</td><td>测试用例 + 接口记录</td></tr>
+<tr><td>AT-06</td><td>测试发送</td><td>指定接收用户后对方「我的消息」与铃铛立即可见；缺参数被拦截</td><td>S6 真浏览器实测</td></tr>
+<tr><td>AT-07</td><td>模板删除保护</td><td>有发送记录的模板禁删并说明原因；删除/停用一律二次确认；停用模板不可再发</td><td>集成测试用例</td></tr>
+<tr><td>AT-08</td><td>页签权限边界</td><td>未授权用户看不到「消息记录」「模板管理」页签；直连管理接口被服务端权限拦截</td><td>页面走查 + 越权接口用例</td></tr>
+<tr><td>AT-09</td><td>顶栏铃铛联动</td><td>未读数红点与「我的消息」未读一致；点击跳转消息中心「我的消息」页签；已读后红点同步减少</td><td>S6 真浏览器实测</td></tr>
+<tr><td>AT-10</td><td>公共块与表单校验</td><td>空表单提交不发业务请求且出现字段级提示；公共块均为登记件，无裸控件</td><td><code>form_validate_gate</code> 报告 + 原型门禁</td></tr>
+<tr><td>AT-11</td><td>导出任务中心</td><td>消息记录卡头「导出」→ 任务中心异步，完成后下载；无前端同步下载请求、无 .csv</td><td>S6 任务中心用例 + 请求记录</td></tr>
+<tr><td>AT-12</td><td>操作人列</td><td>模板列表与详情展示「操作人」（后端补 <code>creatorName</code>）</td><td>S6 走查 + 接口记录</td></tr>
+<tr><td>AT-13</td><td>查询与序号</td><td>三页签查询条件数与 §13 固定值一致；搜索重置回 <code>pageNum=1</code>、<code>pageSize=10</code>；序号跨页连续</td><td>S6 走查 + 测试用例</td></tr>
+<tr><td>AT-14</td><td>降级表逐条过</td><td>原型确认时按本文尾部降级登记表逐条向需求方确认，无静默降级</td><td>S3 评审记录</td></tr>
+</tbody></table>
+<h3>15. 开放问题与裁决</h3>
+<table><thead><tr><th>问题</th><th>结论</th><th>裁决人</th><th>日期</th></tr></thead><tbody>
+<tr><td>Q01 单菜单页面组织</td><td>已裁决：A，单页三页签（我的消息/消息记录/模板管理，按权限显隐），路由 <code>/system/message-center</code></td><td>用户</td><td>2026-11-27</td></tr>
+<tr><td>Q02 事件+角色订阅配置</td><td>已裁决：A，挂账异常管理切片，本期发送入口=模板测试发送</td><td>用户</td><td>2026-11-27</td></tr>
+<tr><td>Q03 重发能力</td><td>已裁决：A，纳入本期，按记录快照重发生成新记录</td><td>用户</td><td>2026-11-27</td></tr>
+<tr><td>消息记录导出</td><td>默认纳入（走任务中心异步），随冻结生效；不需要可在 S4 前砍</td><td>默认方案</td><td>2026-11-27</td></tr>
+<tr><td>我的消息删除已读消息</td><td>默认沿原生保留；S4 核对原生端点后定口径</td><td>默认方案</td><td>2026-11-27</td></tr>
+<tr><td>G-MSG-01 页签壳口径</td><td>挂账：DESIGN.md 若无页签块口径，S3 前以登记件或白名单方式定稿，不臆造</td><td>挂账（S3）</td><td>2026-11-27</td></tr>
+<tr><td>G-MSG-02 websocket 已读推送</td><td>挂账：本期铃铛沿用轮询；websocket 增强随后续切片评估</td><td>挂账（后续）</td><td>2026-11-27</td></tr>
+</tbody></table>
+<h3>16. 决策记录（S2 全程裁决台账）</h3>
+<table><thead><tr><th>编号</th><th>阶段</th><th>议题</th><th>结论</th><th>裁决人</th><th>日期</th><th>落点</th></tr></thead><tbody>
+<tr><td>DEC-MSG-001</td><td>S2</td><td>单菜单页面组织：三页签 / 只做我的消息 / 保持原生三菜单</td><td>A：单页三页签，管理侧两页签按按钮权限显隐；路由 <code>/system/message-center</code>，页面落位 <code>src/views/system/message-center/</code>；原生三页菜单 SQL 下线改挂</td><td>用户</td><td>2026-11-27</td><td>~~本文 §5/§10/§11/§14 AT-08~~（已被 DEC-MSG-004 修订）</td></tr>
+<tr><td>DEC-MSG-002</td><td>S2</td><td>事件+角色订阅配置归属</td><td>A：挂账异常管理切片；本期发送入口=模板测试发送+业务模块 <code>NotifySendApi</code> 接入；降级表随原型确认逐条过</td><td>用户</td><td>2026-11-27</td><td>本文 §9/§15</td></tr>
+<tr><td>DEC-MSG-003</td><td>S2</td><td>重发能力纳入与否</td><td>A：纳入本期——消息记录行操作「重发」，按原收件人+原模板快照重调 <code>NotifySendService</code>，生成新记录、原记录不动；后端补重发端点</td><td>用户</td><td>2026-11-27</td><td>本文 §12/§13/§14 AT-04</td></tr>
+<tr><td>DEC-MSG-004</td><td>S3</td><td>页面组织复核（用户看过 v1 菜单挂接后裁决「B」）：改用芋道原生消息中心目录结构，三页就地按 UI 规范（Tn 组件）重做</td><td>B：消息中心(772 目录) → 站内信管理(332) → 模板管理(333)/消息记录(339)；我的站内信走原生静态路由 <code>/system/notify-message</code>（铃铛入口）；页面落位 <code>src/views/system/notify/{template,message,my}/</code>，API 沿用 <code>src/api/system/notify/*</code>；通知公告/短信/邮箱保持隐藏挂账（G-MSG-03）</td><td>用户</td><td>2026-11-27</td><td>本文 §11/§13/§14；种子 SQL <code>tms-upgrade/2026-11-27-message-center-menu.sql</code> v2</td></tr>
+<tr><td>DEC-MSG-005</td><td>S3</td><td>用户裁决「其他的都做了吧」：通知公告/短信管理/邮箱管理全部纳入本期 Tn 化；另「我的站内信不要详情按钮，消息内容就是超链接」</td><td>全量纳入：种子 SQL v3 恢复全子树可见；7 页（notice/sms-channel/sms-template/sms-log/mail-account/mail-template/mail-log）就地 Tn 化，各页契约+mock 同三页口径；我的站内信行操作只剩「删除已读」，详情走消息内容超链（myDetail 挂内容链接）。Tn 化 ≠ 通道开通（DEC-005 不破）</td><td>用户</td><td>2026-11-27</td><td>本文 §11/§13/§17；种子 SQL v3</td></tr>
+</tbody></table>
+<h3>17. 变更记录</h3>
+<table><thead><tr><th>版本</th><th>变更内容</th><th>影响</th><th>是否重新冻结</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>沟通稿（§1~§7）：存量盘点、人话卡、公共块口径预置、Q01~Q03 提请裁决</td><td>无</td><td>否</td></tr>
+<tr><td>V1.1</td><td>DEC-MSG-004（用户裁决「B」）：页面组织改为原生目录结构（消息中心→站内信管理→模板管理/消息记录 + 我的站内信静态路由），三页就地 Tn 化；单页三页签方案作废；§11/§13/§15/§16 同步修订</td><td>三页契约/页面/mock 重切；菜单种子 SQL v2；验收点不变</td><td>是（随 S3 原型复审一并确认）</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

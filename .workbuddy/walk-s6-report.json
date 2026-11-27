@@ -1,0 +1,369 @@
+{
+  "date": "2026-11-27",
+  "env": {
+    "front": "http://localhost:80",
+    "channel": "msedge",
+    "headless": true,
+    "account": "JH-HEAD/admin"
+  },
+  "loginOk": true,
+  "pages": [
+    {
+      "key": "01-我的站内信",
+      "name": "我的站内信",
+      "route": "/user/notify-message",
+      "checks": {
+        "search": true,
+        "table": true,
+        "pagination": true
+      },
+      "pageerrors": [],
+      "consoleErrors": [],
+      "url": "http://localhost/user/notify-message",
+      "routeMatch": true,
+      "gatesFound": [
+        "mySearch",
+        "myRead",
+        "myReadAll",
+        "myDelete",
+        "myColumns",
+        "myDetail",
+        "myAdvanced",
+        "readStatus",
+        "createTime"
+      ],
+      "gatesMissing": [],
+      "rows": 10,
+      "apiExpected": "/system/notify-message/my-page",
+      "apiHit": true,
+      "tnClassCount": 56,
+      "screenshot": ".workbuddy/pw/screenshot-S6/01-我的站内信.png",
+      "ok": true
+    },
+    {
+      "key": "02-消息记录",
+      "name": "消息记录",
+      "route": "/system/messages/notify/notify-message",
+      "checks": {
+        "search": true,
+        "table": true,
+        "pagination": true
+      },
+      "pageerrors": [],
+      "consoleErrors": [],
+      "url": "http://localhost/system/messages/notify/notify-message",
+      "routeMatch": true,
+      "gatesFound": [
+        "recSearch",
+        "recExport",
+        "recDelete",
+        "recColumns",
+        "recDetail",
+        "recResend",
+        "recAdvanced",
+        "userId",
+        "userType",
+        "templateCode",
+        "templateType",
+        "createTime"
+      ],
+      "gatesMissing": [],
+      "rows": 10,
+      "apiExpected": "/system/notify-message/page",
+      "apiHit": true,
+      "tnClassCount": 96,
+      "screenshot": ".workbuddy/pw/screenshot-S6/02-消息记录.png",
+      "ok": true
+    },
+    {
+      "key": "03-模板管理",
+      "name": "模板管理",
+      "route": "/system/messages/notify/notify-template",
+      "checks": {
+        "search": true,
+        "table": true,
+        "pagination": true
+      },
+      "pageerrors": [],
+      "consoleErrors": [],
+      "url": "http://localhost/system/messages/notify/notify-template",
+      "routeMatch": true,
+      "gatesFound": [
+        "tplSearch",
+        "tplCreate",
+        "tplColumns",
+        "tplUpdate",
+        "tplSend",
+        "tplToggle",
+        "tplDelete",
+        "tplAdvanced",
+        "name",
+        "code",
+        "type",
+        "status"
+      ],
+      "gatesMissing": [],
+      "rows": 0,
+      "apiExpected": "/system/notify-template/page",
+      "apiHit": true,
+      "tnClassCount": 49,
+      "screenshot": ".workbuddy/pw/screenshot-S6/03-模板管理.png",
+      "ok": true
+    },
+    {
+      "key": "04-通知公告",
+      "name": "通知公告",
+      "route": "/system/messages/notice",
+      "checks": {
+        "search": true,
+        "table": true,
+        "pagination": true
+      },
+      "pageerrors": [],
+      "consoleErrors": [],
+      "url": "http://localhost/system/messages/notice",
+      "routeMatch": true,
+      "gatesFound": [
+        "noticeSearch",
+        "noticeCreate",
+        "noticeColumns",
+        "noticeDelete",
+        "noticeUpdate",
+        "noticePush",
+        "noticeAdvanced",
+        "title",
+        "status"
+      ],
+      "gatesMissing": [],
+      "rows": 2,
+      "apiExpected": "/system/notice/page",
+      "apiHit": true,
+      "tnClassCount": 52,
+      "screenshot": ".workbuddy/pw/screenshot-S6/04-通知公告.png",
+      "ok": true
+    },
+    {
+      "key": "05-短信渠道",
+      "name": "短信渠道",
+      "route": "/system/messages/sms/sms-channel",
+      "checks": {
+        "search": true,
+        "table": true,
+        "pagination": true
+      },
+      "pageerrors": [],
+      "consoleErrors": [],
+      "url": "http://localhost/system/messages/sms/sms-channel",
+      "routeMatch": true,
+      "gatesFound": [
+        "smsChSearch",
+        "smsChCreate",
+        "smsChColumns",
+        "smsChUpdate",
+        "smsChDelete",
+        "smsChAdvanced",
+        "signature",
+        "status",
+        "createTime"
+      ],
+      "gatesMissing": [],
+      "rows": 3,
+      "apiExpected": "/system/sms-channel/page",
+      "apiHit": true,
+      "tnClassCount": 49,
+      "screenshot": ".workbuddy/pw/screenshot-S6/05-短信渠道.png",
+      "ok": true
+    },
+    {
+      "key": "06-短信模板",
+      "name": "短信模板",
+      "route": "/system/messages/sms/sms-template",
+      "checks": {
+        "search": true,
+        "table": true,
+        "pagination": true
+      },
+      "pageerrors": [],
+      "consoleErrors": [],
+      "url": "http://localhost/system/messages/sms/sms-template",
+      "routeMatch": true,
+      "gatesFound": [
+        "smsTplSearch",
+        "smsTplCreate",
+        "smsTplColumns",
+        "smsTplUpdate",
+        "smsTplSend",
+        "smsTplDelete",
+        "smsTplAdvanced",
+        "name",
+        "code",
+        "type",
+        "status"
+      ],
+      "gatesMissing": [],
+      "rows": 10,
+      "apiExpected": "/system/sms-template/page",
+      "apiHit": true,
+      "tnClassCount": 84,
+      "screenshot": ".workbuddy/pw/screenshot-S6/06-短信模板.png",
+      "ok": true
+    },
+    {
+      "key": "07-短信日志",
+      "name": "短信日志",
+      "route": "/system/messages/sms/sms-log",
+      "checks": {
+        "search": true,
+        "table": true,
+        "pagination": true
+      },
+      "pageerrors": [],
+      "consoleErrors": [],
+      "url": "http://localhost/system/messages/sms/sms-log",
+      "routeMatch": true,
+      "gatesFound": [
+        "smsLogSearch",
+        "smsLogColumns",
+        "smsLogDetail",
+        "smsLogAdvanced",
+        "mobile",
+        "channelCode",
+        "templateId",
+        "sendStatus",
+        "receiveStatus",
+        "sendTime",
+        "receiveTime"
+      ],
+      "gatesMissing": [],
+      "rows": 2,
+      "apiExpected": "/system/sms-log/page",
+      "apiHit": true,
+      "tnClassCount": 46,
+      "screenshot": ".workbuddy/pw/screenshot-S6/07-短信日志.png",
+      "ok": true
+    },
+    {
+      "key": "08-邮箱账号",
+      "name": "邮箱账号",
+      "route": "/system/messages/mail/mail-account",
+      "checks": {
+        "search": true,
+        "table": true,
+        "pagination": true
+      },
+      "pageerrors": [],
+      "consoleErrors": [],
+      "url": "http://localhost/system/messages/mail/mail-account",
+      "routeMatch": true,
+      "gatesFound": [
+        "mailAcSearch",
+        "mailAcCreate",
+        "mailAcColumns",
+        "mailAcUpdate",
+        "mailAcDelete",
+        "mailAcAdvanced",
+        "mail",
+        "username",
+        "createTime"
+      ],
+      "gatesMissing": [],
+      "rows": 2,
+      "apiExpected": "/system/mail-account/page",
+      "apiHit": true,
+      "tnClassCount": 49,
+      "screenshot": ".workbuddy/pw/screenshot-S6/08-邮箱账号.png",
+      "ok": true
+    },
+    {
+      "key": "09-邮件模版",
+      "name": "邮件模版",
+      "route": "/system/messages/mail/mail-template",
+      "checks": {
+        "search": true,
+        "table": true,
+        "pagination": true
+      },
+      "pageerrors": [],
+      "consoleErrors": [],
+      "url": "http://localhost/system/messages/mail/mail-template",
+      "routeMatch": true,
+      "gatesFound": [
+        "mailTplSearch",
+        "mailTplCreate",
+        "mailTplColumns",
+        "mailTplUpdate",
+        "mailTplSend",
+        "mailTplDelete",
+        "mailTplAdvanced",
+        "name",
+        "code",
+        "accountId",
+        "status"
+      ],
+      "gatesMissing": [],
+      "rows": 2,
+      "apiExpected": "/system/mail-template/page",
+      "apiHit": true,
+      "tnClassCount": 52,
+      "screenshot": ".workbuddy/pw/screenshot-S6/09-邮件模版.png",
+      "ok": true
+    },
+    {
+      "key": "10-邮件记录",
+      "name": "邮件记录",
+      "route": "/system/messages/mail/mail-log",
+      "checks": {
+        "search": true,
+        "table": true,
+        "pagination": true
+      },
+      "pageerrors": [],
+      "consoleErrors": [],
+      "url": "http://localhost/system/messages/mail/mail-log",
+      "routeMatch": true,
+      "gatesFound": [
+        "mailLogSearch",
+        "mailLogColumns",
+        "mailLogDetail",
+        "mailLogAdvanced",
+        "toMails",
+        "userId",
+        "userType",
+        "templateId",
+        "sendStatus",
+        "sendTime"
+      ],
+      "gatesMissing": [],
+      "rows": 0,
+      "apiExpected": "/system/mail-log/page",
+      "apiHit": true,
+      "tnClassCount": 37,
+      "screenshot": ".workbuddy/pw/screenshot-S6/10-邮件记录.png",
+      "ok": true
+    }
+  ],
+  "interactions": [
+    {
+      "page": "我的站内信",
+      "action": "点消息内容超链接开详情抽屉",
+      "status": "PASS",
+      "detail": "抽屉打开，标题「消息详情」，rows=10",
+      "screenshot": ".workbuddy/pw/screenshot-S6/01-我的站内信-详情抽屉.png"
+    },
+    {
+      "page": "模板管理",
+      "action": "点测试发送开抽屉",
+      "status": "SKIP",
+      "detail": "列表 0 行，无行内入口可点"
+    },
+    {
+      "page": "通知公告",
+      "action": "点编辑开抽屉",
+      "status": "PASS",
+      "detail": "抽屉打开，标题「编辑公告」，rows=2",
+      "screenshot": ".workbuddy/pw/screenshot-S6/04-通知公告-编辑抽屉.png"
+    }
+  ],
+  "totalPageerrors": 0,
+  "allPass": true
+}

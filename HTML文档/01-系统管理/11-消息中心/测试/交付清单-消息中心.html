@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>交付清单-消息中心 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>消息中心 · 交付清单</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>2026-11-27</td><td>首版：S3 原型轮推送登记（S6/S7 待产出）</td><td>草稿</td></tr>
+</tbody></table>
+<blockquote>每次必停点更新一行；<code>state.py</code> 按 basename 匹配本文件名并校验 <code>[x]</code> 与真实推送时间。 推送给用户的是产物本体 / HTML 镜像 + <code>导航脑图.html</code>，不是 md 路径。</blockquote>
+<table><thead><tr><th>轮次</th><th>产出物</th><th>是否已推送</th><th>推送时间</th><th>用户确认原话</th></tr></thead><tbody>
+<tr><td>S3 原型</td><td>三页原型（DEC-MSG-004 B 路线）：<code>src/views/system/notify/my/index.vue</code>（我的站内信，内容列改超链接、无详情按钮）+ <code>src/views/system/notify/message/index.vue</code>（消息记录，重发/导出补点）+ <code>src/views/system/notify/template/index.vue</code>（模板管理）及各自契约/组件/mock；v1 单页三页签方案已作废删除</td><td>[x]</td><td>2026-11-27 13:40</td><td>原型冻结</td></tr>
+<tr><td>S3 原型（扩页）</td><td>全子树 Tn 化（DEC-MSG-005）：<code>system/notice/</code>（通知公告，CRUD+推送）+ <code>system/sms/channel/</code>（短信渠道）+ <code>system/sms/template/</code>（短信模板，含测试发送）+ <code>system/sms/log/</code>（短信日志，只读）+ <code>system/mail/account/</code>（邮箱账号）+ <code>system/mail/template/</code>（邮件模版，含测试发送）+ <code>system/mail/log/</code>（邮件记录，只读）——各页契约/列定义/project-allow/页面级 mock（scope NOTICE/SMS_*/MAIL_*）+ registry/.env.local 登记；7 页 prototype_gate 全 PASS，UI 资产/能力门禁 PASS</td><td>[x]</td><td>2026-11-27 17:30</td><td>原型冻结</td></tr>
+<tr><td>导航脑图</td><td><code>HTML文档/导航脑图.html</code></td><td>[x]</td><td>2026-11-27 17:30</td><td>原型冻结</td></tr>
+<tr><td>S4 设计</td><td>开发设计-消息中心 V1.0（<code>MD文档/01-系统管理/11-消息中心/开发设计/</code>，10 页契约对齐/UI 承诺/封装审计/后端复用与 6 项补点设计：push 改站内信、my-delete 端点、重发、导出任务、增强查询、模板操作人+删除保护）</td><td>[x]</td><td>2026-11-27 17:45</td><td>用户授权跳过审核（原话「如果和芋道原生没有逻辑差异，那就可以跳过」）</td></tr>
+<tr><td>S5 实现</td><td>前端毕业：10 个 mock 文件+registry/.env.local 十组登记删除、契约 prototype_approval×10 补登、my 页切 my-delete 端点、10 个 API 分页函数补 keyword/conditions 类型、toolbarActions 类型与未用变量清理、v1 遗留 <code>api/system/message-center</code> 死文件删除；后端两轮补点：增强查询（notify-message + notice/sms/mail 六模块 keyword+conditions 接 QueryConditionResolver）、重发 resend、导出任务三件套 NotifyMessageExportTaskService、my-delete（本人+已读硬校验）、管理侧 delete 端点、模板 creatorName+引用禁删、公告 push 改站内信广播（SSE/WS 移除）；yudao-server.jar 重新打包，冒烟 13 项全过（增强查询/重发拦截/未读禁删/管理删除校验/push 广播落地）</td><td>[x]</td><td>2026-11-27 19:10</td><td>待填</td></tr>
+<tr><td>导航脑图</td><td><code>HTML文档/导航脑图.html</code></td><td>[x]</td><td>2026-11-27 19:10</td><td>待填</td></tr>
+<tr><td>S6 测试</td><td>测试用例 V1.0（54 条：L1×18/L2×26/L3×10）+ 逐屏对照清单回填（10/10 已走查、差异 #1 已裁决更正登记）+ 测试记录 V1.0（结论「通过」）+ 表单空提交门禁 5/5 PASS（通知公告/短信渠道/短信模板/邮箱账号/邮件模版，合并报告 <code>.workbuddy/form-validate-report.json</code>）+ ui_smoke_gate 3 页 PASS + 走查截图 18 张（<code>.workbuddy/pw/screenshot-S6/</code>）</td><td>[x]</td><td>2026-11-27 19:30</td><td>用户确认（原话「好的，确认 S6 通过，进入 S7 验收阶段」）</td></tr>
+<tr><td>S7 验收</td><td>交付说明 V1.0（<code>MD文档/01-系统管理/11-消息中心/测试/交付说明-消息中心.md</code>：交付物索引/上线检查单 5 项/已知问题 5 项/回归入口）+ 冒烟 plan 归档 3 份到测试目录</td><td>[x]</td><td>2026-11-27 19:45</td><td>用户确认（原话「好的，执行 complete S7，消息中心菜单生命周期收尾」）；状态机 S0~S7 全闭环</td></tr>
+<tr><td>S6 测试</td><td>测试用例 / 测试记录 / 逐屏对照清单（待产出）</td><td>[ ]</td><td></td><td>待填</td></tr>
+<tr><td>S7 交付</td><td>交付说明与验收材料（待产出）</td><td>[ ]</td><td></td><td>待填</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

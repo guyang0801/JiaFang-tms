@@ -1,0 +1,20 @@
+{
+  "name": "消息中心S6冒烟-我的站内信",
+  "steps": [
+    { "action": "goto", "url": "http://localhost:80/login" },
+    { "action": "fill", "selector": "input[placeholder=\"请输入分公司编码\"]", "value": "JH-HEAD" },
+    { "action": "fill", "selector": "input[placeholder=\"请输入账号\"]", "value": "admin" },
+    { "action": "fill", "selector": "input[placeholder=\"请输入密码\"]", "value": "admin123" },
+    { "action": "click", "selector": "button.login-submit-btn" },
+    { "action": "wait", "ms": 4000 },
+    { "action": "goto", "url": "http://localhost:80/user/notify-message" },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert_visible", "selector": "[data-gate=\"mySearch\"]" },
+    { "action": "assert_visible", "selector": ".el-table" },
+    { "action": "assert_visible", "selector": ".el-pagination" },
+    { "action": "screenshot", "path": "C:/工作文件/15-天枢甲方TMS2026/.workbuddy/pw/screenshot-S6/smoke-01-我的站内信.png" }
+  ],
+  "expect_requests": ["/system/notify-message/my-page"],
+  "forbid_requests": ["/admin-api/mock", "/mock-api"],
+  "assert_no_mock": true
+}

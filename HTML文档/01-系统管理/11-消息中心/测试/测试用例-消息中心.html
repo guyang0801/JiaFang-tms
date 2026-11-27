@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>测试用例-消息中心 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>测试用例 · 消息中心</h2>
+<blockquote>S6 用例集 · V1.0。覆盖消息中心全子树 10 页（DEC-MSG-004 B 路线 + DEC-MSG-005 全量纳入）。 用例分层：L1（接口/API 层，curl 直连 48080）→ L2（功能流程层，真浏览器单页流程）→ L3（端到端层，跨页/跨用户联动）。 降级总口径（AT-14）：<strong>Tn 化 ≠ 通道开通</strong>——短信/邮件真实发送依赖外部服务（短信平台/SMTP）配置到位，S6 只验 UI、记录链路与失败路径，不判真实触达。 测试记录文档不随本用例集创建；S6 走查后由主会话补填测试记录与逐屏对照清单核对状态。</blockquote>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>S6 测试阶段首版：10 页 L1/L2/L3 用例集（54 条）+ 冒烟通过项登记</td><td>首版（待执行）</td></tr>
+</tbody></table>
+<h3>1. 范围与分层说明</h3>
+<table><thead><tr><th>页面</th><th>契约 menu</th><th>路由</th><th>组件落位</th></tr></thead><tbody>
+<tr><td>我的站内信</td><td>my-notify</td><td><code>/system/notify-message</code>（前端静态路由 MyNotifyMessage，铃铛入口，无菜单行）</td><td><code>src/views/system/notify/my/</code></td></tr>
+<tr><td>消息记录</td><td>notify-message</td><td><code>/system/notify-message</code>（原生菜单 339）</td><td><code>src/views/system/notify/message/</code></td></tr>
+<tr><td>模板管理</td><td>notify-template</td><td><code>/system/notify-template</code>（原生菜单 333）</td><td><code>src/views/system/notify/template/</code></td></tr>
+<tr><td>通知公告</td><td>notice</td><td><code>/system/notice</code>（菜单 11）</td><td><code>src/views/system/notice/</code></td></tr>
+<tr><td>短信渠道</td><td>sms-channel</td><td><code>/system/sms-channel</code></td><td><code>src/views/system/sms/channel/</code></td></tr>
+<tr><td>短信模板</td><td>sms-template</td><td><code>/system/sms-template</code></td><td><code>src/views/system/sms/template/</code></td></tr>
+<tr><td>短信日志</td><td>sms-log</td><td><code>/system/sms-log</code></td><td><code>src/views/system/sms/log/</code></td></tr>
+<tr><td>邮箱账号</td><td>mail-account</td><td><code>/system/mail-account</code></td><td><code>src/views/system/mail/account/</code></td></tr>
+<tr><td>邮件模版</td><td>mail-template</td><td><code>/system/mail-template</code></td><td><code>src/views/system/mail/template/</code></td></tr>
+<tr><td>邮件记录</td><td>mail-log</td><td><code>/system/mail-log</code></td><td><code>src/views/system/mail/log/</code></td></tr>
+</tbody></table>
+<ul>
+<li><strong>L1 接口层</strong>：curl 直连 48080 后端，验证接口行为、错误码、补点端点（resend / my-delete / export-task 三件套 / push 广播 / 六模块增强查询），不依赖页面。</li>
+<li><strong>L2 功能流程层</strong>：真实浏览器单页内业务流程——查询条件数与列序、表单抽屉三段式、占位符自动解析、二次确认、状态标签、只读约束、敏感字段回显。</li>
+<li><strong>L3 端到端层</strong>：跨页面/跨用户联动——铃铛未读数联动、测试发送→收件箱、重发→收件人铃铛、公告推送→广播落地、权限边界、契约对账。</li>
+<li>基线：PRD V1.2（§8~§14 验收口径 AT-01~AT-14）、开发设计 V1.0（§5.2 六项补点、§7 测试要点）、10 页契约 <code>contract-*.yaml</code>（prototype tag <code>prototype-approved-20261127-1751</code>）。</li>
+<li>错误码基线（<code>ErrorCodeConstants.java</code> 纯增量）：<code>1_002_027_000</code> 模板被引用禁删 / <code>1_002_027_100</code> 消息不存在 / <code>1_002_027_101</code> 模板停用或删除无法重发 / <code>1_002_027_102</code> 无权删除他人站内信 / <code>1_002_027_103</code> 未读站内信不可删除。</li>
+</ul>
+<h3>2. 覆盖检查</h3>
+<table><thead><tr><th>关键场景（PRD/开发设计 §7）</th><th>是否覆盖</th><th>用例编号</th></tr></thead><tbody>
+<tr><td>六模块 keyword+conditions 增强查询</td><td>[x]</td><td>MSG-TC-001/005/015</td></tr>
+<tr><td>未读点击内容超链自动已读 + 铃铛未读数联动</td><td>[x]</td><td>MSG-TC-002/045/047</td></tr>
+<tr><td>全部已读（红点消失）</td><td>[x]</td><td>MSG-TC-002/022/046</td></tr>
+<tr><td>未读禁删（1_002_027_103）+ 批量删除跳过未读</td><td>[x]</td><td>MSG-TC-003/022</td></tr>
+<tr><td>my-delete 越权拦截（1_002_027_102）</td><td>[x]</td><td>MSG-TC-004</td></tr>
+<tr><td>重发生成新记录、原记录不动</td><td>[x]</td><td>MSG-TC-006/049</td></tr>
+<tr><td>模板停用/删除后重发拦截（1_002_027_101）</td><td>[x]</td><td>MSG-TC-007/008/026</td></tr>
+<tr><td>模板被引用禁删（1_002_027_000）</td><td>[x]</td><td>MSG-TC-012</td></tr>
+<tr><td>编码全局唯一（notify/sms/mail 模板）+ 编辑 code 只读</td><td>[x]</td><td>MSG-TC-011/018/030/038/042</td></tr>
+<tr><td>占位符参数自动解析（notify/sms/mail 模板）</td><td>[x]</td><td>MSG-TC-031/038/042</td></tr>
+<tr><td>测试发送（站内信/短信/邮件）+ 缺参数拦截</td><td>[x]</td><td>MSG-TC-013/033/039/043/048</td></tr>
+<tr><td>公告推送改站内信广播（push）</td><td>[x]</td><td>MSG-TC-014/035/050</td></tr>
+<tr><td>密钥/密码不回显明文（短信渠道/邮箱账号）</td><td>[x]</td><td>MSG-TC-037/041</td></tr>
+<tr><td>日志页只读（短信日志/邮件记录）</td><td>[x]</td><td>MSG-TC-040/044</td></tr>
+<tr><td>导出任务三件套（禁同步导出/禁 .csv）</td><td>[x]</td><td>MSG-TC-009/027</td></tr>
+<tr><td>管理侧 delete（存在性校验 + 二次确认）</td><td>[x]</td><td>MSG-TC-010/028</td></tr>
+<tr><td>权限边界（普通用户不可见管理侧 + 越权接口拦截）</td><td>[x]</td><td>MSG-TC-004/017/051</td></tr>
+<tr><td>降级表逐条过（AT-14）</td><td>[x]</td><td>MSG-TC-016/039/043/052 + §4</td></tr>
+<tr><td>公共块齐备与空表单校验（AT-10/AT-13）</td><td>[x]</td><td>MSG-TC-019/023/024/029/030/037/054</td></tr>
+<tr><td>契约对账（tokens/gates 双向严格相等）</td><td>[x]</td><td>MSG-TC-053</td></tr>
+<tr><td>顶栏铃铛跳转目标</td><td>[x]</td><td>MSG-TC-047</td></tr>
+</tbody></table>
+<h3>3. 用例表</h3>
+<h4>3.1 L1 接口层（curl 直连 48080）</h4>
+<table><thead><tr><th>用例号</th><th>页面</th><th>前置</th><th>步骤</th><th>预期</th><th>PRD 验收项</th><th>状态</th></tr></thead><tbody>
+<tr><td>MSG-TC-001</td><td>我的站内信</td><td>真实登录 token（JH-HEAD/admin）</td><td><code>GET /admin-api/system/notify-message/my-page?pageNo=1&amp;pageSize=10</code>，分别带 <code>keyword</code>（消息内容/发送人名称多关键字逗号分隔）与 <code>conditions[0].field=readStatus</code>（eq 0 / eq 1 绑定判定）</td><td>200；keyword 命中多关键字；conditions 判定结果与已读/未读实际分布一致</td><td>AT-02、AT-13</td><td>待执行</td></tr>
+<tr><td>MSG-TC-002</td><td>我的站内信</td><td>存在未读消息</td><td><code>PUT /system/notify-message/update-read</code>（ids 数组）→ <code>PUT /system/notify-message/update-all-read</code> → <code>GET /system/notify-message/get-unread-count</code></td><td>200 true；标记后未读数相应减少，全部已读后归 0</td><td>AT-02、AT-09</td><td>待执行</td></tr>
+<tr><td>MSG-TC-003</td><td>我的站内信</td><td>存在未读消息</td><td><code>DELETE /system/notify-message/my-delete?id=&lt;未读记录&gt;</code>；同口径对已读记录再调一次</td><td>未读 → 拦截错误码 <code>1_002_027_103</code>（未读站内信不可删除，请先标记已读）；已读 → 200 true</td><td>AT-02</td><td>待执行</td></tr>
+<tr><td>MSG-TC-004</td><td>我的站内信</td><td>他人消息记录 id</td><td><code>DELETE /system/notify-message/my-delete?id=&lt;他人消息&gt;</code>（非本人归属）</td><td>拦截错误码 <code>1_002_027_102</code>（无权删除他人的站内信）</td><td>AT-02、AT-08</td><td>待执行</td></tr>
+<tr><td>MSG-TC-005</td><td>消息记录</td><td>真实登录 token</td><td><code>GET /admin-api/system/notify-message/page</code>，分别带 <code>keyword</code>（模板编码/消息内容/用户编号多关键字）与 <code>conditions</code> 组合（userType / templateType / readStatus / 发送时间范围）</td><td>200；keyword 与 conditions 判定均生效，过滤结果与数据一致</td><td>AT-03、AT-13</td><td>待执行</td></tr>
+<tr><td>MSG-TC-006</td><td>消息记录</td><td>模板启用且存在历史记录</td><td><code>POST /system/notify-message/resend {id}</code> → 对比原记录 <code>GET /notify-message/get</code></td><td>200 返回新记录 id；按原收件人 + 原模板快照（templateCode+templateParams+userId）生成新记录；原记录字段（readStatus/createTime/templateParams）不变</td><td>AT-04</td><td>待执行</td></tr>
+<tr><td>MSG-TC-007</td><td>消息记录</td><td>目标模板已停用</td><td><code>POST /system/notify-message/resend {id}</code></td><td>拦截错误码 <code>1_002_027_101</code>（站内信模板已停用或删除，无法重发）</td><td>AT-04</td><td>待执行</td></tr>
+<tr><td>MSG-TC-008</td><td>消息记录</td><td>目标模板已删除（templateId 失效）</td><td><code>POST /system/notify-message/resend {id}</code></td><td>拦截错误码 <code>1_002_027_101</code>，不生成新记录</td><td>AT-04</td><td>待执行</td></tr>
+<tr><td>MSG-TC-009</td><td>消息记录</td><td>真实登录 token</td><td>导出三件套：<code>POST /system/notify-message/export-task</code>（查询参数带 keyword+conditions，不带 pageSize）→ 轮询 <code>GET /export-task/{id}</code> → <code>GET /export-task/{id}/download</code></td><td>任务「处理中→成功」；下载 200 且为 xlsx（非 .csv）；导出条件与分页同源</td><td>AT-11</td><td>待执行</td></tr>
+<tr><td>MSG-TC-010</td><td>消息记录</td><td>真实登录 token</td><td><code>DELETE /system/notify-message/delete?id=&lt;任意记录&gt;</code> 与 <code>&lt;不存在 id&gt;</code></td><td>任意记录删除 200 true（管理侧不做归属/已读限制）；不存在 → 错误码 <code>1_002_027_100</code></td><td>AT-03</td><td>待执行</td></tr>
+<tr><td>MSG-TC-011</td><td>模板管理</td><td>存在既有模板</td><td><code>POST /system/notify-template/create</code> 用重复 <code>code</code>；同接口带 keyword+conditions 分页查询</td><td>重复编码 → 400 业务拦截（编码全局唯一）；keyword/conditions 生效</td><td>AT-05、AT-13</td><td>待执行</td></tr>
+<tr><td>MSG-TC-012</td><td>模板管理</td><td>存在被消息引用过的模板</td><td><code>DELETE /system/notify-template/delete?id=&lt;被引用模板&gt;</code>；再删一个未被引用模板</td><td>被引用 → 拦截错误码 <code>1_002_027_000</code>（站内信模板已被消息记录引用，无法删除）；未引用 → 200 true</td><td>AT-07</td><td>待执行</td></tr>
+<tr><td>MSG-TC-013</td><td>模板管理</td><td>启用模板 + 接收用户 id</td><td><code>POST /system/notify-template/send-notify {userId, templateCode, templateParams}</code>：齐参一次、缺必传参数一次</td><td>齐参 → 200 且收件人 my-page 落一条消息；缺参数 → 拦截提示（占位符必传校验）</td><td>AT-06</td><td>待执行</td></tr>
+<tr><td>MSG-TC-014</td><td>通知公告</td><td>存在已发布公告</td><td><code>POST /system/notice/push {id}</code>（改造后语义：按公告标题/内容经 NotifySendService 广播站内信）</td><td>200；管理端全体用户 my-page 各落一条对应站内信（S5 冒烟口径：推送后记录 92→129 条）</td><td>AT-04 关联、开发设计 §5.2-6</td><td>待执行</td></tr>
+<tr><td>MSG-TC-015</td><td>短信/邮箱六模块</td><td>真实登录 token</td><td>六个分页接口逐一带 keyword 与 conditions：<code>/system/sms-channel/page</code>、<code>/system/sms-template/page</code>、<code>/system/sms-log/page</code>、<code>/system/mail-account/page</code>、<code>/system/mail-template/page</code>、<code>/system/mail-log/page</code></td><td>全部 200；QueryConditionResolver 条件判定生效（绑定判定式核对）</td><td>AT-13</td><td>待执行</td></tr>
+<tr><td>MSG-TC-016</td><td>短信模板/邮件模版</td><td>外部通道（短信平台/SMTP）未配置</td><td><code>POST /system/sms-template/send-sms</code>、<code>POST /system/mail-template/send-mail</code>（参数齐全提交）</td><td>接口不误报成功——日志页落 <code>sendStatus=20</code> 失败记录（失败路径纳入验证）；缺参数则 400 拦截</td><td>AT-14（降级口径）</td><td>待执行</td></tr>
+<tr><td>MSG-TC-017</td><td>权限</td><td>普通用户 token（无管理侧权限）</td><td>直连 <code>GET /notify-message/page</code>、<code>POST /notify-template/create</code>、<code>DELETE /notify-template/delete</code>；同 token 调 <code>my-page</code>/<code>my-delete</code></td><td>管理接口 → 服务端权限拦截（403）；本人自助接口正常可达</td><td>AT-08</td><td>待执行</td></tr>
+<tr><td>MSG-TC-018</td><td>短信模板/邮件模版</td><td>存在既有模板</td><td><code>POST create</code> 用重复 <code>code</code>；<code>PUT update</code> 尝试变更 <code>code</code></td><td>重复编码 → 400 拦截（编码全局唯一）；编辑态 code 只读（lock_on_edit），变更无效</td><td>AT-05</td><td>待执行</td></tr>
+</tbody></table>
+<h4>3.2 L2 功能流程层（真浏览器单页流程）</h4>
+<table><thead><tr><th>用例号</th><th>页面</th><th>前置</th><th>步骤</th><th>预期</th><th>PRD 验收项</th><th>状态</th></tr></thead><tbody>
+<tr><td>MSG-TC-019</td><td>我的站内信</td><td>真实登录</td><td>核对查询区：条件恰 2 个（是否已读、发送时间范围）+ TnSearch 关键字 + TnQueryDrawer 高级搜索；执行一次搜索</td><td>条件数与契约一致；搜索后分页重置回 <code>pageNum=1</code>、<code>pageSize=10</code></td><td>AT-13、AT-10</td><td>待执行</td></tr>
+<tr><td>MSG-TC-020</td><td>我的站内信</td><td>列表有数据</td><td>核对列序：序号（跨页连续）、选择框、发送人名称、发送时间、类型、消息内容、是否已读、阅读时间、操作</td><td>列序与 PRD §13.1 固定值一致；消息内容列为超链接、无「详情」按钮（用户原话裁决）；行操作仅剩删除已读</td><td>AT-02、AT-13</td><td>待执行</td></tr>
+<tr><td>MSG-TC-021</td><td>我的站内信</td><td>有未读消息</td><td>勾选未读 → 工具条「标记已读」→ 二次确认；另验证不勾选直接点工具条按钮</td><td>空勾选提示「请先勾选未读消息」且不发请求；确认后 <code>update-read</code> 提交、列表刷新、选中清空</td><td>AT-02</td><td>待执行</td></tr>
+<tr><td>MSG-TC-022</td><td>我的站内信</td><td>有未读+已读混合</td><td>工具条「全部已读」（确认文案含「操作不可撤销」）；再勾选混合记录点「删除」</td><td>全部已读后列表无未读态；批量删除确认文案含「未读消息会被跳过」，执行后仅已读被删</td><td>AT-02</td><td>待执行</td></tr>
+<tr><td>MSG-TC-023</td><td>我的站内信</td><td>keyword 无命中</td><td>keyword 查无数据；打开详情抽屉后直接关闭</td><td>空列表提示「暂无消息」不报错；只读详情关闭无脏检查拦截（豁免）</td><td>AT-10</td><td>待执行</td></tr>
+<tr><td>MSG-TC-024</td><td>消息记录</td><td>管理员登录</td><td>核对查询条件恰 5 个（用户编号/用户类型/模板编码/模板类型/发送时间范围）与列序（编号/用户类型/用户编号/模板编码/发送人名称/模板内容/模板类型/是否已读/阅读时间/发送时间/操作）</td><td>与 PRD §13.1 固定值一致；行操作=详情/重发/删除，卡头有「导出」</td><td>AT-03、AT-13</td><td>待执行</td></tr>
+<tr><td>MSG-TC-025</td><td>消息记录</td><td>有发送记录</td><td>点行「详情」打开抽屉</td><td>上部快照信息（模板编码/渲染后内容/模板参数 JSON/用户类型），下部阅读状态字段（是否已读/阅读时间）</td><td>AT-03</td><td>待执行</td></tr>
+<tr><td>MSG-TC-026</td><td>消息记录</td><td>目标模板已停用的记录</td><td>点行「重发」→ 二次确认 → 提交</td><td>useConfirm 二次确认文案明确；后端拦截错误码 <code>1_002_027_101</code> 并在页面提示；列表不新增记录</td><td>AT-04</td><td>待执行</td></tr>
+<tr><td>MSG-TC-027</td><td>消息记录</td><td>管理员登录</td><td>卡头「导出」→ 任务中心抽屉提交任务 → 轮询完成下载；同时观察网络面板</td><td>走 <code>useExportTask</code> 任务中心异步；无前端同步下载请求、无 .csv 请求</td><td>AT-11</td><td>待执行</td></tr>
+<tr><td>MSG-TC-028</td><td>消息记录</td><td>有可删记录</td><td>点行「删除」→ 取消一次、确认一次</td><td>取消无请求；确认后 <code>delete</code> 200、列表刷新少一行</td><td>AT-03</td><td>待执行</td></tr>
+<tr><td>MSG-TC-029</td><td>模板管理</td><td>管理员登录</td><td>核对查询条件恰 4 个（模板名称/模板编码/模板类型/状态）与列序（模板编号/名称/编码/发送人名称/内容/类型/状态/备注/操作人/创建时间）</td><td>与 PRD §13.2 固定值一致；操作人列展示 <code>creatorName</code> 后端翻译昵称</td><td>AT-12、AT-13</td><td>待执行</td></tr>
+<tr><td>MSG-TC-030</td><td>模板管理</td><td>管理员登录</td><td>新增抽屉（三段式 TnDrawer）核对必填星号（名称/编码/发送人名称/内容/类型/状态）；再打开编辑抽屉</td><td>空表单提交不发业务请求且字段级提示；编辑抽屉 <code>code</code> 只读（lock_on_edit）</td><td>AT-05、AT-10</td><td>待执行</td></tr>
+<tr><td>MSG-TC-031</td><td>模板管理</td><td>抽屉打开</td><td>模板内容填入含 <code>{xxx}</code> 占位符文本 → 保存 → 重新打开编辑</td><td>参数清单自动解析并只读展示（不手填）；无占位符时参数清单为空</td><td>AT-05</td><td>待执行</td></tr>
+<tr><td>MSG-TC-032</td><td>模板管理</td><td>有启用模板</td><td>行「启停」切换（二次确认）；停用后对该模板行点「测试发送」</td><td>启停走 useConfirm；停用模板测试发送被拦截（后端报错或前端禁用态）</td><td>AT-07</td><td>待执行</td></tr>
+<tr><td>MSG-TC-033</td><td>模板管理</td><td>启用模板</td><td>测试发送抽屉（TemplateSendForm）：模板带入、填参数、指定接收用户；缺参数提交一次</td><td>缺参数前端拦截不发业务请求且字段级提示；齐参提交发真实站内信</td><td>AT-06、AT-10</td><td>待执行</td></tr>
+<tr><td>MSG-TC-034</td><td>通知公告</td><td>管理员登录</td><td>查询（公告标题/状态）；新增/编辑抽屉（标题/类型/内容/状态/备注）；删除二次确认</td><td>类型选项为字典 <code>system_notice_type</code>（通知 1/公告 2）；CRUD 全通；删除走 useConfirm</td><td>AT-01、AT-13</td><td>待执行</td></tr>
+<tr><td>MSG-TC-035</td><td>通知公告</td><td>已发布公告</td><td>点「推送」打开 NoticePushForm → 二次确认执行</td><td>确认文案口径为「推送=把公告内容发站内信给用户」；执行后 <code>POST /system/notice/push</code> 提交</td><td>开发设计 §5.2-6、AT-04 关联</td><td>待执行</td></tr>
+<tr><td>MSG-TC-036</td><td>短信渠道</td><td>管理员登录</td><td>新增/编辑抽屉核对渠道编码选项与必填（签名/编码/状态/API 账号/API 密钥）</td><td>渠道编码取值=字典 <code>system_sms_channel_code</code>（阿里云/腾讯云/华为云/容联云/网易云/其他）；纯 CRUD 无测试发送按钮</td><td>AT-01</td><td>待执行</td></tr>
+<tr><td>MSG-TC-037</td><td>短信渠道</td><td>已有渠道数据</td><td>核对列表 apiSecret 展示；空表单提交一次</td><td>密钥不回显明文（脱敏/空态）；空表单提交不发业务请求且出现字段级提示</td><td>开发设计 §7、AT-10</td><td>待执行</td></tr>
+<tr><td>MSG-TC-038</td><td>短信模板</td><td>管理员登录</td><td>新增/编辑抽屉：code 编辑只读、内容占位符自动解析参数、渠道下拉</td><td>code 创建后不可改；参数只读展示；渠道下拉走 <code>/system/sms-channel/simple-list</code></td><td>AT-05</td><td>待执行</td></tr>
+<tr><td>MSG-TC-039</td><td>短信模板</td><td>启用模板</td><td>测试发送抽屉（SmsTemplateSendForm）：缺参数提交一次、齐参提交一次</td><td>缺参数拦截提示；齐参后外部通道未配置走失败路径（sendStatus=20），UI 流程不中断</td><td>AT-06、AT-14</td><td>待执行</td></tr>
+<tr><td>MSG-TC-040</td><td>短信日志</td><td>管理员登录</td><td>核对操作区与工具条；打开行详情抽屉</td><td>只读：无新增/编辑/删除/导出；发送状态标签口径 0 初始化/10 成功/20 失败/30 不发送；详情含模板参数</td><td>开发设计 §7</td><td>待执行</td></tr>
+<tr><td>MSG-TC-041</td><td>邮箱账号</td><td>管理员登录</td><td>新增/编辑抽屉核对必填与开关；核对列表 password 展示；空表单提交一次</td><td>password 仅表单维护、列表不回显明文；SSL/STARTTLS 布尔开关；空表单不发业务请求</td><td>开发设计 §7、AT-10</td><td>待执行</td></tr>
+<tr><td>MSG-TC-042</td><td>邮件模版</td><td>管理员登录</td><td>新增/编辑抽屉：code 编辑只读、占位符自动解析、账号下拉</td><td>code 创建后不可改；参数只读展示；账号下拉走 <code>/system/mail-account/simple-list</code></td><td>AT-05</td><td>待执行</td></tr>
+<tr><td>MSG-TC-043</td><td>邮件模版</td><td>启用模板</td><td>测试发送抽屉（MailTemplateSendForm）：缺参数提交、齐参提交</td><td>缺参数拦截提示；外部 SMTP 未配置走失败路径（sendStatus=20），UI 流程不中断</td><td>AT-06、AT-14</td><td>待执行</td></tr>
+<tr><td>MSG-TC-044</td><td>邮件记录</td><td>有邮件日志数据</td><td>核对操作区与工具条；打开行详情抽屉</td><td>只读：无新增/编辑/删除/导出；详情以 accountId + fromMail 原值展示（不做账号翻译依赖）</td><td>开发设计 §7</td><td>待执行</td></tr>
+</tbody></table>
+<h4>3.3 L3 端到端层（跨页/跨用户联动）</h4>
+<table><thead><tr><th>用例号</th><th>页面</th><th>前置</th><th>步骤</th><th>预期</th><th>PRD 验收项</th><th>状态</th></tr></thead><tbody>
+<tr><td>MSG-TC-045</td><td>我的站内信 ↔ 铃铛</td><td>有未读消息，记录铃铛红点数</td><td>点击未读消息内容超链打开详情 → 关闭 → 复查铃铛与列表</td><td>详情打开即自动标记已读、readTime 写入；铃铛未读数同步减少；列表该行转已读态</td><td>AT-02、AT-09</td><td>待执行</td></tr>
+<tr><td>MSG-TC-046</td><td>我的站内信 ↔ 铃铛</td><td>有多条未读</td><td>点「全部已读」→ 复查铃铛</td><td>红点消失（未读数为 0 不显示红点）；列表全部已读态</td><td>AT-02、AT-09</td><td>待执行</td></tr>
+<tr><td>MSG-TC-047</td><td>全局布局</td><td>真实登录</td><td>点顶栏消息铃铛</td><td>跳转 <code>/system/notify-message</code> 我的站内信页（静态路由 MyNotifyMessage）</td><td>AT-09</td><td>待执行</td></tr>
+<tr><td>MSG-TC-048</td><td>模板管理 → 我的站内信</td><td>启用模板 + 接收用户</td><td>模板管理「测试发送」齐参提交 → 切收件人登录查铃铛与我的站内信</td><td>收件人铃铛出现未读、收件箱立即可见消息；发送人名称=模板 nickname</td><td>AT-06</td><td>待执行</td></tr>
+<tr><td>MSG-TC-049</td><td>消息记录 → 我的站内信</td><td>模板启用的历史记录</td><td>消息记录「重发」确认执行 → 收件人复查 + 管理员复查列表</td><td>新记录出现在列表（收件人铃铛未读 +1）；原记录不动；新记录快照与原记录一致</td><td>AT-04</td><td>待执行</td></tr>
+<tr><td>MSG-TC-050</td><td>通知公告 → 我的站内信</td><td>已发布公告</td><td>公告「推送」确认执行 → 任一管理端用户复查收件箱</td><td>全体管理端用户收件箱出现对应站内信（广播），内容为公告标题/内容</td><td>AT-04 关联、开发设计 §7</td><td>待执行</td></tr>
+<tr><td>MSG-TC-051</td><td>权限边界</td><td>普通员工/承运商账号登录</td><td>核对菜单树与页面元素</td><td>看不到消息记录/模板管理及短信管理/邮箱管理菜单（服务端拦截直连路由）；仅我的站内信可用（铃铛+删除已读）</td><td>AT-08</td><td>待执行</td></tr>
+<tr><td>MSG-TC-052</td><td>短信/邮箱通道降级口径</td><td>外部服务未配置</td><td>短信/邮件相关 6 页全流程走查 + 失败路径记录核对</td><td>仅验 UI 与记录链路：配置可维护、日志可查、失败记录（sendStatus=20）可见；不判真实触达，不判「通道开通」</td><td>AT-14</td><td>待执行</td></tr>
+<tr><td>MSG-TC-053</td><td>契约对账（10 页）</td><td>—</td><td>prototype_gate 对账 10 页契约</td><td>tokens/gates 与页面 <code>data-token</code>/<code>data-gate</code> 双向严格相等，0 阻断；<code>allow_dynamic_component: false</code></td><td>AT-01、AT-13</td><td>待执行</td></tr>
+<tr><td>MSG-TC-054</td><td>公共块走查（10 页）</td><td>管理员登录</td><td>逐页核对公共块登记件</td><td>TnSearch/TnQueryDrawer/TnTableToolbar/TnColumnSetting/TnTable/TnPagination 齐备、序号/操作列恒冻结、状态标签 TnStatusTag、删除/停用/重发/推送/测试发送一律二次确认、表单抽屉三段式、详情抽屉 TnDetailDrawer；无裸控件</td><td>AT-10</td><td>待执行</td></tr>
+</tbody></table>
+<h3>4. 降级表逐条核对（AT-14，对应 PRD §7 降级登记）</h3>
+<table><thead><tr><th>#</th><th>原始验收/功能点</th><th>本期落点</th><th>S6 验证口径</th><th>用例编号</th></tr></thead><tbody>
+<tr><td>D-01</td><td>预警事件后企微群 10 秒内收到</td><td>降级：仅站内信（顶栏铃铛即时未读），企微通道不接（DEC-005）</td><td>验铃铛未读数即时联动与跳转；不建企微假 UI</td><td>MSG-TC-045~047</td></tr>
+<tr><td>D-02</td><td>短信 / APP 推送通道</td><td>降级：不做真实通道，登记占位；短信/邮箱页面仅通道底座</td><td>短信/邮箱 6 页验 UI 与记录链路；真实发送依赖外部服务</td><td>MSG-TC-052</td></tr>
+<tr><td>D-03</td><td>按「事件+角色」配置接收人</td><td>降级：挂账异常管理切片（DEC-MSG-002）</td><td>本菜单无订阅配置页即符合预期；发送入口=模板测试发送</td><td>MSG-TC-033/039/043</td></tr>
+<tr><td>D-04</td><td>支持 @指定人</td><td>降级：随事件订阅挂账；本期测试发送可手动指定接收用户</td><td>测试发送指定接收用户可达即通过</td><td>MSG-TC-048</td></tr>
+<tr><td>D-05</td><td>消息含单号与超限值</td><td>降级：由业务模块组装模板参数承载（模板支持占位符）</td><td>验占位符自动解析与参数渲染快照，不验业务消息样例</td><td>MSG-TC-031/038/042</td></tr>
+<tr><td>D-06</td><td>发送记录可查可重发</td><td><strong>本期承接</strong>：消息记录页 + 重发（DEC-MSG-003）</td><td>重发全链路为新记录、原记录不动、停用拦截</td><td>MSG-TC-006/007/008/026/049</td></tr>
+</tbody></table>
+<h3>5. 已冒烟通过项登记（S5 后端 curl 冒烟 13 项）</h3>
+<blockquote>来源：<code>交付清单-消息中心.md</code> S5 实现行「冒烟 13 项全过（增强查询/重发拦截/未读禁删/管理删除校验/push 广播落地）」；S6 用例执行时本节各项免重测接口层，仅补 UI 层证据。</blockquote>
+<table><thead><tr><th>#</th><th>冒烟项</th><th>内容</th><th>结果</th><th>对应用例</th></tr></thead><tbody>
+<tr><td>S01</td><td>notify-message/page 增强查询</td><td>keyword 多关键字 + conditions 条件数组（绑定判定）</td><td>通过</td><td>MSG-TC-005</td></tr>
+<tr><td>S02</td><td>notify-message/my-page 增强查询</td><td>keyword + conditions（我的站内信同口径）</td><td>通过</td><td>MSG-TC-001</td></tr>
+<tr><td>S03</td><td>notice/page 增强查询</td><td>keyword + conditions 接 QueryConditionResolver</td><td>通过</td><td>MSG-TC-015、MSG-TC-034</td></tr>
+<tr><td>S04</td><td>sms-channel/page 增强查询</td><td>keyword + conditions</td><td>通过</td><td>MSG-TC-015、MSG-TC-036</td></tr>
+<tr><td>S05</td><td>sms-template/page 增强查询</td><td>keyword + conditions</td><td>通过</td><td>MSG-TC-015、MSG-TC-038</td></tr>
+<tr><td>S06</td><td>sms-log/page 增强查询</td><td>keyword + conditions</td><td>通过</td><td>MSG-TC-015、MSG-TC-040</td></tr>
+<tr><td>S07</td><td>mail-account/page 增强查询</td><td>keyword + conditions</td><td>通过</td><td>MSG-TC-015、MSG-TC-041</td></tr>
+<tr><td>S08</td><td>mail-template/page 增强查询</td><td>keyword + conditions</td><td>通过</td><td>MSG-TC-015、MSG-TC-042</td></tr>
+<tr><td>S09</td><td>mail-log/page 增强查询</td><td>keyword + conditions</td><td>通过</td><td>MSG-TC-015、MSG-TC-044</td></tr>
+<tr><td>S10</td><td>重发拦截</td><td>模板停用/删除后 resend → <code>1_002_027_101</code></td><td>通过</td><td>MSG-TC-007、MSG-TC-008、MSG-TC-026</td></tr>
+<tr><td>S11</td><td>未读禁删</td><td>my-delete 未读记录 → <code>1_002_027_103</code></td><td>通过</td><td>MSG-TC-003</td></tr>
+<tr><td>S12</td><td>管理删除校验</td><td>管理侧 delete 存在性校验（<code>1_002_027_100</code>）与删除口径（不做归属/已读限制）</td><td>通过</td><td>MSG-TC-010</td></tr>
+<tr><td>S13</td><td>push 广播落地</td><td>公告推送改站内信广播：推送后站内信记录 92→129 条落地</td><td>通过</td><td>MSG-TC-014、MSG-TC-035、MSG-TC-050</td></tr>
+</tbody></table>
+<h3>6. 缺陷登记</h3>
+<blockquote>S6 执行过程中发现缺陷在此登记（根因层次：前端/后端/契约/数据）；当前为空。</blockquote>
+</div>
+</body>
+</html>

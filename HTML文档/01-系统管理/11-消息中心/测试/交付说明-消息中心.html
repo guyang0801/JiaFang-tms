@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>交付说明-消息中心 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>交付说明 · 消息中心</h2>
+<blockquote>S7 交付说明。本文件回答三件事：上线前必做什么、已知问题是什么、回归从哪进。 模块：MOD-009 第 11 菜单（FEAT-M-SYS-011 / REQ-004）；PRD V1.2（DEC-MSG-001~005）。</blockquote>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>首版：S7 交付说明（交付物索引/上线检查单/已知问题/回归入口）</td><td>已冻结</td></tr>
+</tbody></table>
+<h3>1. 交付物索引</h3>
+<table><thead><tr><th>交付物</th><th>位置</th><th>验证方式</th></tr></thead><tbody>
+<tr><td>前端 10 页 Tn 化（我的站内信/消息记录/模板管理/通知公告/短信渠道/短信模板/短信日志/邮箱账号/邮件模版/邮件记录）</td><td><code>tms-frontend/src/views/system/{notify/{my,message,template},notice,sms/{channel,template,log},mail/{account,template,log}}/</code>（每页契约 yaml+列定义+index.vue+组件+project-allow）</td><td>prototype_gate ×10 PASS（0 阻断）</td></tr>
+<tr><td>后端补点（notify-message 六模块增强查询/resend/导出任务三件套/my-delete/管理侧 delete/模板 creatorName+引用禁删/公告 push 改站内信）</td><td><code>tms-backend/yudao-module-system/.../notify/</code>（NotifyMessage* 全套）+ <code>service/common/QueryConditionResolver</code> + <code>NotifyMessageExportTaskService</code></td><td>mvn package 通过 + curl 冒烟 13 项 PASS</td></tr>
+<tr><td>公告推送改造（SSE/WS 移除，push 改站内信广播）</td><td><code>NoticeController.push</code> → <code>NotifySendService</code></td><td>冒烟：广播落地（管理侧 92→129 条）</td></tr>
+<tr><td>mock 毕业</td><td><code>src/mock/</code> 十组登记删除、<code>registry.ts</code>/<code>.env.local</code> 清理、v1 遗留 <code>api/system/message-center</code> 死文件删除</td><td>ts:check 消息中心范围 0 错 + assert_no_mock 空数组</td></tr>
+<tr><td>门禁工具升级</td><td>code_layout_gate v1.2（芋道三级目录 views/system/&lt;域&gt;/&lt;菜单&gt; 推导兼容）</td><td>单级菜单（post）回归 PASS</td></tr>
+<tr><td>文档正本（PRD/设计/用例/记录/逐屏/交付说明/清单）</td><td><code>MD文档/01-系统管理/11-消息中心/</code>（HTML 镜像 + 导航脑图同步）</td><td>doc_layout 口径 + state.py 全程登记</td></tr>
+<tr><td>测试证据</td><td>走查截图 18 张（<code>.workbuddy/pw/screenshot-S6/</code>）+ 表单门禁合并报告（<code>.workbuddy/form-validate-report.json</code>）+ 冒烟报告（<code>.workbuddy/s6-smoke-report-*.json</code>、<code>walk-s6-report.json</code>）</td><td>机器 JSON 归档</td></tr>
+</tbody></table>
+<h3>2. 上线前必做</h3>
+<ol>
+<li><strong>数据库 schema</strong>：生产库执行 <code>ALTER TABLE system_mail_account ADD COLUMN timeout int NOT NULL DEFAULT 0</code>（本地库 2026-11-27 已补；代码 DO 含该字段，缺列则邮箱账号页 500）。</li>
+<li><strong>通道开通（Tn 化 ≠ 通道开通，DEC-005/DEC-MSG-005 口径）</strong>：短信渠道需短信平台账号（阿里云/腾讯云等 API 密钥），邮件需 SMTP 服务器；本期交付的是通道底座 UI+记录链路，未配置前「测试发送」走失败路径属预期。</li>
+<li><strong>菜单与权限</strong>：种子 SQL v3 已全子树可见（通知公告/短信管理/邮箱管理/站内信管理，套餐 2 已含）；普通角色按角色管理分配 <code>system:notice:*</code>、<code>system:sms-*:*</code>、<code>system:mail-*:*</code>、<code>system:notify-*:*</code> 权限码。</li>
+<li><strong>顶栏铃铛</strong>：沿用原生链路（未读数+未读列表，按路由名 <code>MyNotifyMessage</code> 跳 <code>/user/notify-message</code>）；公告推送已改站内信，收件箱实时触达。</li>
+<li><strong>生产构建禁 mock</strong>：消息中心 mock 已全删（毕业），天然满足 MOCK 口径。</li>
+</ol>
+<h3>3. 已知问题</h3>
+<table><thead><tr><th>#</th><th>问题</th><th>状态</th><th>归属</th></tr></thead><tbody>
+<tr><td>1</td><td>差异 #1：我的站内信静态路由实现为 <code>/user/notify-message</code>（remaining.ts），契约/清单原登记 <code>/system/notify-message</code>——用户裁决改登记口径，契约与清单已更正，代码不动</td><td>已闭环</td><td>—</td></tr>
+<tr><td>2</td><td>公告 push 直发快照（模板缺省路径）正文不含公告标题，收件箱按标题关键字搜不到该消息</td><td>留痕，后续版本优化（建议快照 content 前拼标题）</td><td>消息中心 owner</td></tr>
+<tr><td>3</td><td>schtasks <code>TMSBackend</code> 计划任务启动即退（Last Result=1，java 未执行），<code>start-backend.cmd</code> 已加日志重定向（<code>.workbuddy/backend-start.log</code>）；当前后端为手动 <code>java -jar</code> 方式</td><td>环境项，非代码缺陷</td><td>运维</td></tr>
+<tr><td>4</td><td>短信日志/邮件记录等页列表 0 行为库数据现状（非缺陷）；邮件记录详情抽屉留待有数据时补证</td><td>无需处理</td><td>—</td></tr>
+<tr><td>5</td><td>通知公告 content 富文本 Editor 为原生组件（未 Tn 封装），门禁 warn 级不阻塞</td><td>已知，warn 留痕</td><td>—</td></tr>
+</tbody></table>
+<h3>4. 回归入口</h3>
+<ul>
+<li>冒烟 plan：<code>测试/s6-smoke-plan-{my-notify,notice,notify-template}.json</code></li>
+</ul>
+<p>执行：<code>node ui_smoke_gate.mjs --plan &lt;plan&gt; --base-url http://localhost:80 --pw-path &lt;playwright-core&gt; --channel msedge</code></p>
+<ul>
+<li>表单门禁：<code>node .workbuddy/pw/run-form-gate.mjs &lt;notice|smsCh|smsTpl|mailAc|mailTpl&gt;</code>（内置 5 页配置：登录→开抽屉→空提交必须被前端校验拦下）</li>
+<li>逐屏走查：<code>node .workbuddy/pw/walk-s6.mjs</code>（10 页渲染断言+截图）</li>
+<li>用例集：<code>测试用例-消息中心.md</code>（MSG-TC-001~054，L1 接口层可直接 curl 复跑）</li>
+<li>后端回归要点：错误码段 <code>1_002_027_000/100/101/102/103</code>（引用禁删/不存在/模板停用/重发参数/未读禁删）、resend 原记录不动、export-task 三接口、六模块 keyword+conditions、my-delete 本人+已读硬校验、push 广播站内信</li>
+</ul>
+</div>
+</body>
+</html>

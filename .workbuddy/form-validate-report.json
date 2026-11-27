@@ -1,42 +1,105 @@
 {
-  "schema_version": 1,
-  "tool": "form_validate_gate.mjs",
-  "generated_at": "2026-11-26T08:10:08.477Z",
-  "pass": true,
-  "url": "http://127.0.0.1:5173/login",
-  "submit": "button.login-submit-btn",
-  "forbid": [
-    "/admin-api/"
-  ],
-  "error_selector": ".el-form-item__error",
-  "min_errors": 3,
-  "checks": [
-    {
-      "name": "页面标题",
-      "ok": true,
-      "detail": "document.title=\"宝奇平台 - 登录\" 需包含「宝奇平台」"
-    },
-    {
-      "name": "空提交不发请求",
-      "ok": true,
-      "detail": "窗口期内未命中 [\"/admin-api/\"]（共 0 个请求）"
-    },
-    {
-      "name": "校验提示 ≥3 条",
-      "ok": true,
-      "detail": "命中选择器「.el-form-item__error」：请输入分公司编码 / 请输入账号 / 请输入密码"
-    },
-    {
-      "name": "pageerror=0",
-      "ok": true,
-      "detail": "无 pageerror"
-    }
-  ],
-  "error_texts": [
-    "请输入分公司编码",
-    "请输入账号",
-    "请输入密码"
-  ],
-  "requests_after_submit": [],
-  "pageerrors": []
+ "tool": "form_validate_gate.mjs",
+ "schema_version": 1,
+ "pass": true,
+ "generated_at": "2026-11-27T11:12:26.994Z",
+ "pages": [
+  {
+   "url": "http://localhost:80/system/messages/notice",
+   "pass": true
+  },
+  {
+   "url": "http://localhost:80/system/messages/sms/sms-channel",
+   "pass": true
+  },
+  {
+   "url": "http://localhost:80/system/messages/sms/sms-template",
+   "pass": true
+  },
+  {
+   "url": "http://localhost:80/system/messages/mail/mail-account",
+   "pass": true
+  },
+  {
+   "url": "http://localhost:80/system/messages/mail/mail-template",
+   "pass": true
+  }
+ ],
+ "checks": [
+  {
+   "name": "[notice] 空提交不发请求",
+   "ok": true,
+   "detail": "窗口期内未命中 [\"[\\\"/admin-api/\\\"]\"]（共 0 个请求）"
+  },
+  {
+   "name": "[notice] 校验提示 ≥1 条",
+   "ok": true,
+   "detail": "命中选择器「.el-form-item__error」：请输入公告标题 / 请选择公告类型 / 请输入公告内容"
+  },
+  {
+   "name": "[notice] pageerror=0",
+   "ok": true,
+   "detail": "无 pageerror"
+  },
+  {
+   "name": "[sms-channel] 空提交不发请求",
+   "ok": true,
+   "detail": "窗口期内未命中 [\"[\\\"/admin-api/\\\"]\"]（共 0 个请求）"
+  },
+  {
+   "name": "[sms-channel] 校验提示 ≥1 条",
+   "ok": true,
+   "detail": "命中选择器「.el-form-item__error」：短信签名不能为空 / 渠道编码不能为空 / 短信 API 的账号不能为空 / 短信 API 的密钥不能为空"
+  },
+  {
+   "name": "[sms-channel] pageerror=0",
+   "ok": true,
+   "detail": "无 pageerror"
+  },
+  {
+   "name": "[sms-template] 空提交不发请求",
+   "ok": true,
+   "detail": "窗口期内未命中 [\"[\\\"/admin-api/\\\"]\"]（共 0 个请求）"
+  },
+  {
+   "name": "[sms-template] 校验提示 ≥1 条",
+   "ok": true,
+   "detail": "命中选择器「.el-form-item__error」：请输入模板名称 / 请输入模板编码 / 请选择短信渠道 / 请输入渠道模板编号 / 请输入模板内容"
+  },
+  {
+   "name": "[sms-template] pageerror=0",
+   "ok": true,
+   "detail": "无 pageerror"
+  },
+  {
+   "name": "[mail-account] 空提交不发请求",
+   "ok": true,
+   "detail": "窗口期内未命中 [\"[\\\"/admin-api/\\\"]\"]（共 0 个请求）"
+  },
+  {
+   "name": "[mail-account] 校验提示 ≥1 条",
+   "ok": true,
+   "detail": "命中选择器「.el-form-item__error」：邮箱不能为空 / 用户名不能为空 / 密码不能为空 / SMTP 服务器域名不能为空"
+  },
+  {
+   "name": "[mail-account] pageerror=0",
+   "ok": true,
+   "detail": "无 pageerror"
+  },
+  {
+   "name": "[mail-template] 空提交不发请求",
+   "ok": true,
+   "detail": "窗口期内未命中 [\"[\\\"/admin-api/\\\"]\"]（共 0 个请求）"
+  },
+  {
+   "name": "[mail-template] 校验提示 ≥1 条",
+   "ok": true,
+   "detail": "命中选择器「.el-form-item__error」：请输入模板名称 / 请输入模板编码 / 请选择邮箱账号 / 请输入邮件标题 / 请输入模板内容"
+  },
+  {
+   "name": "[mail-template] pageerror=0",
+   "ok": true,
+   "detail": "无 pageerror"
+  }
+ ]
 }

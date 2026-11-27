@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "tool": "form_validate_gate.mjs",
+  "generated_at": "2026-11-27T11:08:43.864Z",
+  "pass": true,
+  "url": "http://localhost:80/system/messages/sms/sms-template",
+  "submit": ".el-drawer__footer button.el-button--primary:visible",
+  "pre_steps": 10,
+  "forbid": [
+    "[\"/admin-api/\"]"
+  ],
+  "error_selector": ".el-form-item__error",
+  "min_errors": 1,
+  "checks": [
+    {
+      "name": "空提交不发请求",
+      "ok": true,
+      "detail": "窗口期内未命中 [\"[\\\"/admin-api/\\\"]\"]（共 0 个请求）"
+    },
+    {
+      "name": "校验提示 ≥1 条",
+      "ok": true,
+      "detail": "命中选择器「.el-form-item__error」：请输入模板名称 / 请输入模板编码 / 请选择短信渠道 / 请输入渠道模板编号 / 请输入模板内容"
+    },
+    {
+      "name": "pageerror=0",
+      "ok": true,
+      "detail": "无 pageerror"
+    }
+  ],
+  "error_texts": [
+    "请输入模板名称",
+    "请输入模板编码",
+    "请选择短信渠道",
+    "请输入渠道模板编号",
+    "请输入模板内容"
+  ],
+  "requests_after_submit": [],
+  "pageerrors": []
+}

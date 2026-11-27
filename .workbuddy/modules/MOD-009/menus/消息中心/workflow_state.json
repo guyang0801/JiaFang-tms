@@ -1,0 +1,243 @@
+{
+  "policy": "balanced",
+  "mode": "legacy",
+  "config_path": null,
+  "system_baseline": null,
+  "stages": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7"
+  ],
+  "current": "S7",
+  "status": "confirmed",
+  "awaiting_reason": "",
+  "confirmations": [
+    {
+      "stage": "S2",
+      "by": "user",
+      "note": "Q01沿用租户名称;Q02 12项+任务注册位;Q03账号只管生命周期;承运商登录三字段挂靠租户名;Q04站内信为主;登录页人话卡片通过",
+      "at": "2026-11-26T12:10:31"
+    },
+    {
+      "stage": "S2",
+      "by": "user",
+      "note": "登录页 PRD 冻结通过，进 S3 做登录页原型",
+      "at": "2026-11-26T12:14:23"
+    },
+    {
+      "stage": "S2",
+      "menu": "消息中心",
+      "by": "user",
+      "note": "按推荐方案通过 Q01~Q03（Q01 单页三页签/Q02 订阅挂账异常切片/Q03 重发纳入本期）",
+      "at": "2026-11-27T12:48:25"
+    },
+    {
+      "stage": "S2",
+      "menu": "消息中心",
+      "by": "user",
+      "note": "确认冻结，进入 S3 三页签原型阶段",
+      "at": "2026-11-27T12:53:50"
+    },
+    {
+      "stage": "S3",
+      "menu": "消息中心",
+      "by": "user",
+      "note": "原型冻结",
+      "at": "2026-11-27T17:51:56"
+    },
+    {
+      "stage": "S5",
+      "menu": "消息中心",
+      "by": "user",
+      "note": "好的，进入 S6 测试阶段",
+      "at": "2026-11-27T18:51:15"
+    },
+    {
+      "stage": "S6",
+      "menu": "消息中心",
+      "by": "user",
+      "note": "好的，确认 S6 通过，进入 S7 验收阶段",
+      "at": "2026-11-27T19:39:29"
+    },
+    {
+      "stage": "S7",
+      "menu": "消息中心",
+      "by": "user",
+      "note": "好的，执行 complete S7，消息中心菜单生命周期收尾",
+      "at": "2026-11-27T19:41:38"
+    }
+  ],
+  "stage_log": {
+    "S0": {
+      "entered_at": "2026-11-26T00:00:33",
+      "completed_at": "2026-11-26T00:00:38",
+      "complete_note": ""
+    },
+    "S1": {
+      "entered_at": "2026-11-26T00:00:47",
+      "completed_at": "2026-11-26T00:02:26",
+      "complete_note": ""
+    },
+    "S2": {
+      "entered_at": "2026-11-27T12:31:42",
+      "artifact": "c:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\11-消息中心\\产品需求\\产品需求-消息中心.md",
+      "artifact_bytes": 37239,
+      "completed_at": "2026-11-27T12:53:50",
+      "complete_note": ""
+    },
+    "S3": {
+      "entered_at": "2026-11-27T12:53:50",
+      "artifact": "c:\\工作文件\\15-天枢甲方TMS2026\\tms-frontend\\src\\views\\system\\notify\\template\\index.vue",
+      "artifact_bytes": 14346,
+      "completed_at": "2026-11-27T17:59:09",
+      "complete_note": "S3 原型冻结（用户原话「原型冻结」）：全子树 10 页 Tn 化完成，prototype_gate×10 / ui_assets / capability 三道门禁全 PASS"
+    },
+    "S4": {
+      "entered_at": "2026-11-27T17:59:16",
+      "review_choice": "skip",
+      "review_choice_note": "如果和芋道原生没有逻辑差异，那就可以跳过（盘点：7 页纯原生无差异；站内信三页补点重发/导出/增强查询均为 PRD V1.2 已冻结口径，无新增设计内容）",
+      "artifact": "c:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\11-消息中心\\开发设计\\开发设计-消息中心.md",
+      "artifact_bytes": 9915,
+      "completed_at": "2026-11-27T17:59:17",
+      "complete_note": "用户授权跳过审核（原话「如果和芋道原生没有逻辑差异，那就可以跳过」）；开发设计 V1.0 已交付：10 页契约对齐 + 后端 6 项补点设计（push 改站内信/my-delete 端点/重发/导出任务/增强查询/模板操作人+删除保护）"
+    },
+    "S5": {
+      "entered_at": "2026-11-27T18:00:32",
+      "artifact": "c:\\工作文件\\15-天枢甲方TMS2026\\HTML文档\\导航脑图.html",
+      "completed_at": "2026-11-27T18:54:20",
+      "complete_note": "S5 实现完成：前端 10 页毕业、后端补点两轮、冒烟 13 项过；code_layout_gate v1.2 三级目录推导修复后 PASS"
+    },
+    "S6": {
+      "entered_at": "2026-11-27T18:54:20",
+      "form_report": "c:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\form-validate-report.json",
+      "visual_evidence": "C:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\11-消息中心\\测试\\逐屏对照清单-消息中心.md",
+      "artifact": "c:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\11-消息中心\\测试\\测试记录-消息中心.md",
+      "completed_at": "2026-11-27T19:39:29",
+      "complete_note": "S6 完成：10 页逐屏走查 PASS（pageerror 0）、抽屉抽查 3/3、ui_smoke_gate 3 页 PASS、表单空提交门禁 5/5 PASS、差异 #1 用户裁决改登记口径"
+    },
+    "S7": {
+      "entered_at": "2026-11-27T19:39:39",
+      "artifact": "c:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\11-消息中心\\测试\\交付说明-消息中心.md",
+      "completed_at": "2026-11-27T19:41:39",
+      "complete_note": "S7 完成：交付说明 V1.0（上线检查单/已知问题/回归入口）、冒烟 plan 归档 3 份；用户确认收尾消息中心菜单生命周期"
+    }
+  },
+  "review_choices": {
+    "S4": {
+      "choice": "skip",
+      "note": "如果和芋道原生没有逻辑差异，那就可以跳过（盘点：7 页纯原生无差异；站内信三页补点重发/导出/增强查询均为 PRD V1.2 已冻结口径，无新增设计内容）",
+      "by": "user",
+      "at": "2026-11-27T17:56:14"
+    }
+  },
+  "visual_evidence": {
+    "checklist": "C:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\11-消息中心\\测试\\逐屏对照清单-消息中心.md",
+    "bytes": 12215,
+    "note": "",
+    "at": "2026-11-27T19:39:38"
+  },
+  "env_lock": {
+    "stage": "S5",
+    "status": "released",
+    "reason": "MySQL80 服务指向的 mysqld.exe 已不存在，3306 无法启动；需安装 MySQL 8 或提供可用远程库与测试账号，才能做真实登录毕业",
+    "started_at": "2026-11-26T13:49:17",
+    "report": "c:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\env-check-current.json",
+    "report_summary": {
+      "pass": true,
+      "failed": [],
+      "generated_at": "2026-11-26T06:15:47.981Z"
+    },
+    "ready_at": "2026-11-26T14:15:52"
+  },
+  "module_index": {},
+  "changes": [
+    {
+      "change": null,
+      "id": null,
+      "status": "approved",
+      "impact_report": "C:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\impact-report-MOD-009.json",
+      "affected": {},
+      "note": "忘记密码改成短信自助重置，接口先做好，短信采购到位后配置即可用",
+      "approved_at": "2026-11-26T14:59:49"
+    },
+    {
+      "change": "MOD",
+      "id": "MOD-009",
+      "status": "approved",
+      "impact_report": "C:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\change-impact-MOD-009.json",
+      "affected": {
+        "feats": [],
+        "mods": [
+          "MOD-009",
+          "MOD-001",
+          "MOD-002",
+          "MOD-003",
+          "MOD-004",
+          "MOD-005",
+          "MOD-006",
+          "MOD-007",
+          "MOD-008",
+          "MOD-013",
+          "MOD-014",
+          "MOD-017",
+          "MOD-012",
+          "MOD-011",
+          "MOD-016",
+          "MOD-010",
+          "MOD-015"
+        ],
+        "apis": [],
+        "tcs": [],
+        "evs": []
+      },
+      "note": "忘记密码改成短信自助重置，接口先做好，短信采购到位后配置即可用",
+      "approved_at": "2026-11-26T14:59:58"
+    },
+    {
+      "change": "MOD",
+      "id": "MOD-009",
+      "status": "approved",
+      "impact_report": "C:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\change-impact-login-code.json",
+      "affected": {
+        "feats": [],
+        "mods": [
+          "MOD-009",
+          "MOD-001",
+          "MOD-002",
+          "MOD-003",
+          "MOD-004",
+          "MOD-005",
+          "MOD-006",
+          "MOD-007",
+          "MOD-008",
+          "MOD-013",
+          "MOD-014",
+          "MOD-017",
+          "MOD-012",
+          "MOD-011",
+          "MOD-016",
+          "MOD-010",
+          "MOD-015"
+        ],
+        "apis": [],
+        "tcs": [],
+        "evs": []
+      },
+      "note": "先返工登录页吧",
+      "approved_at": "2026-11-26T16:00:21"
+    }
+  ],
+  "archived": false,
+  "version": 2,
+  "updated_at": "2026-11-27T19:41:39",
+  "current_menu": "消息中心",
+  "contract": "c:\\工作文件\\15-天枢甲方TMS2026\\tms-frontend\\src\\views\\system\\notify\\template\\contract-notify-template.yaml",
+  "menu_switches": [],
+  "menu_scope": "消息中心",
+  "base_state": "c:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\modules\\MOD-009\\workflow_state.json"
+}

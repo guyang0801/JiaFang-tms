@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>开发设计-消息中心 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>消息中心 · 开发设计（S4）</h2>
+<blockquote>S4 审核方式：用户授权跳过审核（原话「如果和芋道原生没有逻辑差异，那就可以跳过」）。 本文档按跳过审核要求仍完整交付：契约对齐 / UI 承诺 / 封装审计 / 后端设计 / 落位清单 / 测试要点。 基线：<code>产品需求-消息中心.md</code> V1.2（已随 S3 原型冻结）；S3 原型 10 页三道门禁全 PASS。</blockquote>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>S4 设计首版：10 页契约对齐、UI 承诺、后端复用与补点设计（含 push 口径改站内信、我的站内信删除端点两个 S4 定口径结论）</td><td>已推送</td></tr>
+</tbody></table>
+<h3>1. 范围与页面组织</h3>
+<p>消息中心全子树 10 页，DEC-MSG-004 B 路线（原生目录就地 Tn 化）：</p>
+<table><thead><tr><th>页面</th><th>组件落位</th><th>契约 menu</th><th>页型</th></tr></thead><tbody>
+<tr><td>我的站内信</td><td><code>src/views/system/notify/my/</code></td><td>my-notify</td><td>列表+详情（静态路由铃铛入口）</td></tr>
+<tr><td>消息记录</td><td><code>src/views/system/notify/message/</code></td><td>notify-message</td><td>列表+详情+重发+导出</td></tr>
+<tr><td>模板管理</td><td><code>src/views/system/notify/template/</code></td><td>notify-template</td><td>列表+表单抽屉+测试发送</td></tr>
+<tr><td>通知公告</td><td><code>src/views/system/notice/</code></td><td>notice</td><td>列表+表单抽屉+推送</td></tr>
+<tr><td>短信渠道</td><td><code>src/views/system/sms/channel/</code></td><td>sms-channel</td><td>列表+表单抽屉</td></tr>
+<tr><td>短信模板</td><td><code>src/views/system/sms/template/</code></td><td>sms-template</td><td>列表+表单抽屉+测试发送</td></tr>
+<tr><td>短信日志</td><td><code>src/views/system/sms/log/</code></td><td>sms-log</td><td>只读列表+详情</td></tr>
+<tr><td>邮箱账号</td><td><code>src/views/system/mail/account/</code></td><td>mail-account</td><td>列表+表单抽屉</td></tr>
+<tr><td>邮件模版</td><td><code>src/views/system/mail/template/</code></td><td>mail-template</td><td>列表+表单抽屉+测试发送</td></tr>
+<tr><td>邮件记录</td><td><code>src/views/system/mail/log/</code></td><td>mail-log</td><td>只读列表+详情</td></tr>
+</tbody></table>
+<h3>2. 契约对齐与 UI 承诺</h3>
+<ul>
+<li>每页契约（<code>contract-&lt;menu&gt;.yaml</code>）为唯一真相源：fields / signature.tokens / signature.gates / apis，与页面 <code>data-token</code>、<code>data-gate</code>/<code>data-covers</code> 双向严格相等（S3 门禁已验证）。</li>
+<li>公共块全部走登记件（DESIGN.md §六）：TnSearch+TnQueryDrawer（关键字+高级搜索）、TnTableToolbar+TnColumnSetting（工具条+列设置，序号/操作列冻结）、TnTable+TnPagination（默认 10 条/页）、TnStatusTag（状态标签）、TnDrawer 三段式表单+useDirtyCheck（脏检查）、TnDialog+useConfirm（删除/停用/重发/推送/测试发送全部二次确认）、TnDetailDrawer（消息详情）。</li>
+<li>与原生交互差异（均已冻结或本设计定口径）：</li>
+</ul>
+<ol>
+<li><strong>我的站内信无「详情」按钮</strong>（用户原话裁决）：消息内容列整格为超链接（<code>openDetail</code>），点击即看详情、未读自动已读；操作区仅保留删除已读。</li>
+<li>消息记录新增行操作「重发」（按原收件人+原模板快照发新消息，原记录不动）；导出走 <code>useExportTask</code> 任务中心异步，禁前端同步导出。</li>
+<li>通知公告「推送」语义改为<strong>发站内信</strong>（见 §5-补点⑥）；原生 WebSocket/SSE 通道选择不保留（DEC-005 站内信为主）。</li>
+<li>富文本字段（公告 content、邮件模板 content）：原型态为多行文本，S5 恢复富文本编辑（Editor 组件未走 Tn 登记件，不阻塞门禁）。</li>
+</ol>
+<h3>3. 封装与白名单审计</h3>
+<ul>
+<li>组件四件套：29 件登记件齐备（ui_assets_gate PASS）；<code>useConfirm</code> registry 缺 component 字段为既有告警，不阻塞。</li>
+<li>每页 <code>project-allow.txt</code> 逐项登记（API 目录 + useConfirm/useExportTask/useDirtyCheck + formatTime/commonStatus 常量），禁通配业务目录。</li>
+<li>页面级 mock（S3 原型态，S5 毕业删除）：10 文件 + registry.ts 七组新登记（scope NOTICE / SMS_CHANNEL / SMS_TEMPLATE / SMS_LOG / MAIL_ACCOUNT / MAIL_TEMPLATE / MAIL_LOG）+ <code>.env.local</code> 对应 <code>VITE_MOCK_&lt;SCOPE&gt;=true</code>。</li>
+</ul>
+<h3>4. 数据归属与权限口径</h3>
+<ul>
+<li>全部 DO 平台级全局（无 tenant_id，沿用原生），与字典管理 DEC-DICT-003 同判：底座配置不按租户隔离；收件人在各自租户内看自己的消息。</li>
+<li>按钮权限沿用原生权限标识（<code>system:notice:*</code>、<code>system:sms-*:*</code>、<code>system:mail-*:*</code>、<code>system:notify-*:*</code>）；管理侧页面（消息记录/模板管理/短信/邮箱全子树）仅授权管理员可见（菜单权限控制）。</li>
+</ul>
+<h3>5. 后端设计（S5 补点，复用为主）</h3>
+<h4>5.1 纯复用原生接口（无改动）</h4>
+<table><thead><tr><th>页面</th><th>接口</th></tr></thead><tbody>
+<tr><td>模板管理</td><td><code>/system/notify-template/*</code> CRUD + <code>/send-notify</code> 测试发送</td></tr>
+<tr><td>通知公告</td><td><code>/system/notice/*</code> CRUD + page/get（push 见补点⑥）</td></tr>
+<tr><td>短信渠道/模板/日志</td><td><code>/system/sms-channel/*</code>、<code>/system/sms-template/*</code>（含 send-sms）、<code>/system/sms-log/page</code></td></tr>
+<tr><td>邮箱账号/模版/记录</td><td><code>/system/mail-account/*</code>、<code>/system/mail-template/*</code>（含 send-mail）、<code>/system/mail-log/page</code></td></tr>
+<tr><td>我的站内信</td><td><code>/system/notify-message/my-page</code>、<code>/update-read</code>、<code>/update-all-read</code>、<code>/get-unread-*</code>（顶栏铃铛链路沿用）</td></tr>
+</tbody></table>
+<h4>5.2 补点设计（本期新增，共 6 项）</h4>
+<ol>
+<li><strong>消息记录增强查询</strong>：<code>NotifyMessagePageReqVO</code> / <code>NotifyMessageMyPageReqVO</code> 增加 <code>keyword</code>（模板编码/消息内容/用户编号多关键字，逗号分隔）+ <code>conditions</code>（条件数组）；Mapper 交公共能力 <code>QueryConditionResolver</code>（岗位管理已落地，不新造轮子）。</li>
+<li><strong>重发</strong> <code>POST /system/notify-message/resend</code>：入参 <code>{id}</code>；校验原记录存在 → 模板存在且启用（停用/删除报错拦截）→ <code>NotifySendService</code> 按快照（templateCode+templateParams+userId）重发 → 生成新记录、原记录不动；返回新记录 id。</li>
+<li><strong>导出任务三件套</strong> <code>/system/notify-message/export-task</code>、<code>/{id}</code>、<code>/{id}/download</code>：新增 <code>MessageExportTaskService</code> 薄适配公共 <code>ExportTaskService</code>（参照 PostExportTaskService，ownerKey 归属校验，禁 .csv、禁同步导出）；导出条件同分页（keyword+conditions，不带 pageSize）。</li>
+<li><strong>我的站内信删除端点</strong>（S4 定口径结论）：原生 my 控制器<strong>无删除端点</strong>，前端现调管理侧 <code>/notify-message/delete</code>（带管理权限标识，普通用户无权）。新增 my 侧端点 <code>DELETE /system/notify-message/my-delete?id=</code>：校验本人归属 + 已读状态（未读禁删），普通用户权限可达；前端 my 页 API 切换至该端点。</li>
+<li><strong>模板操作人与删除保护</strong>：<code>NotifyTemplateRespVO</code> 补 <code>creatorName</code>（<code>UserDisplayUtils</code> 翻译，同岗位管理口径，无私有样板）；模板删除前校验是否被消息引用过（<code>NotifyMessageMapper</code> 按 templateId 存在性），引用过禁删（新增错误码），删除/停用前端二次确认已到位。</li>
+<li><strong>公告推送改站内信</strong>（S4 定口径结论）：原生 <code>/system/notice/push</code> 为 WebSocket/SSE 在线推送，与 DEC-005「站内信为主」不符。改造该端点实现：按公告标题/内容生成站内信广播（经 <code>NotifySendService</code>，模板缺失时按内置「通知公告」模板直发），入参保持 <code>{id}</code> 广播全体管理端用户或指定用户集合（与原型 push 弹窗口径一致：推送=把公告内容发站内信给用户，二次确认）。</li>
+</ol>
+<h4>5.3 错误码与字典</h4>
+<ul>
+<li>新增错误码集中在 <code>ErrorCodeConstants</code> 纯增量（重发模板停用/模板引用禁删/我的消息删除越权或未读）。</li>
+<li>字典沿用原生：<code>system_notify_template_type</code>、<code>system_notice_type</code>、<code>system_sms_channel_code</code>、<code>system_sms_template_type</code>、短信/邮件发送状态枚举（0 初始化/10 成功/20 失败/30 不发送）；前端选项常量与后端字典值对齐（S5 联调核对）。</li>
+</ul>
+<h3>6. 落位清单（S5 执行）</h3>
+<table><thead><tr><th>端</th><th>动作</th></tr></thead><tbody>
+<tr><td>前端</td><td>契约补登 <code>prototype_approval</code>（S3 已确认）；API 文件补 my-delete 切换；删 10 个页面级 mock 文件 + registry.ts 七组记录 + <code>.env.local</code> 十个开关；ts:check 无新增报错</td></tr>
+<tr><td>后端</td><td>§5.2 六项补点（notify 模块为主，notice push 一处改造）；重拉后端 48080 冒烟</td></tr>
+<tr><td>门禁</td><td>毕业门禁按 skill 流程（mock 删除后全页接真接口）；交付清单/导航脑图同步更新</td></tr>
+</tbody></table>
+<h3>7. 测试要点（S6 输入，对应 PRD §14 AT-01~14）</h3>
+<ul>
+<li>我的站内信：未读点击详情自动已读且铃铛未读数同步减少；全部已读后红点消失；未读消息不可删除。</li>
+<li>消息记录：重发生成新记录且原记录不动；模板停用/删除后重发被拦截；导出任务完成后任务中心可下载。</li>
+<li>模板管理：编码全局唯一；占位符自动解析参数清单；有发送记录禁删；测试发送真实落一条我的站内信。</li>
+<li>公告推送：推送后全体用户收件箱出现对应站内信。</li>
+<li>短信/邮箱：渠道/账号密钥密码列表不回显明文；测试发送参数缺漏拦截；日志页只读无写操作。</li>
+<li>权限：普通用户不可见管理侧菜单；无 <code>system:notify-message:delete</code> 权限的用户 my 页删除走 my-delete 端点成功。</li>
+<li>降级表逐条过（Tn 化 ≠ 通道开通）：短信/邮件真实发送依赖外部服务（短信平台/SMTP）配置到位，未配置前仅通道底座与记录链路可用。</li>
+</ul>
+<h3>8. 风险与依赖</h3>
+<table><thead><tr><th>风险</th><th>影响</th><th>对策</th></tr></thead><tbody>
+<tr><td>公告 push 改造动原生接口语义</td><td>其他原生功能若依赖 SSE 推送公告会受影响</td><td>S5 改造前全仓 grep <code>/notice/push</code> 调用方确认只有本菜单使用</td></tr>
+<tr><td>my-delete 新端点权限模型</td><td>权限表需补按钮级权限或按登录态放行</td><td>按「本人+已读」服务端硬校验为准，权限标识仅做菜单显隐</td></tr>
+<tr><td>短信/邮件通道未采购</td><td>测试发送在真环境必然失败</td><td>S6 用例标注依赖外部服务；失败路径（sendStatus=20）纳入验证</td></tr>
+<tr><td>通知公告富文本 S5 恢复</td><td>Editor 组件未登记 Tn 件</td><td>沿用原生 Editor，不阻塞 Tn 门禁（warn 级）</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>
