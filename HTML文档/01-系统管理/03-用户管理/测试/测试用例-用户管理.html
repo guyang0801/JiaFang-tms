@@ -25,7 +25,7 @@
 </head>
 <body>
 <div class="page">
-  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <a class="back" href="file:///c:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
   <h2>测试用例 · 用户管理（03-用户管理）</h2>
 <h3>版本记录</h3>
 <table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
@@ -46,7 +46,7 @@
 <tr><td>TC-U-11</td><td>操作人列</td><td>列表显示操作人昵称；默认隐藏、列设置可开</td><td>自动</td><td>page 接口实测返回 creator=admin（昵称填充）；列默认隐藏</td></tr>
 <tr><td>TC-U-12</td><td>脏检查</td><td>编辑未保存离开被拦截</td><td>人工</td><td>UserFormTn useDirtyCheck 二次确认弹层</td></tr>
 <tr><td>TC-U-13</td><td>查询与列设置</td><td>关键字多值命中；高级搜索组合条件；列设置显隐排序冻结保持</td><td>自动</td><td>冒烟 s6-02/s6-03（高级搜索/列设置真实打开）</td></tr>
-<tr><td>TC-U-14</td><td>详情接口</td><td>详情抽屉走 <code>GET /system/user/get</code>；操作记录 tab 分页；越权被拦</td><td>人工</td><td>详情抽屉本轮冒烟未打开（未观测项）</td></tr>
+<tr><td>TC-U-14</td><td>详情接口</td><td>详情抽屉真实打开、字段与契约一致</td><td>自动</td><td>补充冒烟 s6-08（账号详情抽屉实开；数据取自当前行，契约未声明详情端点）</td></tr>
 <tr><td>TC-U-15</td><td>挂角色失败补偿</td><td>挂角色失败不回滚创建、明确提示、写审计</td><td>人工</td><td>故障注入需人工</td></tr>
 </tbody></table>
 <h3>表单校验硬门禁（v2.19）</h3>

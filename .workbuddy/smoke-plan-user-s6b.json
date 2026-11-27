@@ -1,0 +1,160 @@
+{
+  "name": "用户管理-S6补充冒烟（详情抽屉+二次确认弹层，只开不确认）",
+  "pageerror_whitelist": [
+    "ResizeObserver loop"
+  ],
+  "expect_requests": [
+    "/admin-api/system/user/page"
+  ],
+  "forbid_requests": [],
+  "assert_no_mock": true,
+  "steps": [
+    {
+      "action": "goto",
+      "path": "/login"
+    },
+    {
+      "action": "fill",
+      "selector": "input[placeholder='请输入分公司编码']",
+      "value": "JH-HEAD"
+    },
+    {
+      "action": "fill",
+      "selector": "input[placeholder='请输入账号']",
+      "value": "admin"
+    },
+    {
+      "action": "fill",
+      "selector": "input[placeholder='请输入密码']",
+      "value": "admin123"
+    },
+    {
+      "action": "click",
+      "selector": "button.login-submit-btn"
+    },
+    {
+      "action": "wait",
+      "ms": 4000
+    },
+    {
+      "action": "goto",
+      "path": "/system/user"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert_text",
+      "selector": "body",
+      "contains": "新增账号"
+    },
+    {
+      "action": "click",
+      "selector": "[data-gate='userDetail']:visible >> nth=0"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert_visible",
+      "selector": ".el-drawer:visible"
+    },
+    {
+      "action": "assert_text",
+      "selector": "body",
+      "contains": "账号详情"
+    },
+    {
+      "action": "screenshot",
+      "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/用户管理/s6-08-detail.png"
+    },
+    {
+      "action": "click",
+      "selector": ".el-drawer:visible .el-drawer__close-btn"
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "click",
+      "selector": "[data-gate='userResetPwd']:visible >> nth=0"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert_visible",
+      "selector": ".el-dialog"
+    },
+    {
+      "action": "assert_text",
+      "selector": "body",
+      "contains": "重置密码"
+    },
+    {
+      "action": "screenshot",
+      "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/用户管理/s6-09-reset-confirm.png"
+    },
+    {
+      "action": "click",
+      "selector": ".el-dialog button:has-text('取 消')"
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "click",
+      "selector": "[data-gate='userDelete']:visible >> nth=0"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert_visible",
+      "selector": ".el-dialog"
+    },
+    {
+      "action": "assert_text",
+      "selector": "body",
+      "contains": "删除账号"
+    },
+    {
+      "action": "screenshot",
+      "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/用户管理/s6-10-delete-confirm.png"
+    },
+    {
+      "action": "click",
+      "selector": ".el-dialog button:has-text('取 消')"
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "click",
+      "selector": "[data-gate='userToggle']:visible >> nth=0"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert_visible",
+      "selector": ".el-dialog"
+    },
+    {
+      "action": "screenshot",
+      "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/用户管理/s6-11-toggle-confirm.png"
+    },
+    {
+      "action": "click",
+      "selector": ".el-dialog button:has-text('取 消')"
+    }
+  ]
+}

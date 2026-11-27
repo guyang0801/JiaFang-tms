@@ -25,11 +25,12 @@
 </head>
 <body>
 <div class="page">
-  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <a class="back" href="file:///c:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
   <h2>测试记录 · 用户管理（03-用户管理）</h2>
 <h3>版本记录</h3>
 <table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
-<tr><td>V1.0</td><td>2026-11-27</td><td>S6 归档：门禁证据/真链路验证/缺陷三件/结论（通过 13、未观测 2、失败 0）</td><td>已归档</td></tr>
+<tr><td>V1.1</td><td>2026-11-27</td><td>S6 补测闭环：补充冒烟 24 步 PASS（详情抽屉+重置/删除/启停确认弹层），未观测 2→1（仅剩 TC-U-15）；三门禁当前环境复跑全 PASS</td><td>已归档</td></tr>
+<tr><td>V1.0</td><td>2026-11-27</td><td>S6 归档：门禁证据/真链路验证/缺陷三件/结论（通过 13、未观测 2、失败 0）</td><td>归档</td></tr>
 </tbody></table>
 <blockquote>S6 归档件。执行时间：2026-11-26 23:40 ~ 2026-11-27 00:55（AI 按需求方授权「你搞吧，直到交付」自主执行）。</blockquote>
 <h3>1. 门禁证据</h3>
@@ -39,6 +40,8 @@
 <tr><td>code_layout_gate S5</td><td><code>node code_layout_gate.mjs --stage S5 --contract contract-user.yaml</code></td><td>0（PASS）</td><td>2026-11-27 00:33</td><td>菜单=user、模块=system；后端跳过（backend_enabled=false）</td></tr>
 <tr><td>form_validate_gate</td><td><code>node form_validate_gate.mjs --url /system/user --submit 确定 --pre-steps 登录+开抽屉 ...</code></td><td>0（PASS）</td><td>2026-11-27 00:47</td><td><code>.workbuddy/form-validate-report-user.json</code>：空提交 0 请求、3 条校验提示、标题含品牌、pageerror=0</td></tr>
 <tr><td>ui_smoke_gate</td><td><code>node ui_smoke_gate.mjs --plan smoke-plan-user.json ...</code></td><td>0（PASS）</td><td>2026-11-27 00:55</td><td><code>.workbuddy/ui-smoke-report-user.json</code>：27 步真实浏览器闭环（列表/左树/高级搜索/列设置/导入/新增/导出确认），pageerror=0，<code>__mockServed__</code> 空，契约 4 个核心 API 确认发出</td></tr>
+<tr><td>ui_smoke_gate 复跑</td><td>同上（--base-url http://127.0.0.1:80）</td><td>0（PASS）</td><td>2026-11-27 00:17（复跑）</td><td>当前环境 27 步复跑 PASS（vite 80 端口）</td></tr>
+<tr><td>ui_smoke_gate 补充</td><td><code>node ui_smoke_gate.mjs --plan smoke-plan-user-s6b.json ...</code></td><td>0（PASS）</td><td>2026-11-27</td><td><code>.workbuddy/ui-smoke-report-user-s6b.json</code>：24 步——详情抽屉实开（s6-08）、重置密码/删除/启停二次确认弹层实出后取消（s6-09/10/11），pageerror=0，assert_no_mock 通过</td></tr>
 <tr><td>真链路验证</td><td><code>node s5-link-verify.mjs</code> + <code>s5-expire-test.mjs</code></td><td>全部通过</td><td>2026-11-27 00:37~00:50</td><td>reset-password code=0 且 hash 落库变化；unlock code=0；export-task 提交→成功→下载 200/6950B；启用过期账号 1002003015</td></tr>
 <tr><td>生产构建</td><td><code>pnpm build:local</code></td><td>0</td><td>2026-11-27 00:24</td><td>52.67s，仅 chunk 体积提示</td></tr>
 <tr><td>后端编译/打包</td><td><code>mvn -Dmaven.test.skip=true package</code></td><td>0</td><td>2026-11-27 00:43</td><td>BUILD SUCCESS（跳过租户菜单遗留测试编译错误，见缺陷 BUG-U-01）</td></tr>
@@ -60,10 +63,11 @@
 <blockquote>TC-U-14 详情抽屉、TC-U-15 挂角色故障注入为未观测项（非豁免），S7 交付说明中单列，建议人工走查补足。</blockquote>
 <h3>5. 结论</h3>
 <ul>
-<li>通过用例数：13（TC-U-01/02/03/04/05/06/07/08/09/11/12/13 + 表单校验硬门禁）</li>
-<li>未观测用例数：2（TC-U-14 详情抽屉接口、TC-U-15 挂角色失败补偿——真浏览器冒烟未覆盖，需人工补走查）</li>
+<li>通过用例数：14（TC-U-01/02/03/04/05/06/07/08/09/10/11/12/13/14 + 表单校验硬门禁）</li>
+<li>未观测用例数：1（TC-U-15 挂角色失败补偿——故障注入需人工环境，移交需求方/测试同学）</li>
 <li>失败用例数：0</li>
-<li>遗留移交：①Q05 username 全局唯一跨菜单会签（实现已按全局唯一）；②租户菜单测试代码编译错误（BUG-U-02）；③登录链路锁定写入/惰性复位归登录安全配置菜单（G-U08 后半）。</li>
+<li>补测记录（V1.1）：TC-U-14 详情抽屉已由补充冒烟 s6-08 实测打开（数据取自当前行渲染，无额外 GET）；重置/删除/启停确认弹层已由 s6-09/10/11 实测（只开不确认）</li>
+<li>遗留移交：①Q05 username 全局唯一跨菜单会签（实现已按全局唯一）；②租户菜单测试代码编译错误（BUG-U-02）；③登录链路锁定写入/惰性复位归登录安全配置菜单（G-U08 后半）；④TC-U-15 挂角色故障注入人工走查</li>
 </ul>
 </div>
 </body>

@@ -14,8 +14,8 @@
     "S7"
   ],
   "current": "S6",
-  "status": "awaiting",
-  "awaiting_reason": "用户管理 S5 毕业证据已齐（后端 BUILD SUCCESS+真链路验证全通+双门禁 PASS），请确认进 S6 测试",
+  "status": "confirmed",
+  "awaiting_reason": "",
   "confirmations": [
     {
       "stage": "S2",
@@ -126,6 +126,13 @@
       "by": "user",
       "note": "通过，下一步吧。下一步重点：尽量不要手搓，能封装的都要封装，然后调用（TnOrgTree 已登记，S5 替换手搓 UserOrgTree）",
       "at": "2026-11-26T23:20:00"
+    },
+    {
+      "stage": "S6",
+      "menu": "用户管理",
+      "by": "user",
+      "note": "继续吧",
+      "at": "2026-11-27T20:23:34"
     }
   ],
   "stage_log": {
@@ -161,7 +168,11 @@
           "completed_at": "2026-11-26T23:20:00",
           "complete_note": "用户管理 S3 原型冻结：4 条评审意见落地（导出/左树/一键重置密码/操作人列），prototype_gate+capability_gate PASS；种子数据 18 账号+7 组织+4 角色"
         }
-      ]
+      ],
+      "artifact": "c:\\工作文件\\15-天枢甲方TMS2026\\tms-frontend\\src\\views\\system\\user\\index.vue",
+      "artifact_bytes": 29869,
+      "completed_at": "2026-11-27T20:23:58",
+      "complete_note": "用户管理 S3 原型冻结补登记（2026-11-26 用户已确认「通过，下一步吧」；模块 state 此前仅记 previous_completions 未落 completed_at）"
     },
     "S4": {
       "entered_at": "2026-11-26T13:30:07",
@@ -201,9 +212,9 @@
   },
   "visual_evidence": {
     "checklist": "c:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\03-用户管理\\测试\\逐屏对照清单-用户管理.md",
-    "bytes": 4306,
-    "note": "",
-    "at": "2026-11-27T01:07:14"
+    "bytes": 5408,
+    "note": "V1.1 补测后重新登记：屏8/屏9 由未观测改一致（补充冒烟 s6b 24 步 PASS）",
+    "at": "2026-11-27T20:23:01"
   },
   "env_lock": {
     "stage": "S5",
@@ -298,7 +309,7 @@
   ],
   "archived": false,
   "version": 2,
-  "updated_at": "2026-11-27T01:07:14",
+  "updated_at": "2026-11-27T20:23:58",
   "current_menu": "用户管理",
   "contract": "c:\\工作文件\\15-天枢甲方TMS2026\\tms-frontend\\src\\views\\system\\user\\contract-user.yaml",
   "menu_switches": [

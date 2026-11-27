@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>交付说明-用户管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///c:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>交付说明 · 用户管理（系统管理 03 · S7）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>首版：S2~S6 全链交付说明（上线前必做/已知问题/回归入口）；S6 补测闭环（TC-U-14 详情抽屉+确认弹层实测）</td><td>已冻结</td></tr>
+</tbody></table>
+<h3>一、交付范围一句话</h3>
+<p>系统管理 → <strong>用户管理</strong>：账号生命周期全链路（真接口），含左树组织过滤（公共件 TnOrgTree）、关键字+高级搜索、列设置、新增/编辑抽屉（脏检查）、批量开号导入、一键重置密码（服务端化，明文不出后端）、启停/删除二次确认、异步导出走任务中心、账号到期回收 Job、操作人列；后端在芋道原生 <code>system_users</code> 链路上做超集增强（到期时间/锁定/全局唯一 username/导出任务），零自造等价接口。</p>
+<h3>二、上线前必做（配置项，不改代码）</h3>
+<table><thead><tr><th>#</th><th>事项</th><th>说明</th><th>影响面</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>DB 迁移 SQL 随发版执行</strong></td><td><code>MD文档/01-系统管理/03-用户管理/SQL/2026-11-27-user-account-extend.sql</code>（system_users 到期时间/锁定等扩展列）</td><td>不执行则到期回收/锁定接口 500</td></tr>
+<tr><td>2</td><td><strong>到期回收 Job 注册</strong></td><td><code>infra_job</code> id=12922（每小时整点，status=NORMAL），目标库需同步登记</td><td>漏配则到期账号不停用</td></tr>
+<tr><td>3</td><td><strong>全局初始密码配置</strong></td><td><code>USER_INIT_PASSWORD_KEY</code> 基础设施参数（重置密码/开号写入用），目标库需确认值</td><td>漏配则重置密码报参数缺失</td></tr>
+<tr><td>4</td><td><strong>菜单/按钮权限</strong></td><td>沿用芋道原生 <code>system:user:*</code> 权限串，随种子菜单生效；管理员以外经角色管理授权</td><td>RBAC 常规操作</td></tr>
+<tr><td>5</td><td><strong>username 全局唯一口径会签（Q05）</strong></td><td>实现已按全局唯一（DEC-017），跨菜单口径需租户菜单 owner 会签</td><td>口径不一致时需回改查重范围</td></tr>
+</tbody></table>
+<h3>三、已知问题与欠账（显式化，不静默）</h3>
+<table><thead><tr><th>#</th><th>类型</th><th>内容</th><th>归属里程碑</th><th>验收条件</th></tr></thead><tbody>
+<tr><td>1</td><td>移交</td><td>TC-U-15 挂角色失败补偿故障注入未实测（需人工构造角色服务故障）；创建+挂角色编排为 @Transactional 单事务，代码审查确认无部分提交</td><td>需求方/测试同学人工走查</td><td>注入失败后账号创建回滚、提示明确、审计留痕</td></tr>
+<tr><td>2</td><td>移交</td><td>登录链路锁定写入与 5 次失败锁定 30 分钟/惰性复位</td><td>登录安全配置菜单（DEC-015 落点）</td><td>锁定/解锁全链可用</td></tr>
+<tr><td>3</td><td>移交</td><td>租户菜单遗留测试代码编译错误（<code>TenantSaveReqVO.setWebsites</code>，BUG-U-02）</td><td>租户菜单 owner</td><td><code>mvn package</code> 全量通过</td></tr>
+<tr><td>4</td><td>待确认</td><td>Q05 username 全局唯一跨菜单会签</td><td>需求方 + 租户菜单 owner</td><td>口径书面确认</td></tr>
+<tr><td>5</td><td>环境注记</td><td>本机承运商/单据编号原型态 mock 全局劫持 <code>/system/role/simple-list</code> 等共享端点——S6 复跑时临时关闭 <code>VITE_MOCK_CARRIER_ACCOUNT</code> 后已恢复原值；两菜单毕业删 mock 后自然消除</td><td>承运商/单据编号 S5</td><td>mock 文件删除后 assert_no_mock 恒过</td></tr>
+</tbody></table>
+<h3>四、回归入口</h3>
+<table><thead><tr><th>回归场景</th><th>入口</th><th>机器证据</th></tr></thead><tbody>
+<tr><td>列表/左树/高级搜索/列设置/导入/新增/导出确认 27 步</td><td><code>.workbuddy/smoke-plan-user.json</code>（ui_smoke_gate，--base-url http://127.0.0.1:80）</td><td><code>.workbuddy/ui-smoke-report-user.json</code></td></tr>
+<tr><td>详情抽屉+重置/删除/启停确认弹层 24 步</td><td><code>.workbuddy/smoke-plan-user-s6b.json</code>（ui_smoke_gate）</td><td><code>.workbuddy/ui-smoke-report-user-s6b.json</code></td></tr>
+<tr><td>空表单校验必达</td><td><code>.workbuddy/pw/run-form-user.mjs</code>（form_validate_gate）</td><td><code>.workbuddy/form-validate-report-user.json</code></td></tr>
+<tr><td>真链路验证（重置密码/解锁/导出任务/过期启用拒绝）</td><td><code>.workbuddy/browser/s5-link-verify.mjs</code> + <code>s5-expire-test.mjs</code></td><td><code>测试证据/用户管理/s5-link-verify.png</code></td></tr>
+<tr><td>截图证据 s6-01~11</td><td><code>测试证据/用户管理/</code></td><td>逐屏对照清单 §3 引用</td></tr>
+</tbody></table>
+<h3>五、自检四问</h3>
+<ol>
+<li><strong>都推了吗</strong>：是——S2 PRD / S4 设计 / S6 三件套均以 HTML 镜像+脑图推送（交付清单 §3 有确认原话记录）；本轮补测产出随交付清单 V1.1 推送。</li>
+<li><strong>都验了吗</strong>：是——S6 15 用例 14 通过 1 未观测（故障注入移交）0 失败；真浏览器+真后端实测（含重置密码 hash 落库变化、导出任务全链下载）。</li>
+<li><strong>退出码全 0 吗</strong>：是——prototype_gate、capability_gate、code_layout_gate（S5/S7）、ui_smoke_gate（主+补充）、form_validate_gate、doc_layout_gate 全 exit 0。</li>
+<li><strong>还有欠账吗</strong>：有——§三 1~5 显式登记，均已写明归属里程碑与验收条件。</li>
+</ol>
+</div>
+</body>
+</html>

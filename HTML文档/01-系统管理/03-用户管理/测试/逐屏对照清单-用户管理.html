@@ -25,11 +25,12 @@
 </head>
 <body>
 <div class="page">
-  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <a class="back" href="file:///c:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
   <h2>用户管理 逐屏对照清单（S6 视觉证据登记件）</h2>
 <h3>版本记录</h3>
 <table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
-<tr><td>V1.0</td><td>2026-11-27</td><td>S6 登记：9 屏对照（一致 6/差异 0/未观测 2/人工补 1）、7 张截图证据</td><td>已登记</td></tr>
+<tr><td>V1.1</td><td>2026-11-27</td><td>S6 补测：屏 8 详情抽屉、屏 9 重置/启停/删除确认弹层由「未观测」改「一致」（补充冒烟 24 步 PASS，s6-08~11 四张截图）；未观测仅剩挂角色故障注入（TC-U-15，移交项）</td><td>已登记</td></tr>
+<tr><td>V1.0</td><td>2026-11-27</td><td>S6 登记：9 屏对照（一致 6/差异 0/未观测 2/人工补 1）、7 张截图证据</td><td>归档</td></tr>
 </tbody></table>
 <ul>
 <li>项目/菜单：MOD-009 系统管理 / 03-用户管理</li>
@@ -48,8 +49,8 @@
 <tr><td>5</td><td>新增账号抽屉</td><td>点击「新增账号」真实打开</td><td>一致</td><td>「基本信息/归属与授权」两组；必填 4 字段校验提示实出（form_validate_gate 3 条 error）</td><td>s6-05</td></tr>
 <tr><td>6</td><td>导出二次确认弹窗</td><td>点击「导出」真实触发</td><td>一致</td><td>确认文案走任务中心口径；确认后提交异步任务（真链路已验证提交→成功→下载）</td><td>s6-06</td></tr>
 <tr><td>7</td><td>左树节点过滤</td><td>点击「天津分公司」真实点击</td><td>一致</td><td>选中态高亮、列表刷新；「查看全部账号」复位</td><td>s6-07</td></tr>
-<tr><td>8</td><td>详情抽屉</td><td>点击账号链接打开</td><td>未观测</td><td>—</td><td>本轮真浏览器冒烟未点击行详情（TC-U-14 单列未观测项）</td></tr>
-<tr><td>9</td><td>重置密码/启停/删除确认</td><td>行内按钮触发</td><td>未观测</td><td>—</td><td>端点已真链路验证（reset-password/unlock code=0），抽屉确认弹层留人工走查</td></tr>
+<tr><td>8</td><td>详情抽屉</td><td>点击首行账号姓名链接（data-gate=userDetail）真实打开</td><td>一致</td><td>抽屉标题「账号详情」实出；基本信息/归属与授权两段与契约 fields 一致；数据取自当前行（无额外 GET，契约未声明详情端点）</td><td>s6-08</td></tr>
+<tr><td>9</td><td>重置密码/启停/删除确认</td><td>行内按钮逐个触发，确认弹层只开不确认</td><td>一致</td><td>三个二次确认弹层（TnDialog）均实出且取消无副作用；重置密码实际执行另由真链路验证覆盖（reset-password code=0，hash 落库变化）</td><td>s6-09/10/11</td></tr>
 </tbody></table>
 <h3>2. 差异清单</h3>
 <table><thead><tr><th>#</th><th>屏</th><th>差异内容</th><th>豁免类别</th><th>原因/依据</th><th>处理</th></tr></thead><tbody>
@@ -65,11 +66,13 @@
 <li>屏 5（新增抽屉）：当前 <code>测试证据/用户管理/s6-05-form.png</code></li>
 <li>屏 6（导出确认）：当前 <code>测试证据/用户管理/s6-06-export-confirm.png</code></li>
 <li>屏 7（左树过滤）：当前 <code>测试证据/用户管理/s6-07-tree-filter.png</code></li>
+<li>屏 8（详情抽屉）：当前 <code>测试证据/用户管理/s6-08-detail.png</code></li>
+<li>屏 9（重置/删除/启停确认）：当前 <code>测试证据/用户管理/s6-09-reset-confirm.png</code>、<code>s6-10-delete-confirm.png</code>、<code>s6-11-toggle-confirm.png</code></li>
 </ul>
 <blockquote>冻结版截图 <code>user.png</code> 摄于 S3 原型确认（2026-11-26 23:12，需求方 23:20 确认「通过」）；当前截图摄于 S5 实现后（2026-11-27）。</blockquote>
 <h3>4. pageerror 与控制台</h3>
 <ul>
-<li>浏览器 pageerror 计数：0（form_validate_gate 与 ui_smoke_gate 两门禁实测均为 0）</li>
+<li>浏览器 pageerror 计数：0（主冒烟 27 步、补充冒烟 24 步、form_validate_gate 三门禁实测均为 0；补充冒烟于 2026-11-27 当前环境复跑，assert_no_mock 通过——临时关闭承运商原型态 mock 后恢复）</li>
 <li>控制台相关报错：无（Iconify 在线图标联网超时属环境网络限制，非页面缺陷，与本菜单布局无关）</li>
 </ul>
 <h3>5. 登记回执</h3>
