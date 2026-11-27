@@ -1,0 +1,25 @@
+{
+  "gate": "doc_layout_gate",
+  "version": "1.2.0",
+  "doc_root": ".",
+  "md_zone": "MD文档",
+  "exempt_roots": [
+    ".workbuddy/drafts",
+    "禾丰客户需求",
+    "MD文档/00-系统级规划",
+    "HTML文档",
+    "tms-frontend",
+    "tms-backend",
+    "_frameworks"
+  ],
+  "checked": {
+    "type_dirs": 44,
+    "canonical_md": 64,
+    "planning_md": 9,
+    "scanned_files": 111,
+    "reader_check": true
+  },
+  "violations": [],
+  "warnings": [],
+  "status": "PASS"
+}

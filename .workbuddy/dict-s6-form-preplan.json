@@ -1,0 +1,13 @@
+[
+  { "action": "goto", "path": "/login" },
+  { "action": "wait", "ms": 4000 },
+  { "action": "fill", "selector": "input[placeholder=\"请输入分公司编码\"]", "value": "JH-HEAD" },
+  { "action": "fill", "selector": "input[placeholder=\"请输入账号\"]", "value": "admin" },
+  { "action": "fill", "selector": "input[placeholder=\"请输入密码\"]", "value": "admin123" },
+  { "action": "click", "selector": "button.login-submit-btn" },
+  { "action": "wait", "ms": 7000 },
+  { "action": "goto", "path": "/system/dict" },
+  { "action": "wait", "ms": 16000 },
+  { "action": "click", "selector": "button:has-text('新增字典类型')" },
+  { "action": "wait", "ms": 1500 }
+]

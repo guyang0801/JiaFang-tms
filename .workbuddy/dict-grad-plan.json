@@ -1,0 +1,96 @@
+{
+  "name": "字典管理-毕业走查（真接口·CRUD全链·S5 毕业四条件）",
+  "pageerror_whitelist": [
+    "ResizeObserver loop"
+  ],
+  "expect_requests": [
+    "GET /admin-api/system/dict-type/page",
+    "GET /admin-api/system/dict-type/get",
+    "POST /admin-api/system/dict-type/create",
+    "PUT /admin-api/system/dict-type/update",
+    "DELETE /admin-api/system/dict-type/delete",
+    "GET /admin-api/system/dict-data/page",
+    "POST /admin-api/system/dict-data/create",
+    "PUT /admin-api/system/dict-data/update",
+    "DELETE /admin-api/system/dict-data/delete",
+    "POST /admin-api/system/dict/export-task",
+    "GET /admin-api/system/dict/export-task/"
+  ],
+  "assert_no_mock": true,
+  "steps": [
+    { "action": "goto", "path": "/index" },
+    { "action": "wait", "ms": 12000 },
+    { "action": "assert_url", "contains": "/index" },
+    { "action": "goto", "path": "/system/dict" },
+    { "action": "wait", "ms": 15000 },
+    { "action": "assert_visible", "selector": "button:has-text('新增字典类型')" },
+    { "action": "assert_visible", "selector": "text=运单状态" },
+    { "action": "assert_visible", "selector": "text=tms_order_status" },
+    { "action": "assert_visible", "selector": "text=已完成" },
+    { "action": "screenshot", "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/字典管理-毕业-双栏.png" },
+
+    { "action": "click", "selector": "button:has-text('新增字典类型')" },
+    { "action": "wait", "ms": 1500 },
+    { "action": "fill", "selector": "input[placeholder='请输入字典名称'] >> visible=true", "value": "e2e冒烟字典" },
+    { "action": "fill", "selector": "input[placeholder='如 tms_order_status'] >> visible=true", "value": "e2e_smoke_dict" },
+    { "action": "click", "selector": ".el-drawer .foot-actions button:has-text('确 定') >> visible=true" },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert_visible", "selector": "text=e2e冒烟字典" },
+
+    { "action": "click", "selector": ".el-table tr:has-text('e2e冒烟字典') button:has-text('编辑') >> visible=true" },
+    { "action": "wait", "ms": 1500 },
+    { "action": "fill", "selector": "input[placeholder='请输入字典名称'] >> visible=true", "value": "e2e冒烟字典A" },
+    { "action": "click", "selector": ".el-drawer .foot-actions button:has-text('确 定') >> visible=true" },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert_visible", "selector": "text=e2e冒烟字典A" },
+    { "action": "screenshot", "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/字典管理-毕业-类型编辑.png" },
+
+    { "action": "click", "selector": ".el-table tr:has-text('e2e冒烟字典A') .dict-type-code >> visible=true" },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert_visible", "selector": "button:has-text('新增字典值')" },
+
+    { "action": "click", "selector": "button:has-text('新增字典值') >> visible=true" },
+    { "action": "wait", "ms": 1500 },
+    { "action": "fill", "selector": "input[placeholder='请输入字典标签'] >> visible=true", "value": "e2e冒烟值" },
+    { "action": "fill", "selector": "input[placeholder='如 split'] >> visible=true", "value": "e2e_val" },
+    { "action": "click", "selector": ".el-drawer .foot-actions button:has-text('确 定') >> visible=true" },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert_visible", "selector": "text=e2e冒烟值" },
+
+    { "action": "click", "selector": ".el-table tr:has-text('e2e冒烟值') button:has-text('编辑') >> visible=true" },
+    { "action": "wait", "ms": 1500 },
+    { "action": "fill", "selector": "input[placeholder='请输入字典标签'] >> visible=true", "value": "e2e冒烟值B" },
+    { "action": "click", "selector": ".el-drawer .foot-actions button:has-text('确 定') >> visible=true" },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert_visible", "selector": "text=e2e冒烟值B" },
+
+    { "action": "click", "selector": ".el-table tr:has-text('e2e冒烟值B') button:has-text('删除') >> visible=true" },
+    { "action": "wait", "ms": 1500 },
+    { "action": "click", "selector": ".el-dialog button:has-text('确定') >> visible=true" },
+    { "action": "wait", "ms": 2500 },
+
+    { "action": "click", "selector": ".el-table tr:has-text('e2e冒烟字典A') button:has-text('删除') >> visible=true" },
+    { "action": "wait", "ms": 1500 },
+    { "action": "click", "selector": ".el-dialog button:has-text('确定') >> visible=true" },
+    { "action": "wait", "ms": 2500 },
+    { "action": "screenshot", "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/字典管理-毕业-CRUD.png" },
+
+    { "action": "click", "selector": ".dict-name-link:has-text('运单状态') >> visible=true" },
+    { "action": "wait", "ms": 2000 },
+    { "action": "assert_visible", "selector": "text=字典类型详情" },
+    { "action": "click", "selector": ".el-drawer .el-drawer__close-btn >> visible=true" },
+    { "action": "wait", "ms": 1500 },
+
+    { "action": "click", "selector": "button:has-text('导出') >> visible=true" },
+    { "action": "wait", "ms": 2000 },
+    { "action": "click", "selector": ".el-dialog button:has-text('确定') >> visible=true" },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert_visible", "selector": "text=导出任务中心" },
+    { "action": "wait", "ms": 8000 },
+    { "action": "screenshot", "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/字典管理-毕业-导出任务.png" },
+    { "action": "assert_visible", "selector": "text=字典清单.xlsx" },
+    { "action": "click", "selector": ".el-drawer button:has-text('下载') >> visible=true" },
+    { "action": "wait", "ms": 3000 },
+    { "action": "screenshot", "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/字典管理-毕业-导出任务.png" }
+  ]
+}
