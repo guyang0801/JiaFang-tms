@@ -14,7 +14,7 @@
     "S7"
   ],
   "current": "S7",
-  "status": "running",
+  "status": "confirmed",
   "awaiting_reason": "",
   "confirmations": [
     {
@@ -63,6 +63,13 @@
       "by": "user",
       "note": "好的，进入 S7 交付阶段（S6 冒烟97步PASS+表单校验PASS+守卫抽查PASS+逐屏9屏一致确认通过）",
       "at": "2026-11-27T13:36:28"
+    },
+    {
+      "stage": "S7",
+      "menu": "字典管理",
+      "by": "user",
+      "note": "好的，执行吧（S7 交付确认收口）",
+      "at": "2026-11-27T13:45:06"
     }
   ],
   "stage_log": {
@@ -113,7 +120,10 @@
       "complete_note": "冒烟97步PASS+表单校验PASS+守卫抽查PASS+逐屏9屏一致，BUG-DICT-S6-01已修复"
     },
     "S7": {
-      "entered_at": "2026-11-27T13:36:41"
+      "entered_at": "2026-11-27T13:36:41",
+      "artifact": "c:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\07-字典管理\\测试\\交付说明-字典管理.md",
+      "completed_at": "2026-11-27T13:45:18",
+      "complete_note": "三仓提交 af336e2/158c6b5/ddf48a7 + doc_layout_gate PASS + evidence 归档"
     }
   },
   "review_choices": {
@@ -223,7 +233,7 @@
   ],
   "archived": false,
   "version": 2,
-  "updated_at": "2026-11-27T13:36:41",
+  "updated_at": "2026-11-27T13:45:18",
   "current_menu": "字典管理",
   "contract": "c:\\工作文件\\15-天枢甲方TMS2026\\tms-frontend\\src\\views\\system\\dict\\contract-dict.yaml",
   "menu_switches": [],
