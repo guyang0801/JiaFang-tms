@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>测试记录-字典管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///c:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>测试记录 · 字典管理（S6 归档件）</h2>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>首版：门禁证据、缺陷 BUG-DICT-S6-01 及修复复验、S6 结论 PASS</td><td>已冻结</td></tr>
+</tbody></table>
+<blockquote>记录机器门禁、浏览器实测、逐屏证据、缺陷根因与结论。执行日期：2026-11-27。</blockquote>
+<h3>1. 门禁证据</h3>
+<table><thead><tr><th>门禁</th><th>命令</th><th>退出码</th><th>时间</th><th>输出路径/摘要</th></tr></thead><tbody>
+<tr><td>ui_smoke_gate.mjs</td><td><code>node ui_smoke_gate.mjs --url http://localhost:80 --plan .workbuddy/dict-s6-plan.json --storage-state .workbuddy/pw/dict-grad-storage-state.json --retries 0 --report .workbuddy/dict-s6-report.json</code></td><td>0</td><td>2026-11-27 13:27~13:29</td><td>97 步 PASS（95.6s），expect_requests 10 条全覆盖（类型/数据 CRUD + export-task），assert_no_mock 通过，pageerror 0，storage_state=true；报告 <code>.workbuddy/dict-s6-report.json</code></td></tr>
+<tr><td>form_validate_gate.mjs</td><td><code>node form_validate_gate.mjs --url http://localhost:80/system/dict --pre-steps-file .workbuddy/dict-s6-form-preplan.json --submit &quot;.el-drawer .foot-actions button:has-text(&#x27;确 定&#x27;) &gt;&gt; visible=true&quot; --expect-title &quot;宝奇平台&quot; --min-errors 2 --report .workbuddy/dict-s6-form-validate.json</code></td><td>0</td><td>2026-11-27 13:0x</td><td>空表单点「确 定」未发出任何 /admin-api/ 请求；字段级校验提示 2 条（请输入字典名称 / 请输入字典类型编码）；标题含「宝奇平台」；pageerror=0</td></tr>
+<tr><td>后端守卫 API 抽查</td><td><code>.workbuddy/dict-s6-api-check.ps1</code></td><td>0</td><td>2026-11-27</td><td>TC-014 预置类型禁删→1002006006「系统预置字典已锁定…」；TC-016 有数据类型禁删→1002006005「无法删除，该字典类型还有字典数据」；TC-013 预置类型重复 value→1002006008「系统预置字典不可新增键值」；临时数据已清理</td></tr>
+<tr><td>prototype_gate（S5 毕业复用）</td><td><code>node prototype_gate.mjs --contract contract-dict.yaml --page index.vue …</code></td><td>0</td><td>2026-11-27 S5</td><td>PASS（0 阻断），v2.3.0 menu=dict</td></tr>
+<tr><td>state.py visual-evidence</td><td><code>visual-evidence S6 --checklist 逐屏对照清单-字典管理.md</code></td><td>0</td><td>2026-11-27</td><td>见 §2</td></tr>
+</tbody></table>
+<h3>2. 视觉证据登记</h3>
+<table><thead><tr><th>清单</th><th>三态统计</th><th>截图路径</th><th>是否登记</th></tr></thead><tbody>
+<tr><td>逐屏对照清单-字典管理.md</td><td>一致 9 / 差异 0 / 未观测 0</td><td><code>测试证据/字典管理-S6-*.png</code>（14 张）+ 冻结参照 <code>测试证据/字典管理-毕业-*.png</code>（4 张）</td><td>是</td></tr>
+</tbody></table>
+<h3>3. 缺陷与根因</h3>
+<table><thead><tr><th>缺陷号</th><th>症状</th><th>根因层次</th><th>处理</th><th>回退阶段</th><th>复验结果</th></tr></thead><tbody>
+<tr><td>BUG-DICT-S6-01</td><td>右栏查询区标签输入框与查询/重置按钮 0 宽不可见（毕业截图即可复核，存量缺陷）</td><td>前端</td><td>TnSelect width prop 默认 100% 以内联样式压过 scoped <code>.dict-data-status{width:112px}</code> 撑满整行；<code>index.vue</code> 显式传 <code>width=&quot;112px&quot;</code> 修复</td><td>S5（改代码不改契约）</td><td>PASS（S6-右栏查询.png 输入框/按钮正常，fill/点击/重置全通过）</td></tr>
+</tbody></table>
+<p>S5 轮已收口缺陷（本轮回归确认无复发）：工具栏 create 事件、导出 pageSize 超限、useExportTask 响应式陷阱。</p>
+<h3>4. 豁免登记</h3>
+<table><thead><tr><th>项</th><th>豁免类别</th><th>用户原话</th><th>时间</th><th>是否闭环</th></tr></thead><tbody>
+<tr><td>无</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table>
+<blockquote>本轮无豁免申请；D1 按缺陷处理并已修复。</blockquote>
+<h3>5. 结论</h3>
+<ul>
+<li>通过用例数：20（TC-001~TC-020）</li>
+<li>失败用例数：0</li>
+<li>未观测屏数：0</li>
+<li>S6 结论：PASS</li>
+<li>验收人：待用户确认（S6 必停点）</li>
+</ul>
+</div>
+</body>
+</html>

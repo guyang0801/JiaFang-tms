@@ -1,0 +1,39 @@
+{
+  "menu": "dict",
+  "generated_at": "2026-11-27T12:30:00+08:00",
+  "requirement_baseline": "MD文档/01-系统管理/07-字典管理/产品需求/产品需求-字典管理.md (V1.1)",
+  "contract": "tms-frontend/src/views/system/dict/contract-dict.yaml",
+  "cases": [
+    { "id": "TC-001", "layer": "正向", "type": "功能", "precondition": "已登录，后端真接口", "steps": "进入 系统管理→字典管理", "expected": "左栏类型列表加载(GET /system/dict-type/page)，默认选中第一行=运单状态，右栏数据列表联动(GET /system/dict-data/page)", "evidence": "测试证据/字典管理-S6-双栏.png" },
+    { "id": "TC-002", "layer": "正向", "type": "功能", "precondition": "TC-001", "steps": "新增字典类型 e2e_s6_dict → 确定", "expected": "POST /system/dict-type/create 成功，列表出现新行", "evidence": "测试证据/字典管理-S6-CRUD.png" },
+    { "id": "TC-003", "layer": "正向", "type": "功能", "precondition": "TC-002", "steps": "编辑新类型改名 → 确定", "expected": "PUT /system/dict-type/update 成功，type 编码锁定只读", "evidence": "测试证据/字典管理-S6-类型编辑.png" },
+    { "id": "TC-004", "layer": "正向", "type": "功能", "precondition": "选中 e2e_s6_dict", "steps": "新增字典值 → 确定", "expected": "POST /system/dict-data/create 成功，右栏出现新行", "evidence": "测试证据/字典管理-S6-CRUD.png" },
+    { "id": "TC-005", "layer": "正向", "type": "功能", "precondition": "TC-004", "steps": "编辑新值改标签 → 确定", "expected": "PUT /system/dict-data/update 成功，value 锁定只读", "evidence": "测试证据/字典管理-S6-数据编辑.png" },
+    { "id": "TC-006", "layer": "正向", "type": "状态", "precondition": "TC-004", "steps": "删除新值 → 二次确认 → 确定", "expected": "确认弹窗出现，DELETE /system/dict-data/delete 成功，行消失", "evidence": "测试证据/字典管理-S6-删除确认.png" },
+    { "id": "TC-007", "layer": "正向", "type": "状态", "precondition": "TC-005", "steps": "删除新类型 → 二次确认 → 确定", "expected": "DELETE /system/dict-type/delete 成功，行消失", "evidence": "测试证据/字典管理-S6-CRUD.png" },
+    { "id": "TC-008", "layer": "正向", "type": "功能", "precondition": "TC-001", "steps": "点运单状态名称链接", "expected": "详情抽屉 type 态打开；数据行详情为 data 态；上部信息+下部操作记录", "evidence": "测试证据/字典管理-S6-详情.png" },
+    { "id": "TC-009", "layer": "正向", "type": "功能", "precondition": "TC-001", "steps": "点导出 → 确定", "expected": "POST /system/dict/export-task 提交，任务中心出现字典清单.xlsx 且可下载", "evidence": "测试证据/字典管理-S6-导出任务.png" },
+    { "id": "TC-010", "layer": "边界", "type": "功能", "precondition": "数据新增抽屉", "steps": "sort 输入 0 / 201 / 100", "expected": "TnInputNumber 钳制 1~200，无法提交越界值", "evidence": "测试证据/字典管理-S6-数据抽屉.png" },
+    { "id": "TC-011", "layer": "边界", "type": "功能", "precondition": "TC-001", "steps": "左栏高级搜索：类型=tms_order_status → 查询", "expected": "左栏仅剩运单状态；抽屉含 status/createTime/name/type 四条件(AT-14)", "evidence": "测试证据/字典管理-S6-高级搜索.png" },
+    { "id": "TC-012", "layer": "边界", "type": "功能", "precondition": "选中运单状态", "steps": "右栏标签查询「已完成」→ 查询 → 重置", "expected": "仅剩已完成行；重置恢复全量(queryLabel/queryStatus)", "evidence": "测试证据/字典管理-S6-右栏查询.png" },
+    { "id": "TC-013", "layer": "异常", "type": "异常", "precondition": "选中运单状态", "steps": "新增字典值 value=split（与既有重复）", "expected": "后端拒绝重复键值，前端展示错误提示，不新增行", "evidence": "测试证据/字典管理-S6-重复值.png" },
+    { "id": "TC-014", "layer": "异常", "type": "异常", "precondition": "—", "steps": "API DELETE 预置类型 tms_order_status", "expected": "后端错误码拒绝（DictConstants 预置守卫），数据不受影响", "evidence": "测试记录-字典管理.md API 抽查" },
+    { "id": "TC-015", "layer": "异常", "type": "异常", "precondition": "TC-001", "steps": "对运单状态数据行编辑 / 删除", "expected": "value/type 只读；预置删除被前端拦截；common_status 启停禁用", "evidence": "测试证据/字典管理-S6-预置编辑.png" },
+    { "id": "TC-016", "layer": "异常", "type": "异常", "precondition": "含数据的非预置类型", "steps": "对类型点删除", "expected": "后端拒绝（有数据类型禁删 AT-05）", "evidence": "测试记录-字典管理.md API 抽查" },
+    { "id": "TC-017", "layer": "状态", "type": "状态", "precondition": "TC-002", "steps": "编辑抽屉改名 → 取消", "expected": "无请求发出，列表名称不变", "evidence": "测试证据/字典管理-S6-类型编辑.png" },
+    { "id": "TC-018", "layer": "权限", "type": "权限", "precondition": "admin 账号", "steps": "检查导出按钮可见性", "expected": "admin 持有 system:dict:export，导出按钮可见", "evidence": "测试证据/字典管理-S6-导出任务.png" },
+    { "id": "TC-019", "layer": "契约", "type": "静态", "precondition": "—", "steps": "对照 contract-dict.yaml signature 与页面", "expected": "data-token 双向一致；列=in_list 字段；creatorName 列设置可开", "evidence": "逐屏对照清单-字典管理.md" },
+    { "id": "TC-020", "layer": "表单", "type": "机器", "precondition": "已登录", "steps": "新增字典类型抽屉空表单直接点确定", "expected": "无 /admin-api/ 请求；≥2 条字段级校验提示；pageerror=0", "evidence": ".workbuddy/dict-s6-form-validate.json" }
+  ],
+  "visual_cases": [
+    { "id": "V-001", "screen": "双栏主列表", "conclusion": "一致", "frozen": "测试证据/字典管理-毕业-双栏.png", "current": "测试证据/字典管理-S6-双栏.png" },
+    { "id": "V-002", "screen": "左栏高级搜索抽屉", "conclusion": "一致", "frozen": "S6 实测（S3 冻结即真实 vue，同视角无历史截图）", "current": "测试证据/字典管理-S6-高级搜索.png" },
+    { "id": "V-003", "screen": "类型新增/编辑抽屉", "conclusion": "一致", "frozen": "测试证据/字典管理-毕业-类型编辑.png", "current": "测试证据/字典管理-S6-类型抽屉.png" },
+    { "id": "V-004", "screen": "数据新增/编辑抽屉", "conclusion": "一致", "frozen": "S6 实测", "current": "测试证据/字典管理-S6-数据抽屉.png" },
+    { "id": "V-005", "screen": "详情抽屉", "conclusion": "一致", "frozen": "S6 实测", "current": "测试证据/字典管理-S6-详情.png" },
+    { "id": "V-006", "screen": "导出任务中心", "conclusion": "一致", "frozen": "测试证据/字典管理-毕业-导出任务.png", "current": "测试证据/字典管理-S6-导出任务.png" },
+    { "id": "V-007", "screen": "删除二次确认弹窗", "conclusion": "一致", "frozen": "S6 实测", "current": "测试证据/字典管理-S6-删除确认.png" },
+    { "id": "V-008", "screen": "两栏列设置", "conclusion": "一致", "frozen": "S6 实测", "current": "测试证据/字典管理-S6-列设置.png" },
+    { "id": "V-009", "screen": "预置锁定态", "conclusion": "一致", "frozen": "S6 实测", "current": "测试证据/字典管理-S6-预置编辑.png" }
+  ]
+}

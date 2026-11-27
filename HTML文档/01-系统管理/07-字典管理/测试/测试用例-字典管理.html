@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>测试用例-字典管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///c:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>测试用例 · 字典管理（S6）</h2>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>首版：S6 用例集（TC-001~020 + V-001~009），S6 冒烟/表单校验/守卫抽查全 PASS</td><td>已冻结</td></tr>
+</tbody></table>
+<blockquote>S6 用例集。机器可读副本见同目录 <code>cases.json</code>；执行证据见《测试记录-字典管理.md》与 <code>测试证据\字典管理-S6-*.png</code>。 需求基线：《产品需求-字典管理.md》V1.1（AT-02~AT-14，DEC-DICT-001~007）；契约：<code>tms-frontend/src/views/system/dict/contract-dict.yaml</code>。 S5 毕业走查（<code>dict-grad-plan.json</code> 65 步）已覆盖 TC-002~009 主链；S6 补测 TC-011/012/013/015/020 与全部视觉屏。</blockquote>
+<h3>1. 覆盖检查</h3>
+<table><thead><tr><th>层次</th><th>是否覆盖</th><th>用例编号</th></tr></thead><tbody>
+<tr><td>正向主流程</td><td>[x]</td><td>TC-001 ~ TC-009</td></tr>
+<tr><td>边界/空态/分页尾页</td><td>[x]</td><td>TC-010 ~ TC-012</td></tr>
+<tr><td>异常 4xx/5xx/网络失败</td><td>[x]</td><td>TC-013 ~ TC-016</td></tr>
+<tr><td>权限/数据范围</td><td>[x]</td><td>TC-018</td></tr>
+<tr><td>状态流转/脏检查/二次确认</td><td>[x]</td><td>TC-006、TC-007、TC-017</td></tr>
+<tr><td>契约令牌/列/联动键</td><td>[x]</td><td>TC-019</td></tr>
+<tr><td>视觉与公共块</td><td>[x]</td><td>V-001 ~ V-009（逐屏对照清单）</td></tr>
+<tr><td>前端必填校验必达</td><td>[x]</td><td>TC-020（form_validate_gate 机器报告）</td></tr>
+</tbody></table>
+<h3>2. 用例表</h3>
+<table><thead><tr><th>用例号</th><th>层次</th><th>类型</th><th>前置</th><th>步骤</th><th>预期</th><th>证据</th></tr></thead><tbody>
+<tr><td>TC-001</td><td>正向</td><td>功能</td><td>已登录，后端真接口</td><td>进入 系统管理→字典管理</td><td>左栏类型列表加载（<code>GET /system/dict-type/page</code>），默认选中第一行=运单状态，右栏数据列表联动加载（<code>GET /system/dict-data/page</code>）</td><td>S6-双栏.png</td></tr>
+<tr><td>TC-002</td><td>正向</td><td>功能</td><td>TC-001</td><td>点「新增字典类型」→填名称/编码（如 e2e_s6_dict）→确定</td><td>创建成功（<code>POST /system/dict-type/create</code>），列表出现新行</td><td>S6-CRUD.png</td></tr>
+<tr><td>TC-003</td><td>正向</td><td>功能</td><td>TC-002</td><td>对新类型点「编辑」→改名→确定</td><td>名称更新（<code>PUT /system/dict-type/update</code>），type 编码字段锁定只读</td><td>S6-类型编辑.png</td></tr>
+<tr><td>TC-004</td><td>正向</td><td>功能</td><td>选中 e2e_s6_dict</td><td>点「新增字典值」→填标签/键值→确定</td><td>创建成功（<code>POST /system/dict-data/create</code>），右栏出现新行</td><td>S6-CRUD.png</td></tr>
+<tr><td>TC-005</td><td>正向</td><td>功能</td><td>TC-004</td><td>对新值点「编辑」→改标签→确定</td><td>标签更新（<code>PUT /system/dict-data/update</code>），value 键值锁定只读</td><td>S6-数据编辑.png</td></tr>
+<tr><td>TC-006</td><td>正向</td><td>状态</td><td>TC-004</td><td>对新值点「删除」→二次确认弹窗→确定</td><td>确认弹窗出现；确认后 <code>DELETE /system/dict-data/delete</code>，行消失</td><td>S6-删除确认.png</td></tr>
+<tr><td>TC-007</td><td>正向</td><td>状态</td><td>TC-005</td><td>对新类型点「删除」→二次确认→确定</td><td>确认后 <code>DELETE /system/dict-type/delete</code>，行消失</td><td>S6-CRUD.png</td></tr>
+<tr><td>TC-008</td><td>正向</td><td>功能</td><td>TC-001</td><td>点左栏「运单状态」名称链接</td><td>详情抽屉打开（type 态）；对数据行点「详情」为 data 态；上部信息+下部操作记录</td><td>S6-详情.png</td></tr>
+<tr><td>TC-009</td><td>正向</td><td>功能</td><td>TC-001</td><td>点「导出」→确定</td><td>提交 <code>POST /system/dict/export-task</code>，任务中心抽屉打开，任务完成出现「字典清单.xlsx」且可下载</td><td>S6-导出任务.png</td></tr>
+<tr><td>TC-010</td><td>边界</td><td>功能</td><td>打开数据新增抽屉</td><td>sort 输入 0 / 201 / 100</td><td>TnInputNumber 钳制在 1~200，无法提交越界值</td><td>S6-数据抽屉.png</td></tr>
+<tr><td>TC-011</td><td>边界</td><td>功能</td><td>TC-001</td><td>左栏点「高级搜索」→抽屉填 类型=tms_order_status →查询</td><td>左栏仅剩运单状态；抽屉含 status/createTime/name/type 四条件（AT-14）</td><td>S6-高级搜索.png</td></tr>
+<tr><td>TC-012</td><td>边界</td><td>功能</td><td>选中运单状态</td><td>右栏标签查询填「已完成」→查询；再点重置</td><td>仅剩已完成行；重置后恢复全量（queryLabel/queryStatus 契约字段）</td><td>S6-右栏查询.png</td></tr>
+<tr><td>TC-013</td><td>异常</td><td>异常</td><td>选中运单状态</td><td>新增字典值 value=split（与既有重复）</td><td>后端拒绝（重复键值校验），前端展示错误提示，不新增行</td><td>S6-重复值.png</td></tr>
+<tr><td>TC-014</td><td>异常</td><td>异常</td><td>—</td><td>API 直接 DELETE 预置类型 tms_order_status</td><td>后端 400/错误码拒绝（DictConstants 预置守卫 5 路径），数据不受影响</td><td>测试记录 API 抽查</td></tr>
+<tr><td>TC-015</td><td>异常</td><td>异常</td><td>TC-001</td><td>对运单状态数据行点「编辑」</td><td>value/type 只读；对预置行点「删除」被前端拦截提示；common_status 行状态启停禁用</td><td>S6-预置编辑.png</td></tr>
+<tr><td>TC-016</td><td>异常</td><td>异常</td><td>选中含数据的非预置类型</td><td>对类型点「删除」</td><td>后端拒绝（有数据类型禁删，AT-05）</td><td>测试记录 API 抽查</td></tr>
+<tr><td>TC-017</td><td>状态</td><td>状态</td><td>TC-002</td><td>打开编辑抽屉→改名→点取消</td><td>无请求发出，列表名称不变（脏检查/取消不落库）</td><td>S6-类型编辑.png</td></tr>
+<tr><td>TC-018</td><td>权限</td><td>权限</td><td>admin 账号</td><td>检查导出按钮可见性</td><td>admin 持有 <code>system:dict:export</code>，导出按钮可见；无权限角色按钮隐藏</td><td>S6-导出任务.png</td></tr>
+<tr><td>TC-019</td><td>契约</td><td>静态</td><td>—</td><td>对照 contract-dict.yaml signature.tokens/gates 与页面</td><td>data-token 双向一致；两栏列=契约 in_list 字段；creatorName 列默认隐藏、列设置可开</td><td>逐屏对照清单</td></tr>
+<tr><td>TC-020</td><td>表单</td><td>机器</td><td>已登录</td><td>「新增字典类型」抽屉不填任何字段直接点确定</td><td>不发出任何 /admin-api/ 请求；出现 ≥2 条字段级校验提示；pageerror=0（form_validate_gate.mjs）</td><td>.workbuddy/dict-s6-form-validate.json</td></tr>
+</tbody></table>
+<h3>3. 视觉用例</h3>
+<table><thead><tr><th>用例号</th><th>页面/抽屉/弹层</th><th>对照对象</th><th>三态结论</th><th>截图</th></tr></thead><tbody>
+<tr><td>V-001</td><td>双栏主列表</td><td>冻结 index.vue（S5 毕业态）</td><td>一致</td><td>毕业-双栏.png / S6-双栏.png</td></tr>
+<tr><td>V-002</td><td>左栏高级搜索抽屉</td><td>冻结 index.vue（TnQueryDrawer）</td><td>一致</td><td>S6-高级搜索.png</td></tr>
+<tr><td>V-003</td><td>类型新增/编辑抽屉</td><td>冻结 DictForm.vue</td><td>一致</td><td>毕业-类型编辑.png / S6-类型抽屉.png</td></tr>
+<tr><td>V-004</td><td>数据新增/编辑抽屉</td><td>冻结 DictDataForm.vue</td><td>一致</td><td>S6-数据抽屉.png</td></tr>
+<tr><td>V-005</td><td>详情抽屉</td><td>冻结 DictDetail.vue</td><td>一致</td><td>S6-详情.png</td></tr>
+<tr><td>V-006</td><td>导出任务中心</td><td>冻结 DictExport.vue</td><td>一致</td><td>毕业-导出任务.png / S6-导出任务.png</td></tr>
+<tr><td>V-007</td><td>删除二次确认弹窗</td><td>useConfirm 公共块</td><td>一致</td><td>S6-删除确认.png</td></tr>
+<tr><td>V-008</td><td>两栏列设置</td><td>TnColumnSetting 公共块</td><td>一致</td><td>S6-列设置.png</td></tr>
+<tr><td>V-009</td><td>预置锁定态</td><td>冻结预置分级（DEC-DICT-007）</td><td>一致</td><td>S6-预置编辑.png</td></tr>
+</tbody></table>
+<h3>4. 缺陷根因层次</h3>
+<table><thead><tr><th>缺陷号</th><th>根因层次</th><th>处理</th><th>回退阶段</th></tr></thead><tbody>
+<tr><td>BUG-DICT-S6-01</td><td>前端</td><td>右栏查询区 TnSelect 走 width prop 默认 100%（内联样式）压过 scoped 的 <code>.dict-data-status{width:112px}</code>，撑满整行把标签查询输入框与查询/重置按钮挤成 0 宽不可见（毕业截图即可复核，存量缺陷）；修复：<code>index.vue</code> 显式传 <code>width=&quot;112px&quot;</code>，S6-右栏查询.png 复验正常</td><td>S5</td></tr>
+<tr><td>—</td><td>—</td><td>其余无新增缺陷（S5 轮 3 个真链路 bug 已在 S5 收口）</td><td>—</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

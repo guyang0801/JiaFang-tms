@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>交付说明-字典管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///c:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>交付说明 · 字典管理（S7）</h2>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>首版：S7 交付说明（上线前必做/已知问题/回归入口/欠账）</td><td>已冻结</td></tr>
+</tbody></table>
+<h3>1. 交付范围</h3>
+<ul>
+<li>前端：<code>src/views/system/dict/</code>（index.vue 双栏页 + DictForm/DictDataForm/DictDetail/DictExport + dict-columns/dict-options/contract-dict.yaml/project-allow.txt）+ <code>src/api/system/dict/index.ts</code> + 共享 <code>src/hooks/web/useExportTask.ts</code> reactive 修复。</li>
+<li>后端：字典 controller/vo/mapper/service 增强 + <code>DictConstants</code> + 导出任务三件套（DictExportTaskController/DictExportTaskService）+ <code>service/common/</code> 导出与查询共享件（ExportTaskService/QueryConditionResolver/UniqueChecker/UserDisplayUtils 等）+ <code>ErrorCodeConstants</code> 字典错误码。</li>
+<li>SQL：<code>sql/mysql/tms-upgrade/2026-11-27-dict-preset.sql</code>（幂等；预置类型 tms_order_status + 十二态，已在本地库 baoqi_tms_local 入库验证）。</li>
+<li>文档：<code>MD文档/01-系统管理/07-字典管理/</code>（产品需求 V1.1 冻结 / 开发设计 V1.1 / 测试用例 / 测试记录 / 逐屏对照清单 / cases.json / 交付清单 / 本说明）。</li>
+</ul>
+<h3>2. 上线前必做</h3>
+<ol>
+<li><strong>执行种子 SQL</strong>：目标库执行 <code>sql/mysql/tms-upgrade/2026-11-27-dict-preset.sql</code>（幂等可重跑）。预置类型不执行时，前端按 type 推导的预置锁定态与运单状态十二态下拉将缺数据。</li>
+<li><strong>权限码确认</strong>：导出按钮权限码 <code>system:dict:export</code>，需在角色权限里给需要导出的岗位配置（admin 默认持有）。</li>
+<li><strong>缓存即时性</strong>：字典保存后走原生 Redis 发布刷新；多实例部署确认 Redis 配置一致（AT-06）。</li>
+</ol>
+<h3>3. 已知问题与挂账</h3>
+<table><thead><tr><th>项</th><th>说明</th><th>归属</th></tr></thead><tbody>
+<tr><td>BUG-DICT-S6-01（已修复）</td><td>右栏查询区 TnSelect width prop 默认 100% 内联样式压过 scoped CSS，把标签查询输入框挤成 0 宽；已在 index.vue 显式传 <code>width=&quot;112px&quot;</code>，S6 复验通过</td><td>本轮闭环</td></tr>
+<tr><td>G-DICT-01 手动刷新缓存入口</td><td>PRD 裁决挂账（S4 核实端点后再定），原生机制已满足 AT-06</td><td>后续里程碑</td></tr>
+<tr><td>导入 / 扩展字段配置</td><td>PRD 冻结裁决非目标（DEC-DICT-002/006）</td><td>不做</td></tr>
+</tbody></table>
+<h3>4. 待确认 / 待验证事项</h3>
+<table><thead><tr><th>项</th><th>不确定点</th><th>建议核实方式</th></tr></thead><tbody>
+<tr><td>共享文件提交口径</td><td>前端 <code>src/mock/registry.ts</code>（并行会话含其他菜单 mock 登记）未随本菜单提交；<code>ErrorCodeConstants</code> 因字典错误码与其他菜单增量混排，整文件随字典提交（纯增量、不影响编译）</td><td>按各菜单交付时各自提交；最终以集成提交对账</td></tr>
+<tr><td>后端 service/common 归属</td><td>ExportTaskService/QueryConditionResolver 等共享件随字典提交入库，后续岗位/角色/用户/组织菜单复用</td><td>后续菜单交付时确认不重复建件</td></tr>
+<tr><td>测试环境限制</td><td>本轮真链路验证基于本地库 baoqi_tms_local + 本地后端 jar（含 -Dmaven.test.skip=true 打包）；未做生产构建探测（MOCK-10/11 属项目级资产）</td><td>部署到联调环境后跑 prod-build 验证</td></tr>
+</tbody></table>
+<h3>5. 回归入口</h3>
+<ul>
+<li>冒烟：<code>.workbuddy/dict-s6-plan.json</code> + <code>ui_smoke_gate.mjs</code>（报告 <code>dict-s6-report.json</code>，97 步）</li>
+<li>表单校验：<code>.workbuddy/dict-s6-form-preplan.json</code> + <code>form_validate_gate.mjs</code>（报告 <code>dict-s6-form-validate.json</code>）</li>
+<li>后端守卫抽查：<code>.workbuddy/dict-s6-api-check.ps1</code>（预置禁删/有数据禁删/预置禁增键值）</li>
+<li>临时数据清理：<code>.workbuddy/dict-s6-cleanup.ps1</code></li>
+</ul>
+<h3>6. 提交记录</h3>
+<table><thead><tr><th>仓</th><th>commit</th><th>说明</th></tr></thead><tbody>
+<tr><td>tms-frontend</td><td>af336e2</td><td>字典管理 新增：双栏联动字典管理页接真接口…</td></tr>
+<tr><td>tms-backend</td><td>158c6b5</td><td>字典管理 新增：creatorName 填充、导出任务三件套、预置守卫错误码与 DictConstants…</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>
