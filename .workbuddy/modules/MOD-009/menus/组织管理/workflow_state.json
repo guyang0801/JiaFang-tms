@@ -14,7 +14,7 @@
     "S7"
   ],
   "current": "S7",
-  "status": "running",
+  "status": "confirmed",
   "awaiting_reason": "",
   "confirmations": [
     {
@@ -63,6 +63,13 @@
       "by": "user",
       "note": "好的，确认 S6 通过，进入 S7 交付",
       "at": "2026-11-27T15:55:34"
+    },
+    {
+      "stage": "S7",
+      "menu": "组织管理",
+      "by": "user",
+      "note": "好的，确认 S7 通过，收口闭环",
+      "at": "2026-11-27T15:59:46"
     }
   ],
   "stage_log": {
@@ -111,7 +118,9 @@
       "complete_note": "ui_smoke_gate PASS(88步真接口全链); form_validate_gate PASS; TC-ORG-01~16 全过, 0 应用缺陷; 11屏一致; 文档归档"
     },
     "S7": {
-      "entered_at": "2026-11-27T15:55:39"
+      "entered_at": "2026-11-27T15:55:39",
+      "completed_at": "2026-11-27T15:59:54",
+      "complete_note": "三仓提交：tms-backend 661c285(12文件+1189行)/tms-frontend 41aeee2(10文件+1861行)/主仓 06e4dee(31文件文档镜像证据状态机); 交付说明 V1.0 归档; vite 环境已恢复; 用户已确认收口"
     }
   },
   "review_choices": {
@@ -221,7 +230,7 @@
   ],
   "archived": false,
   "version": 2,
-  "updated_at": "2026-11-27T15:55:39",
+  "updated_at": "2026-11-27T15:59:54",
   "current_menu": "组织管理",
   "contract": "c:\\工作文件\\15-天枢甲方TMS2026\\tms-frontend\\src\\views\\system\\organization\\contract-organization.yaml",
   "menu_switches": [],
