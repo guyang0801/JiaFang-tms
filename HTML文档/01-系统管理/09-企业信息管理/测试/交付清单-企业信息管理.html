@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>交付清单-企业信息管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>交付清单 · 企业信息管理（系统管理 09 · S7）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>首版：S2~S7 全量交付物清单（含推送状态与验证方式）</td><td>已冻结</td></tr>
+</tbody></table>
+<h3>0. 推送记录（S7 轮次）</h3>
+<table><thead><tr><th>轮次</th><th>产出物</th><th>是否已推送</th><th>推送时间</th><th>用户确认原话</th></tr></thead><tbody>
+<tr><td>S7 交付</td><td>本清单 + <code>交付说明-企业信息管理.md</code>（HTML 镜像 + 导航脑图）</td><td>[x]</td><td>2026-11-27 17:15</td><td>「验收通过，闭环」</td></tr>
+</tbody></table>
+<h3>1. 文档交付物</h3>
+<table><thead><tr><th>名称</th><th>路径</th><th>状态</th><th>验证方式</th></tr></thead><tbody>
+<tr><td>产品需求</td><td><code>MD文档/01-系统管理/09-企业信息管理/产品需求/产品需求-企业信息管理.md</code></td><td>已冻结（V1.2）</td><td>S2 双确认 + ui_baseline_gate PASS + doc_layout_gate</td></tr>
+<tr><td>开发设计</td><td><code>MD文档/01-系统管理/09-企业信息管理/开发设计/开发设计-企业信息管理.md</code></td><td>已冻结（V1.0）</td><td>S4 定稿 + doc_layout_gate</td></tr>
+<tr><td>测试用例</td><td><code>MD文档/01-系统管理/09-企业信息管理/测试/测试用例-企业信息管理.md</code></td><td>已冻结（V1.0）</td><td>S6 执行</td></tr>
+<tr><td>测试记录</td><td><code>MD文档/01-系统管理/09-企业信息管理/测试/测试记录-企业信息管理.md</code></td><td>已冻结（V1.0）</td><td>S6 用户确认（「通过，进 S7」）+ doc_layout_gate</td></tr>
+<tr><td>逐屏对照清单</td><td><code>MD文档/01-系统管理/09-企业信息管理/测试/逐屏对照清单-企业信息管理.md</code></td><td>已冻结（V1.0）</td><td>visual-evidence 收口</td></tr>
+<tr><td>交付说明</td><td><code>MD文档/01-系统管理/09-企业信息管理/测试/交付说明-企业信息管理.md</code></td><td>已冻结（V1.0）</td><td>本文 §五自检</td></tr>
+</tbody></table>
+<h3>2. 代码交付物</h3>
+<table><thead><tr><th>名称</th><th>路径</th><th>状态</th><th>验证方式</th></tr></thead><tbody>
+<tr><td>菜单契约</td><td><code>tms-frontend/src/views/system/company-info/contract-company-info.yaml</code></td><td>已冻结（prototype_approval 2026-11-27T13:40）</td><td>prototype_gate 三层双向对账</td></tr>
+<tr><td>列表页</td><td><code>tms-frontend/src/views/system/company-info/index.vue</code></td><td>已交付</td><td>ui_smoke PASS ×2</td></tr>
+<tr><td>表单抽屉</td><td><code>tms-frontend/src/views/system/company-info/CompanyInfoForm.vue</code></td><td>已交付</td><td>form_validate_gate PASS + 探针</td></tr>
+<tr><td>详情抽屉</td><td><code>tms-frontend/src/views/system/company-info/CompanyInfoDetail.vue</code></td><td>已交付</td><td>ui_smoke 断言</td></tr>
+<tr><td>列常量</td><td><code>tms-frontend/src/views/system/company-info/company-info-columns.ts</code></td><td>已交付</td><td>prototype_gate columns 判据</td></tr>
+<tr><td>前端 API</td><td><code>tms-frontend/src/api/system/company-info/index.ts</code></td><td>已交付</td><td>6 API 实测</td></tr>
+<tr><td>白名单</td><td><code>tms-frontend/src/views/system/company-info/project-allow.txt</code></td><td>已交付</td><td>prototype_gate 第②层</td></tr>
+<tr><td><strong>TnUpload 登记件（新建）</strong></td><td><code>src/components/TnUpload/</code> + <code>registry/TnUpload.yaml</code> + <code>registry/usage/TnUpload.md</code> + 组件库示例 + <code>component-registry.json</code></td><td>四件套齐</td><td>prototype_gate 第②层</td></tr>
+<tr><td>后端五层</td><td><code>yudao-module-system</code>：<code>controller/admin/companyinfo/</code>（Controller+vo×5）、<code>service/companyinfo/</code>、<code>dal/dataobject/companyinfo/</code>、<code>dal/mysql/companyinfo/</code></td><td>已交付</td><td>6 API 真后端实测全通</td></tr>
+<tr><td>错误码</td><td><code>enums/ErrorCodeConstants.java</code>（1-002-019 段）</td><td>已交付</td><td>重复编码实测 1002019001</td></tr>
+<tr><td>租户忽略</td><td><code>yudao-server/src/main/resources/application.yaml</code></td><td>已交付</td><td>接口实测</td></tr>
+<tr><td>建表 SQL</td><td><code>tms-backend/sql/mysql/tms-upgrade/2026-11-27-company-info.sql</code></td><td>已执行</td><td>DDL 核验</td></tr>
+<tr><td>菜单 SQL</td><td><code>tms-backend/sql/mysql/tms-upgrade/2026-11-27-company-info-menu.sql</code></td><td>已执行</td><td>菜单可见实测（A1）</td></tr>
+<tr><td>后端 jar</td><td><code>yudao-server/target/yudao-server.jar</code>（含企业信息改动）</td><td>已重启生效</td><td>48080 实测</td></tr>
+<tr><td>Mock（已毕业删除）</td><td><code>src/mock/company-info.ts</code> + registry 登记 + env 开关</td><td><strong>已删净</strong></td><td>prototype_gate graduated 第③层 + assert_no_mock</td></tr>
+</tbody></table>
+<h3>3. 门禁与证据归档</h3>
+<table><thead><tr><th>门禁</th><th>结果</th><th>报告</th></tr></thead><tbody>
+<tr><td>ui_baseline_gate（S2）</td><td>PASS exit 0</td><td>会话执行记录</td></tr>
+<tr><td>capability_gate（S2/S3）</td><td>PASS exit 0</td><td>会话执行记录</td></tr>
+<tr><td>ui_assets_gate（S3）</td><td>PASS exit 0</td><td><code>.workbuddy/ui-assets-report-company-info.json</code></td></tr>
+<tr><td>prototype_gate prototype/graduated</td><td>PASS exit 0</td><td>会话执行记录（0 阻断）</td></tr>
+<tr><td>code_layout_gate（S5）</td><td>PASS exit 0</td><td>会话执行记录</td></tr>
+<tr><td>ui_smoke_gate（S5 毕业）</td><td>PASS exit 0</td><td><code>.workbuddy/company-info-grad-report.json</code></td></tr>
+<tr><td>ui_smoke_gate（S6 正式）</td><td>PASS exit 0</td><td><code>.workbuddy/company-info-s6-report.json</code></td></tr>
+<tr><td>form_validate_gate（S6）</td><td>PASS exit 0</td><td><code>.workbuddy/company-info-form-report.json</code></td></tr>
+<tr><td>doc_layout_gate --reader（S7）</td><td>PASS exit 0</td><td><code>.workbuddy/doc-layout-report-company-info.json</code></td></tr>
+<tr><td>build_nav_map --full（S7 收口）</td><td>PASS（0 待收口）</td><td><code>HTML文档/导航脑图.html</code></td></tr>
+</tbody></table>
+<h3>4. 待确认事项（v2.27 显式化）</h3>
+<table><thead><tr><th>#</th><th>事项</th><th>不确定点</th><th>建议核实方式</th></tr></thead><tbody>
+<tr><td>1</td><td>档案被 P1 编号规则引用后的删除拦截口径</td><td>本期档案可删、编码不回收；P1 编号规则消费「企业编码」后，是否要拦截删除已引用档案</td><td>P1 单据编号规则 PRD 阶段裁决</td></tr>
+<tr><td>2</td><td>高级搜索「更新人」不参与筛选</td><td>updater 存用户编号，按昵称筛选需额外映射；本期前后端一致收口不做</td><td>交付说明 §三 3，用户裁决是否需要</td></tr>
+<tr><td>3</td><td>OCR 模型供应商/密钥</td><td>AI 模块未启用，无法验证成功路径</td><td>T-07 配置后按 TC-20 回归</td></tr>
+</tbody></table>
+<h3>5. 欠账台账（归属里程碑）</h3>
+<table><thead><tr><th>#</th><th>欠账</th><th>归属</th><th>验收条件</th></tr></thead><tbody>
+<tr><td>1</td><td>无权限 403 负向 + 跨租户抽验</td><td>角色管理/用户管理毕业</td><td>专用测试账号补测</td></tr>
+<tr><td>2</td><td>OCR 成功路径回归</td><td>T-07 配置后</td><td>TC-20</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

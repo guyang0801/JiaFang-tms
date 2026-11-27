@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>交付说明-企业信息管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>交付说明 · 企业信息管理（系统管理 09 · S7）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>首版：S2~S6 全链交付说明（上线前必做/已知问题/回归入口）</td><td>已冻结</td></tr>
+</tbody></table>
+<h3>一、交付范围一句话</h3>
+<p>系统管理 → <strong>企业信息管理</strong>：甲方主体档案的列表 CRUD 全链路（真接口），含关键字+高级搜索、三段式抽屉表单（证照顶部 + TnUpload 上传 + OCR 识别回填）、详情抽屉、删除二次确认、脏检查；后端全新 <code>system_company_info</code> 表 + 6 个 REST 接口（全局单表不分租户）。</p>
+<h3>二、上线前必做（配置项，不改代码）</h3>
+<table><thead><tr><th>#</th><th>事项</th><th>说明</th><th>影响面</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>T-07：AI 模型管理配置 OCR 识别模型</strong></td><td>营业执照上传后自动回填名称/统一社会信用代码依赖 OCR 模型；未配置时前端降级提示手动填写（已实测，不阻断建档）</td><td>仅影响 OCR 回填体验</td></tr>
+<tr><td>2</td><td><strong>菜单 SQL / 建表 SQL 随发版执行</strong></td><td><code>tms-backend/sql/mysql/tms-upgrade/2026-11-27-company-info-menu.sql</code>（菜单+按钮权限 29001~29005）、<code>2026-11-27-company-info.sql</code>（建表，uk_code 唯一）</td><td>不执行则菜单不可见/接口 500</td></tr>
+<tr><td>3</td><td><strong>租户忽略表登记</strong></td><td><code>yudao-server/src/main/resources/application.yaml</code> 的 <code>yudao.tenant.ignore-tables</code> 已加 <code>system_company_info</code>（随代码生效）</td><td>漏配则接口报租户字段错误</td></tr>
+<tr><td>4</td><td>角色授权</td><td>管理员以外如需维护档案，经角色管理勾选菜单+按钮权限（<code>system:company-info:*</code>）</td><td>RBAC 常规操作</td></tr>
+</tbody></table>
+<h3>三、已知问题与欠账（显式化，不静默）</h3>
+<table><thead><tr><th>#</th><th>类型</th><th>内容</th><th>归属里程碑</th><th>验收条件</th></tr></thead><tbody>
+<tr><td>1</td><td>欠账</td><td>无权限账号 403 负向 + 跨租户同份数据抽验未实测（存量账号密码不可猜测，不暴力试密）</td><td>角色管理/用户管理菜单毕业时建专用测试账号补测</td><td>无权限账号调 <code>/system/company-info/*</code> 返回 403；跨租户有权限账号看到同一份数据</td></tr>
+<tr><td>2</td><td>欠账</td><td>OCR 成功路径未实测（AI 模块未启用，yudao-module-ai 已禁用）</td><td>T-07 配置后回归</td><td>上传营业执照自动回填名称/信用代码（仅回填空字段）</td></tr>
+<tr><td>3</td><td>待确认</td><td>高级搜索「更新人」列不参与筛选——库中 updater 存用户编号，按昵称筛选语义不成立（前后端一致收口，条件行不含该字段）；如业务上需要按更新人筛选，需用户确认口径后另行设计（用户昵称映射条件）</td><td>下轮迭代</td><td>用户裁决是否需要</td></tr>
+<tr><td>4</td><td>过渡期 warning</td><td>prototype_gate 2 条 warn：AreaSelect 内部 el-cascader 过渡期未替换（登记件内部实现，非页面层手搓）</td><td>项目 el-* 收敛计划</td><td>收敛后清零</td></tr>
+</tbody></table>
+<h3>四、回归入口</h3>
+<table><thead><tr><th>回归场景</th><th>入口</th><th>机器证据</th></tr></thead><tbody>
+<tr><td>列表/搜索/高级搜索/CRUD 全链</td><td><code>.workbuddy/company-info-s6-plan.json</code>（ui_smoke_gate）</td><td><code>.workbuddy/company-info-s6-report.json</code></td></tr>
+<tr><td>毕业链路（mock 关闭态 6 API）</td><td><code>.workbuddy/company-info-grad-plan.json</code></td><td><code>.workbuddy/company-info-grad-report.json</code></td></tr>
+<tr><td>空表单校验必达</td><td><code>form_validate_gate.mjs --pre-steps-file ..\company-info-form-presteps.json</code></td><td><code>.workbuddy/company-info-form-report.json</code></td></tr>
+<tr><td>A6/A8/A11 探针</td><td><code>.workbuddy/pw/company-info-s6-probe.mjs</code></td><td>截图 <code>MD文档/01-系统管理/09-企业信息管理/测试/截图/</code></td></tr>
+</tbody></table>
+<h3>五、自检四问</h3>
+<ol>
+<li><strong>都推了吗</strong>：是——S2 PRD / S3 原型截图 / S6 测试报告均以 HTML 镜像+脑图推送到对话流（各轮 §0 有确认原话）。</li>
+<li><strong>都验了吗</strong>：是——S6 20 用例 18 通过 0 失败；AI 生成代码经真实浏览器 + 真后端接口实测（非编译级验证）。</li>
+<li><strong>退出码全 0 吗</strong>：是——prototype_gate（S3/S5 双模式）、capability_gate、ui_assets_gate、code_layout_gate、ui_smoke_gate、form_validate_gate、doc_layout_gate 全 exit 0。</li>
+<li><strong>还有欠账吗</strong>：有——§三 1~4 显式登记，均已写明归属里程碑与验收条件。</li>
+</ol>
+</div>
+</body>
+</html>

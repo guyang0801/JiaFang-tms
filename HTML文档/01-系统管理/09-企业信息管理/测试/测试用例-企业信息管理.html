@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>测试用例-企业信息管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>测试用例 · 企业信息管理（系统管理 09 · S6）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>首版：20 用例（TC-01~TC-20），依据开发设计 §6 + PRD V1.2 验收口径</td><td>已冻结</td></tr>
+</tbody></table>
+<blockquote>依据：<code>开发设计-企业信息管理.md</code> §6 测试要点 + PRD V1.2 验收口径 A1~A11。环境：本地真后端（48080，jar 含企业信息改动）+ 前端 dev（80，mock 已毕业删除）；登录态 JH-HEAD 管理员（storageState 注入）。</blockquote>
+<h3>一、功能用例</h3>
+<table><thead><tr><th>用例号</th><th>对应验收</th><th>前置</th><th>步骤</th><th>预期结果</th><th>执行方式</th></tr></thead><tbody>
+<tr><td>TC-01</td><td>A1</td><td>管理员已登录</td><td>打开 系统管理→企业信息管理</td><td>菜单可见、页面加载无报错（pageerror=0）</td><td>ui_smoke 计划（assert_url + 断言）</td></tr>
+<tr><td>TC-02</td><td>A2</td><td>页面已打开</td><td>检查列表列与加载</td><td>卡头「全部企业档案」；列=序号/企业名称/编码/简称/联系人/电话/更新时间/更新人/操作；按更新时间倒序</td><td>ui_smoke 计划 + 截图</td></tr>
+<tr><td>TC-03</td><td>A3</td><td>存在名称含 e2e_s6 的档案</td><td>高级搜索：企业名称 包含 e2e_s6 → 查询</td><td>列表过滤命中；条件标签「企业名称：包含 e2e_s6」出现</td><td>ui_smoke 计划</td></tr>
+<tr><td>TC-04</td><td>A3</td><td>关键字输入框</td><td>点「搜索」按关键字过滤</td><td>服务端过滤生效（GET page 带 keyword）</td><td>ui_smoke 计划 + 接口冒烟</td></tr>
+<tr><td>TC-05</td><td>A4</td><td>新增抽屉</td><td>不填直接点「确 定」</td><td>出现「请输入企业名称」「请输入企业编码」字段级提示；不发 create 请求</td><td>ui_smoke 计划 + 截图</td></tr>
+<tr><td>TC-06</td><td>A4→A2</td><td>新增抽屉</td><td>填名称/编码合法提交</td><td>提示创建成功，列表新增一行</td><td>ui_smoke 计划</td></tr>
+<tr><td>TC-07</td><td>A5</td><td>编码 e2e_s6_01 已存在</td><td>再建一条同编码档案</td><td>前后端拦截：提示「企业编码【e2e_s6_01】已存在」（后端错误码 1-002-019-001）</td><td>ui_smoke 计划 + 接口冒烟（dup: 1002019001）</td></tr>
+<tr><td>TC-08</td><td>A6</td><td>编辑抽屉</td><td>检查编码字段</td><td>编码输入框 disabled（结构性锁定：UpdateReqVO 无 code）</td><td>探针 probe（disabled=true）+ 截图</td></tr>
+<tr><td>TC-09</td><td>A7</td><td>选中行点「删除」</td><td>检查二次确认文案与确认后结果</td><td>红字弹窗含「不可恢复」；确认后列表减行（DELETE /delete）</td><td>ui_smoke 计划</td></tr>
+<tr><td>TC-10</td><td>A7</td><td>勾选行点「批量删除」</td><td>确认批量删除</td><td>DELETE /delete-list 发出，列表减行</td><td>S5 毕业计划 + 接口冒烟</td></tr>
+<tr><td>TC-11</td><td>A8</td><td>编辑抽屉</td><td>上传营业执照 PNG</td><td>toast「上传成功」，文件项回显（下载/删除）</td><td>探针 probe（uploadEcho=true）+ 截图</td></tr>
+<tr><td>TC-12</td><td>A11</td><td>未配置 OCR 模型</td><td>上传营业执照后观察提示</td><td>橙色降级提示「未配置 OCR 识别模型，请手动填写…」；不阻断建档</td><td>探针 probe（ocrHint 命中）+ 截图</td></tr>
+<tr><td>TC-13</td><td>A6</td><td>编辑抽屉有未保存内容点「取 消」</td><td>脏检查</td><td>弹「放弃未保存的修改？」；「放弃修改」后关闭不保存</td><td>ui_smoke 计划（A5 后取消路径）</td></tr>
+<tr><td>TC-14</td><td>—</td><td>名称链接</td><td>打开详情抽屉</td><td>只读档案展示；GET /get 取最新</td><td>S5 毕业计划 + 接口冒烟</td></tr>
+</tbody></table>
+<h3>二、权限与数据用例</h3>
+<table><thead><tr><th>用例号</th><th>对应验收</th><th>步骤</th><th>预期结果</th><th>结果</th></tr></thead><tbody>
+<tr><td>TC-15</td><td>A9（UI 层）</td><td>管理员查看按钮组</td><td>新增/批量删除/编辑/删除全可见，data-gate 权限标识齐备</td><td>通过（截图）</td></tr>
+<tr><td>TC-16</td><td>A9（后端层）</td><td>Controller @PreAuthorize 四权限码 + 菜单 SQL 按钮权限（29002~29005）</td><td>代码与 SQL 双登记</td><td>通过（代码核验）</td></tr>
+<tr><td>TC-17</td><td>A9（负向）</td><td>无权限账号调 page 接口</td><td>期望 403</td><td><strong>未实测</strong>：存量账号密码不可猜测，不暴力试密；登记欠账（见 §四）</td></tr>
+<tr><td>TC-18</td><td>A10</td><td>结构证据：表无 tenant_id 列 + <code>yudao.tenant.ignore-tables</code> 含 system_company_info</td><td>全局单表不分租户（DEC-CI-002）</td><td>通过（DDL+配置核验）</td></tr>
+<tr><td>TC-19</td><td>A10（跨租户抽验）</td><td>双租户账号同屏对比</td><td>看到同一份数据</td><td><strong>未实测</strong>：无跨租户有权限测试账号；与 TC-17 同批欠账</td></tr>
+</tbody></table>
+<h3>三、OCR 成功路径（依赖项）</h3>
+<table><thead><tr><th>用例号</th><th>对应验收</th><th>步骤</th><th>预期</th><th>状态</th></tr></thead><tbody>
+<tr><td>TC-20</td><td>A11 成功路径</td><td>AI 模型管理配置 OCR 模型后上传营业执照</td><td>自动回填名称/信用代码（仅空字段）</td><td><strong>阻塞</strong>：AI 模块未启用（提示「AI 大模型 yudao-module-ai 已禁用」）；登记 T-07，配置后回归</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

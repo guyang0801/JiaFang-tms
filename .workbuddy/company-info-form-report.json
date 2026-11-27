@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "tool": "form_validate_gate.mjs",
+  "generated_at": "2026-11-27T09:25:50.319Z",
+  "pass": true,
+  "url": "http://127.0.0.1/system/company-info",
+  "submit": ".el-drawer .foot-actions button:has-text('确 定')",
+  "pre_steps": 11,
+  "forbid": [
+    "/admin-api/"
+  ],
+  "error_selector": ".el-form-item__error",
+  "min_errors": 2,
+  "checks": [
+    {
+      "name": "空提交不发请求",
+      "ok": true,
+      "detail": "窗口期内未命中 [\"/admin-api/\"]（共 0 个请求）"
+    },
+    {
+      "name": "校验提示 ≥2 条",
+      "ok": true,
+      "detail": "命中选择器「.el-form-item__error」：请输入企业名称 / 请输入企业编码"
+    },
+    {
+      "name": "pageerror=0",
+      "ok": true,
+      "detail": "无 pageerror"
+    }
+  ],
+  "error_texts": [
+    "请输入企业名称",
+    "请输入企业编码"
+  ],
+  "requests_after_submit": [],
+  "pageerrors": []
+}

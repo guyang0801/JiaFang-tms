@@ -1,0 +1,243 @@
+{
+  "policy": "balanced",
+  "mode": "legacy",
+  "config_path": null,
+  "system_baseline": null,
+  "stages": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7"
+  ],
+  "current": "S7",
+  "status": "confirmed",
+  "awaiting_reason": "",
+  "confirmations": [
+    {
+      "stage": "S2",
+      "by": "user",
+      "note": "Q01沿用租户名称;Q02 12项+任务注册位;Q03账号只管生命周期;承运商登录三字段挂靠租户名;Q04站内信为主;登录页人话卡片通过",
+      "at": "2026-11-26T12:10:31"
+    },
+    {
+      "stage": "S2",
+      "by": "user",
+      "note": "登录页 PRD 冻结通过，进 S3 做登录页原型",
+      "at": "2026-11-26T12:14:23"
+    },
+    {
+      "stage": "S2",
+      "menu": "企业信息管理",
+      "by": "user",
+      "note": "Q01 列表 CRUD（改判 B，推翻推荐单例）；Q02 全局不分租户仅管理员可改（A）；Q03 企业编码必填唯一建后不可改（A）",
+      "at": "2026-11-27T12:44:26"
+    },
+    {
+      "stage": "S2",
+      "menu": "企业信息管理",
+      "by": "user",
+      "note": "PRD V1.0 冻结通过，进 S3 做原型",
+      "at": "2026-11-27T12:47:58"
+    },
+    {
+      "stage": "S3",
+      "menu": "企业信息管理",
+      "by": "user",
+      "note": "原型验收通过（原话「通过，冻结进 S4」）：三轮验收——①营业执照顶部+OCR 回填（DEC-CI-005）②公共组件整改 TnUpload 四件套③补齐高级搜索 TnQueryDrawer（DEC-CI-006）；prototype_approval 已写入契约",
+      "at": "2026-11-27T16:08:49"
+    },
+    {
+      "stage": "S6",
+      "menu": "企业信息管理",
+      "by": "user",
+      "note": "S6 测试报告确认通过（原话「通过，进 S7」）：18 通过/0 失败/2 未实测登记欠账（①无权限403+跨租户抽验待测试账号 ②OCR 成功路径待 T-07 配置）",
+      "at": "2026-11-27T17:21:23"
+    },
+    {
+      "stage": "S7",
+      "menu": "企业信息管理",
+      "by": "user",
+      "note": "S7 交付验收通过（原话「验收通过，闭环」）：S2~S7 全流程闭环，欠账 2 条 + 待确认 3 项显式登记于交付清单",
+      "at": "2026-11-27T17:30:37"
+    },
+    {
+      "stage": "S7",
+      "menu": "企业信息管理",
+      "by": "user",
+      "note": "S7 交付验收通过（原话「验收通过，闭环」）：S2~S7 全流程闭环，欠账 2 条 + 待确认 3 项显式登记于交付清单",
+      "at": "2026-11-27T17:33:46"
+    }
+  ],
+  "stage_log": {
+    "S0": {
+      "entered_at": "2026-11-26T00:00:33",
+      "completed_at": "2026-11-26T00:00:38",
+      "complete_note": ""
+    },
+    "S1": {
+      "entered_at": "2026-11-26T00:00:47",
+      "completed_at": "2026-11-26T00:02:26",
+      "complete_note": ""
+    },
+    "S2": {
+      "entered_at": "2026-11-27T12:29:25",
+      "artifact": "c:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\09-企业信息管理\\产品需求\\产品需求-企业信息管理.md",
+      "artifact_bytes": 20965,
+      "completed_at": "2026-11-27T12:48:04",
+      "complete_note": ""
+    },
+    "S3": {
+      "entered_at": "2026-11-27T13:07:26",
+      "artifact": "c:\\工作文件\\15-天枢甲方TMS2026\\tms-frontend\\src\\views\\system\\company-info\\index.vue",
+      "artifact_bytes": 15886,
+      "completed_at": "2026-11-27T16:08:56",
+      "complete_note": ""
+    },
+    "S4": {
+      "entered_at": "2026-11-27T16:08:56",
+      "review_choice": "skip",
+      "review_choice_note": "冻结",
+      "artifact": "c:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\09-企业信息管理\\开发设计\\开发设计-企业信息管理.md",
+      "artifact_bytes": 12728,
+      "completed_at": "2026-11-27T16:12:10",
+      "complete_note": ""
+    },
+    "S5": {
+      "entered_at": "2026-11-27T16:12:10",
+      "artifact": "c:\\工作文件\\15-天枢甲方TMS2026\\tms-frontend\\src\\views\\system\\company-info\\index.vue",
+      "completed_at": "2026-11-27T16:38:21",
+      "complete_note": ""
+    },
+    "S6": {
+      "entered_at": "2026-11-27T16:43:01",
+      "form_report": "c:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\company-info-form-report.json",
+      "visual_evidence": "c:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\03-用户管理\\测试\\逐屏对照清单-用户管理.md",
+      "artifact": "c:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\09-企业信息管理\\测试\\测试记录-企业信息管理.md",
+      "completed_at": "2026-11-27T17:26:14",
+      "complete_note": ""
+    },
+    "S7": {
+      "entered_at": "2026-11-27T17:33:19",
+      "artifact": "c:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\09-企业信息管理\\测试\\交付说明-企业信息管理.md",
+      "completed_at": "2026-11-27T17:33:47",
+      "complete_note": ""
+    }
+  },
+  "review_choices": {
+    "S4": {
+      "choice": "skip",
+      "note": "冻结",
+      "by": "user",
+      "at": "2026-11-26T13:31:49"
+    }
+  },
+  "visual_evidence": {
+    "checklist": "c:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\09-企业信息管理\\测试\\逐屏对照清单-企业信息管理.md",
+    "bytes": 4529,
+    "note": "",
+    "at": "2026-11-27T17:33:07"
+  },
+  "env_lock": {
+    "stage": "S5",
+    "status": "released",
+    "reason": "MySQL80 服务指向的 mysqld.exe 已不存在，3306 无法启动；需安装 MySQL 8 或提供可用远程库与测试账号，才能做真实登录毕业",
+    "started_at": "2026-11-26T13:49:17",
+    "report": "c:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\env-check-current.json",
+    "report_summary": {
+      "pass": true,
+      "failed": [],
+      "generated_at": "2026-11-26T06:15:47.981Z"
+    },
+    "ready_at": "2026-11-26T14:15:52"
+  },
+  "module_index": {},
+  "changes": [
+    {
+      "change": null,
+      "id": null,
+      "status": "approved",
+      "impact_report": "C:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\impact-report-MOD-009.json",
+      "affected": {},
+      "note": "忘记密码改成短信自助重置，接口先做好，短信采购到位后配置即可用",
+      "approved_at": "2026-11-26T14:59:49"
+    },
+    {
+      "change": "MOD",
+      "id": "MOD-009",
+      "status": "approved",
+      "impact_report": "C:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\change-impact-MOD-009.json",
+      "affected": {
+        "feats": [],
+        "mods": [
+          "MOD-009",
+          "MOD-001",
+          "MOD-002",
+          "MOD-003",
+          "MOD-004",
+          "MOD-005",
+          "MOD-006",
+          "MOD-007",
+          "MOD-008",
+          "MOD-013",
+          "MOD-014",
+          "MOD-017",
+          "MOD-012",
+          "MOD-011",
+          "MOD-016",
+          "MOD-010",
+          "MOD-015"
+        ],
+        "apis": [],
+        "tcs": [],
+        "evs": []
+      },
+      "note": "忘记密码改成短信自助重置，接口先做好，短信采购到位后配置即可用",
+      "approved_at": "2026-11-26T14:59:58"
+    },
+    {
+      "change": "MOD",
+      "id": "MOD-009",
+      "status": "approved",
+      "impact_report": "C:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\change-impact-login-code.json",
+      "affected": {
+        "feats": [],
+        "mods": [
+          "MOD-009",
+          "MOD-001",
+          "MOD-002",
+          "MOD-003",
+          "MOD-004",
+          "MOD-005",
+          "MOD-006",
+          "MOD-007",
+          "MOD-008",
+          "MOD-013",
+          "MOD-014",
+          "MOD-017",
+          "MOD-012",
+          "MOD-011",
+          "MOD-016",
+          "MOD-010",
+          "MOD-015"
+        ],
+        "apis": [],
+        "tcs": [],
+        "evs": []
+      },
+      "note": "先返工登录页吧",
+      "approved_at": "2026-11-26T16:00:21"
+    }
+  ],
+  "archived": false,
+  "version": 2,
+  "updated_at": "2026-11-27T17:33:47",
+  "current_menu": "企业信息管理",
+  "contract": "c:\\工作文件\\15-天枢甲方TMS2026\\tms-frontend\\src\\views\\system\\company-info\\contract-company-info.yaml",
+  "menu_switches": [],
+  "menu_scope": "企业信息管理",
+  "base_state": "c:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\modules\\MOD-009\\workflow_state.json"
+}

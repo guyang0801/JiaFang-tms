@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>开发设计-企业信息管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>开发设计 · 企业信息管理（系统管理 09）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>首版：全新后端建模（表/DO/VO/API/错误码）+ 前端落位对账 + OCR 依赖登记</td><td>已定稿</td></tr>
+</tbody></table>
+<blockquote>S4 设计纪要。本菜单为<strong>全仓新增</strong>（决策记录对标三态「新增」）：后端新建表与 CRUD 接口，前端 S3 原型已冻结（prototype_approval 2026-11-27T13:40，用户原话「通过，冻结进 S4」）。PRD V1.2 冻结口径：DEC-CI-001~006。</blockquote>
+<h3>1. 契约对齐</h3>
+<ul>
+<li>菜单契约：<code>tms-frontend/src/views/system/company-info/contract-company-info.yaml</code>（唯一真相源，S3 确认时冻结）。</li>
+<li>fields 16 项：name/code（必填，code lock_on_edit）、shortName、creditCode、legalPerson、areaId、address、contactName、contactPhone、contactEmail、logoUrl、licenseUrl、introduction、remark、updateTime、updaterName（系统只读）</li>
+<li>signature.tokens：16 项双向对账；gates：<code>[companyInfoSearch, companyInfoAdvanced, companyInfoColumns, companyInfoCreate, companyInfoUpdate, companyInfoDelete, companyInfoDetail]</code></li>
+<li>apis：<code>page/get/create/update/delete/delete-list</code>，前缀 <code>/system/company-info</code></li>
+<li>prototype_approval：用户 / 2026-11-27T13:40 / 「通过，冻结进 S4」</li>
+<li>Mock 件：<code>src/mock/company-info.ts</code> + registry（scope <code>COMPANY_INFO</code>）；<code>VITE_MOCK_COMPANY_INFO=true</code>；S5 毕业时删文件 + registry 对账同步删。</li>
+</ul>
+<h3>2. UI 一致性承诺 + 封装审计</h3>
+<ul>
+<li>列表页/表单/详情全部为登记件：TnSearch + TnQueryDrawer（DEC-CI-006 高级搜索，字段随可见列自适应）+ TnTable + TnTableToolbar + TnColumnSetting + TnPagination + TnDrawer 三段式 + TnForm/TnFormSection + TnInput + TnUpload（本轮新建四件套：registry/TnUpload.yaml + usage + 组件库示例 + component-registry.json 登记）+ TnDetailDrawer + TnDialog + useConfirm + useDirtyCheck。</li>
+<li>省市区走 <code>AreaSelect</code>（项目铁律 6，行政区划事实源）；页面层禁裸 el-*（prototype_gate 第②层 PASS，仅 el-cascader 过渡期 warn）。</li>
+<li>OCR 提示行沿用黄金页 form-intro 同源形态。</li>
+</ul>
+<h3>3. 按钮与状态</h3>
+<table><thead><tr><th>控件</th><th>行为</th><th>状态影响</th></tr></thead><tbody>
+<tr><td>新增企业</td><td>打开抽屉（create）</td><td>无</td></tr>
+<tr><td>上传营业执照</td><td>TnUpload → OCR 识别 → 回填名称/信用代码（DEC-CI-005）</td><td>无</td></tr>
+<tr><td>确 定</td><td>三组表单校验 → create/update</td><td>列表刷新</td></tr>
+<tr><td>编辑</td><td>抽屉回显，编码锁定（disabled）</td><td>无</td></tr>
+<tr><td>删除/批量删除</td><td>useConfirm 红字二次确认 → delete/delete-list</td><td>列表减行</td></tr>
+<tr><td>名称链接</td><td>详情抽屉只读</td><td>无</td></tr>
+</tbody></table>
+<p>档案无状态机（DEC-CI-004）：生命周期只有建档→维护→删除。</p>
+<h3>4. 后端设计（全新）</h3>
+<h4>4.1 表设计 <code>system_company_info</code>（全局单表，无 tenant_id）</h4>
+<pre><code>CREATE TABLE system_company_info (
+  id            BIGINT       NOT NULL AUTO_INCREMENT COMMENT &#x27;企业档案编号&#x27;,
+  name          VARCHAR(80)  NOT NULL                COMMENT &#x27;企业名称&#x27;,
+  code          VARCHAR(32)  NOT NULL                COMMENT &#x27;企业编码（全局唯一，建后不可改；P1 编号规则「公司」段来源）&#x27;,
+  short_name    VARCHAR(40)  NOT NULL DEFAULT &#x27;&#x27;     COMMENT &#x27;企业简称&#x27;,
+  credit_code   VARCHAR(18)  NOT NULL DEFAULT &#x27;&#x27;     COMMENT &#x27;统一社会信用代码&#x27;,
+  legal_person  VARCHAR(30)  NOT NULL DEFAULT &#x27;&#x27;     COMMENT &#x27;法定代表人&#x27;,
+  area_id       BIGINT       DEFAULT NULL            COMMENT &#x27;所在省市区（行政区划 area_id）&#x27;,
+  address       VARCHAR(120) NOT NULL DEFAULT &#x27;&#x27;     COMMENT &#x27;详细地址&#x27;,
+  contact_name  VARCHAR(20)  NOT NULL DEFAULT &#x27;&#x27;     COMMENT &#x27;联系人&#x27;,
+  contact_phone VARCHAR(20)  NOT NULL DEFAULT &#x27;&#x27;     COMMENT &#x27;联系电话&#x27;,
+  contact_email VARCHAR(50)  NOT NULL DEFAULT &#x27;&#x27;     COMMENT &#x27;联系邮箱&#x27;,
+  logo_url      VARCHAR(512) NOT NULL DEFAULT &#x27;&#x27;     COMMENT &#x27;企业 logo URL&#x27;,
+  license_url   VARCHAR(512) NOT NULL DEFAULT &#x27;&#x27;     COMMENT &#x27;营业执照附件 URL&#x27;,
+  introduction  VARCHAR(500) NOT NULL DEFAULT &#x27;&#x27;     COMMENT &#x27;企业简介&#x27;,
+  remark        VARCHAR(200) NOT NULL DEFAULT &#x27;&#x27;     COMMENT &#x27;备注&#x27;,
+  creator       VARCHAR(64)  DEFAULT &#x27;&#x27;              COMMENT &#x27;创建者&#x27;,
+  create_time   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT &#x27;创建时间&#x27;,
+  updater       VARCHAR(64)  DEFAULT &#x27;&#x27;              COMMENT &#x27;更新者&#x27;,
+  update_time   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT &#x27;更新时间&#x27;,
+  deleted       BIT(1)       NOT NULL DEFAULT b&#x27;0&#x27;   COMMENT &#x27;是否删除&#x27;,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_code (code)
+) ENGINE=InnoDB COMMENT=&#x27;企业信息表（甲方主体档案，全局单表不分租户）&#x27;;</code></pre>
+<ul>
+<li><code>uk_code</code> 单列唯一：逻辑删除后编码仍占用——与 PRD §5「编码不回收」口径一致。</li>
+<li><strong>租户忽略</strong>：<code>yudao-server/src/main/resources/application.yaml</code> 的 <code>yudao.tenant.ignore-tables</code> 增加 <code>system_company_info</code>（DEC-CI-002 全局不分租户）。</li>
+<li>落盘：<code>tms-backend/sql/mysql/tms-upgrade/2026-11-27-company-info.sql</code>（菜单 SQL 已于 S3 补录：<code>2026-11-27-company-info-menu.sql</code>，id 29001~29005）。</li>
+</ul>
+<h4>4.2 DO / VO / Mapper</h4>
+<table><thead><tr><th>产物</th><th>类</th><th>要点</th></tr></thead><tbody>
+<tr><td>DO</td><td><code>CompanyInfoDO extends BaseDO</code></td><td><code>@TableName(&quot;system_company_info&quot;)</code>；字段与 DDL 一一对应</td></tr>
+<tr><td>PageReqVO</td><td><code>CompanyInfoPageReqVO extends PageParam</code></td><td><code>keyword</code>（name/code like，逗号分隔多关键字）+ <code>conditions</code>（高级搜索透传：文本 like/eq，时间 gte/lte/between）</td></tr>
+<tr><td>RespVO</td><td><code>CompanyInfoRespVO</code></td><td>全字段 + <code>updaterName</code>（更新人昵称，服务层经 AdminUserApi 批量映射）</td></tr>
+<tr><td>CreateReqVO</td><td><code>CompanyInfoCreateReqVO</code></td><td>含 <code>code</code>；<code>@NotBlank/@Size</code> 与契约 required 一致</td></tr>
+<tr><td>UpdateReqVO</td><td><code>CompanyInfoUpdateReqVO</code></td><td><strong>不含 <code>code</code></strong>（编码不可改的结构性保证，DEC-CI-003）</td></tr>
+<tr><td>Mapper</td><td><code>CompanyInfoMapper extends BaseMapperX&lt;CompanyInfoDO&gt;</code></td><td><code>selectPage</code> 用 LambdaQueryWrapperX：keyword 多关键字 orLike(name,code)；conditions 动态拼接 like/eq/gte/lte/between</td></tr>
+</tbody></table>
+<h4>4.3 API 清单（权限码见 S3 菜单 SQL）</h4>
+<table><thead><tr><th>method</th><th>path</th><th>权限码</th><th>说明</th></tr></thead><tbody>
+<tr><td>GET</td><td><code>/system/company-info/page</code></td><td><code>system:company-info:query</code></td><td>分页；keyword + conditions</td></tr>
+<tr><td>GET</td><td><code>/system/company-info/get</code></td><td><code>system:company-info:query</code></td><td>详情</td></tr>
+<tr><td>POST</td><td><code>/system/company-info/create</code></td><td><code>system:company-info:create</code></td><td>建档；code 唯一校验</td></tr>
+<tr><td>PUT</td><td><code>/system/company-info/update</code></td><td><code>system:company-info:update</code></td><td>更新；code 结构性不可改</td></tr>
+<tr><td>DELETE</td><td><code>/system/company-info/delete?id=</code></td><td><code>system:company-info:delete</code></td><td>单删</td></tr>
+<tr><td>DELETE</td><td><code>/system/company-info/delete-list?ids=</code></td><td><code>system:company-info:delete</code></td><td>批删（@RequestParam ids）</td></tr>
+</tbody></table>
+<h4>4.4 校验规则与错误码</h4>
+<table><thead><tr><th>规则</th><th>前端</th><th>后端</th><th>错误码（新段 1-002-016-000 起，S5 落码时与 ErrorCodeConstants 现有段核对避让）</th></tr></thead><tbody>
+<tr><td>name 必填 ≤80</td><td>rules</td><td>@NotBlank @Size(max=80)</td><td>—</td></tr>
+<tr><td>code 必填 ≤32 唯一建后不可改</td><td>rules + 编辑 disabled</td><td>@NotBlank @Size(max=32)；create 时 selectByCode 查重 + uk_code 兜底；UpdateReqVO 无 code</td><td><code>COMPANY_INFO_CODE_DUPLICATE</code>（1-002-016-002「企业编码已存在」）</td></tr>
+<tr><td>档案存在性</td><td>—</td><td>get/update/delete 前校验</td><td><code>COMPANY_INFO_NOT_EXISTS</code>（1-002-016-001「企业档案不存在」）</td></tr>
+<tr><td>电话/邮箱格式</td><td>rules pattern</td><td>后端不校验（存档字段）</td><td>—</td></tr>
+<tr><td>update 幂等</td><td>—</td><td>不存在即抛 NOT_EXISTS</td><td>—</td></tr>
+</tbody></table>
+<h4>4.5 事务与审计</h4>
+<ul>
+<li>写操作 Service 层 <code>@Transactional</code>（单表单行，事务边界=方法）；批量删除逐条校验存在性。</li>
+<li>审计：BaseDO creator/updater/createTime/updateTime 由框架填充；Controller 写操作走框架操作日志切片；列表 <code>updaterName</code> 经 AdminUserApi 批量查昵称（backend.user.lookup 复用）。</li>
+<li>高危静态断言零命中承诺：无 printStackTrace、集合返回非 null、无裸 select *、VO 入参 @Valid。</li>
+</ul>
+<h4>4.6 OCR 依赖（后端零改动，配置即用）</h4>
+<ul>
+<li>识别接口沿用存量 AI 文字识别 <code>POST /admin-api/ai/ocr/recognize</code>（OcrApi.getOcrModelList + recognizeOcr），模型解析（18 位信用代码正则 + 名称行提取）在前端完成，后端不做解析。</li>
+<li><strong>依赖登记 T-07</strong>：AI 模型管理需配置 OCR 识别模型后方可回填；未配置时前端降级提示手动填写（DEC-CI-005），S6 验收按 A11 降级场景实测。</li>
+</ul>
+<h4>4.7 后端公共能力落点对账（capabilities.yaml 强制项）</h4>
+<table><thead><tr><th>能力</th><th>本菜单落点</th><th>理由</th></tr></thead><tbody>
+<tr><td>后端分页原语（backend.page）</td><td><strong>复用</strong> PageParam/PageResult + LambdaQueryWrapperX</td><td>契约 page 语义</td></tr>
+<tr><td>用户批量查询映射（backend.user.lookup）</td><td><strong>复用</strong> AdminUserApi 批量昵称映射</td><td>RespVO.updaterName</td></tr>
+<tr><td>Excel 导入读取（backend.excel.read）</td><td><strong>不适用</strong></td><td>PRD §13 无导入</td></tr>
+<tr><td>Excel 导出写出（backend.excel.write）</td><td><strong>不适用</strong></td><td>PRD §13 无导出</td></tr>
+<tr><td>审计与操作日志（backend.audit.log）</td><td><strong>复用</strong> 框架操作日志切片 + BaseDO</td><td>写操作审计</td></tr>
+</tbody></table>
+<h3>5. 代码文件落位清单</h3>
+<table><thead><tr><th>文件</th><th>落位</th><th>本轮动作</th></tr></thead><tbody>
+<tr><td>契约</td><td><code>tms-frontend/src/views/system/company-info/contract-company-info.yaml</code></td><td>已有（S3 冻结 + prototype_approval）</td></tr>
+<tr><td>列常量</td><td><code>tms-frontend/src/views/system/company-info/company-info-columns.ts</code></td><td>已有</td></tr>
+<tr><td>页面</td><td><code>tms-frontend/src/views/system/company-info/index.vue</code></td><td>已有（S3 冻结）</td></tr>
+<tr><td>表单/详情</td><td><code>CompanyInfoForm.vue</code> / <code>CompanyInfoDetail.vue</code></td><td>已有（TnUpload + OCR）</td></tr>
+<tr><td>白名单</td><td><code>project-allow.txt</code></td><td>已有</td></tr>
+<tr><td>Mock</td><td><code>src/mock/company-info.ts</code> + <code>registry.ts</code></td><td>S5 毕业删除 + 对账同步删</td></tr>
+<tr><td>上传登记件</td><td><code>src/components/TnUpload/</code>（本体+index）+ <code>registry/TnUpload.yaml</code> + <code>registry/usage/TnUpload.md</code> + 组件库示例 + <code>component-registry.json</code></td><td>已有（四件套齐）</td></tr>
+<tr><td>前端 API</td><td><code>tms-frontend/src/api/system/company-info/index.ts</code></td><td>已有</td></tr>
+<tr><td>Controller/VO</td><td><code>yudao-module-system/.../controller/admin/companyinfo/CompanyInfoController.java</code> + <code>vo/</code></td><td>S5 新增</td></tr>
+<tr><td>Service</td><td><code>.../service/companyinfo/CompanyInfoService.java</code> + <code>Impl</code></td><td>S5 新增</td></tr>
+<tr><td>DO/Mapper</td><td><code>.../dal/dataobject/companyinfo/CompanyInfoDO.java</code> + <code>dal/mysql/companyinfo/CompanyInfoMapper.java</code></td><td>S5 新增</td></tr>
+<tr><td>错误码</td><td><code>.../enums/ErrorCodeConstants.java</code>（1-002-016 段）</td><td>S5 追加</td></tr>
+<tr><td>建表 SQL</td><td><code>tms-backend/sql/mysql/tms-upgrade/2026-11-27-company-info.sql</code></td><td>S5 新增并执行</td></tr>
+<tr><td>租户忽略</td><td><code>yudao-server/src/main/resources/application.yaml</code> ignore-tables</td><td>S5 追加</td></tr>
+<tr><td>菜单 SQL</td><td><code>tms-backend/sql/mysql/tms-upgrade/2026-11-27-company-info-menu.sql</code></td><td>已执行（29001~29005）</td></tr>
+</tbody></table>
+<h3>6. 测试要点（S6 实测清单）</h3>
+<ol>
+<li>管理员登录（JH-HEAD）→ 系统管理 → 企业信息管理，pageerror=0。</li>
+<li>列表分页按更新时间倒序；列与契约 inList 一致。</li>
+<li>关键字搜索（名称/编码，逗号分隔多关键字）服务端过滤生效。</li>
+<li>高级搜索：文本包含、更新时间区间过滤生效；条件标签可单独移除。</li>
+<li>空表单提交：字段级校验提示，无业务请求。</li>
+<li>新增建档：合法提交后列表新增；重复编码被前后端拦截（A5）。</li>
+<li>编辑：编码锁定（A6）；其余字段可改。</li>
+<li>删除/批量删除：红字二次确认（A7）。</li>
+<li>logo/营业执照上传成功并回显（A8）。</li>
+<li>OCR：配置模型后上传自动回填；未配置走降级提示（A11）。</li>
+<li>权限：按钮按权限码显隐（A9）；跨租户同份数据（A10）。</li>
+</ol>
+<h3>7. 毕业判据（S5）</h3>
+<ul>
+<li><code>src/mock/company-info.ts</code> 已删 + <code>registry.ts</code> 对账一致。</li>
+<li>ui-smoke PASS 且 <code>expect_requests</code> 覆盖契约 apis（page/get/create/update/delete/delete-list）。</li>
+<li><code>prototype_gate --mode graduated</code> 三层全过；<code>code_layout_gate</code> CL1~CL6 过（backend 分层文件真实存在）。</li>
+<li>后端 jar 重启后 6 个接口实测通。</li>
+</ul>
+<h3>8. 开发自检</h3>
+<ul>
+<li>[x] 先查存量（v2.21）：全仓无企业信息代码/菜单（S2 复查），后端为全新建模，无自造等价接口。</li>
+<li>[x] 前端走登记组件：Tn 全家桶 + TnUpload 四件套新建登记，无裸 el-*。</li>
+<li>[x] 契约唯一真相源：fields/tokens/gates/apis 双向对账 PASS。</li>
+<li>[x] S3 原型已冻结（用户原话「通过，冻结进 S4」），prototype_approval 四字段齐备。</li>
+<li>[ ] S5 收尾复核：后端实现 + mock 毕业 + 毕业门禁 + 落位门禁。</li>
+</ul>
+<h3>变更记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>初稿：全新后端建模 + 前端落位对账 + OCR 依赖登记（T-07）</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

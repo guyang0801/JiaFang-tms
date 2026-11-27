@@ -1,0 +1,73 @@
+{
+  "name": "企业信息管理-S6 正式测试（A1/A2/A3/A4/A5/A7 + A9/A10 UI 层）",
+  "pageerror_whitelist": [
+    "ResizeObserver loop"
+  ],
+  "expect_requests": [
+    "GET /admin-api/system/company-info/page",
+    "POST /admin-api/system/company-info/create",
+    "DELETE /admin-api/system/company-info/delete"
+  ],
+  "assert_no_mock": true,
+  "steps": [
+    { "action": "goto", "path": "/index" },
+    { "action": "wait", "ms": 10000 },
+    { "action": "assert_url", "contains": "/index" },
+    { "action": "goto", "path": "/system/company-info" },
+    { "action": "wait", "ms": 12000 },
+    { "action": "assert_url", "contains": "/system/company-info" },
+    { "action": "assert_visible", "selector": "button:has-text('新增企业')" },
+    { "action": "assert_visible", "selector": "text=全部企业档案" },
+    { "action": "screenshot", "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/企业信息-S6-A1A2-列表.png" },
+
+    { "action": "click", "selector": "button:has-text('搜索') >> visible=true" },
+    { "action": "wait", "ms": 2000 },
+
+    { "action": "click", "selector": "button:has-text('高级搜索') >> visible=true" },
+    { "action": "wait", "ms": 1800 },
+    { "action": "assert_visible", "selector": "text=条件行随列设置可见列自适应" },
+    { "action": "fill", "selector": ".el-drawer input[placeholder='请输入'] >> nth=0 >> visible=true", "value": "e2e_s6" },
+    { "action": "click", "selector": ".el-drawer button:has-text('查') >> visible=true" },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert_visible", "selector": "text=企业名称：包含 e2e_s6" },
+    { "action": "screenshot", "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/企业信息-S6-A3-高级搜索.png" },
+    { "action": "click", "selector": "button:has-text('重置') >> visible=true" },
+    { "action": "wait", "ms": 2000 },
+
+    { "action": "click", "selector": "button:has-text('新增企业') >> visible=true" },
+    { "action": "wait", "ms": 1800 },
+    { "action": "click", "selector": ".el-drawer .foot-actions button:has-text('确 定') >> visible=true" },
+    { "action": "wait", "ms": 1200 },
+    { "action": "assert_visible", "selector": "text=请输入企业名称" },
+    { "action": "assert_visible", "selector": "text=请输入企业编码" },
+    { "action": "screenshot", "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/企业信息-S6-A4-空表单校验.png" },
+    { "action": "fill", "selector": "input[placeholder='请输入企业全称'] >> visible=true", "value": "e2e_s6企业A" },
+    { "action": "fill", "selector": "input[placeholder='如 JHQY-001'] >> visible=true", "value": "e2e_s6_01" },
+    { "action": "click", "selector": ".el-drawer .foot-actions button:has-text('确 定') >> visible=true" },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert_visible", "selector": "text=e2e_s6企业A" },
+
+    { "action": "click", "selector": "button:has-text('新增企业') >> visible=true" },
+    { "action": "wait", "ms": 1800 },
+    { "action": "fill", "selector": "input[placeholder='请输入企业全称'] >> visible=true", "value": "e2e_s6重复编码" },
+    { "action": "fill", "selector": "input[placeholder='如 JHQY-001'] >> visible=true", "value": "e2e_s6_01" },
+    { "action": "click", "selector": ".el-drawer .foot-actions button:has-text('确 定') >> visible=true" },
+    { "action": "wait", "ms": 1500 },
+    { "action": "assert_visible", "selector": "text=已存在" },
+    { "action": "screenshot", "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/企业信息-S6-A5-重复编码.png" },
+    { "action": "click", "selector": ".el-drawer .foot-actions button:has-text('取 消') >> visible=true" },
+    { "action": "wait", "ms": 1500 },
+    { "action": "assert_visible", "selector": "text=放弃未保存的修改" },
+    { "action": "screenshot", "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/企业信息-S6-A6-脏检查拦截.png" },
+    { "action": "click", "selector": "button:has-text('放弃修改') >> visible=true" },
+    { "action": "wait", "ms": 2000 },
+
+    { "action": "click", "selector": ".el-table tr:has-text('e2e_s6企业A') button:has-text('删除') >> visible=true" },
+    { "action": "wait", "ms": 1500 },
+    { "action": "assert_visible", "selector": "text=不可恢复" },
+    { "action": "screenshot", "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/企业信息-S6-A7-删除确认.png" },
+    { "action": "click", "selector": ".el-dialog button:has-text('确定') >> visible=true" },
+    { "action": "wait", "ms": 2500 },
+    { "action": "screenshot", "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/企业信息-S6-A7-删除后.png" }
+  ]
+}

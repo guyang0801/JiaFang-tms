@@ -1,0 +1,74 @@
+{
+  "name": "企业信息管理-毕业走查（真接口·CRUD全链·S5 毕业四条件）",
+  "pageerror_whitelist": [
+    "ResizeObserver loop"
+  ],
+  "expect_requests": [
+    "GET /admin-api/system/company-info/page",
+    "POST /admin-api/system/company-info/create",
+    "PUT /admin-api/system/company-info/update",
+    "GET /admin-api/system/company-info/get",
+    "DELETE /admin-api/system/company-info/delete",
+    "DELETE /admin-api/system/company-info/delete-list"
+  ],
+  "assert_no_mock": true,
+  "steps": [
+    { "action": "goto", "path": "/index" },
+    { "action": "wait", "ms": 12000 },
+    { "action": "assert_url", "contains": "/index" },
+    { "action": "goto", "path": "/system/company-info" },
+    { "action": "wait", "ms": 15000 },
+    { "action": "assert_visible", "selector": "button:has-text('新增企业')" },
+    { "action": "assert_visible", "selector": "text=全部企业档案" },
+    { "action": "screenshot", "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/企业信息-毕业-列表.png" },
+
+    { "action": "click", "selector": "button:has-text('新增企业') >> visible=true" },
+    { "action": "wait", "ms": 1800 },
+    { "action": "assert_visible", "selector": "text=证照信息" },
+    { "action": "fill", "selector": "input[placeholder='请输入企业全称'] >> visible=true", "value": "e2e冒烟企业A" },
+    { "action": "fill", "selector": "input[placeholder='如 JHQY-001'] >> visible=true", "value": "e2e_ci_a" },
+    { "action": "fill", "selector": "input[placeholder='请输入企业简称'] >> visible=true", "value": "冒烟A" },
+    { "action": "click", "selector": ".el-drawer .foot-actions button:has-text('确 定') >> visible=true" },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert_visible", "selector": "text=e2e冒烟企业A" },
+
+    { "action": "click", "selector": "button:has-text('新增企业') >> visible=true" },
+    { "action": "wait", "ms": 1800 },
+    { "action": "fill", "selector": "input[placeholder='请输入企业全称'] >> visible=true", "value": "e2e冒烟企业B" },
+    { "action": "fill", "selector": "input[placeholder='如 JHQY-001'] >> visible=true", "value": "e2e_ci_b" },
+    { "action": "click", "selector": ".el-drawer .foot-actions button:has-text('确 定') >> visible=true" },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert_visible", "selector": "text=e2e冒烟企业B" },
+
+    { "action": "click", "selector": ".el-table tr:has-text('e2e冒烟企业A') button:has-text('编辑') >> visible=true" },
+    { "action": "wait", "ms": 1800 },
+    { "action": "fill", "selector": "input[placeholder='请输入企业简称'] >> visible=true", "value": "冒烟A改" },
+    { "action": "click", "selector": ".el-drawer .foot-actions button:has-text('确 定') >> visible=true" },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert_visible", "selector": "text=冒烟A改" },
+    { "action": "screenshot", "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/企业信息-毕业-编辑.png" },
+
+    { "action": "click", "selector": ".ci-name-link:has-text('e2e冒烟企业A') >> visible=true" },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert_visible", "selector": "text=企业详情" },
+    { "action": "click", "selector": ".el-drawer .el-drawer__close-btn >> visible=true" },
+    { "action": "wait", "ms": 1200 },
+
+    { "action": "click", "selector": "button:has-text('搜索') >> visible=true" },
+    { "action": "wait", "ms": 2500 },
+    { "action": "screenshot", "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/企业信息-毕业-搜索.png" },
+
+    { "action": "click", "selector": ".el-table tr:has-text('e2e冒烟企业B') button:has-text('删除') >> visible=true" },
+    { "action": "wait", "ms": 1500 },
+    { "action": "click", "selector": ".el-dialog button:has-text('确定') >> visible=true" },
+    { "action": "wait", "ms": 2500 },
+
+    { "action": "click", "selector": ".el-table tr:has-text('e2e冒烟企业A') .el-checkbox >> visible=true" },
+    { "action": "wait", "ms": 1000 },
+    { "action": "click", "selector": "button:has-text('批量删除') >> visible=true" },
+    { "action": "wait", "ms": 1500 },
+    { "action": "click", "selector": ".el-dialog button:has-text('确定') >> visible=true" },
+    { "action": "wait", "ms": 2500 },
+    { "action": "screenshot", "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/企业信息-毕业-删除.png" }
+  ]
+}

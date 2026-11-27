@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>逐屏对照清单-企业信息管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>逐屏对照清单 · 企业信息管理（系统管理 09 · S6）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>首版：4 屏逐项对照（列表页/表单抽屉/详情抽屉/弹窗）+ 门禁汇总</td><td>已冻结</td></tr>
+</tbody></table>
+<blockquote>逐屏核对：PRD V1.2（§10 切片 / §12 字段字典 / §13 公共块口径 / §14 验收）↔ 原型/实现页面截图与门禁。判定口径：一致 ✓ / 差异（降级）△ / 不适用 —。</blockquote>
+<h3>逐屏结论总表</h3>
+<table><thead><tr><th>#</th><th>屏/组件</th><th>对照范围</th><th>结论</th><th>截图证据</th></tr></thead><tbody>
+<tr><td>1</td><td>列表页</td><td>卡头/关键字搜索/高级搜索+条件标签/TnTable 列/工具条/列设置/分页/空态/操作列</td><td>一致</td><td>MD文档/01-系统管理/09-企业信息管理/测试/截图/企业信息-S6-A1A2-列表.png</td></tr>
+<tr><td>2</td><td>新增/编辑抽屉</td><td>证照信息顶部（V1.1）/TnUpload 上传/OCR 四态提示/必填红星/编码锁定/脏检查</td><td>一致</td><td>MD文档/01-系统管理/09-企业信息管理/测试/截图/企业信息-S6-A8A11-上传与OCR降级.png</td></tr>
+<tr><td>3</td><td>详情抽屉</td><td>TnDetailDrawer 只读主体信息+附件只读+GET 取最新</td><td>一致</td><td>MD文档/01-系统管理/09-企业信息管理/测试/截图/企业信息-S3-列表页.png</td></tr>
+<tr><td>4</td><td>弹窗</td><td>删除红字二次确认/重复编码报错直达</td><td>一致</td><td>MD文档/01-系统管理/09-企业信息管理/测试/截图/企业信息-S6-A7-删除确认.png</td></tr>
+</tbody></table>
+<h3>屏 1 · 列表页</h3>
+<table><thead><tr><th>对照项</th><th>PRD/正本口径</th><th>实测</th><th>判定</th></tr></thead><tbody>
+<tr><td>卡头</td><td>「全部企业档案」+ 共 N 家 + 已选计数，竖条标题同源样式</td><td>截图 A1A2</td><td>✓</td></tr>
+<tr><td>关键字搜索</td><td>TnSearch，名称/编码提示，多关键字逗号分隔</td><td>TC-04</td><td>✓</td></tr>
+<tr><td>高级搜索</td><td>TnQueryDrawer，字段随列设置可见列自适应；文本=包含，时间=介于</td><td>TC-03 截图（条件标签出现）</td><td>✓</td></tr>
+<tr><td>条件标签</td><td>单独移除 + 重置清空</td><td>计划断言</td><td>✓</td></tr>
+<tr><td>表格</td><td>TnTable + 列常量（锁定列恒显示恒冻结）；列=契约 inList 子集</td><td>TC-02</td><td>✓</td></tr>
+<tr><td>批量操作条</td><td>TnTableToolbar：新增企业（primary）/批量删除（danger，选中才可点）/列设置/刷新</td><td>截图</td><td>✓</td></tr>
+<tr><td>列设置</td><td>TnColumnSetting，抽屉本体为登记件</td><td>S3 截图</td><td>✓</td></tr>
+<tr><td>分页</td><td>TnPagination 右下角，更新时间倒序</td><td>TC-02</td><td>✓</td></tr>
+<tr><td>空态</td><td>「暂无企业档案」+ 新增引导</td><td>首建前实测</td><td>✓</td></tr>
+<tr><td>操作列</td><td>编辑/删除（删除红字），名称链接开详情</td><td>TC-09/TC-14</td><td>✓</td></tr>
+<tr><td>导入/导出</td><td>PRD §13 不适用</td><td>页面无入口</td><td>—</td></tr>
+</tbody></table>
+<h3>屏 2 · 新增/编辑抽屉（三段式）</h3>
+<table><thead><tr><th>对照项</th><th>PRD/正本口径</th><th>实测</th><th>判定</th></tr></thead><tbody>
+<tr><td>顶部说明条</td><td>全局数据不分租户、仅管理员可维护、编码不可改</td><td>截图 A6</td><td>✓</td></tr>
+<tr><td>01 证照信息</td><td>营业执照在最上（V1.1 用户裁决）+ 企业 logo；TnUpload 登记件</td><td>TC-11/12 截图</td><td>✓</td></tr>
+<tr><td>OCR 提示</td><td>识别中/成功回填/未配置降级/失败降级 四态</td><td>TC-12 未配置态实测</td><td>✓</td></tr>
+<tr><td>02 基本信息</td><td>名称*/编码*（编辑锁定）/简称/信用代码/法人/简介/备注</td><td>TC-05/06/08</td><td>✓</td></tr>
+<tr><td>03 联系方式</td><td>省市区 AreaSelect（铁律）/地址/联系人/电话（格式校验）/邮箱（格式校验）</td><td>TC-06</td><td>✓</td></tr>
+<tr><td>必填红星</td><td>名称/编码两字段（rules 单一来源派生）</td><td>TC-05 截图</td><td>✓</td></tr>
+<tr><td>底部</td><td>「带 * 为必填项」+ 取消/确定；确定 loading</td><td>截图</td><td>✓</td></tr>
+<tr><td>脏检查</td><td>未保存离开 →「放弃未保存的修改？」</td><td>TC-13 截图</td><td>✓</td></tr>
+</tbody></table>
+<h3>屏 3 · 详情抽屉</h3>
+<table><thead><tr><th>对照项</th><th>PRD/正本口径</th><th>实测</th><th>判定</th></tr></thead><tbody>
+<tr><td>结构</td><td>TnDetailDrawer：主体信息字段 + 附件（TnUpload disabled 只读）+ 操作记录 tab</td><td>S5 毕业计划断言「企业详情」</td><td>✓</td></tr>
+<tr><td>数据</td><td>GET /get 取最新</td><td>接口观测</td><td>✓</td></tr>
+</tbody></table>
+<h3>屏 4 · 弹窗</h3>
+<table><thead><tr><th>对照项</th><th>PRD/正本口径</th><th>实测</th><th>判定</th></tr></thead><tbody>
+<tr><td>删除二次确认</td><td>TnDialog + useConfirm，红字含「不可恢复」、危险按钮</td><td>TC-09 截图</td><td>✓</td></tr>
+<tr><td>重复编码报错</td><td>后端错误码 1-002-019-001 文案直达</td><td>TC-07 截图</td><td>✓</td></tr>
+</tbody></table>
+<h3>门禁汇总</h3>
+<table><thead><tr><th>门禁</th><th>结果</th></tr></thead><tbody>
+<tr><td>prototype_gate（S3 prototype / S5 graduated）</td><td>PASS（0 阻断 / 2 过渡期 warning）</td></tr>
+<tr><td>capability_gate（S2/S3）</td><td>PASS</td></tr>
+<tr><td>ui_assets_gate（UA1~UA6）</td><td>PASS</td></tr>
+<tr><td>code_layout_gate（CL1~CL6）</td><td>PASS</td></tr>
+<tr><td>ui_smoke_gate（S5 毕业 + S6 正式）</td><td>PASS × 2（pageerror=0，assert_no_mock）</td></tr>
+<tr><td>后端 6 API 接口冒烟</td><td>PASS</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>
