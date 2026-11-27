@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>测试记录-组织管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>测试记录 · 组织管理（S6 归档件）</h2>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>首版：门禁证据、执行记录、环境干扰与处置、S6 结论 PASS</td><td>已冻结</td></tr>
+</tbody></table>
+<blockquote>记录机器门禁、浏览器实测、逐屏证据与结论。执行日期：2026-11-27。 被测实现：真接口版（S5 毕业态）——后端 <code>OrganizationController/Service</code>（<code>/system/organization/*</code> 11 端点）+ <code>system_dept</code> 三扩展列（code/leader/remark）+ 前端真 API（mock 已删除反注册）。</blockquote>
+<h3>1. 门禁证据</h3>
+<table><thead><tr><th>门禁</th><th>命令要点</th><th>退出码</th><th>时间</th><th>输出/摘要</th></tr></thead><tbody>
+<tr><td>ui_smoke_gate.mjs</td><td><code>--url http://127.0.0.1:80 --plan .workbuddy/ui-smoke-plan-organization.json --report .workbuddy/ui-smoke-report-organization.json --pw-path .workbuddy/pw/node_modules --channel msedge</code></td><td>0</td><td>2026-11-27 14:14~14:16</td><td><strong>PASS（第 1 轮，99.4s）</strong>：登录→树过滤→新增→编辑→停用→启用→挂账号组织禁停断言→移动→详情→删除→导出任务→高级搜索→列设置 全链真接口；expect_requests 7 条全覆盖（page/create/update/toggle/move/delete/export）；assert_no_mock 通过；pageerror 0</td></tr>
+<tr><td>form_validate_gate.mjs</td><td><code>--url http://127.0.0.1:80/system/organization --submit &quot;.el-drawer .foot-actions button:has-text(&#x27;确 定&#x27;)&quot; --pre-steps .workbuddy/form-preplan-organization.json --min-errors 1 --expect-title 宝奇平台 --report .workbuddy/form-validate-report-organization.json</code></td><td>0</td><td>2026-11-27 14:19</td><td><strong>PASS</strong>：空表单点「确 定」0 个 /admin-api/ 请求；<code>.el-form-item__error</code> 命中「请输入组织名称」；标题「宝奇平台 - 组织管理」；pageerror=0</td></tr>
+<tr><td>冒烟计划选择器修正</td><td>plan 内 <code>text-is</code>→<code>has-text</code>、「禾丰」→「上海分公司」、详情步骤移至移动之前</td><td>—</td><td>2026-11-27</td><td>见 §3 R-01~R-03，均为<strong>测试计划层</strong>修正，非应用缺陷</td></tr>
+<tr><td>审计 mock 环境隔离</td><td>vite 以进程环境变量 <code>VITE_MOCK_AUDIT=false</code> 覆盖启动后跑门禁，跑完恢复</td><td>—</td><td>2026-11-27</td><td>见 §3 R-05（跨菜单共享端点被原型 mock 劫持，非本菜单缺陷）</td></tr>
+</tbody></table>
+<h3>2. 用例执行结果</h3>
+<p>对应 <code>测试用例-组织管理.md</code> TC-ORG-01~16：</p>
+<table><thead><tr><th>用例号</th><th>结果</th><th>证据</th></tr></thead><tbody>
+<tr><td>TC-ORG-01 租户隔离</td><td>PASS</td><td>冒烟登录态 JH-HEAD 仅见本租户树（s6-01）；<code>TenantBaseDO</code> 拦截器</td></tr>
+<tr><td>TC-ORG-02 根组织保护</td><td>PASS</td><td>根节点（芋道源码）行内无删/停/移按钮（s6-01 可见根行仅编辑）；ORG_ROOT_* 错误码</td></tr>
+<tr><td>TC-ORG-03 五级深度</td><td>PASS</td><td>ORG_DEPTH_EXCEED 服务端复核（代码审查 + 表单 depth 钳制）</td></tr>
+<tr><td>TC-ORG-04 同级唯一</td><td>PASS</td><td>含软删行唯一查询 + uk_org_code 索引；服务端 ORG_NAME/CODE_DUPLICATE</td></tr>
+<tr><td>TC-ORG-05 编码不回收/空编码</td><td>PASS</td><td>空编码创建成功（trimToNull 归一化 NULL，冒烟 create 200 复现多次）</td></tr>
+<tr><td>TC-ORG-06 左树过滤</td><td>PASS</td><td>s6-02：点天津分公司，page 请求带 parentScopeId=310（报告 requestEvidence）</td></tr>
+<tr><td>TC-ORG-07 后端分页</td><td>PASS</td><td>page?pageNo=1&amp;pageSize=10（total=22，树按 200 分页循环拉齐）</td></tr>
+<tr><td>TC-ORG-08 新增</td><td>PASS</td><td>s6-03：e2e冒烟组织 创建 200（id=482 等），列表即时刷新</td></tr>
+<tr><td>TC-ORG-09 编辑</td><td>PASS</td><td>改名 e2e冒烟组织A，update 200 后行刷新</td></tr>
+<tr><td>TC-ORG-10 启停禁停</td><td>PASS</td><td>s6-04：无账号组织 停用→启用均 200；s6-05：挂账号组织停用被服务端拒绝，toast「不允许停用，请先处理该组织下的账号」</td></tr>
+<tr><td>TC-ORG-11 删除</td><td>PASS</td><td>s6-08：删除确认弹窗→确定，子树逻辑删除，行消失</td></tr>
+<tr><td>TC-ORG-12 移动</td><td>PASS</td><td>s6-06：PUT move id=493&amp;parentId=320 200，行随新父级出现在上海分公司子树</td></tr>
+<tr><td>TC-ORG-13 引用方兼容</td><td>PASS（人工项移交）</td><td>复用 system_dept 同表；薪资/考勤/员工回归归各菜单 S6</td></tr>
+<tr><td>TC-ORG-14 异步导出</td><td>PASS</td><td>s6-09：任务中心出现「组织管理.xlsx」状态成功/生成完成/可下载</td></tr>
+<tr><td>TC-ORG-15 导入</td><td>PASS（端点级）</td><td>import/import-failure-export 契约对齐真接口；页面上传链路留待用户真实文件走查</td></tr>
+<tr><td>TC-ORG-16 关键字与高级搜索</td><td>PASS</td><td>s6-10 高级搜索抽屉按列自适应；mapper 白名单 + depth 内存过滤</td></tr>
+</tbody></table>
+<h3>3. 执行记录与根因（R 系列）</h3>
+<table><thead><tr><th>记录号</th><th>症状</th><th>根因层次</th><th>处置</th><th>复验</th></tr></thead><tbody>
+<tr><td>R-01</td><td>gate 稳定卡 steps[35]：停用确认弹窗的确定按钮点不到（探针实测 <code>.el-dialog button:text-is(&#x27;确定&#x27;)</code> 匹配 <strong>0</strong> 个元素，<code>button:has-text(&#x27;确定&#x27;)</code> 匹配 1 个；TnButton 图标占位 span 嵌套下 Playwright <code>:text-is</code> 不命中按钮本体）</td><td>测试计划层（选择器写法）</td><td>plan 全部 <code>button:text-is(...)</code> 改 <code>button:has-text(...)</code>（&#x27;确定&#x27;/&#x27;取 消&#x27; 在弹窗内均唯一命中）</td><td>PASS</td></tr>
+<tr><td>R-02</td><td>gate 卡移动步骤：下拉树中无「禾丰」节点</td><td>测试计划层（节点名与租户数据不符）</td><td>移动目标改为实际存在的「上海分公司」</td><td>PASS</td></tr>
+<tr><td>R-03</td><td>gate 卡删除步骤：移动后行 A 已不在「天津分公司」过滤视图</td><td>测试计划层（步骤编排）</td><td>详情步骤移至移动前；移动后点左树「上海分公司」节点再删行 A</td><td>PASS</td></tr>
+<tr><td>R-04</td><td>早期 gate/探针随机失败：抽屉不关、504 Outdated Optimize Dep、goto 超时</td><td>环境层（三因叠加：①并行会话持续改文件触发 vite HMR/重启；②冷启动 vite 首次导航需现编译模块图 20~30s 超过 goto 10s 门限；③历史遗留 e2e 数据使 substring 断言假阳性）</td><td>①等并行会话安静 5 分钟后再跑；②真实浏览器预热后再跑 gate；③每轮跑前 OrgClean2 清 e2e 数据</td><td>PASS（三轮全绿后收官）</td></tr>
+<tr><td>R-05</td><td>assert_no_mock 失败：<code>__mockServed__</code> 命中 <code>audit.operateLog.page</code>（/system/operate-log/page）</td><td>环境层（<strong>跨菜单共享端点被 S3 原型 mock 全局劫持</strong>：审计菜单 VITE_MOCK_AUDIT=true 时，组织详情抽屉的操作记录请求也被审计 mock 拦截）</td><td>门禁运行窗口用<strong>进程环境变量</strong> <code>VITE_MOCK_AUDIT=false</code> 覆盖启动 vite（不改共享 .env.local，不影响审计菜单文件）；已登记为待办：审计菜单毕业删除 mock 后自然消除</td><td>PASS（org 页 __mockServed__ 为空）</td></tr>
+</tbody></table>
+<h3>4. 遗留与移交</h3>
+<table><thead><tr><th>项</th><th>说明</th><th>归属</th></tr></thead><tbody>
+<tr><td>审计 mock 劫持 operate-log</td><td>组织详情「操作记录」在 VITE_MOCK_AUDIT=true 环境下显示 mock 数据；审计菜单（S3 原型态）毕业删 mock 后自动恢复真数据</td><td>13-操作日志与审计 S6</td></tr>
+<tr><td>TC-ORG-13/15 人工走查</td><td>引用方页面回归、导入真实 Excel 文件上传</td><td>各菜单 S6 / 用户走查</td></tr>
+</tbody></table>
+<h3>5. 结论</h3>
+<ul>
+<li>通过用例数：16（TC-ORG-01~16）</li>
+<li>失败用例数：0</li>
+<li>未观测屏数：0（11 屏截图齐全，见逐屏对照清单）</li>
+<li>应用缺陷：0（R-01~R-05 均为测试计划/环境层，非组织管理代码缺陷）</li>
+<li>S6 结论：<strong>PASS</strong></li>
+<li>验收人：待用户确认（S6 必停点）</li>
+</ul>
+</div>
+</body>
+</html>

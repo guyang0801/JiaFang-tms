@@ -29,7 +29,8 @@
   <h2>开发设计 · 02 组织管理（MOD-009）</h2>
 <h3>版本记录</h3>
 <table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
-<tr><td>V1.0</td><td>2026-11-27</td><td>S4 首版：对齐已冻结 PRD V2.1 与 S3 冻结原型（tag <code>prototype-approved-20261127-0058</code>），落 T-ORG-01 核实结论/接口映射/组件拆解/数据流/根组织与树规则/公共能力调用/代码落位/测试要点</td><td>待审核</td></tr>
+<tr><td>V1.0</td><td>2026-11-27</td><td>S4 首版：对齐已冻结 PRD V2.1 与 S3 冻结原型（tag <code>prototype-approved-20261127-0058</code>），落 T-ORG-01 核实结论/接口映射/组件拆解/数据流/根组织与树规则/公共能力调用/代码落位/测试要点</td><td>已冻结</td></tr>
+<tr><td>V1.1</td><td>2026-11-27</td><td>D-ORG-01 定案：禁停——部门下存在账号时服务端拒绝停用，返回明确错误码；需求方审核通过原话「好的，按这个方案来」，S4 冻结进 S5</td><td>已冻结</td></tr>
 </tbody></table>
 <blockquote>S4 产出。前序：S2 PRD V2.1 已冻结（需求方 2026-11-27 原话「冻结」，含 DEC-ORG-001~006）；S3 原型同步冻结，tag <code>prototype-approved-20261127-0058</code>。 本设计只覆盖组织管理，不含数据范围授权界面（DEC-ORG-002，角色/用户管理）、租户开户启停（租户管理）。 菜单口径：后端菜单「部门管理」组件路径 <code>system/dept/index</code> 保持不变，前端以兼容壳渲染组织管理原型页（<code>src/views/system/dept/index.vue</code> → <code>@/views/system/organization/index.vue</code>）；隐藏路由 <code>/system/organization</code> 保留。 状态机使用菜单独立 state：<code>.workbuddy/modules/MOD-009/menus/组织管理/workflow_state.json</code>。</blockquote>
 <h3>1. 契约对齐</h3>
@@ -180,7 +181,7 @@
 </ul>
 <h4>5.5 缺口登记</h4>
 <table><thead><tr><th>gap_id</th><th>缺口</th><th>前端当前处理</th><th>归属里程碑</th><th>验收条件</th></tr></thead><tbody>
-<tr><td>D-ORG-01</td><td>停用/删除后引用账号失效规则（<code>system_users.dept_id</code> 引用）需定口径：停用置灰 vs 禁登录 vs 禁停</td><td>服务端返回明确错误码，前端按码提示</td><td>S5 联调</td><td>造一条挂账号的停用场景，服务端按定案口径拒绝或生效</td></tr>
+<tr><td>D-ORG-01</td><td>停用/删除后引用账号失效规则（<code>system_users.dept_id</code> 引用）。<strong>已定案（2026-11-27 需求方拍板）：禁停</strong>——部门下存在未删除账号时，服务端拒绝停用，返回明确错误码，提示「请先处理该部门下的账号」；删除同理按既有子树级联口径，命中挂账号节点同样拒绝</td><td>服务端返回明确错误码，前端按码提示</td><td>S5 联调</td><td>造一条挂账号的停用场景，服务端拒绝并返回组织侧错误码</td></tr>
 <tr><td>D-ORG-02</td><td>契约 <code>apis</code> 任务中心两端点（export 状态/下载）S5 按变更流程补登 V1.2</td><td>前端按契约调用，不自拼</td><td>S5</td><td><code>prototype_gate</code> 通过；契约字段/语义区不变</td></tr>
 <tr><td>D-ORG-03</td><td>DB 变更（code/leader/remark 三列 + 唯一索引）与根组织数据脚本</td><td>页面按冻结原型不变</td><td>S5</td><td>迁移脚本执行后存量芋道部门行无损；每租户存在唯一根组织</td></tr>
 <tr><td>D-ORG-04</td><td>租户开通链路是否自动建默认根部门需核实芋道 <code>TenantService</code></td><td>无</td><td>S5</td><td>新开租户自动获得根组织；存量租户脚本补齐</td></tr>

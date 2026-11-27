@@ -13,9 +13,9 @@
     "S6",
     "S7"
   ],
-  "current": "S4",
-  "status": "awaiting",
-  "awaiting_reason": "组织管理 S4 开发设计 V1.0 已产出（MD文档/01-系统管理/02-组织管理/开发设计/开发设计-组织管理.md），doc_layout_gate PASS，待需求方评审；确认后冻结 S4 进 S5",
+  "current": "S7",
+  "status": "running",
+  "awaiting_reason": "",
   "confirmations": [
     {
       "stage": "S2",
@@ -42,6 +42,27 @@
       "by": "user",
       "note": "冻结",
       "at": "2026-11-27T09:17:29"
+    },
+    {
+      "stage": "S4",
+      "menu": "组织管理",
+      "by": "user",
+      "note": "好的，按这个方案来（S4 开发设计 V1.1 审核通过，D-ORG-01 定案禁停）",
+      "at": "2026-11-27T11:10:26"
+    },
+    {
+      "stage": "S5",
+      "menu": "组织管理",
+      "by": "user",
+      "note": "S5 实现完成确认：后端 BUILD SUCCESS、DB 迁移已应用、前端 mock 毕业（删除+registry 反注册+开关移除）、契约 V1.2 补登",
+      "at": "2026-11-27T11:37:23"
+    },
+    {
+      "stage": "S6",
+      "menu": "组织管理",
+      "by": "user",
+      "note": "好的，确认 S6 通过，进入 S7 交付",
+      "at": "2026-11-27T15:55:34"
     }
   ],
   "stage_log": {
@@ -68,22 +89,44 @@
       "complete_note": "组织管理原型冻结：左树右表+0级根组织+单信息块表单+详情+导入导出+移动，prototype_gate/capability_gate/ui_assets/build PASS，用户原话「冻结」"
     },
     "S4": {
-      "entered_at": "2026-11-27T09:18:04"
+      "entered_at": "2026-11-27T09:18:04",
+      "review_choice": "review",
+      "review_choice_note": "先审核，我提意见",
+      "artifact": "C:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\02-组织管理\\开发设计\\开发设计-组织管理.md",
+      "artifact_bytes": 24111,
+      "completed_at": "2026-11-27T11:10:34",
+      "complete_note": ""
+    },
+    "S5": {
+      "entered_at": "2026-11-27T11:10:42",
+      "artifact": "C:\\工作文件\\15-天枢甲方TMS2026\\tms-frontend\\src\\views\\system\\organization\\index.vue",
+      "completed_at": "2026-11-27T11:37:33",
+      "complete_note": ""
+    },
+    "S6": {
+      "entered_at": "2026-11-27T14:32:08",
+      "form_report": "c:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\form-validate-report-organization.json",
+      "visual_evidence": "c:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\02-组织管理\\测试\\逐屏对照清单-组织管理.md",
+      "completed_at": "2026-11-27T15:55:34",
+      "complete_note": "ui_smoke_gate PASS(88步真接口全链); form_validate_gate PASS; TC-ORG-01~16 全过, 0 应用缺陷; 11屏一致; 文档归档"
+    },
+    "S7": {
+      "entered_at": "2026-11-27T15:55:39"
     }
   },
   "review_choices": {
     "S4": {
-      "choice": "skip",
-      "note": "冻结",
+      "choice": "review",
+      "note": "先审核，我提意见",
       "by": "user",
-      "at": "2026-11-26T13:31:49"
+      "at": "2026-11-27T11:10:17"
     }
   },
   "visual_evidence": {
-    "checklist": "C:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\00-登录页\\测试\\逐屏对照清单-登录页.md",
-    "bytes": 2370,
+    "checklist": "c:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\02-组织管理\\测试\\逐屏对照清单-组织管理.md",
+    "bytes": 4751,
     "note": "",
-    "at": "2026-11-26T16:17:29"
+    "at": "2026-11-27T14:32:22"
   },
   "env_lock": {
     "stage": "S5",
@@ -178,7 +221,7 @@
   ],
   "archived": false,
   "version": 2,
-  "updated_at": "2026-11-27T09:47:17",
+  "updated_at": "2026-11-27T15:55:39",
   "current_menu": "组织管理",
   "contract": "c:\\工作文件\\15-天枢甲方TMS2026\\tms-frontend\\src\\views\\system\\organization\\contract-organization.yaml",
   "menu_switches": [],

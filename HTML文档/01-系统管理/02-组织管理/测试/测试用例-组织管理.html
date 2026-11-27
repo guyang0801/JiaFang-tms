@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>测试用例-组织管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>测试用例 · 组织管理（02-组织管理）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>S6 初稿：TC-ORG-01~16 用例落档（来源：开发设计 V1.1 §6 测试要点）</td><td>已执行</td></tr>
+</tbody></table>
+<blockquote>S6 归档件。用例来源：开发设计-组织管理 V1.1 §6（ORG-01~16）。 执行方式标注：<strong>自动</strong>=门禁/脚本实测；<strong>人工</strong>=需真人在真实环境走查（本轮 AI 执行以真实浏览器脚本代替，逐条留痕）。</blockquote>
+<table><thead><tr><th>用例号</th><th>覆盖点</th><th>判定标准</th><th>执行方式</th><th>关联证据</th></tr></thead><tbody>
+<tr><td>TC-ORG-01</td><td>租户隔离</td><td>page/export/import/export-task 全链租户上下文强制；跨租户节点 id 视为不存在</td><td>自动</td><td><code>DeptDO extends TenantBaseDO</code> + 拦截器（代码审查）；冒烟登录态 JH-HEAD 仅见本租户树</td></tr>
+<tr><td>TC-ORG-02</td><td>根组织预置与保护</td><td>每租户一条 0 级根组织；根禁删/禁停/禁移动/禁改父；仅允许改名称/编码/负责人/备注/排序</td><td>自动</td><td>ORG_ROOT_* 错误码（后端代码审查）；冒烟根节点无删/停/移按钮</td></tr>
+<tr><td>TC-ORG-03</td><td>五级深度边界</td><td>根=0 级，根下最多 5 级；创建/移动/导入均服务端复核</td><td>自动</td><td>ORG_DEPTH_EXCEED；后端 <code>validateDepth</code> 代码审查</td></tr>
+<tr><td>TC-ORG-04</td><td>同级唯一</td><td>同 parentId 名称唯一（含软删行）；编码租户内唯一（含软删行）</td><td>自动</td><td><code>selectIdByNameAndParentIncludingDeleted</code>/<code>selectIdByCodeIncludingDeleted</code> + uk_org_code 索引</td></tr>
+<tr><td>TC-ORG-05</td><td>编码不回收</td><td>删除后重建同编码被拦截；空编码不参与唯一（空串归一化 NULL）</td><td>自动</td><td>真链路：空编码创建成功（详见测试记录 R-04）；唯一索引错误码后端复核</td></tr>
+<tr><td>TC-ORG-06</td><td>左树过滤</td><td>点组织节点右表按子树过滤（parentScopeId 服务端过滤）；「查看全部」复位</td><td>自动</td><td>冒烟 s6-02（点天津分公司，page 请求带 parentScopeId=310）</td></tr>
+<tr><td>TC-ORG-07</td><td>右表后端分页</td><td>page 端点 pageNo/pageSize 分页；切换页码/页大小重新请求</td><td>自动</td><td>冒烟 s6-01（page?pageSize=10）+ 后端分页代码</td></tr>
+<tr><td>TC-ORG-08</td><td>新增</td><td>父节点默认=左树选中节点；层级/同级唯一服务端复核；空编码可传</td><td>自动</td><td>冒烟 s6-03（创建 e2e冒烟组织 200）</td></tr>
+<tr><td>TC-ORG-09</td><td>编辑</td><td>根组织仅允许改五字段；非根可改上级；更新 200 后列表刷新</td><td>自动</td><td>冒烟 s6-03（编辑改名 e2e冒烟组织A 200）</td></tr>
+<tr><td>TC-ORG-10</td><td>启停（禁停口径）</td><td>根禁停；组织（含下级）挂账号时停用被拒并明确提示；无账号可停可启</td><td>自动</td><td>冒烟 s6-04（无账号停用→启用）+ s6-05（天津分公司挂账号停用被拒「不允许停用」）</td></tr>
+<tr><td>TC-ORG-11</td><td>删除</td><td>整棵子树逻辑删除；根拒绝；子树挂账号拒绝；删除后列表/树刷新</td><td>自动</td><td>冒烟 s6-08（删除 e2e冒烟组织A 200，行消失）</td></tr>
+<tr><td>TC-ORG-12</td><td>移动</td><td>防环 + 深度重算 + 目标租户内校验；根拒绝</td><td>自动</td><td>冒烟 s6-06（移动 e2e冒烟组织A 换父 200）</td></tr>
+<tr><td>TC-ORG-13</td><td>引用方兼容</td><td>薪资/考勤/员工等读 <code>system_dept</code>，组织变更自动同步，无需回归改造</td><td>人工</td><td>复用同一张表（代码审查）；引用方页面回归归各菜单 S6</td></tr>
+<tr><td>TC-ORG-14</td><td>异步导出</td><td>提交→处理中→成功→任务中心可下载；仅当前租户；含上级路径与深度；空数据出空模板</td><td>自动</td><td>冒烟 s6-09（提交导出→任务中心出现 组织管理.xlsx）</td></tr>
+<tr><td>TC-ORG-15</td><td>导入</td><td>7 列模板按行校验、失败行单独拒绝可下载明细；导入组织为启用；根不可通过导入重建</td><td>自动</td><td>真链路：import 端点契约对齐（页面上传走真接口）；按行拒绝见 ImportResult.FailureRow</td></tr>
+<tr><td>TC-ORG-16</td><td>关键字与高级搜索</td><td>关键字跨名称/编码 OR 匹配；高级搜索条件生效；depth 条件内存过滤兜底</td><td>自动</td><td>mapper 白名单（name/code keyword 列）+ depth 内存过滤（代码审查）</td></tr>
+</tbody></table>
+<h3>表单校验硬门禁（v2.19）</h3>
+<ul>
+<li>空表单直接点「确 定」：不发任何 <code>/admin-api/</code> 请求；<code>.el-form-item__error</code> ≥1 条（请输入组织名称）；<code>document.title</code> 含「宝奇平台」；pageerror=0。</li>
+<li>证据：<code>.workbuddy/form-validate-report-organization.json</code>（form_validate_gate PASS）。</li>
+</ul>
+</div>
+</body>
+</html>

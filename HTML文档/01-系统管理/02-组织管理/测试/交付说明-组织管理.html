@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>交付说明-组织管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>交付说明 · 组织管理（S7）</h2>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>首版：S7 交付说明（上线前必做/已知问题/回归入口/欠账）</td><td>已冻结</td></tr>
+</tbody></table>
+<h3>1. 交付范围</h3>
+<ul>
+<li>前端：<code>src/views/system/organization/</code>（index.vue 左树右表页 + OrganizationForm/OrganizationDetail/OrganizationImport + organization-columns/organization-options/contract-organization.yaml V1.2/project-allow.txt）+ <code>src/api/system/organization/index.ts</code> + <code>src/views/system/dept/index.vue</code> 兼容壳（芋道菜单组件路径 system/dept/index 原样渲染组织管理页，旧实现见 git 历史）。</li>
+<li>后端：<code>OrganizationController</code>（11 端点，前缀 /system/organization/*）+ <code>OrganizationService/Impl</code>（含 ensureRootOrg 懒补建）+ <code>OrganizationMapper</code> + <code>OrganizationExportTaskService</code> + <code>vo/organization/*</code> 5 个 VO + <code>DeptDO</code> 三扩展列（code/leader/remark）；权限码沿用芋道 <code>system:dept:*</code> 不新增；复用 <code>service/common/</code> 共享件（已在 HEAD）。</li>
+<li>SQL：<code>MD文档/01-系统管理/02-组织管理/SQL/2026-11-27-org-dept-extend.sql</code>（幂等；system_dept 加三列 + uk_org_code(tenant_id,code,deleted) 唯一索引 + 存量租户根组织补建 86 条，已在本地库 baoqi_tms_local 应用验证）。</li>
+<li>文档：<code>MD文档/01-系统管理/02-组织管理/</code>（产品需求 V2.0 / 开发设计 V1.1 / 测试用例 / 测试记录 / 逐屏对照清单 / 交付清单 V2.0 / 本说明）。</li>
+</ul>
+<h3>2. 上线前必做</h3>
+<ol>
+<li><strong>执行迁移 SQL</strong>：目标库执行 <code>MD文档/01-系统管理/02-组织管理/SQL/2026-11-27-org-dept-extend.sql</code>（幂等可重跑）。不执行时新端点查询 code/leader/remark 列会报错，且存量租户首次进入组织管理时才懒补建根组织（ensureRootOrg 兜底，但建议 SQL 预建保持一致）。</li>
+<li><strong>权限码确认</strong>：沿用 <code>system:dept:query/create/update/delete</code>，需给相应岗位角色配置（admin 默认持有）。</li>
+<li><strong>树拉取分页约束</strong>：组织总数超过 200 时前端按 200 分页循环拉齐（芋道 PageParam 上限），单租户组织量级远低于此，无需配置。</li>
+</ol>
+<h3>3. 已知问题与挂账</h3>
+<table><thead><tr><th>项</th><th>说明</th><th>归属</th></tr></thead><tbody>
+<tr><td>R-05 审计 mock 劫持 operate-log</td><td>审计菜单 S3 原型 mock（VITE_MOCK_AUDIT=true）全局拦截 <code>/system/operate-log/page</code>，组织详情「操作记录」在该环境下显示 mock 数据；本菜单门禁以进程环境变量临时关闭审计 mock 取证，未改共享文件。审计菜单毕业删 mock 后自然消除</td><td>13-操作日志与审计 S6</td></tr>
+<tr><td>TC-ORG-13 引用方回归</td><td>复用 system_dept 同表，薪资/考勤/员工等引用方页面回归归各菜单 S6</td><td>各引用菜单</td></tr>
+<tr><td>TC-ORG-15 导入真实文件走查</td><td>import/import-failure-export 端点契约对齐真接口；真实 Excel 上传链路留待用户走查</td><td>用户走查</td></tr>
+<tr><td>共享文件提交口径</td><td>前端 <code>.env.local</code>、<code>src/mock/registry.ts</code>、<code>src/main.ts</code> 因并行会话（菜单/承运商账号/企业信息/单据编号规则/消息中心等）改动混排，未随本菜单提交；本菜单对其的唯一改动是 registry.ts 一行毕业注释，HEAD 版本本就不含组织 mock，功能完整不受影响</td><td>按各菜单交付各自提交，集成提交对账</td></tr>
+<tr><td>后端 ErrorCodeConstants</td><td>ORG_* 14 个错误码已随字典管理提交（158c6b5）入库，本次无新改动</td><td>已闭环</td></tr>
+</tbody></table>
+<h3>4. 回归入口</h3>
+<ul>
+<li>冒烟：<code>.workbuddy/ui-smoke-plan-organization.json</code> + <code>ui_smoke_gate.mjs</code>（报告 <code>.workbuddy/ui-smoke-report-organization.json</code>，88 步；跑前先清 e2e 数据，探针脚本 <code>.workbuddy/probe-*.cjs</code>）</li>
+<li>表单校验：<code>.workbuddy/form-preplan-organization.json</code> + <code>form_validate_gate.mjs</code>（报告 <code>.workbuddy/form-validate-report-organization.json</code>）</li>
+<li>临时数据清理：<code>%LOCALAPPDATA%\Temp\OrgClean2.java</code>（<code>java -cp mysql-connector-j jar</code> 单文件运行，删 e2e 前缀冒烟数据）</li>
+<li>截图证据：<code>测试证据/组织管理/s6-01~11.png</code></li>
+</ul>
+<h3>5. 提交记录</h3>
+<table><thead><tr><th>仓</th><th>commit</th><th>说明</th></tr></thead><tbody>
+<tr><td>tms-backend</td><td>661c285</td><td>组织管理 新增：独立 Organization 前缀 11 端点…（12 文件 +1189 行）</td></tr>
+<tr><td>tms-frontend</td><td>41aeee2</td><td>组织管理 新增：左树右表真接口页…旧芋道部门页改兼容壳…（10 文件 +1861/-216 行）</td></tr>
+<tr><td>主仓</td><td>见「组织管理 文档」提交</td><td>MD 正本 + HTML 镜像 + 导航脑图 + 测试证据 + 状态机归档</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>
