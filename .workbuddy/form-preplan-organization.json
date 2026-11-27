@@ -1,0 +1,15 @@
+[
+  { "action": "goto", "path": "/login" },
+  { "action": "wait", "ms": 4000 },
+  { "action": "fill", "selector": "input[placeholder=\"请输入分公司编码\"]", "value": "JH-HEAD" },
+  { "action": "fill", "selector": "input[placeholder=\"请输入账号\"]", "value": "admin" },
+  { "action": "fill", "selector": "input[placeholder=\"请输入密码\"]", "value": "admin123" },
+  { "action": "click", "selector": "button.login-submit-btn" },
+  { "action": "wait", "ms": 7000 },
+  { "action": "goto", "path": "/system/organization" },
+  { "action": "wait", "ms": 9000 },
+  { "action": "click", "selector": "text=天津分公司 >> nth=0" },
+  { "action": "wait", "ms": 2000 },
+  { "action": "click", "selector": "button:has-text('新增组织') >> visible=true" },
+  { "action": "wait", "ms": 2500 }
+]

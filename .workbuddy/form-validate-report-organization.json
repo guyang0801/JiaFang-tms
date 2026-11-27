@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "tool": "form_validate_gate.mjs",
+  "generated_at": "2026-11-27T06:33:37.136Z",
+  "pass": true,
+  "url": "http://127.0.0.1:80/system/organization",
+  "submit": ".el-drawer .foot-actions button:has-text('确 定') >> visible=true",
+  "pre_steps": 13,
+  "forbid": [
+    "/admin-api/"
+  ],
+  "error_selector": ".el-form-item__error",
+  "min_errors": 1,
+  "checks": [
+    {
+      "name": "页面标题",
+      "ok": true,
+      "detail": "document.title=\"宝奇平台 - 组织管理\" 需包含「宝奇平台」"
+    },
+    {
+      "name": "空提交不发请求",
+      "ok": true,
+      "detail": "窗口期内未命中 [\"/admin-api/\"]（共 0 个请求）"
+    },
+    {
+      "name": "校验提示 ≥1 条",
+      "ok": true,
+      "detail": "命中选择器「.el-form-item__error」：请输入组织名称"
+    },
+    {
+      "name": "pageerror=0",
+      "ok": true,
+      "detail": "无 pageerror"
+    }
+  ],
+  "error_texts": [
+    "请输入组织名称"
+  ],
+  "requests_after_submit": [],
+  "pageerrors": []
+}
