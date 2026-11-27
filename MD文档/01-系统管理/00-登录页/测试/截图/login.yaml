@@ -1,0 +1,57 @@
+- generic [ref=e12]:
+  - generic [ref=e14]:
+    - generic [ref=e15]:
+      - generic [ref=e16]: 禾
+      - generic [ref=e17]:
+        - generic [ref=e18]: 宝奇平台
+        - generic [ref=e19]: TMS 运输管理平台
+    - generic [ref=e20]:
+      - generic [ref=e21]: TRANSPORT MANAGEMENT SYSTEM
+      - heading "运输全链路 一屏协同" [level=1] [ref=e22]: 运输全链路一屏协同
+      - paragraph [ref=e23]: 连接甲方货主、承运商与司机，覆盖订单、配载、在途、回单与结算的全链路数字化。
+      - generic [ref=e24]:
+        - generic [ref=e25]:
+          - generic [ref=e26]: "01"
+          - generic [ref=e27]: 全程可视 · 订单到回单，状态实时可查
+        - generic [ref=e28]:
+          - generic [ref=e29]: "02"
+          - generic [ref=e30]: 安全可靠 · 分公司隔离，操作全程留痕
+        - generic [ref=e31]:
+          - generic [ref=e32]: "03"
+          - generic [ref=e33]: 高效协同 · 货主、承运商、司机同平台协作
+    - generic [ref=e34]: BAOQI PLATFORM · SINCE 2026
+  - generic [ref=e36]:
+    - generic [ref=e37]:
+      - banner [ref=e38]:
+        - heading "账号登录" [level=2] [ref=e39]
+        - paragraph [ref=e40]: 使用分公司账号信息进入运输管理平台
+      - generic [ref=e41]:
+        - generic [ref=e42]:
+          - generic [ref=e43]:
+            - text: "*"
+            - generic [ref=e45]:
+              - generic [ref=e46]: "*分公司名称"
+              - textbox "*" [ref=e52]:
+                - /placeholder: 请输入分公司名称
+          - generic [ref=e53]:
+            - text: "*"
+            - generic [ref=e55]:
+              - generic [ref=e56]: "*账号"
+              - textbox "*" [ref=e63]:
+                - /placeholder: 请输入账号
+          - generic [ref=e64]:
+            - text: "*"
+            - generic [ref=e66]:
+              - generic [ref=e67]: "*密码"
+              - textbox "*" [ref=e74]:
+                - /placeholder: 请输入密码
+        - generic [ref=e75]:
+          - generic [ref=e76] [cursor=pointer]:
+            - generic [ref=e77]:
+              - checkbox "记住登录信息" [checked]
+            - generic [ref=e79]: 记住登录信息
+          - button "忘记密码?" [ref=e80] [cursor=pointer]
+        - button "登录" [ref=e82] [cursor=pointer]
+      - paragraph [ref=e84]: 承运商请使用挂靠分公司名称 + 账号 + 密码登录。
+    - text: "* * * * *"
+    - contentinfo [ref=e85]: Copyright © 2026 禾丰甲方 TMS · 宝奇平台

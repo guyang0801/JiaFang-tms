@@ -1,0 +1,20 @@
+{
+  "name": "登录页-真实登录毕业",
+  "pageerror_whitelist": ["ResizeObserver loop", "[菜单路由]"],
+  "expect_requests": [
+    "GET /admin-api/system/tenant/get-id-by-name",
+    "POST /admin-api/system/auth/login"
+  ],
+  "forbid_requests": ["/mock"],
+  "assert_no_mock": true,
+  "steps": [
+    { "action": "goto", "path": "/login" },
+    { "action": "fill", "selector": "input[autocomplete='organization']", "value": "芋道源码" },
+    { "action": "fill", "selector": "input[autocomplete='username']", "value": "admin" },
+    { "action": "fill", "selector": "input[autocomplete='current-password']", "value": "admin123" },
+    { "action": "click", "selector": "button:has-text('登录')" },
+    { "action": "wait", "ms": 12000 },
+    { "action": "assert_url", "contains": "/index" },
+    { "action": "screenshot", "path": "c:/工作文件/15-天枢甲方TMS2026/.workbuddy/login-smoke.png" }
+  ]
+}

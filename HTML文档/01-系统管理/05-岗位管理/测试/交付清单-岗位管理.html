@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>交付清单-岗位管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>交付清单-岗位管理</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-26</td><td>岗位管理 S3 原型直出本轮推送清单</td><td>已推送</td></tr>
+<tr><td>V1.1</td><td>2026-11-26</td><td>用户裁决详情、导入、导出纳入本期，原型与清单同步更新</td><td>已推送</td></tr>
+<tr><td>V1.2</td><td>2026-11-26</td><td>用户裁决补「操作人」列；修复岗位名称详情超链接未挂 slot</td><td>已推送</td></tr>
+<tr><td>V1.3</td><td>2026-11-27</td><td>S4 开发设计首版：封装审计表 + 新封装 commonStatus 决策 + 后端落位清单</td><td>已推送</td></tr>
+<tr><td>V1.4</td><td>2026-11-27</td><td>S4 设计 V1.1：按跨菜单协同评审修订 4 阻塞项（conditions 进 VO/导出统一公共口径/操作人填充去私有样板/存量迁移缺口）+ 5 建议项澄清</td><td>已推送</td></tr>
+<tr><td>V1.5</td><td>2026-11-27</td><td>S4 设计 V1.2：二轮复审 A/B/C/D 四项修订（残留措辞/公共件状态以代码为准+四参签名/AT-09 同构/补薄适配器落位）</td><td>已推送</td></tr>
+<tr><td>V1.6</td><td>2026-11-27</td><td>S5 实现：前端 commonStatus 四件套+岗位页改调用；后端 PostDO 租户隔离/操作人填充/keyword+conditions/导出任务三端点+PostExportTaskService；契约补登导出端点与 prototype_approval</td><td>已推送</td></tr>
+<tr><td>V1.7</td><td>2026-11-27</td><td>S6 测试归档：L1/L2/L3 全层（真实后端联调），BUG-001（axios 序列化 conditions 不绑定）修复复验，冒烟+表单门禁+逐屏清单+截图 6 张</td><td>已推送</td></tr>
+<tr><td>V1.8</td><td>2026-11-27</td><td>S7 交付：交付说明 V1.0 + doc_layout_gate --reader PASS + 布局合规代修（岗位/角色设计目录改名、字典/行政区划补版本表头）+ 导航脑图 0 待收口</td><td>已推送</td></tr>
+</tbody></table>
+<blockquote>本轮切片：岗位管理（系统管理第 5 个菜单）；阶段：S7 交付（S6 已完成，用户离场授权自主推进）。 推送时间：2026-11-26 23:43。独立状态：<code>.workbuddy/modules/MOD-009/menus/岗位管理/workflow_state.json</code>。</blockquote>
+<h3>1. 本阶段产出与推送</h3>
+<table><thead><tr><th>阶段</th><th>产出物</th><th>文件路径</th><th>是否已推送</th><th>用户查看入口</th></tr></thead><tbody>
+<tr><td>S3 原型</td><td>菜单契约（字段/令牌/语义区/API）</td><td><code>tms-frontend/src/views/system/post/contract-post.yaml</code></td><td>[x]</td><td>对话框摘要 + 本地 mock 预览</td></tr>
+<tr><td>S3 原型</td><td>列表页（查询/高级搜索/列设置/表格/分页/表单抽屉）</td><td><code>tms-frontend/src/views/system/post/index.vue</code></td><td>[x]</td><td>对话框摘要 + 本地 mock 预览</td></tr>
+<tr><td>S3 原型</td><td>新增/编辑抽屉（必填 rules + 脏检查）</td><td><code>tms-frontend/src/views/system/post/PostForm.vue</code></td><td>[x]</td><td>同上</td></tr>
+<tr><td>S3 原型</td><td>详情抽屉（上部岗位信息 + 下部操作记录）</td><td><code>tms-frontend/src/views/system/post/PostDetail.vue</code></td><td>[x]</td><td>同上</td></tr>
+<tr><td>S3 原型</td><td>导入/导出任务中心</td><td><code>tms-frontend/src/views/system/post/PostImport.vue</code></td><td>[x]</td><td>同上</td></tr>
+<tr><td>S3 原型</td><td>列常量 / 状态选项 / 页面白名单</td><td><code>tms-frontend/src/views/system/post/post-columns.ts</code>、<code>post-options.ts</code>、<code>project-allow.txt</code></td><td>[x]</td><td>同上</td></tr>
+<tr><td>S3 原型</td><td>API 扩展（keyword + conditions + 导出任务）</td><td><code>tms-frontend/src/api/system/post/index.ts</code></td><td>[x]</td><td>同上</td></tr>
+<tr><td>S3 原型</td><td>页面级 Mock（契约字段机械生成 + 导出任务）</td><td><code>tms-frontend/src/mock/post.ts</code>、<code>registry.ts</code></td><td>[x]</td><td>同上</td></tr>
+<tr><td>S3 原型</td><td>本交付清单 HTML 镜像</td><td><code>HTML文档/01-系统管理/05-岗位管理/测试/交付清单-岗位管理.html</code></td><td>[x]</td><td>浏览器直接打开</td></tr>
+<tr><td>S3 原型</td><td>导航脑图</td><td><code>HTML文档/导航脑图.html</code></td><td>[x]</td><td>浏览器直接打开</td></tr>
+<tr><td>S4 设计</td><td>开发设计-岗位管理 V1.0（契约对齐/UI 承诺/封装审计/按钮状态/后端设计/落位清单/测试要点）</td><td><code>MD文档/01-系统管理/05-岗位管理/开发设计/开发设计-岗位管理.md</code></td><td>[x]</td><td>对话框摘要 + HTML 镜像</td></tr>
+<tr><td>S4 设计</td><td>开发设计 HTML 镜像</td><td><code>HTML文档/01-系统管理/05-岗位管理/开发设计/开发设计-岗位管理.html</code></td><td>[x]</td><td>浏览器直接打开</td></tr>
+<tr><td>S4 设计</td><td>导航脑图（重建）</td><td><code>HTML文档/导航脑图.html</code></td><td>[x]</td><td>浏览器直接打开</td></tr>
+<tr><td>S5 前端</td><td>新封装 commonStatus（本体/registry/用法/示例四件套）</td><td><code>tms-frontend/src/constants/commonStatus.ts</code>、<code>registry/commonStatus.yaml</code>、<code>registry/usage/commonStatus.md</code>、<code>src/views/dev/component-library/components/commonStatusExample.vue</code></td><td>[x]</td><td>对话框摘要 + 代码</td></tr>
+<tr><td>S5 前端</td><td>岗位页改调用 commonStatus（index/PostForm/PostDetail/post-options 改薄）+ project-allow 白名单</td><td><code>tms-frontend/src/views/system/post/*</code>、<code>project-allow.txt</code></td><td>[x]</td><td>同上</td></tr>
+<tr><td>S5 前端</td><td>TnTable 用法补「名称列详情超链」标准范式</td><td><code>tms-frontend/registry/usage/TnTable.md</code></td><td>[x]</td><td>代码</td></tr>
+<tr><td>S5 前端</td><td>组件登记（版本 1.10.0）</td><td><code>tms-frontend/public/prototype-kit/component-registry.json</code></td><td>[x]</td><td>代码</td></tr>
+<tr><td>S5 后端</td><td>PostDO 继承 TenantBaseDO（租户隔离零手写 SQL）</td><td><code>tms-backend/.../dal/dataobject/dept/PostDO.java</code></td><td>[x]</td><td>代码</td></tr>
+<tr><td>S5 后端</td><td>PostRespVO+creator/creatorName；PostPageReqVO+keyword/conditions；新增 PostQueryConditionVO/PostExportTaskVO</td><td><code>tms-backend/.../vo/post/*</code></td><td>[x]</td><td>代码</td></tr>
+<tr><td>S5 后端</td><td>PostMapper keyword/conditions 交 QueryConditionResolver（公共能力）</td><td><code>tms-backend/.../dal/mysql/dept/PostMapper.java</code></td><td>[x]</td><td>代码</td></tr>
+<tr><td>S5 后端</td><td>PostController 三处直接调 UserDisplayUtils 填操作人（无私有样板）+ 导出任务三端点</td><td><code>tms-backend/.../controller/admin/dept/PostController.java</code></td><td>[x]</td><td>代码</td></tr>
+<tr><td>S5 后端</td><td>新增 PostExportTaskService（薄适配公共 ExportTaskService，ownerKey 归属校验）</td><td><code>tms-backend/.../service/dept/PostExportTaskService.java</code></td><td>[x]</td><td>代码</td></tr>
+<tr><td>S5 契约</td><td>contract-post.yaml V1.1（导出任务三端点 + prototype_approval 登记）</td><td><code>tms-frontend/src/views/system/post/contract-post.yaml</code></td><td>[x]</td><td>代码</td></tr>
+<tr><td>S5 设计</td><td>开发设计 V1.3（S5 落位对账）+ HTML 镜像 + 导航脑图</td><td><code>MD文档/01-系统管理/05-岗位管理/开发设计/开发设计-岗位管理.md</code> 等</td><td>[x]</td><td>浏览器直接打开</td></tr>
+<tr><td>S6 测试</td><td>测试用例 + cases.json</td><td><code>MD文档/01-系统管理/05-岗位管理/测试/测试用例-岗位管理.md</code>、<code>cases.json</code></td><td>[x]</td><td>对话框摘要 + HTML 镜像</td></tr>
+<tr><td>S6 测试</td><td>测试记录（L1/L2/L3 三层证据 + BUG-001 根因）</td><td><code>MD文档/01-系统管理/05-岗位管理/测试/测试记录-岗位管理.md</code></td><td>[x]</td><td>同上</td></tr>
+<tr><td>S6 测试</td><td>逐屏对照清单（视觉证据登记件）</td><td><code>MD文档/01-系统管理/05-岗位管理/测试/逐屏对照清单-岗位管理.md</code></td><td>[x]</td><td>同上</td></tr>
+<tr><td>S6 测试</td><td>浏览器冒烟 plan/report + 表单门禁 report</td><td><code>测试/ui-smoke-plan-岗位管理.json</code>、<code>ui-smoke-report-岗位管理.json</code>、<code>.workbuddy/form-validate-report-岗位管理.json</code></td><td>[x]</td><td>机器件</td></tr>
+<tr><td>S6 测试</td><td>真实浏览器截图 6 张（登录/列表/抽屉/详情）</td><td><code>MD文档/01-系统管理/05-岗位管理/测试/截图/</code></td><td>[x]</td><td>浏览器直接打开</td></tr>
+<tr><td>S6 缺陷</td><td>BUG-001 修复：axios 序列化 conditions 点号下标→bracket（跨菜单同效）</td><td><code>tms-frontend/src/config/axios/service.ts</code></td><td>[x]</td><td>代码</td></tr>
+<tr><td>S7 交付</td><td>交付说明（上线检查单/已知问题/回归入口）</td><td><code>MD文档/01-系统管理/05-岗位管理/测试/交付说明-岗位管理.md</code></td><td>[x]</td><td>HTML 镜像</td></tr>
+<tr><td>S7 交付</td><td>doc_layout_gate --reader 报告</td><td><code>.workbuddy/doc-layout-report.json</code></td><td>[x]</td><td>机器件</td></tr>
+<tr><td>S7 交付</td><td>导航脑图（0 待收口 / 无镜像孤儿）</td><td><code>HTML文档/导航脑图.html</code></td><td>[x]</td><td>浏览器直接打开</td></tr>
+</tbody></table>
+<h3>2. PRD 功能点 → 原型落点对照表（S3 强制）</h3>
+<table><thead><tr><th>PRD 功能点</th><th>原型落点</th><th>状态</th></tr></thead><tbody>
+<tr><td>本租户岗位列表、分页、列设置</td><td><code>index.vue</code> + <code>post-columns.ts</code> + <code>TnTable/TnPagination/TnColumnSetting</code></td><td>已实现</td></tr>
+<tr><td>关键字查询（名称/编码）与高级搜索（状态/创建时间）</td><td><code>TnSearch</code> + <code>TnQueryDrawer</code>，条件结构 <code>{op,value,value2}</code></td><td>已实现</td></tr>
+<tr><td>新增/编辑岗位（名称/编码/顺序/状态/备注）</td><td><code>PostForm.vue</code>，<code>TnDrawer</code> + <code>TnForm</code>，必填由 <code>formRules</code> 单一来源</td><td>已实现</td></tr>
+<tr><td>启停/删除/批量删除与二次确认</td><td><code>useConfirm</code> + <code>TnDialog</code></td><td>已实现</td></tr>
+<tr><td>脏检查（未保存离开拦截）</td><td><code>useDirtyCheck</code> + <code>TnDialog</code></td><td>已实现</td></tr>
+<tr><td>岗位详情</td><td><code>TnDetailDrawer</code>：上部岗位信息、下部仅操作记录；无真实审计时写「待接入」</td><td>已实现（V1.1 纳入）</td></tr>
+<tr><td>导入</td><td><code>TnImportDrawer</code> 六段结构：模板/上传/校验/结果/失败下载</td><td>已实现（V1.1 纳入）</td></tr>
+<tr><td>导出</td><td><code>useExportTask</code> 提交异步任务，任务中心轮询下载，禁同步下载</td><td>已实现（V1.1 纳入）</td></tr>
+<tr><td>操作人列</td><td>列表与详情展示 <code>creatorName</code>，mock 机械生成；后端补返回在 S4/S5 落实</td><td>已实现（V1.2 纳入）</td></tr>
+<tr><td>岗位名称详情超链接</td><td><code>post-columns.ts</code> 名称列补 <code>slot: &#x27;name&#x27;</code>，点击打开详情抽屉</td><td>已修复（V1.2）</td></tr>
+<tr><td>岗位不承载权限（DEC-POST-002）</td><td>页面无权限配置项；权限仍在角色管理</td><td>按 PRD 不做</td></tr>
+<tr><td>组织/片区挂接</td><td>不在本菜单；用户管理关联岗位时再挂组织</td><td>默认方案（非降级）</td></tr>
+<tr><td>后端租户隔离落点</td><td>S4 设计、S5 实现 <code>PostDO</code> 继承 <code>TenantBaseDO</code>；前端原型不含租户字段</td><td>后续落点（非降级）</td></tr>
+</tbody></table>
+<blockquote>用户已明确「详情，导入导出都要做」，故不再列为降级项；本轮无待确认降级项。</blockquote>
+<h3>3. 机器证据</h3>
+<ul>
+<li><code>prototype_gate.mjs</code>：PASS（0 阻断 / 1 warning：useConfirm.yaml 缺 component 字段，与租户黄金页一致；S5 复跑仍 PASS）</li>
+<li><code>ui_assets_gate.py</code>：PASS（组件 22 件，正本/编码规范/tokens/registry/四件套齐备）</li>
+<li><code>capability_gate.mjs --stage S4</code>：PASS（0 违规；该门禁仅覆盖 S2~S4）</li>
+<li><code>code_layout_gate.mjs --stage S5</code>：PASS（页面/契约/API/Mock 落位与命名全对账，后端分层落位全对账）</li>
+<li><code>vue-tsc --noEmit</code>：本菜单及新增文件（system/post、constants/commonStatus、commonStatusExample）0 错误；全仓存量错误均在 AI 模块等非本菜单文件，未改动</li>
+<li><code>mvn -o compile -pl yudao-module-system -am</code>：通过（退出码 0，PostDO 租户改造与新增 VO/Service 编译干净）</li>
+</ul>
+<h3>4. 推送记录</h3>
+<table><thead><tr><th>时间</th><th>推送的文件</th><th>对应阶段</th><th>用户确认原话</th></tr></thead><tbody>
+<tr><td>2026-11-26 22:35</td><td>契约 / 列表页 / 抽屉 / 常量 / API / mock / 交付清单 / 导航脑图</td><td>S3 原型确认（首次）</td><td>待用户确认</td></tr>
+<tr><td>2026-11-26 22:41</td><td>详情抽屉 / 导入导出 / PRD V1.1 / 更新后的交付清单</td><td>范围变更后的 S3 原型确认</td><td>「详情，导入导出都要做」</td></tr>
+<tr><td>2026-11-26 23:43</td><td>操作人列 / 详情超链接修复 / PRD V1.2</td><td>走查反馈后的 S3 原型确认</td><td>「系统管理这几个菜单都没有操作人这一列，都需要加上」「岗位缺少详情超链接」</td></tr>
+<tr><td>2026-11-27 00:15</td><td>开发设计-岗位管理 V1.0 + HTML 镜像 + 交付清单 V1.3</td><td>S4 设计评审</td><td>「通过，下一步吧，重点考虑尽量不手搓，能封装的都封装再调用」（S3 签收）</td></tr>
+<tr><td>2026-11-27 00:40</td><td>开发设计-岗位管理 V1.1 + HTML 镜像 + 交付清单 V1.4</td><td>S4 设计评审（二轮，跨菜单协同意见修订）</td><td>外部评审意见（截图）4 阻塞项 + 5 建议项，均已修订/澄清</td></tr>
+<tr><td>2026-11-27 01:05</td><td>开发设计-岗位管理 V1.2 + HTML 镜像 + 交付清单 V1.5</td><td>S4 设计评审（三轮，复审 A/B/C/D 修订）</td><td>外部复审意见（截图）：修 A、核实 B、顺手 C/D</td></tr>
+<tr><td>2026-11-27 01:35</td><td>S5 实现全套（前端 commonStatus 四件套+页面改调用；后端租户隔离/操作人/高级搜索/导出任务）+ 设计 V1.3 + 交付清单 V1.6</td><td>S5 实现评审</td><td>「冻结」（S4 设计）</td></tr>
+</tbody></table>
+<p>核验人（用户）：待确认　日期：待确认</p>
+<p>（AI 可代录，不可代签）</p>
+</div>
+</body>
+</html>

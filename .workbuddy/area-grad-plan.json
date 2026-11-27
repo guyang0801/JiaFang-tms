@@ -1,0 +1,71 @@
+{
+  "name": "行政区划-毕业走查（真接口·登录态注入）",
+  "pageerror_whitelist": [
+    "ResizeObserver loop",
+    "[菜单路由]"
+  ],
+  "expect_requests": [
+    "GET /admin-api/system/area/tree",
+    "GET /admin-api/system/area/get-by-ip"
+  ],
+  "assert_no_mock": true,
+  "steps": [
+    {
+      "action": "goto",
+      "path": "/index"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert_url",
+      "contains": "/index"
+    },
+    {
+      "action": "goto",
+      "path": "/system/area"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert_visible",
+      "selector": "button:has-text('IP 查询')"
+    },
+    {
+      "action": "assert_visible",
+      "selector": "text=全部地区"
+    },
+    {
+      "action": "click",
+      "selector": "button:has-text('IP 查询')"
+    },
+    {
+      "action": "assert_visible",
+      "selector": ".el-dialog"
+    },
+    {
+      "action": "fill",
+      "selector": ".el-dialog input[placeholder='请输入 IP 地址']",
+      "value": "114.114.114.114"
+    },
+    {
+      "action": "click",
+      "selector": ".el-dialog button:has-text('确 定')"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert_visible",
+      "selector": ".el-message--success"
+    },
+    {
+      "action": "screenshot",
+      "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/行政区划-毕业-list.png"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>测试用例-租户管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>测试用例 · 01 租户管理</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-26</td><td>S6 预登记：26 条用例产出（含 D-T-03/D-T-07 新链路）；L3 执行证据待环境</td><td>已归档（被 V1.1 取代）</td></tr>
+<tr><td>V1.1</td><td>2026-11-27</td><td>L3 实测落档：TC-017/019/007/D-T-03 API 实测全过（含缺陷 BUG-01/02 修复复验）；门禁证据见测试记录 V1.1</td><td>已登记（待 S6 await）</td></tr>
+</tbody></table>
+<blockquote>S6 用例集。机器可读副本：<code>测试证据/租户管理/cases.json</code>。 用例设计依据：<code>06-testing.md</code> §二（正向/边界/异常/状态/权限/契约六类全覆盖）。 L3 浏览器冒烟证据（ui_smoke_gate / form_validate_gate）依赖 MySQL+前后端服务，当前挂起，见《测试记录》。</blockquote>
+<h3>1. 覆盖检查</h3>
+<table><thead><tr><th>层次</th><th>是否覆盖</th><th>用例编号</th></tr></thead><tbody>
+<tr><td>正向主流程</td><td>[x]</td><td>TC-001~012</td></tr>
+<tr><td>边界/空态/分页尾页</td><td>[x]</td><td>TC-013~015</td></tr>
+<tr><td>异常 4xx/5xx/网络失败</td><td>[x]</td><td>TC-016~020</td></tr>
+<tr><td>权限/数据范围</td><td>[x]</td><td>TC-024~025</td></tr>
+<tr><td>状态流转/脏检查/二次确认</td><td>[x]</td><td>TC-007、TC-021~023</td></tr>
+<tr><td>契约令牌/列/联动键</td><td>[x]</td><td>TC-026</td></tr>
+<tr><td>视觉与公共块</td><td>[x]</td><td>V-001~V-008（见逐屏对照清单）</td></tr>
+</tbody></table>
+<h3>2. 用例表</h3>
+<table><thead><tr><th>用例号</th><th>层次</th><th>类型</th><th>前置</th><th>步骤</th><th>预期</th><th>证据</th></tr></thead><tbody>
+<tr><td>TC-001</td><td>正向</td><td>功能</td><td>已登录，菜单白名单含系统管理</td><td>打开 租户管理 菜单</td><td>默认查第 1 页 10 条；列=编码/名称/联系人/套餐/额度/状态；创建人昵称列由 <code>UserDisplayUtils</code> 批量填充；pageerror=0</td><td>ui_smoke report（挂起）</td></tr>
+<tr><td>TC-002</td><td>正向</td><td>功能</td><td>列表有数据</td><td>关键字输入「JH-TJ」点搜索</td><td>单关键字跨 编码/名称/联系人/手机 OR 匹配；逗号分隔多关键字之间 AND（公共 <code>QueryConditionResolver.applyKeyword</code>）</td><td>同上</td></tr>
+<tr><td>TC-003</td><td>正向</td><td>功能</td><td>套餐表有启用数据</td><td>点「高级搜索」，查看套餐下拉后选 <code>packageId eq</code> 查询</td><td>套餐下拉来自 <code>/system/tenant-package/get-simple-list</code>（只含启用），<strong>非写死 1/2</strong>；条件 chip 显示套餐名而非数字（<code>packageNameOf</code> 走接口数据）</td><td>同上</td></tr>
+<tr><td>TC-004</td><td>正向</td><td>功能</td><td>管理员已登录</td><td>点「新增租户」，填全必填提交</td><td>默认套餐=「分公司套餐」（DEC-010，按启用套餐取值）；成功后列表刷新，新租户状态=待启用；管理员账号/初始密码按短信链路生成</td><td>同上</td></tr>
+<tr><td>TC-005</td><td>正向</td><td>功能</td><td>已有租户</td><td>编辑租户，改备注/额度保存</td><td>编码只读；管理员账号不再展示；保存成功列表刷新</td><td>同上</td></tr>
+<tr><td>TC-006</td><td>正向</td><td>功能</td><td>已有租户</td><td>点租户名链接开详情抽屉</td><td>10 字段齐全；「操作记录」tab 无数据时明示「待接入」，不拼假时间线（D-T-02）</td><td>同上</td></tr>
+<tr><td>TC-007</td><td>正向</td><td>功能</td><td>已有启用租户</td><td>点「停用」→二次确认</td><td>走专用 <code>PUT /system/tenant/update-status</code>（公共 <code>RecordStatusService</code>），状态变停用；启用同理</td><td>同上</td></tr>
+<tr><td>TC-008</td><td>正向</td><td>功能</td><td>已有停用租户</td><td>删除单条与批量删除</td><td>停用态可删；启用中服务端拒绝（1_002_015_007）</td><td>同上</td></tr>
+<tr><td>TC-009</td><td>正向</td><td>功能</td><td>有 create 权限</td><td>导入抽屉点「下载模板」</td><td><code>get-import-template</code> 返回 xlsx，8 列 + 示例行，不含管理员账号列</td><td>同上</td></tr>
+<tr><td>TC-010</td><td>正向</td><td>功能</td><td>同上</td><td>上传含合法行 + 重复编码行的文件提交</td><td>部分成功：成功行入账（状态待启用），失败行单独拒绝；任务中心出现失败条目</td><td>同上</td></tr>
+<tr><td>TC-011</td><td>正向</td><td>功能</td><td>TC-010 产生失败条目</td><td>任务中心点「失败明细」</td><td>下载 <code>租户导入失败明细.xlsx</code>，含 行号/原因 两列（公共 <code>ImportResult.downloadFailureExcel</code>）——D-T-03 验收</td><td>同上</td></tr>
+<tr><td>TC-012</td><td>正向</td><td>功能</td><td>有 export 权限</td><td>提交异步导出任务→轮询→下载</td><td>任务中心状态归一（处理中/成功/失败）；下载走归属校验，仅提交人可见自己的任务</td><td>同上</td></tr>
+<tr><td>TC-013</td><td>边界</td><td>功能</td><td>新库或过滤无结果</td><td>搜索不存在的编码</td><td>空态展示，不报错</td><td>同上</td></tr>
+<tr><td>TC-014</td><td>边界</td><td>功能</td><td>打开表单</td><td>编码 32/名称 40/联系人 20/备注 200 极限输入</td><td>框内计数正确，超出被 rules 拦截</td><td>同上</td></tr>
+<tr><td>TC-015</td><td>边界</td><td>功能</td><td>数据 &gt;1 页</td><td>切到尾页、改页大小</td><td>分页正确（公共 <code>TnPagination</code>），尾页不空崩</td><td>同上</td></tr>
+<tr><td>TC-016</td><td>异常</td><td>功能</td><td>已有软删同编码租户</td><td>新增同编码/同名称租户</td><td>服务端 <code>UniqueChecker</code>（<code>ALL_LOGICAL_ROWS</code> 含逻辑删除）拦截：1_002_015_006 / 1_002_015_004</td><td>同上</td></tr>
+<tr><td>TC-017</td><td>异常</td><td>功能</td><td>租户已有 3 个账号</td><td>编辑该租户，额度改 2 保存</td><td>服务端明确拒绝：1_002_015_008（<code>TenantUtils.execute</code> 切租户上下文计数）——D-T-07 验收</td><td>同上</td></tr>
+<tr><td>TC-018</td><td>异常</td><td>功能</td><td>租户已有账号</td><td>换更低档套餐保存</td><td>保存成功且角色菜单重算（套餐只决定菜单权限，不因账号数拦截）——D-T-07 口径</td><td>同上</td></tr>
+<tr><td>TC-019</td><td>异常</td><td>接口</td><td>直接调接口</td><td><code>update-status</code> 传 <code>status=9</code></td><td>服务端拒绝：1_002_015_009（状态机守卫）</td><td>同上</td></tr>
+<tr><td>TC-020</td><td>异常</td><td>功能</td><td>停掉后端</td><td>列表/提交操作</td><td>接口失败有统一错误提示，页面不白屏、不卡死</td><td>同上</td></tr>
+<tr><td>TC-021</td><td>状态</td><td>功能</td><td>表单有未保存修改</td><td>点关闭</td><td>脏检查二次确认（公共 <code>useDirtyCheck.guard</code> + <code>TnDialog</code>），放弃后关闭、取消后留在表单</td><td>同上</td></tr>
+<tr><td>TC-022</td><td>状态</td><td>功能</td><td>打开编辑取消</td><td>取消后重新打开</td><td>表单恢复默认/行数据，无残留</td><td>同上</td></tr>
+<tr><td>TC-023</td><td>状态</td><td>功能</td><td>平台租户（id=1）</td><td>查看行操作</td><td>平台租户无启停、无删除（<code>isPlatformTenant</code>，PRD A-10），服务端 <code>validateUpdateTenant</code> 兜底拒绝</td><td>同上</td></tr>
+<tr><td>TC-024</td><td>权限</td><td>功能</td><td>移除 <code>system:tenant:create</code> 权限</td><td>刷新页面</td><td>导入/新增按钮隐藏；直接调接口返回 403（<code>@PreAuthorize</code>）</td><td>同上</td></tr>
+<tr><td>TC-025</td><td>权限</td><td>功能</td><td>分公司管理员登录</td><td>查看列表</td><td>数据范围按租户隔离，只见本租户数据</td><td>同上</td></tr>
+<tr><td>TC-026</td><td>契约</td><td>静态</td><td>—</td><td>比对 <code>contract-tenant.yaml</code> V1.2</td><td>列/表单/搜索字段与契约一致；令牌（tenantCode/name/contactName/contactMobile/packageId/accountCount/expireTime/remark/status/createTime/adminUsername）齐备；页面 import 全部为登记件或白名单</td><td>prototype_gate（环境限制，见测试记录）</td></tr>
+</tbody></table>
+<h3>3. 视觉用例</h3>
+<p>见《逐屏对照清单-租户管理.md》，冻结版截图 17 张已归档于 <code>测试证据/租户管理/</code>；当前实现逐屏结论待环境就绪后真浏览器补测，逐屏三态登记不得自验收。</p>
+<h3>4. 缺陷根因层次</h3>
+<table><thead><tr><th>缺陷号</th><th>根因层次</th><th>处理</th><th>回退阶段</th></tr></thead><tbody>
+<tr><td>（暂无，待 L3 冒烟后登记）</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

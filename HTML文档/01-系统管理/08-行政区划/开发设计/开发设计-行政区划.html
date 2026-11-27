@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>开发设计-行政区划 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>开发设计 · 行政区划（系统管理 08）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>首版：S4 设计纪要（V1.2 范围变更前基线）</td><td>已冻结</td></tr>
+</tbody></table>
+<blockquote>S4 设计纪要。V1.2 范围变更（DEC-AREA-006）：<strong>UI 外壳按项目 UI 正本重做</strong>（与租户/角色/岗位同一套 Tn 风格），<strong>后端接口沿用原生零改动</strong>。S3 原型已由需求方确认冻结（prototype_approval 2026-11-27，tag prototype-approved-20261127-0056）。</blockquote>
+<h3>1. 契约对齐</h3>
+<ul>
+<li>菜单契约：<code>tms-frontend/src/views/system/area/contract-area.yaml</code>（唯一真相源，S3 确认时冻结）。</li>
+<li>fields：<code>id</code>（编号，列表）、<code>name</code>（地名，列表）、<code>ip</code>（IP，弹窗必填）、<code>result</code>（地址，弹窗只读回显）</li>
+<li>signature.tokens：<code>[id, name, ip, result]</code>；gates：<code>[areaTree, areaIpQuery]</code>；allow_dynamic_component: false</li>
+<li>apis：<code>tree: /system/area/tree</code>、<code>getByIp: /system/area/get-by-ip</code>（沿用原生 AreaController，零改动）</li>
+<li>prototype_approval：approved / 需求方 / 2026-11-27T00:56:03 / prototype-approved-20261127-0056</li>
+<li>Mock 件：<code>src/mock/area.ts</code>（契约字段经 generator 机械生成三级树 + IP 归属推导），registry.ts 已登记；<code>VITE_MOCK=false</code> 共享环境实际走真后端，S5 毕业时删文件 + registry 对账同步删除。</li>
+</ul>
+<h3>2. UI 一致性承诺 + 封装审计</h3>
+<ul>
+<li>页面外壳按项目正本重做（DEC-AREA-006）：卡头「全部地区」复用黄金实现样式（post-card 同源：竖条标题 + 灰字副题 + 右侧主按钮）。</li>
+<li>表格：登记件 <code>TnTable</code> 树模式——<code>row-key=id</code>、<code>tree-props</code> 经 <code>$attrs</code> 透传、<code>:ops-width=0</code> 无操作列、<code>sticky-header</code>；列常量在 <code>area-columns.ts</code>（配方页 A27 判据）；契约令牌经 <code>data-covers=&quot;id,name&quot;</code> 委派给 TnTable 内部渲染（v2.3 机制）。</li>
+<li>IP 查询弹窗：登记件 <code>TnDialog</code> + <code>TnForm</code> + <code>TnInput</code> + <code>TnButton</code>；必填校验单一来源 <code>formRules</code> 字面量、挂带 <code>prop</code> 的 ElFormItem（v2.19 登录页教训口径）；校验失败 <code>validate().catch(() =&gt; false)</code>（BUG-AREA-001 / DEC-AREA-005）。</li>
+<li>公共块口径按 PRD §13（V1.2）：查询/分页/列设置/批量条/导入导出/二次确认/脏检查均不适用（只读字典树）；页面层禁裸 el-*（prototype_gate 第②层 PASS）。</li>
+<li><code>AreaSelect</code>（省市区三级 cascader 公共出口）保持原生不动，下游引用不受影响。</li>
+</ul>
+<h3>3. 按钮与状态</h3>
+<table><thead><tr><th>控件</th><th>行为</th><th>状态影响</th></tr></thead><tbody>
+<tr><td>「IP 查询」按钮（卡头右侧）</td><td>打开 AreaForm 弹窗</td><td>无</td></tr>
+<tr><td>弹窗「确 定」</td><td><code>formRules</code> 必填校验 → <code>get-by-ip</code> → 地址只读回显 + 成功提示</td><td>无（纯查询）</td></tr>
+<tr><td>弹窗「取 消」</td><td>关闭弹窗、resetFields</td><td>无</td></tr>
+</tbody></table>
+<p>页面无新增/编辑/删除/启停等一切写操作；无业务状态机。</p>
+<h3>4. 后端设计</h3>
+<ul>
+<li><strong>沿用原生 <code>AreaController</code></strong>（<code>yudao-module-system/.../controller/admin/ip/AreaController.java</code>），零改动：树数据来自框架内置区划字典（<code>AreaUtils</code>），IP 查询走 <code>IPUtils</code>。</li>
+<li>无新表、无新接口、无新字段、无定时任务、无消息事件。</li>
+<li><strong>后端公共能力落点对账</strong>（capabilities.yaml 强制项逐项声明）：</li>
+</ul>
+<table><thead><tr><th>能力</th><th>本菜单落点</th><th>理由</th></tr></thead><tbody>
+<tr><td>后端分页原语（backend.page）</td><td><strong>不适用</strong></td><td>地区树一次性全量返回，无分页语义</td></tr>
+<tr><td>用户批量查询映射（backend.user.lookup）</td><td><strong>不适用</strong></td><td>页面不展示任何用户维度数据</td></tr>
+<tr><td>Excel 导入读取（backend.excel.read）</td><td><strong>不适用</strong></td><td>区划为框架内置字典，禁止导入覆盖（PRD §13）</td></tr>
+<tr><td>Excel 导出写出（backend.excel.write）</td><td><strong>不适用</strong></td><td>字典数据无导出需求（PRD §13，如需再走任务中心能力）</td></tr>
+<tr><td>审计与操作日志（backend.audit.log）</td><td><strong>不适用</strong></td><td>页面无写操作，无审计点；原生接口为只读 GET</td></tr>
+</tbody></table>
+<h3>5. 代码文件落位清单</h3>
+<table><thead><tr><th>文件</th><th>落位</th><th>本轮动作</th></tr></thead><tbody>
+<tr><td>契约</td><td><code>tms-frontend/src/views/system/area/contract-area.yaml</code></td><td>新增（S3 冻结）</td></tr>
+<tr><td>列常量</td><td><code>tms-frontend/src/views/system/area/area-columns.ts</code></td><td>新增</td></tr>
+<tr><td>页面</td><td><code>tms-frontend/src/views/system/area/index.vue</code></td><td>重做外壳（DEC-AREA-006）</td></tr>
+<tr><td>弹窗</td><td><code>tms-frontend/src/views/system/area/AreaForm.vue</code></td><td>重做（Tn 组件）</td></tr>
+<tr><td>白名单</td><td><code>tms-frontend/src/views/system/area/project-allow.txt</code></td><td>新增（@/api/system/area）</td></tr>
+<tr><td>Mock</td><td><code>tms-frontend/src/mock/area.ts</code> + <code>registry.ts</code> 登记</td><td>新增（S5 毕业删除）</td></tr>
+<tr><td>级联组件</td><td><code>tms-frontend/src/views/system/area/components/AreaSelect.vue</code></td><td>保持不动</td></tr>
+<tr><td>前端 API</td><td><code>tms-frontend/src/api/system/area/index.ts</code></td><td>沿用，零改动</td></tr>
+<tr><td>后端接口</td><td><code>yudao-module-system/.../ip/AreaController.java</code></td><td>沿用，零改动</td></tr>
+<tr><td>菜单记录</td><td>项目库 <code>system_menu</code> id=271「地区管理」</td><td>已实测存在（2026-11-27 JDBC 实查）</td></tr>
+</tbody></table>
+<h3>6. 测试要点（S6 实测清单 · 重做后 UI）</h3>
+<ol>
+<li>管理员登录（JH-HEAD）→ 系统管理 → 地区管理，页面无报错（pageerror=0），标题含品牌「宝奇平台」。</li>
+<li>树表完整加载：编号/地名两列、省→市→区县逐级展开（真实区划数据 110000 北京市…）。</li>
+<li>UI 一致性走查：卡头/表格/按钮风格与租户管理等同源页面一致（对照 <code>测试证据/行政区划-原型-list.png</code>）。</li>
+<li>IP 查询空提交：不发业务请求（无 <code>/admin-api/</code> 命中）且出现「IP 地址不能为空」校验提示。</li>
+<li>IP 查询合法 IP：发出 <code>GET /admin-api/system/area/get-by-ip</code>，回显归属地区；查不到显示「未知」。</li>
+<li>页面无写操作入口；网络面仅两个 GET。</li>
+<li>下游引用：<code>AreaSelect</code> 基于同一接口渲染三级 cascader（抽验）。</li>
+</ol>
+<h3>7. 毕业判据（S5）</h3>
+<ul>
+<li><code>src/mock/area.ts</code> 已删 + <code>registry.ts</code> 对账一致（登记同步删）。</li>
+<li>ui-smoke PASS 且 <code>expect_requests</code> 覆盖契约 apis：<code>GET /admin-api/system/area/tree</code>、<code>GET /admin-api/system/area/get-by-ip</code>。</li>
+<li><code>prototype_gate --mode graduated</code> 三层全过；<code>code_layout_gate</code> CL1~CL6 过。</li>
+</ul>
+<h3>8. 开发自检</h3>
+<ul>
+<li>[x] 先查存量（v2.21）：后端/接口/菜单记录全部命中存量，无自造等价接口。</li>
+<li>[x] 外壳重做走登记组件：TnTable/TnDialog/TnForm/TnInput/TnButton 四件套齐备，无裸 el-*。</li>
+<li>[x] 契约唯一真相源：fields/tokens/gates/apis 与页面双向对账（prototype_gate 第①层 PASS）。</li>
+<li>[x] S3 原型已冻结（用户原话「确认」），S5 入口冻结闸门四字段齐备。</li>
+<li>[ ] S5 收尾复核：mock 毕业 + 毕业门禁 + 落位门禁。</li>
+</ul>
+<h3>变更记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>初稿：纯沿用声明 + 零改动核验清单 + 公共能力落点对账</td></tr>
+<tr><td>V1.1</td><td>2026-11-27</td><td>S6 实测缺陷修复记录：AreaForm.vue <code>validate().catch(() =&gt; false)</code>（BUG-AREA-001，DEC-AREA-005，零改动唯一例外）</td></tr>
+<tr><td>V1.2</td><td>2026-11-27</td><td>范围变更重写：UI 外壳按项目正本重做（DEC-AREA-006），契约/mock/列常量落位，S3 原型冻结登记，S5 毕业判据</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

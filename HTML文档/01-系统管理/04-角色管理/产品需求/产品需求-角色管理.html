@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>产品需求-角色管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>角色管理 · 产品需求（PRD · S2 单文档）</h2>
+<blockquote>v2.25：S2 全部内容并入本文件——需求沟通、人话评审、正式 PRD、决策记录、交付清单都是本文章节，不再拆 5 份文档。v2.26：本菜单用独立 state（<code>.workbuddy/modules/MOD-009/menus/角色管理/workflow_state.json</code>）推进，不与其他菜单抢占 current_menu。 落盘名：<code>产品需求-角色管理.md</code>；两次 <code>await S2</code> 均用本文件同时作为 <code>--artifact</code> 和 <code>--delivery-list</code>。 <strong>事实源</strong>：同客户已验收交付参考版 <code>PRD-30-2-角色管理</code> V1.7（2026-11-22 S7 归档，Q-R01~Q-R07 已裁决）；本项目差异仅一处——导出改走任务中心（见 §13 导入导出）。</blockquote>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>2026-11-26</td><td>沟通裁决 + 人话评审稿（Q01~Q03 待裁决）</td><td>草稿</td></tr>
+<tr><td>V0.2</td><td>2026-11-26</td><td>依据已验收参考版 PRD-30-2 V1.7 改判：Q02 改系统自动生成 code、Q03 改详情/导出/成员纳入本期、Q01 精确五级语义；补 Q-R03~R07 与挂账；导出按项目铁律改任务中心</td><td>已沟通裁决</td></tr>
+<tr><td>V0.5</td><td>2026-11-26</td><td>S3 二轮评审修订：功能权限树只显示可见菜单（隐藏菜单不进树）；成员列表加勾选列与「批量移除（N）」；用户选择器改组合搜索（关键字 + 高级搜索抽屉）；「更多」菜单删除项红字；详情抽屉操作日志时间线补「操作人」字段；角色列表加「操作人」列</td><td>S3 评审修订</td></tr>
+<tr><td>V1.0</td><td>2026-11-26</td><td>待第二次确认后正式冻结</td><td>待冻结</td></tr>
+</tbody></table>
+<table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody>
+<tr><td>需求编号</td><td>MOD-009 / 04-角色管理（FEAT-M-SYS-004；REQ-009、REQ-010）</td></tr>
+<tr><td>版本</td><td>V0.5</td></tr>
+<tr><td>来源</td><td>客户 PRD-30 §5.2/§7；<strong>同客户已验收参考版 <code>PRD-30-2-角色管理</code> V1.7（Q-R01~Q-R07）</strong>；系统级规划 <code>功能清单.md</code>、<code>数据与接口设计.md</code> §8、<code>架构设计.md</code> 数据权限条；用户 2026-11-26「角色管理开发」与「确认」</td></tr>
+<tr><td>提出人</td><td>物流部管理员 / 集团管理层</td></tr>
+<tr><td>冻结状态</td><td>待冻结</td></tr>
+<tr><td>冻结时间</td><td>待定</td></tr>
+</tbody></table>
+<h3>0. 交付清单（本文件内）</h3>
+<blockquote>每次必停点更新一行；<code>state.py</code> 按 basename 匹配本文件名并校验 <code>[x]</code> 与真实推送时间。 推送给用户的是本文件的 HTML 镜像 + <code>导航脑图.html</code>，不是 md 路径。</blockquote>
+<table><thead><tr><th>轮次</th><th>产出物</th><th>是否已推送</th><th>推送时间</th><th>用户确认原话</th></tr></thead><tbody>
+<tr><td>S2 沟通</td><td><code>产品需求-角色管理.md</code> §1~§6</td><td>[x]</td><td>2026-11-26 22:35</td><td>「确认」（采纳 PRD-30-2 已验收裁决修订）</td></tr>
+<tr><td>S2 冻结</td><td><code>产品需求-角色管理.md</code> §7~§17（V0.3，组件缺口补齐后冻结）</td><td>[x]</td><td>2026-11-26 23:18</td><td>「冻结」</td></tr>
+<tr><td>S3 原型</td><td><code>tms-frontend/src/views/system/role/index.vue</code>（+RoleForm / RoleAssignMenuForm / RoleDataPermissionForm / RoleDetailDrawer / RoleMembersDrawer / RoleExportTask / contract-role.yaml / role-columns.ts / role-options.ts；V0.5 评审修订同步）</td><td>[x]</td><td>2026-11-27</td><td>「可以了」</td></tr>
+<tr><td>S4 设计</td><td><code>设计/开发设计-角色管理.md</code> V1.1（跨菜单协同评审修订 6 阻塞项+4 建议：预置角色缺口登记/UserPageReqVO 归用户菜单 owner/补薄适配器落位/commonStatus 时序如实/演示数据对齐 D-T-02/成员抽屉例外显式声明；代码已同步改）</td><td>[x]</td><td>2026-11-27</td><td>「冻结」</td></tr>
+<tr><td>S5 实现</td><td><code>tms-frontend/src/views/system/role/</code>（页面五抽屉+API 对接 conditions）+ <code>tms-backend</code>（RoleController 7 端点/RoleExportTaskService/PermissionService 批量绑定解绑/QueryConditionResolver/UserDisplayUtils）+ <code>tms-frontend/src/mock/role.ts</code>；mvn 编译通过、vue-tsc 角色零错误</td><td>[x]</td><td>2026-11-27</td><td>用户授权连续推进</td></tr>
+<tr><td>S6 测试</td><td><code>测试/逐屏对照清单-角色管理.md</code>（12 行，10 屏截图）+ <code>测试/测试记录-角色管理.md</code>（E2E+门禁）+ <code>测试证据/角色管理/01~10.png</code> + <code>.workbuddy/form-validate-role.json</code>（GATE PASS）</td><td>[x]</td><td>2026-11-27</td><td>用户授权连续推进</td></tr>
+<tr><td>S7 交付</td><td><code>测试/交付清单-角色管理.md</code>（10 行全推送）+ <code>测试/交付说明-角色管理.md</code>（上线前必做/缺口 3 项/回归入口）；doc_layout --reader PASS；全门禁退出码 0</td><td>[x]</td><td>2026-11-27</td><td>用户授权连续推进</td></tr>
+</tbody></table>
+<h3>1. 用户原始需求（S2 第 1 步）</h3>
+<blockquote>原话照录，不加工：</blockquote>
+<ul>
+<li>需求方本轮指令：「角色管理开发」（明确本轮对象是系统管理下的角色管理，菜单 04）；修订确认原话：「确认」。</li>
+<li><strong>参考版已验收原话（PRD-30-2 V1.7）</strong>：</li>
+<li>Q-R05：「用户不懂角色标识、不知怎么用」→ 裁决系统按名称拼音首字母＋3位序号自动生成、用户不填、只读、建后锁定。</li>
+<li>Q-R06：「为何落库后才能配功能/数据权限，能否创建时一起配」→ 裁决维持芋道分步、不做向导（原话「2就不用放一起，参考芋道现在的做法」）。</li>
+<li>Q-R07：「按岗位等搜索、全选等便捷操作」→ 裁决用户选择器加账号/姓名搜索＋岗位筛选＋部门树＋表头全选/清空。</li>
+<li>V1.6 原型评审原话：「1、上方是基本信息，tab页在下方。2、第一个tab是功能权限，依次是数据权限，成员，操作日志。3、详情页中的成员，不需要编辑，只能查看。4、选择用户·批量加入中，全选本页按钮去掉。表头已经有全选控件了。」</li>
+<li>V1.3 原型评审原话：「1、功能权限，按钮也做成树，不要并列放。2、还是存在部分交互未体现出来。」</li>
+<li>客户 PRD-30 §5.2：「功能权限/数据权限｜菜单/按钮/字段级；五级数据范围｜角色管理/数据权限｜RBAC、越权拦截写审计；中间件强制带 tenant_id，漏一处即泄露」。</li>
+<li>客户 PRD-30 §7：「角色菜单/按钮差异正确、一人多角色叠加，越权被拦写审计，数据权限五级（~~货主级~~ ❌删除）」。</li>
+<li>系统级规划 <code>FEAT-M-SYS-004</code> actions：「芋道原生命名；功能权限+数据权限」；requirements：<code>REQ-009</code>、<code>REQ-010</code>。</li>
+<li><code>REQ-009</code> 验收：「不同角色登录后菜单与按钮差异正确；越权接口被拦截并写审计日志」。</li>
+<li><code>REQ-010</code> 验收：「用 A 公司账号查列表、搜单号、导出 Excel、调接口，均无法获得 B 公司数据」。</li>
+<li><code>数据与接口设计.md</code> §8：「菜单/按钮：RBAC 三级，前后端双校验。数据：芋道五级；分公司边界靠租户，不在角色里选；多角色取最宽。」</li>
+<li><code>架构设计.md</code> 数据权限条：「芋道五级；『分公司』边界靠租户隔离，不在角色里选；多角色取最宽。」</li>
+<li>用户管理决策 DEC-014：「用户管理只挂角色；租户/公司/业务组/片区/本人五级范围在角色管理配置，账号不直接勾片区/项目」。</li>
+</ul>
+<h3>2. 助手复述的理解</h3>
+<ul>
+<li>要做的是：照抄芋道原生角色管理底座（数据模型与接口，一条不多一条不少），在租户内维护角色——列表查询、新增/编辑（<strong>code 系统自动生成</strong>）、启停、删除/批量删除、菜单权限（三级树，按钮为树节点）、数据权限（原生五档）、详情只读抽屉（四页签）、按角色批量配置成员（新增功能）、导出；视觉外壳复用已验收客户档案样板 + 07-UI 规范。</li>
+<li>不在这次范围内的：租户开户（租户管理）、组织树维护（组织管理）、员工账号生命周期与单用户挂角色（用户管理，入口保留）、承运商外部账号（独立菜单，DEC-013）、岗位权限（岗位管理 DEC-POST-002）、字段级逐字段授权 UI（Q-R01，字段级精细授权列二期）、角色审批流/有效期/继承/自定义数据范围字典。</li>
+<li>权限三层次：菜单权限（能进哪些页面/按钮）＋数据权限（能看到多大范围数据）＋租户隔离（中间件强制，不在角色里选）。一人多角色取并集。</li>
+<li>用户确认原话：「确认」（2026-11-26，采纳 PRD-30-2 已验收裁决修订初稿）。</li>
+</ul>
+<h3>3. 字段作用预检</h3>
+<table><thead><tr><th>页面</th><th>字段</th><th>谁填</th><th>干什么用</th><th>不填会怎样</th><th>结论</th></tr></thead><tbody>
+<tr><td>列表/表单</td><td>角色名称 name</td><td>管理员</td><td>界面显示、审计署名，<strong>据此生成 code</strong></td><td>无法保存</td><td>保留（必填，≤30 字）</td></tr>
+<tr><td>列表/表单</td><td>角色标识 code</td><td><strong>系统生成</strong></td><td>程序识别码；按名称拼音首字母＋3位序号生成（如 <code>分公司调度员</code>→<code>FGS_001</code>），建后锁定只读</td><td>底层必填由系统代填，不改数据模型</td><td>保留（Q-R05：用户不填、只读、建后锁定、重名序号递增）</td></tr>
+<tr><td>列表</td><td>角色类型 type</td><td>系统</td><td>内置/自定义，决定可否编辑删除</td><td>无法判断保护对象</td><td>保留（只读标记）</td></tr>
+<tr><td>列表/表单</td><td>显示顺序 sort</td><td>管理员</td><td>决定菜单/下拉排序</td><td>无法保存</td><td>保留（必填，整数，Q-R05 参考版口径）</td></tr>
+<tr><td>列表/表单</td><td>状态 status</td><td>管理员</td><td>启停角色；停用后挂该角色的账号不生效</td><td>无法保存</td><td>保留（必填，默认启用）</td></tr>
+<tr><td>列表/表单</td><td>备注 remark</td><td>管理员</td><td>说明角色用途</td><td>无</td><td>保留（选填，≤500 字）</td></tr>
+<tr><td>列表</td><td>创建时间 createTime</td><td>系统</td><td>审计与排序</td><td>无</td><td>保留（只读）</td></tr>
+<tr><td>列表</td><td>角色编号 id</td><td>系统</td><td>系统主键</td><td>无</td><td>保留（只读）</td></tr>
+<tr><td>菜单权限弹窗</td><td>菜单/按钮勾选 menuIds</td><td>管理员</td><td>RBAC 三级授权（目录→菜单→按钮，按钮为树节点）；决定可见菜单与按钮</td><td>登录后无业务菜单</td><td>保留（原生 <code>assignRoleMenu</code>）</td></tr>
+<tr><td>数据权限弹窗</td><td>数据范围 dataScope</td><td>管理员</td><td>决定角色可见数据广度（原生五档）</td><td>默认全部</td><td>保留（Q-R02）</td></tr>
+<tr><td>数据权限弹窗</td><td>指定部门 dataScopeDeptIds</td><td>管理员</td><td>指定部门档位勾选组织树节点</td><td>该档位无范围</td><td>保留（仅指定部门档位必填）</td></tr>
+<tr><td>详情抽屉</td><td>成员列表（只读）</td><td>系统</td><td>展示已挂成员数；增删回列表「成员」入口</td><td>无</td><td>保留（V1.6：详情成员纯只读）</td></tr>
+<tr><td>详情抽屉</td><td>操作日志时间线</td><td>系统</td><td>配置变更审计</td><td>无</td><td>保留（V1.4/V1.6）</td></tr>
+<tr><td>不在此菜单</td><td>租户选择</td><td>不在本菜单填</td><td>分公司边界由 <code>tenant_id</code> 中间件强制；集团跨租户另走切换租户机制</td><td>无（不应在本菜单维护）</td><td>删除本菜单入口（Q-R02/G-R-SCOPE）</td></tr>
+<tr><td>不在此菜单</td><td>账号类型/承运商关联</td><td>不在本菜单维护</td><td>由用户管理/承运商账号管理维护</td><td>无（不应在本菜单维护）</td><td>删除本菜单入口</td></tr>
+</tbody></table>
+<blockquote>讲不清作用的字段不得写进正式 PRD；上表「租户选择」「账号类型/承运商关联」已判定为不在本菜单维护。</blockquote>
+<h3>4. 异议清单（抬杠留痕 · 已按参考版裁决）</h3>
+<blockquote>一次最多 3 条，按影响排序；用户裁决后写入本文 §15/§16，不再反复追究。原推荐方案保留留痕，最终结论以已验收参考版为准。</blockquote>
+<table><thead><tr><th>编号</th><th>维度</th><th>异议</th><th>依据</th><th>原推荐与改判</th><th>用户裁决</th><th>落点</th></tr></thead><tbody>
+<tr><td>Q01</td><td>一致性冲突</td><td>数据权限「五级」到底是哪五档：原生 <code>DataScopeEnum</code> 是「全部/指定部门/本部门/本部门及以下/仅本人」，DEC-014 写「租户/公司/业务组/片区/本人」，架构设计又写「分公司边界靠租户，不在角色里选」？</td><td><code>DataScopeEnum.java</code> 五档（ALL/DEPT_CUSTOM/DEPT_ONLY/DEPT_AND_CHILD/SELF）；<code>数据与接口设计.md</code> §8；<code>架构设计.md</code>；DEC-014；PRD-30 §5.2；参考版 Q-R02 已裁决</td><td>原推荐 A（原生五档+租户隔离）成立，但语义需按参考版精确：<code>DEPT_CUSTOM</code>=指定若干业务组、<code>DEPT_ONLY</code>=本业务组、<code>DEPT_AND_CHILD</code>=本业务组及以下、<code>SELF</code>=本人、<code>ALL</code>=集团角色配合切换租户查看明细；不改字典、不新增字段</td><td><strong>已裁决（Q-R02，用户 2026-11-26「确认」采纳）</strong></td><td>本文 §6/§12/§15；参考版 §6</td></tr>
+<tr><td>Q02</td><td>完整性遗漏</td><td>角色标识 <code>code</code> 是租户内唯一还是全局唯一、谁填？内置角色如何保护？</td><td>参考版 Q-R05 老爷裁决；<code>RoleDO extends TenantBaseDO</code>；内置 <code>SUPER_ADMIN</code>/<code>TENANT_ADMIN</code>；用户管理 T-USR-01</td><td><strong>原推荐 A（管理员手填、租户内唯一）被改判</strong>：code 由系统按名称拼音首字母＋3位序号自动生成、用户不填、只读、建后锁定、重名序号递增；只改录入方式不改数据模型；内置角色禁改禁删，分公司管理员用自定义角色</td><td><strong>已裁决（Q-R05，老爷原话；用户 2026-11-26「确认」采纳）</strong></td><td>本文 §6/§12/§15；参考版 §2/§3/§4</td></tr>
+<tr><td>Q03</td><td>范围边界</td><td>本期角色管理做到哪一步：导入导出/详情/字段级授权要不要做？</td><td>参考版 Q-R01（字段级不做）+ V1.4/V1.6（详情四页签）+ V1.2（Q-R06 分步）+ V1.1（Q-R04 成员）+ V1.7 导出；<code>架构设计.md</code> 统一脱敏；项目 2026-11-26 公共块铁律</td><td><strong>原推荐 A（不做详情/导出）被改判</strong>：详情只读抽屉（四页签）、导出、按角色批量配成员、驻场只读角色预置均纳入本期；仅字段级逐字段授权不做（后端统一脱敏，二期专项）；导出按项目铁律改走任务中心（与参考版原生同步导出的唯一差异）</td><td><strong>已裁决（Q-R01/Q-R04/Q-R06 + 用户 2026-11-26「确认」采纳）</strong></td><td>本文 §6/§10/§13/§15</td></tr>
+</tbody></table>
+<h3>5. 按默认方案处理的小项</h3>
+<table><thead><tr><th>小项</th><th>默认怎么处理</th><th>理由</th></tr></thead><tbody>
+<tr><td>查询区</td><td><code>TnSearch</code> 关键字搜索 + <code>TnQueryDrawer</code> 高级搜索（名称模糊 like/标识精确 eq/状态下拉/创建时间区间），条件回显胶囊可清除</td><td>公共能力清单强制复用；参考版 §2</td></tr>
+<tr><td>列设置/分页</td><td><code>TnColumnSetting</code> + <code>TnPagination</code>（默认 10 条，创建时间倒序）；锁定列不参与配置</td><td>DESIGN.md §四/§六；参考版 §2</td></tr>
+<tr><td>表单抽屉/分组</td><td><code>TnDrawer</code> + <code>TnFormSection</code>（基本信息组），脏检查 <code>useDirtyCheck</code></td><td>公共能力清单强制复用</td></tr>
+<tr><td>详情抽屉</td><td><code>TnDetailDrawer</code>（lg 档）：上方固定基本信息，下方四页签（功能权限/数据权限/成员/操作日志），默认功能权限；成员页签纯只读</td><td>公共能力清单强制复用；Q-R05/V1.4/V1.6</td></tr>
+<tr><td>导入导出</td><td>本期不做导入；导出保留，按项目铁律走 <code>useExportTask</code> 任务中心（不沿用参考版原生同步导出），按当前筛选条件导出并记审计</td><td>公共能力清单 + 2026-11-26 前端铁律；参考版 §2 导出改判</td></tr>
+<tr><td>二次确认</td><td>启停/删除/批量删除/批量配成员用 <code>TnDialog</code> + <code>useConfirm</code>，红钮写明将影响 N 个账号</td><td>公共能力清单强制复用</td></tr>
+<tr><td>功能权限/数据权限抽屉</td><td>用 <code>TnDrawer</code> + <code>TnPermissionTree</code>（不裸用 <code>el-tree</code>）：菜单三级树、按钮为树节点、父子联动、半选父级一并提交、全选/全不选/展开全部/收起全部工具行；详情只读用 <code>readonly</code>；S3 评审改弹窗为抽屉（V0.4）</td><td>UI 正本先读后写，公共块铁律；V1.3；S3 评审</td></tr>
+<tr><td>操作列收纳</td><td>操作列按钮 &gt;4 个时第 4 个固定为「更多」，展开至少 2 项；用 <code>TnDropdown</code>（成员/启停/删除收纳，门闩 data-covers 委派）</td><td>需求方 2026-11-26 S3 评审规范；公共块铁律</td></tr>
+<tr><td>用户选择器</td><td>批量添加成员用 <code>TnUserPicker</code>（账号/姓名搜索 + 岗位筛选 + 部门树 + 表头全选/清空，顶部「已选 N 个 · 当前筛选 M 个」）</td><td>公共能力清单强制复用；Q-R07</td></tr>
+<tr><td>批量操作条</td><td>勾选后显示 <code>TnTableToolbar</code>（批量删除/导出）</td><td>公共能力清单强制复用</td></tr>
+<tr><td>新建流程</td><td>保存角色后在独立入口分别配菜单权限/数据权限/成员，<strong>不做一步到位向导</strong></td><td>Q-R06 老爷裁决</td></tr>
+<tr><td>排序默认</td><td>创建时间倒序</td><td>纯偏好，参考版 §3</td></tr>
+</tbody></table>
+<h3>6. 人话评审卡（S2 第 1 步给用户看）</h3>
+<blockquote>页面级卡片，业务语言；本卡不是验收依据，正式口径见 §7~§14。已按参考版 V1.7 裁决更新。</blockquote>
+<h4>卡片 1：角色管理列表</h4>
+<ul>
+<li><strong>谁会用到</strong>：集团物流部管理员（配全局/集团角色）、分公司管理员（配本租户角色）；审计与集团管理层查看。</li>
+<li><strong>一进来能看到什么</strong>：本公司角色列表——角色编号、角色名称、角色类型（内置/自定义）、角色标识、显示顺序、备注、状态、创建时间；顶部按名称（模糊）/标识（精确）/状态/创建时间（区间）查询，重置、高级搜索按可见列联动、条件回显胶囊可清除。</li>
+<li><strong>能做什么操作</strong>：新增、编辑、停用/启用、删除、批量删除、导出；点角色名称打开详情；行内「成员」入口批量配用户；菜单权限/数据权限独立入口；列显隐排序、分页。</li>
+<li><strong>做完之后变成什么状态</strong>：新增即启用（类型自定义）；停用后挂该角色的账号权限不生效；删除前有引用校验，内置角色禁改禁删。</li>
+<li><strong>没数据/出错时看到什么</strong>：空列表提示；跨租户访问返回不存在；删除被引用角色先提示。</li>
+<li><strong>有疑问的地方</strong>：无（Q-R05 已裁决 code 系统自动生成、建后只读）。</li>
+</ul>
+<h4>卡片 2：新增/编辑角色抽屉</h4>
+<ul>
+<li><strong>谁会用到</strong>：分公司管理员、集团管理员。</li>
+<li><strong>一进来能看到什么</strong>：角色名称、角色标识、显示顺序、状态、备注五个字段；名称/顺序/状态必填。<strong>角色标识用户不填</strong>——系统按名称拼音首字母＋3位序号自动生成（如 <code>分公司调度员</code>→<code>FGS_001</code>），只读展示；重名序号递增不撞码。</li>
+<li><strong>能做什么操作</strong>：填完保存；保存后在独立入口分别配菜单权限/数据权限/成员（不做一步到位向导）；编辑时标识带出原值只读、内置角色禁改。</li>
+<li><strong>做完之后变成什么状态</strong>：列表立即可见，默认启用、类型自定义；权限需分别配置后才生效。</li>
+<li><strong>没数据/出错时看到什么</strong>：空表单点保存不提交请求，字段下方出现校验提示；重名时序号递增；内置角色编辑被拒。</li>
+<li><strong>有疑问的地方</strong>：无（Q-R05/Q-R06 已裁决）。</li>
+</ul>
+<h4>卡片 3：功能权限抽屉（三级树）</h4>
+<ul>
+<li><strong>谁会用到</strong>：分公司管理员。</li>
+<li><strong>一进来能看到什么</strong>：三级树——目录 → 菜单 → 按钮；<strong>按钮是挂在对应菜单下的独立树节点，不与菜单并列摆放</strong>；按已存权限自动算好勾选/半选态；<strong>可见性过滤：<code>visible</code> 为假的隐藏菜单不进树</strong>（只可授权真实可见的菜单）。</li>
+<li><strong>能做什么操作</strong>：勾父自动带子孙；取消子节点致父部分勾选时父呈半选态并一并提交；目录/菜单可折叠展开；工具行全选/全不选/展开全部/收起全部。</li>
+<li><strong>做完之后变成什么状态</strong>：该角色账号登录后菜单与按钮按勾选显示；一个都不勾则看不到任何业务菜单（需提示管理员）；越权接口被后端拦截并写审计。</li>
+<li><strong>没数据/出错时看到什么</strong>：空树提示；保存失败明确提示。</li>
+<li><strong>有疑问的地方</strong>：无（V1.3 老爷裁决已落）。</li>
+</ul>
+<h4>卡片 4：数据权限抽屉</h4>
+<ul>
+<li><strong>谁会用到</strong>：分公司管理员。</li>
+<li><strong>一进来能看到什么</strong>：角色名称、标识（只读），数据范围下拉五选一（默认「全部」）：全部 / 指定部门 / 本部门 / 本部门及以下 / 仅本人；选「指定部门」时显示组织树勾选。</li>
+<li><strong>语义对齐</strong>：全部=集团角色配合切换租户查看明细（租户内全部）；指定部门=指定若干业务组；本部门=本业务组；本部门及以下=本业务组及以下；仅本人=本人。</li>
+<li><strong>能做什么操作</strong>：选范围、勾部门、保存；部门树父子联动。</li>
+<li><strong>做完之后变成什么状态</strong>：该角色账号查列表、搜单号、导出/调接口时只能看到范围内数据；一人多角色取并集（最宽）。</li>
+<li><strong>没数据/出错时看到什么</strong>：指定部门档位没勾部门阻止保存；保存失败明确提示。</li>
+<li><strong>有疑问的地方</strong>：无（Q-R02 已裁决，租户边界靠中间件不在角色里选）。</li>
+</ul>
+<h4>卡片 5：详情只读抽屉</h4>
+<ul>
+<li><strong>谁会用到</strong>：管理员、审计查看。</li>
+<li><strong>一进来能看到什么</strong>：列表点角色名称打开；<strong>上方固定</strong>展示基本信息（名称/标识/类型/顺序/状态/创建时间/备注）；<strong>下方四页签</strong>，默认功能权限：①功能权限（只读三级树，内置全勾、自定义按已存勾选含半选，可折叠）②数据权限（范围文案 + 只读部门树，内置「全部数据」隐藏树）③成员（已挂成员数 + <strong>纯只读</strong>成员列表）④操作日志（配置时间线：<strong>动作 + 操作人 + 时间 + 变更说明</strong>，操作人取自配置变更审计）。</li>
+<li><strong>能做什么操作</strong>：只读查看、切页签、折叠树；修改回列表对应入口；成员增删回列表「成员」入口。</li>
+<li><strong>做完之后变成什么状态</strong>：无修改动作；只读。</li>
+<li><strong>没数据/出错时看到什么</strong>：空页签提示。</li>
+<li><strong>有疑问的地方</strong>：无（V1.4/V1.5/V1.6 老爷裁决已落）。</li>
+</ul>
+<h4>卡片 6：角色成员（按角色批量配用户）</h4>
+<ul>
+<li><strong>谁会用到</strong>：分公司管理员。</li>
+<li><strong>一进来能看到什么</strong>：行内「成员」按钮打开抽屉——上半为该角色已挂用户列表（<strong>首列勾选框</strong>：行勾选 + 表头全选/半选联动；账号/姓名/部门/状态，分页搜索，可单个移除；标题行右侧「<strong>批量移除（N）</strong>」按钮，未勾选时置灰），下半「批量添加」调用 <code>TnUserPicker</code>（拉起 960px 抽屉：<strong>组合搜索——关键字模糊匹配账号/姓名 + 高级搜索抽屉（姓名/手机号/岗位/状态，条件 tag 可单个移除）</strong> + 部门树 + 表头全选/清空；顶部显示「已选 N 个 · 当前筛选 M 个」）。</li>
+<li><strong>能做什么操作</strong>：勾选用户后确认加入；移除单个成员；勾选多个后批量移除；批量添加/移除均二次确认写明影响 N 个账号。全选统一走<strong>表头复选框</strong>（无独立「全选本页」按钮），只作用当前筛选结果。</li>
+<li><strong>做完之后变成什么状态</strong>：<strong>追加式不覆盖</strong>——给选中用户加上该角色，保留其原有全部角色；已挂的重复勾选跳过；单个移除只解绑「该用户↔当前角色」；内置角色只读、不提供批量添加。</li>
+<li><strong>没数据/出错时看到什么</strong>：空成员列表提示；越权添加被拒。</li>
+<li><strong>有疑问的地方</strong>：无（Q-R04/Q-R07 + V1.6 裁决已落）。</li>
+</ul>
+<h3>7. 背景与目标</h3>
+<p>角色管理管三件事：谁（账号）能进哪些菜单、能点哪些按钮、能看到多大范围的数据。芋道底座原生带完整角色管理，本菜单沿用其数据模型与接口，照抄一条不多不少（DEC-ORG-15/COM-08）；新增的是「按角色批量配成员」（Q-R04）与「建租户时预置驻场只读角色」（Q-R03）。权限基线为 8-角色权限矩阵定义 9 类角色的模块可见性；目标是让 REQ-009（菜单/按钮差异正确、越权拦截写审计）与 REQ-010（A 公司拿不到 B 公司数据）可验收。</p>
+<h3>8. 非目标</h3>
+<ul>
+<li>不做租户开户（租户管理）、组织树维护（组织管理）、账号生命周期与单用户挂角色（用户管理，入口保留）、承运商外部账号建档（独立菜单）。</li>
+<li>不做岗位承载权限（岗位管理 DEC-POST-002）。</li>
+<li>不做逐字段勾选的字段级权限编辑器（Q-R01，字段级精细授权列二期；敏感字段脱敏由后端按角色统一处理）。</li>
+<li>不做角色审批流、角色有效期、角色继承、自定义数据范围字典。</li>
+<li>不做导入（本期仅导出）；不新开「手工预置角色」入口（预置逻辑在角色管理这轮补后端，租户页面零改动）。</li>
+</ul>
+<h3>9. 角色与权限</h3>
+<table><thead><tr><th>角色</th><th>可见范围</th><th>可操作</th><th>禁止操作</th></tr></thead><tbody>
+<tr><td>集团管理员（平台租户）</td><td>本菜单全部，含跨租户角色（配合 <code>system:tenant:visit</code>）</td><td>增删改、启停、菜单权限、数据权限、成员、导出</td><td>—</td></tr>
+<tr><td>分公司管理员</td><td>本租户内角色</td><td>增删改、启停、菜单权限、数据权限、成员、导出</td><td>跨租户角色、内置角色编辑删除、授予不属于本租户的菜单/部门</td></tr>
+<tr><td>集团管理层</td><td>只读</td><td>查看本公司范围角色、详情</td><td>增删改、成员批量配置</td></tr>
+<tr><td>内置角色（<code>SUPER_ADMIN</code>/<code>TENANT_ADMIN</code>/驻场只读）</td><td>列表可见、详情只读</td><td>单独配权限（内置角色可改权限）</td><td>禁改基本信息、禁删、禁批量加成员</td></tr>
+</tbody></table>
+<h3>10. 页面与切片</h3>
+<table><thead><tr><th>页面</th><th>路由</th><th>形态</th><th>冻结原型出处</th><th>首期/后续</th></tr></thead><tbody>
+<tr><td>角色列表</td><td><code>/system/role</code></td><td>list（平铺表格，无树无统计卡）</td><td>参考版 PRD-30-2 V1.7 §2 + 待 S3 原型直出</td><td>首期</td></tr>
+<tr><td>新增/编辑抽屉</td><td>抽屉（md 档）</td><td>form</td><td>参考版 §2/§4 + 待 S3</td><td>首期</td></tr>
+<tr><td>详情抽屉</td><td>抽屉（lg 档，上方基本信息 + 下方四页签）</td><td>read-only</td><td>参考版 §2 V1.4~V1.6 + 待 S3</td><td>首期</td></tr>
+<tr><td>功能权限抽屉</td><td>抽屉（三级树勾选）</td><td>permission</td><td>参考版 §5 V1.3；S3 评审改抽屉</td><td>首期</td></tr>
+<tr><td>数据权限抽屉</td><td>抽屉（范围下拉 + 部门树）</td><td>permission</td><td>参考版 §6；S3 评审改抽屉</td><td>首期</td></tr>
+<tr><td>角色成员抽屉</td><td>抽屉（已挂成员 + 批量添加）</td><td>member</td><td>参考版 §7.1 Q-R04 + 待 S3</td><td>首期</td></tr>
+<tr><td>导出</td><td>卡头按钮 → 任务中心</td><td>export</td><td>参考版 §2 + 项目铁律改判</td><td>首期</td></tr>
+</tbody></table>
+<h3>11. 业务流程</h3>
+<p><strong>主流程（新建角色）</strong>：填名称/顺序/状态/备注（<strong>code 系统按名称拼音首字母＋3位序号生成、只读</strong>）→ 保存（默认启用、类型自定义）→ 列表可见 → 在独立入口分别配菜单权限（三级树）、数据权限（五档）、成员（追加式）→ 该角色账号按授权生效。不做一步到位向导（Q-R06）。</p>
+<p><strong>预置流程（Q-R03）</strong>：建租户时与 <code>TENANT_ADMIN</code> 同一时机自动预置「集团驻场只读角色」（默认只读菜单权限）；角色管理菜单里只查看/维护，不开手工预置入口；不回改已验收租户页面。</p>
+<p><strong>批量配成员（Q-R04）</strong>：列表行内「成员」→ 抽屉 → 「批量添加」→ 用户选择器筛选（账号/姓名 + 岗位 + 部门树）→ 表头全选/勾选（仅当前筛选集）→ 二次确认写明影响 N 个账号 → <code>assignUsersToRole(roleId, userIds, mode=append)</code> 对每个 userId 取现有 roleIds 并集后重设 → 保留原有角色。</p>
+<p><strong>状态流转</strong>：启用 ⇄（停用/启用）停用；删除 → 引用校验（被账号引用先提示）→ 二次确认移除。</p>
+<p><strong>异常</strong>：code 生成重名序号递增、内置角色编辑/删除被拒、指定部门档位未勾部门阻止保存、跨租户访问返回不存在、越权接口被拦并写审计、全选只作用当前筛选集。</p>
+<h3>12. 字段字典</h3>
+<table><thead><tr><th>中文标签</th><th>key</th><th>doField</th><th>类型</th><th>必填</th><th>inList</th><th>inForm</th><th>inSearch</th><th>默认值</th><th>作用</th></tr></thead><tbody>
+<tr><td>角色编号</td><td>id</td><td>id</td><td>number</td><td>系统</td><td>✅</td><td>—</td><td>—</td><td>系统</td><td>系统主键</td></tr>
+<tr><td>角色名称</td><td>name</td><td>name</td><td>text</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>无</td><td>显示名 ≤30 字；据此生成 code</td></tr>
+<tr><td>角色标识</td><td>code</td><td>code</td><td>text</td><td>系统</td><td>✅</td><td>✅（只读）</td><td>✅</td><td>系统生成</td><td>程序识别码；拼音首字母＋3位序号，建后锁定（Q-R05）</td></tr>
+<tr><td>角色类型</td><td>type</td><td>type</td><td>dict</td><td>系统</td><td>✅</td><td>—</td><td>✅</td><td>自定义</td><td>内置/自定义；内置保护</td></tr>
+<tr><td>显示顺序</td><td>sort</td><td>sort</td><td>number</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>0</td><td>决定下拉/列表排序</td></tr>
+<tr><td>状态</td><td>status</td><td>status</td><td>select</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>启用</td><td>启停角色，停用即撤权</td></tr>
+<tr><td>备注</td><td>remark</td><td>remark</td><td>text</td><td>—</td><td>✅</td><td>✅</td><td>—</td><td>无</td><td>说明用途 ≤500 字</td></tr>
+<tr><td>创建时间</td><td>createTime</td><td>createTime</td><td>date</td><td>系统</td><td>✅</td><td>—</td><td>✅</td><td>系统</td><td>审计与排序</td></tr>
+<tr><td>操作人</td><td>operator</td><td>operator（归一 updater/creator）</td><td>text</td><td>系统</td><td>✅</td><td>—</td><td>—</td><td>系统</td><td>该角色最近一次配置操作人；列表审计列（V0.5），取芋道 <code>updater</code> 缺省回退 <code>creator</code></td></tr>
+<tr><td>数据范围</td><td>dataScope</td><td>dataScope</td><td>select</td><td>—</td><td>—</td><td>✅（数据权限弹窗）</td><td>—</td><td>全部</td><td>原生五档，语义见 §6 卡片 4（Q-R02）</td></tr>
+<tr><td>指定部门</td><td>dataScopeDeptIds</td><td>dataScopeDeptIds</td><td>tree</td><td>条件</td><td>—</td><td>✅（数据权限弹窗）</td><td>—</td><td>空</td><td>指定部门档位勾选组织树节点</td></tr>
+<tr><td>菜单/按钮勾选</td><td>menuIds</td><td>menuIds</td><td>tree</td><td>—</td><td>—</td><td>✅（菜单权限弹窗）</td><td>—</td><td>空</td><td>RBAC 三级树授权</td></tr>
+<tr><td>成员列表（只读）</td><td>userIds</td><td>—（关联表）</td><td>list</td><td>—</td><td>—</td><td>✅（详情/成员抽屉只读）</td><td>—</td><td>空</td><td>展示已挂成员；增删走成员抽屉</td></tr>
+</tbody></table>
+<blockquote>key/doField 与 S3 契约对齐；code 只改录入方式（系统代填），不改芋道 <code>RoleDO</code>/<code>RoleSaveReqVO</code> 字段模型。</blockquote>
+<h3>13. 公共块口径</h3>
+<blockquote>先读项目 UI 正本 <code>tms-frontend/DESIGN.md</code>（事实源）+ <code>07-ui.md</code> / <code>ui-baseline-checklist.md</code>。每项写正本锚点与依据来源；无锚点的「沿用芋道…」在本门禁被 BLOCK。</blockquote>
+<table><thead><tr><th>项</th><th>本菜单口径</th><th>正本锚点（DESIGN.md 章节/文件名）</th><th>差异或裁决来源</th></tr></thead><tbody>
+<tr><td>关键字搜索</td><td>统一 <code>TnSearch</code>，名称模糊 / 标识精确</td><td>DESIGN.md §三 查询区、§六 公共块口径</td><td>平台 07-UI规范 §8；参考版 §2；<code>capabilities.yaml</code>→<code>query.keyword</code></td></tr>
+<tr><td>高级搜索</td><td><code>TnSearch</code> + <code>TnQueryDrawer</code>，条件行与可见列同源；名称/标识/状态/创建时间区间；条件回显胶囊可清除</td><td>DESIGN.md §三、§六</td><td>平台 07-UI规范 §8；参考版 §2；<code>capabilities.yaml</code>→<code>query.advanced</code></td></tr>
+<tr><td>列设置</td><td>锁定列（选择/序号/操作）恒显示，业务列拖拽排序、勾选显隐、冻结三档；恢复默认二次确认</td><td>DESIGN.md §四 表格与分页、§六</td><td>平台 07-UI规范 §9；参考版 §2；<code>capabilities.yaml</code>→<code>table.columns</code></td></tr>
+<tr><td>批量操作条</td><td>勾选后由 <code>TnTableToolbar</code> 承载批量删除/导出，选中计数归表格标题区</td><td>DESIGN.md §四、§六</td><td>需求方 2026-11-26 公共块铁律；<code>capabilities.yaml</code>→<code>table.toolbar</code></td></tr>
+<tr><td>分页</td><td><code>TnPagination</code> 六段 layout，默认 10 条</td><td>DESIGN.md §四、§六</td><td>平台 07-UI规范 §6.1；<code>component-registry.json</code>；<code>capabilities.yaml</code>→<code>table.pagination</code></td></tr>
+<tr><td>表单抽屉</td><td>新增/编辑用 <code>TnDrawer</code>（md 档）三段式抽屉</td><td>DESIGN.md §五 表单与抽屉、§六</td><td>参考版 §2；<code>capabilities.yaml</code>→<code>form.drawer</code></td></tr>
+<tr><td>表单抽屉分组</td><td>抽屉内用 <code>TnFormSection</code> 分组（基本信息）</td><td>DESIGN.md §五、§六</td><td><code>capabilities.yaml</code>→<code>form.drawer-group</code></td></tr>
+<tr><td>详情抽屉</td><td>用 <code>TnDetailDrawer</code>（lg 档）：上部固定基本信息 + 下部四页签（功能权限/数据权限/成员/操作日志），默认功能权限；成员页签纯只读；多页签契约已放行（不再限单 tab）</td><td>DESIGN.md §六、§七</td><td>参考版 V1.4~V1.6 裁决；<code>capabilities.yaml</code>→<code>ui.detail-drawer</code></td></tr>
+<tr><td>权限树</td><td>功能权限/数据权限抽屉用 <code>TnPermissionTree</code>：三级树（按钮为树节点）、父子联动、半选父级一并提交、全选/全不选/展开全部/收起全部工具行；详情只读传 <code>readonly</code>；S3 评审改弹窗为抽屉</td><td>DESIGN.md §六、§七</td><td>公共块铁律；V1.3；S3 评审 V0.4；<code>capabilities.yaml</code>→<code>ui.permission-tree</code></td></tr>
+<tr><td>用户选择器</td><td>成员批量添加用 <code>TnUserPicker</code>（拉起 960px 抽屉）：<strong>组合搜索——<code>TnSearch</code> 关键字（<code>keyword</code> 参数模糊匹配账号/姓名）+ <code>TnQueryDrawer</code> 高级搜索（姓名/手机号文本、岗位/状态枚举，操作符模式一字段一行）</strong> + 部门树 + 表头全选/清空（仅当前筛选集、跨页保留）+「已选 N 个 · 当前筛选 M 个」</td><td>DESIGN.md §六</td><td>公共块铁律；Q-R07；S3 评审改抽屉并升级组合搜索（V0.5）；<code>capabilities.yaml</code>→<code>ui.user-picker</code>/<code>query.advanced</code></td></tr>
+<tr><td>下拉菜单</td><td>操作列按钮 &gt;4 个时第 4 个固定为「更多」、展开至少 2 项，用 <code>TnDropdown</code>（成员/启停/删除收纳，门闩 data-covers 委派）</td><td>DESIGN.md §四</td><td>需求方 2026-11-26 S3 评审规范；<code>capabilities.yaml</code>→<code>ui.dropdown</code></td></tr>
+<tr><td>导入导出</td><td>本期不做导入；导出保留但按项目铁律走 <code>useExportTask</code> 任务中心（<strong>改判参考版原生同步导出</strong>），按当前筛选条件导出并记审计；导入如开放用 <code>TnImportDrawer</code></td><td>DESIGN.md §六 导入导出</td><td>平台 07-UI规范 §11.10；2026-11-26 前端铁律；参考版 §2 导出；<code>capabilities.yaml</code>→<code>io.import</code>/<code>io.export</code></td></tr>
+<tr><td>二次确认</td><td>启停/删除/批量删除/批量配成员用 <code>TnDialog</code> + <code>useConfirm</code>，红钮写明后果与影响账号数</td><td>DESIGN.md §六 二次确认、§八 状态与交互</td><td>平台 07-UI规范 §11.4；<code>capabilities.yaml</code>→<code>ui.confirm</code></td></tr>
+<tr><td>脏检查</td><td>新增/编辑抽屉离开前按契约字段比对，未保存拦截并二次确认</td><td>DESIGN.md §六 脏检查</td><td>平台 07-UI规范 §11.5/§11.11；<code>capabilities.yaml</code>→<code>ui.dirty-check</code></td></tr>
+</tbody></table>
+<h3>14. 验收口径</h3>
+<table><thead><tr><th>编号</th><th>验收点</th><th>判定标准</th><th>证据</th></tr></thead><tbody>
+<tr><td>AT-01</td><td>列表与查询</td><td>列与 §12 一致；名称模糊/标识精确/状态/创建时间区间命中；分页六段齐</td><td>S6 逐屏对照</td></tr>
+<tr><td>AT-02</td><td>新增/编辑</td><td>必填缺一不提交且有字段级校验提示；<strong>code 系统自动生成（拼音首字母+3位序号）、用户不填只读、重名序号递增、建后锁定</strong></td><td>表单校验报告 + S6</td></tr>
+<tr><td>AT-03</td><td>分步流程</td><td>保存后在独立入口配菜单权限/数据权限/成员，<strong>无一步到位向导</strong></td><td>S6 实测（Q-R06）</td></tr>
+<tr><td>AT-04</td><td>菜单权限三级树</td><td>按钮为树节点不并列；勾父带子、半选态（含初始计算）、折叠展开、全选/全不选可用</td><td>S6 实测（V1.3）</td></tr>
+<tr><td>AT-05</td><td>数据权限</td><td>原生五档；指定部门必勾部门、父子联动；多角色取最宽；集团「全部」配合切换租户可跨租户看明细；A 租户拿不到 B 租户数据</td><td>REQ-010 + 接口实测</td></tr>
+<tr><td>AT-06</td><td>详情抽屉</td><td>上方基本信息 + 下方四页签顺序正确、默认功能权限；成员页签纯只读；操作日志时间线可见且<strong>每条含操作人</strong></td><td>S6 逐屏对照（V1.4~V1.6 + V0.5）</td></tr>
+<tr><td>AT-07</td><td>成员批量配置</td><td>追加式不覆盖（原有角色保留）；重复勾选不重复插入；内置角色只读不提供批量添加；单个移除只解绑当前角色；<strong>批量移除走勾选列+表头全选，「批量移除（N）」二次确认写明 N 个账号、同样只解绑当前角色</strong>；全选仅当前筛选集；选择器为组合搜索（关键字模糊匹配账号/姓名 + 高级搜索：姓名/手机号/岗位/状态）</td><td>S6 实测（Q-R04/Q-R07 + V0.5）</td></tr>
+<tr><td>AT-08</td><td>预置角色</td><td>新建租户自动带 <code>TENANT_ADMIN</code> + 集团驻场只读两个角色；角色管理里只查看维护</td><td>S4/S5 联调（Q-R03）</td></tr>
+<tr><td>AT-09</td><td>启停/删除/内置保护</td><td>二次确认可取消；停用撤权；内置禁改禁删；删除引用校验生效</td><td>S6 实测</td></tr>
+<tr><td>AT-10</td><td>导出</td><td>导出走任务中心下载 <code>.xlsx</code>（非前端同步），按筛选条件、记审计</td><td>任务中心实测</td></tr>
+<tr><td>AT-11</td><td>权限与审计</td><td>菜单/按钮差异正确；越权接口被拦并写审计；权限点复用 <code>system:role:*</code> 与 <code>system:permission:assign-user-role</code></td><td>REQ-009 + 接口实测</td></tr>
+<tr><td>AT-12</td><td>公共块</td><td>高级搜索/列设置/分页/表单抽屉/详情/权限树/用户选择器/二次确认/脏检查/导出调用已登记组件</td><td>门禁 + 逐屏对照</td></tr>
+</tbody></table>
+<h3>15. 决策记录（S2 全程裁决台账）</h3>
+<table><thead><tr><th>编号</th><th>阶段</th><th>议题</th><th>结论</th><th>裁决人</th><th>日期</th><th>落点</th></tr></thead><tbody>
+<tr><td>Q-R01</td><td>参考版 S2</td><td>字段级权限一期是否做</td><td>一期不做逐字段勾选，脱敏由后端按角色统一处理；字段级精细授权列二期</td><td>老爷（参考版）</td><td>2026-11-22</td><td>本文 §8；参考版 §8</td></tr>
+<tr><td>Q-R02</td><td>参考版 S2</td><td>数据范围五档叫法</td><td>沿用芋道原生五级字典不改；业务组=部门、业务组及以下=本部门及以下；分公司边界靠租户隔离、集团角色选「全部」配合切换租户；<code>ALL</code> 仅指租户内全部</td><td>老爷（参考版）</td><td>2026-11-22</td><td>本文 §6/§12；参考版 §6</td></tr>
+<tr><td>Q-R03</td><td>参考版 S2</td><td>集团驻场只读角色由谁建</td><td>建租户时与 <code>TENANT_ADMIN</code> 同一时机自动预置；角色管理里只查看维护，不回改已验收租户页面</td><td>老爷（参考版）</td><td>2026-11-22</td><td>本文 §11；参考版 §7</td></tr>
+<tr><td>Q-R04</td><td>参考版 S2</td><td>按角色批量配用户成员</td><td>作为新增功能加在角色管理（按角色视角），追加式不覆盖；复用原生用户选择器与底层按角色查用户；用户管理单用户入口保留</td><td>老爷（参考版）</td><td>2026-11-22</td><td>本文 §6/§11；参考版 §7.1</td></tr>
+<tr><td>Q-R05</td><td>参考版 S3</td><td>角色标识是否系统自动生成</td><td>系统按名称拼音首字母＋3位序号自动生成、用户不填、只读、建后锁定；只改录入方式不动 code 数据模型</td><td>老爷（参考版）</td><td>2026-11-22</td><td>本文 §3/§6/§12；参考版 §2/§3/§4</td></tr>
+<tr><td>Q-R06</td><td>参考版 S3</td><td>新建时能否一步到位配权限</td><td>维持芋道分步、不做向导（权限关联依赖 roleId；保留内置角色单独改权限入口）</td><td>老爷（参考版）</td><td>2026-11-22</td><td>本文 §5/§11；参考版 §2/§4</td></tr>
+<tr><td>Q-R07</td><td>参考版 S3</td><td>批量加用户时搜索/全选</td><td>用户选择器加账号/姓名搜索 + 岗位筛选 + 部门树 + 表头全选/清空；<strong>V1.6 改判去掉「全选本页」按钮</strong>，全选统一走表头复选框、仅当前筛选集</td><td>老爷（参考版）</td><td>2026-11-22</td><td>本文 §6/§11；参考版 §7.1/V1.6</td></tr>
+<tr><td>本项目导出改判</td><td>本项目 S2</td><td>导出是否沿用原生同步导出</td><td>参考版 §2 保留原生 <code>角色数据.xls</code> 同步导出；本项目按 2026-11-26 公共块铁律改走 <code>useExportTask</code> 任务中心，导出功能保留、不前端同步下载</td><td>用户（本项目铁律）/ 2026-11-26「确认」采纳修订</td><td>2026-11-26</td><td>本文 §5/§13/AT-10</td></tr>
+</tbody></table>
+<p>用户确认原话：「角色管理开发」→「确认」（2026-11-26，采纳参考版已验收裁决修订初稿）。</p>
+<h3>16. 开放问题与裁决</h3>
+<table><thead><tr><th>问题</th><th>结论</th><th>裁决人</th><th>日期</th></tr></thead><tbody>
+<tr><td>Q01 数据档位口径</td><td>已裁决：原生五档 + 租户隔离（Q-R02）</td><td>老爷（参考版）/用户确认</td><td>2026-11-22 / 2026-11-26</td></tr>
+<tr><td>Q02 code 生成与内置保护</td><td>已裁决：系统自动生成、只读锁定、内置禁改禁删（Q-R05）</td><td>老爷（参考版）/用户确认</td><td>2026-11-22 / 2026-11-26</td></tr>
+<tr><td>Q03 本期范围</td><td>已裁决：详情/导出/成员纳入本期，字段级授权不做（Q-R01/Q-R04 + 导出改判）</td><td>老爷（参考版）/用户确认</td><td>2026-11-22 / 2026-11-26</td></tr>
+</tbody></table>
+<blockquote>无未裁决项；挂账 G-R-SCOPE/G-R-FIELD/G-R-PRESET/G-R-MEMBER/G-R-CODE/G-R-PICKER/G-R-UI 按参考版 §11 转入 S4/S5 与二期。</blockquote>
+<h3>17. 变更记录</h3>
+<table><thead><tr><th>版本</th><th>变更内容</th><th>影响</th><th>是否重新冻结</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>按 v2.25 单文档重生成：合并沟通/人话/PRD/决策/交付清单为一文件；v2.26 迁到独立菜单 state</td><td>角色管理 S2 全章</td><td>否（冻结前）</td></tr>
+<tr><td>V0.2</td><td>依据已验收 PRD-30-2 V1.7 修订：Q02 改系统自动生成 code、Q03 改详情/导出/成员纳入本期、Q01 精确五级语义；补 Q-R03~R07 与挂账；导出按项目铁律改任务中心</td><td>§3/§4/§5/§6/§8~§16 全章；S3 原型须按参考版 V1.7 形态</td><td>否（沟通裁决阶段，尚未冻结）</td></tr>
+<tr><td>V0.3</td><td>组件缺口裁决：新增登记 <code>TnPermissionTree</code>（权限树）与 <code>TnUserPicker</code>（用户选择器），扩展 <code>TnDetailDrawer</code> 多页签契约；公共块口径改明确组件名</td><td>§5/§6/§13/§14；S3 原型按已登记组件打样</td><td>否（冻结前）</td></tr>
+<tr><td>V0.4</td><td>S3 评审修订：功能权限/数据权限弹窗改抽屉；操作列按钮 &gt;4 时第 4 个为「更多」且展开至少 2 项（新增登记 <code>TnDropdown</code>）；成员抽屉搜索区改 <code>TnSearch</code>（扩展 <code>showAdvanced</code>）；用户选择器改拉起抽屉；成员抽屉内置演示成员供预览</td><td>§5/§6/§10/§13；页面层与组件层同步改版</td><td>否（S3 评审中）</td></tr>
+<tr><td>V0.5</td><td>S3 二轮评审修订：①功能权限树只显示可见菜单（<code>visible !== false</code> 过滤，隐藏菜单不进树，<code>role-options.ts</code> 新增 <code>visibleMenusOf</code>）；②成员列表加勾选列（行勾选+表头全选/半选联动）与「批量移除（N）」按钮（新 api <code>removeRoleUsers</code>）；③<code>TnUserPicker</code> 升级组合搜索（<code>TnSearch</code> 关键字 + <code>TnQueryDrawer</code> 高级：姓名/手机号/岗位/状态），registry allowed 同步；④「更多」菜单删除项红字；⑤详情抽屉操作日志时间线补「操作人」字段（动作+操作人+时间+变更说明，审计接口 S4/S5 落点、接入前回退演示条目）；⑥角色列表加「操作人」列（契约字段 <code>operator</code>，归一芋道 <code>updater</code>/<code>creator</code> 审计字段，列默认显示）</td><td>§6 卡片3/卡片5/卡片6/§12/§13/§14 AT-01/AT-06/AT-07；契约 fields+signature 同步</td><td>否（S3 评审中）</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

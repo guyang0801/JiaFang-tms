@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>交付清单-组织管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>交付清单-组织管理</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-26 22:35</td><td>组织管理 S3 原型直出：列表/树、抽屉、导入导出、契约与 mock 本轮推送清单</td><td>已推送</td></tr>
+<tr><td>V1.1</td><td>2026-11-27 00:00</td><td>S3 修订：按需求方口径改为左树右表版式，新增并登记 <code>TnOrgTree</code> 公共组件</td><td>已推送</td></tr>
+<tr><td>V1.2</td><td>2026-11-27</td><td>菜单入口替换：芋道「部门管理」菜单改为直接展示组织管理原型（<code>system/dept/index.vue</code> 改为兼容壳）</td><td>已推送</td></tr>
+<tr><td>V1.3</td><td>2026-11-27</td><td>PRD V2.1 修订落地（DEC-ORG-006）：树内置 0 级根组织「天枢集团」（不可删/停用/移动）；新增=在当前选中组织下新增子部门（未选中默认根组织）；删除「自定义层级名称」字段，导入模板变 7 列</td><td>已推送</td></tr>
+<tr><td>V1.4</td><td>2026-11-27</td><td>Mock 按菜单作用域开关：<code>VITE_MOCK_ORGANIZATION=true</code> 单独开启组织 mock（<code>VITE_MOCK=false</code> 全局关闭不变），修复组织页请求打到真实后端 404 导致空数据的问题</td><td>已推送</td></tr>
+<tr><td>V1.5</td><td>2026-11-27</td><td>交互细化：①「新增组织」必须先在左侧树选中组织，未选中置灰（<code>TnTableToolbar</code> 主按钮新增 disabled/disabledTip 透传）；②新增/编辑抽屉重组为单信息块，上级组织为第一字段，负责人不再独占两列</td><td>已推送</td></tr>
+<tr><td>V1.6</td><td>2026-11-27</td><td><strong>S3 冻结</strong>：需求方原话「冻结」，<code>prototype_approval</code> 已登记（status=approved），S3 标记完成，进入 S4 开发设计</td><td>已冻结</td></tr>
+</tbody></table>
+<blockquote>本轮切片：组织管理；阶段：S3 原型直出（真实 .vue + 前端 mock，不做静态稿）。 首推：2026-11-26 22:35；V1.1 左树右表修订推送：2026-11-27 00:00（对话框交付摘要 + 本地可打开路径）。</blockquote>
+<h3>S3 本轮推送清单</h3>
+<table><thead><tr><th>产物</th><th>路径</th><th>是否已推送</th><th>推送方式 / 备注</th></tr></thead><tbody>
+<tr><td>组织管理原型页（左组织树 + 右节点列表 + 查询 + 列设置 + 工具栏 + 分页 + 移动）</td><td><code>tms-frontend/src/views/system/organization/index.vue</code></td><td>[x]</td><td>对话框摘要 + 本地可打开路径</td></tr>
+<tr><td>左侧组织树公共组件（四件套）</td><td><code>tms-frontend/src/components/TnOrgTree/src/TnOrgTree.vue</code>、<code>index.ts</code>、<code>registry/TnOrgTree.yaml</code>、<code>registry/usage/TnOrgTree.md</code>、<code>src/views/dev/component-library/components/TnOrgTreeExample.vue</code></td><td>[x]</td><td>本轮按公共块铁律新封并登记</td></tr>
+<tr><td>新增/编辑抽屉（两组、必填 rules、脏检查、父节点树选择）</td><td><code>tms-frontend/src/views/system/organization/OrganizationForm.vue</code></td><td>[x]</td><td>同上</td></tr>
+<tr><td>详情抽屉（基本信息 + 层级排序 + 操作记录占位）</td><td><code>tms-frontend/src/views/system/organization/OrganizationDetail.vue</code></td><td>[x]</td><td>同上</td></tr>
+<tr><td>导入 + 任务中心（导出任务同 Tab 展示）</td><td><code>tms-frontend/src/views/system/organization/OrganizationImport.vue</code></td><td>[x]</td><td>同上</td></tr>
+<tr><td>列常量 / 枚举常量 / 公共工具白名单</td><td><code>tms-frontend/src/views/system/organization/organization-columns.ts</code>、<code>organization-options.ts</code>、<code>project-allow.txt</code></td><td>[x]</td><td>门禁 columns.ts 判据源与 import 白名单</td></tr>
+<tr><td>菜单契约（字段 / 令牌 / 语义区 / API）</td><td><code>tms-frontend/src/views/system/organization/contract-organization.yaml</code></td><td>[x]</td><td>唯一真相源；status 补 in_form 对齐 PRD 卡片</td></tr>
+<tr><td>页面级 Mock（生成数据 + 九接口 + 五级/防环/唯一性校验）</td><td><code>tms-frontend/src/mock/organization.ts</code>、<code>tms-frontend/src/mock/registry.ts</code></td><td>[x]</td><td>S5 毕业时删除并反注册</td></tr>
+<tr><td>API 适配层</td><td><code>tms-frontend/src/api/system/organization/index.ts</code></td><td>[x]</td><td>增补导出任务下载适配</td></tr>
+<tr><td>公共能力清单与组件登记 JSON</td><td><code>capabilities.yaml</code>、<code>tms-frontend/public/prototype-kit/component-registry.json</code></td><td>[x]</td><td>新增 <code>ui.org-tree</code> / <code>TnOrgTree</code> 登记</td></tr>
+<tr><td>本交付清单</td><td><code>MD文档/01-系统管理/02-组织管理/测试/交付清单-组织管理.md</code></td><td>[x]</td><td>对话框摘要 + HTML 镜像入口</td></tr>
+<tr><td>「部门管理」菜单入口兼容壳（V1.2 新增）</td><td><code>tms-frontend/src/views/system/dept/index.vue</code></td><td>[x]</td><td>后端菜单组件路径不变，壳内直接渲染组织管理原型页；旧芋道部门实现见 git 历史（4ed4926 及之前），<code>dept/components/DeptSelect.vue</code>、<code>DeptTreeSelect.vue</code> 仍被薪资/考勤/员工等页面引用，原样保留</td></tr>
+</tbody></table>
+<h3>S3 机器证据（V1.3 PRD V2.1 修订复核）</h3>
+<ul>
+<li><code>prototype_gate.mjs</code>（mode=prototype，三层）：<strong>PASS</strong>，0 阻断 / 1 warning（<code>useConfirm.yaml</code> 是 hook 登记、无 component 字段，既有口径）</li>
+<li><code>capability_gate.mjs --stage S3 --menu 组织管理</code>：<strong>PASS</strong>，0 violations；新增 <code>ui.org-tree / TnOrgTree</code> 已登记</li>
+<li><code>ui_assets_gate.py --config project.config.yaml</code>：<strong>PASS</strong>（Profile=tn，组件 27 件，正本/编码规范/tokens/registry/四件套齐备）</li>
+<li><code>component-registry.json</code>：JSON 解析 PASS，版本 1.9.0</li>
+<li><code>vue-tsc --noEmit</code>：组织管理页与 <code>TnOrgTree</code> 本体/示例 0 报错；全仓既有报错集中在 <code>TnDropdown</code>、<code>TnUserPicker</code>、框架自带 <code>ai/*</code>、<code>mes/*</code>、<code>bpm/*</code> 与登录页遗留 <code>tenantName/tenantCode</code> 类型不一致，非本轮引入</li>
+<li>Vite 构建（<code>build --mode env.local</code>，<code>--emptyOutDir false</code> 规避沙箱删除超时）：<strong>PASS</strong>，exit 0</li>
+</ul>
+<h3>PRD 功能点 → 原型落点（S3 确认必附）</h3>
+<table><thead><tr><th>PRD 功能点</th><th>原型落点</th><th>状态</th></tr></thead><tbody>
+<tr><td>左树右表：组织树导航、名称过滤、展开收起；右表按选中节点联动；树顶 0 级根组织系统预置（不可删/停用/移动）</td><td>左侧 <code>TnOrgTree</code> + 右侧 <code>TnTable</code> + <code>organization-columns.ts</code> + mock 根组织守卫</td><td>已落</td></tr>
+<tr><td>关键字搜索（名称/层级名称/编码，逗号多词）</td><td><code>TnSearch</code> → <code>orgSearch</code></td><td>已落</td></tr>
+<tr><td>高级搜索（随可见列自适应，一字段一行操作符）</td><td><code>TnQueryDrawer</code> → <code>orgAdvanced</code></td><td>已落</td></tr>
+<tr><td>列设置（显隐/顺序/冻结）</td><td><code>TnColumnSetting</code> → <code>orgColumns</code></td><td>已落</td></tr>
+<tr><td>新增/编辑（上级组织=当前选中节点、编码、状态、排序、负责人、备注）</td><td><code>OrganizationForm.vue</code> 两组 <code>TnFormSection</code> + <code>TnTreeSelect</code></td><td>已落</td></tr>
+<tr><td>详情</td><td>名称链接 → <code>OrganizationDetail.vue</code>（<code>TnDetailDrawer</code>）</td><td>已落</td></tr>
+<tr><td>启停/删除 + 二次确认</td><td>行内按钮 + <code>useConfirm</code> 状态机 + <code>TnDialog</code></td><td>已落</td></tr>
+<tr><td>移动（防环、深度重算）</td><td>行内「移动」→ <code>TnDialog</code> + <code>TnTreeSelect</code> → <code>moveOrganization</code></td><td>已落（对话框选型，见差异表）</td></tr>
+<tr><td>导入（8 列模板、按行校验、任务中心）</td><td><code>TnImportDrawer</code> + <code>OrganizationImport.vue</code> + <code>importOrganization</code></td><td>已落（失败行明细见差异表）</td></tr>
+<tr><td>导出（异步任务、任务中心下载、仅当前租户）</td><td><code>useExportTask</code> + <code>createOrganizationExportTask</code> + 同一 <code>TnImportDrawer</code> 任务 Tab</td><td>已落</td></tr>
+<tr><td>租户硬隔离 / 跨租户拒绝并审计</td><td>页面不传 tenantId；mock 对跨租户父节点返回失败；真实服务端在 S4/S5 落</td><td>原型模拟，服务端待实现</td></tr>
+<tr><td>最多五级 / 同级名称唯一 / 编码租户内唯一</td><td><code>OrganizationForm.vue</code> + <code>mock/organization.ts</code> 前置校验；服务端最终强制</td><td>原型模拟，服务端待实现</td></tr>
+</tbody></table>
+<h3>降级 / 差异对照（S3 确认必逐条确认）</h3>
+<table><thead><tr><th>项</th><th>原型现状</th><th>原因与后续</th></tr></thead><tbody>
+<tr><td>移动交互形态</td><td>「移动」按钮 + 树选择弹窗，未做拖拽移动</td><td>已登记组件没有拖拽树表封装；手感留 S5 按 UI 正本补做，服务端防环/五级校验不受影响</td></tr>
+<tr><td>同级排序</td><td>表单内数值排序，未做行拖拽排序</td><td>PRD 只要求同级排序，数值可满足；拖拽排序若需要需另封装公共块</td></tr>
+<tr><td>编码重复 / 同级重名错误定位</td><td>仅字段级提示消息，未自动聚焦对应输入框</td><td>TnForm 当前未暴露聚焦 API；S5 接真接口后可补</td></tr>
+<tr><td>导入失败行明细</td><td>任务中心展示成功/失败条数与失败原因摘要，未产出逐行失败明细文件</td><td>原型 mock 不解析文件内容；真实导入 SERVICE 在 S4/S5 产出失败行明细</td></tr>
+<tr><td>审计日志</td><td>详情抽屉「操作记录」为静态占位说明</td><td>审计日志非本菜单新增能力，接入现有审计后显示</td></tr>
+<tr><td>导出空数据</td><td>未演示「无数据生成空模板」分支</td><td>当前 mock 有 18 个节点；S4/S5 补服务端空集分支</td></tr>
+<tr><td>六级/跨租户接口的真实拒绝</td><td>由前端+mock 模拟拒绝</td><td>服务端强制是 S4/S5 范围，原型不替代后端门禁</td></tr>
+</tbody></table>
+<h3>冻结登记（S3）</h3>
+<ul>
+<li>需求方确认原话：<strong>「冻结」</strong>（2026-11-27）</li>
+<li><code>contract-organization.yaml</code> 已登记 <code>prototype_approval</code>（status=approved，approved_by=需求方）</li>
+<li>状态机：S3 标记完成（产出物 <code>index.vue</code>），当前阶段 <strong>S4 开发设计（running）</strong></li>
+<li>差异对照表 7 条随冻结一并确认：移动为按钮+树选择弹窗（非拖拽）、同级数值排序、重名/编码重复仅提示不聚焦、导入失败行仅摘要、审计日志占位、导出空数据分支未演示、六级/跨租户真实拒绝留 S4/S5</li>
+</ul>
+<h3>冻结登记（S3）</h3>
+</div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "change": "MOD",
+  "id": "MOD-009",
+  "affected": {
+    "feats": [],
+    "mods": [
+      "MOD-009",
+      "MOD-001",
+      "MOD-002",
+      "MOD-003",
+      "MOD-004",
+      "MOD-005",
+      "MOD-006",
+      "MOD-007",
+      "MOD-008",
+      "MOD-013",
+      "MOD-014",
+      "MOD-017",
+      "MOD-012",
+      "MOD-011",
+      "MOD-016",
+      "MOD-010",
+      "MOD-015"
+    ],
+    "apis": [],
+    "tcs": [],
+    "evs": []
+  },
+  "requires_gate_recheck": {
+    "P1": false,
+    "P2": false,
+    "P3": true,
+    "P6": true,
+    "P7": true,
+    "P8": true
+  }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>逐屏对照清单-岗位管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>岗位管理 逐屏对照清单（S6 视觉证据登记件）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>首版：S6 逐屏对照登记（5 屏全一致）</td><td>已冻结</td></tr>
+</tbody></table>
+<blockquote>用于 <code>state.py visual-evidence S6 --checklist &lt;本文件&gt;</code> 登记，是 <code>complete S6</code> 的硬前置。 对照对象：冻结的 <code>.vue</code> 页面（<code>contract-post.yaml</code> V1.0 + prototype_approval tag <code>prototype-approved-20261127-0000</code>）与当前实现；黄金实现为天枢平台设计系统（component-registry.json 1.10.0）。 证据来自真实浏览器（Playwright/Edge 无头 + 真实登录 JH-HEAD/admin）实际操作：主列表、新增抽屉、详情抽屉逐一打开，新增/提交/校验真实点击走一遍。</blockquote>
+<ul>
+<li>项目/菜单：天枢甲方 TMS / 岗位管理（系统管理 05）</li>
+<li>冻结页面/路由：<code>src/views/system/post/index.vue</code>、路由 <code>/system/post</code></li>
+<li>契约：<code>tms-frontend/src/views/system/post/contract-post.yaml</code>（V1.1）</li>
+<li>黄金实现登记：<code>project.config.yaml</code>（天枢平台设计系统黄金件，component-registry.json）</li>
+<li>浏览器实测环境：ui_smoke_gate.mjs + form_validate_gate.mjs（Playwright + Edge 无头）</li>
+<li>对照日期：2026-11-27</li>
+</ul>
+<h3>1. 逐屏结论</h3>
+<table><thead><tr><th>#</th><th>屏/组件</th><th>打开方式（真实操作）</th><th>结论</th><th>契约/令牌核对</th><th>说明</th></tr></thead><tbody>
+<tr><td>1</td><td>主列表</td><td>登录后 goto /system/post，表格渲染后截图</td><td>一致</td><td>7 令牌（含操作人列）与契约逐一对应；分页/工具栏/列设置齐</td><td>POST /admin-api/system/post/page 200 真实数据</td></tr>
+<tr><td>2</td><td>新增抽屉（空表单）</td><td>点击「新增岗位」真实打开</td><td>一致</td><td>字段 name/code/sort/status/remark 与契约 in_form 一致；状态默认启用</td><td></td></tr>
+<tr><td>3</td><td>新增抽屉（已填写）</td><td>填名称/编码 + 状态选「启用」后截图</td><td>一致</td><td>状态选项由封装 commonStatus 供源（启用 success / 停用 danger）</td><td></td></tr>
+<tr><td>4</td><td>列表含新增行</td><td>提交后列表刷新截图</td><td>一致</td><td>create 200 真实落库，新行「冒烟岗位/SMOKE001」可见</td><td></td></tr>
+<tr><td>5</td><td>详情抽屉</td><td>点击行内岗位名称超链接真实打开</td><td>一致</td><td>上部岗位信息 + 下部仅「操作记录」页签；操作人展示</td><td>名称列详情超链为 registry/usage/TnTable.md 标准范式</td></tr>
+</tbody></table>
+<h3>2. 差异清单</h3>
+<table><thead><tr><th>#</th><th>屏</th><th>差异内容</th><th>豁免类别</th><th>原因/依据</th><th>处理</th></tr></thead><tbody>
+<tr><td>D1</td><td>新增抽屉（空表单）</td><td>空提交出现 2 条校验提示（名称/编码），无「状态」提示</td><td>无缺陷</td><td>状态字段新建态默认「启用」（合法默认值），非校验缺失；form_validate_gate 以 min-errors=2 判据通过</td><td>无需处理</td></tr>
+</tbody></table>
+<h3>3. 截图引用</h3>
+<blockquote>冻结版本 tag <code>prototype-approved-20261127-0000</code>（S3 冻结实现）；冻结后仅调整封装供源与序列化修复，页面视觉与当前实现一致，冻结态视觉以同视角当前截图为准。</blockquote>
+<ul>
+<li>屏 1：冻结 <code>tag prototype-approved-20261127-0000</code> / 当前 <code>MD文档/01-系统管理/05-岗位管理/测试/截图/01-主列表.png</code></li>
+<li>屏 2：冻结 <code>tag prototype-approved-20261127-0000</code> / 当前 <code>MD文档/01-系统管理/05-岗位管理/测试/截图/02-新增抽屉-空表单.png</code></li>
+<li>屏 3：冻结 <code>tag prototype-approved-20261127-0000</code> / 当前 <code>MD文档/01-系统管理/05-岗位管理/测试/截图/03-新增抽屉-已填写.png</code></li>
+<li>屏 4：冻结 <code>tag prototype-approved-20261127-0000</code> / 当前 <code>MD文档/01-系统管理/05-岗位管理/测试/截图/04-列表含新增岗位.png</code></li>
+<li>屏 5：冻结 <code>tag prototype-approved-20261127-0000</code> / 当前 <code>MD文档/01-系统管理/05-岗位管理/测试/截图/05-详情抽屉.png</code></li>
+</ul>
+<h3>4. pageerror 与控制台</h3>
+<ul>
+<li>浏览器 pageerror 计数：0（冒烟与表单门禁两轮均为 0）</li>
+<li>控制台相关报错：无（ResizeObserver 已入白名单但未出现）</li>
+</ul>
+<h3>5. 登记回执</h3>
+<ul>
+<li>登记命令：<code>python scripts/gates/state.py visual-evidence S6 --checklist MD文档/01-系统管理/05-岗位管理/测试/逐屏对照清单-岗位管理.md</code></li>
+<li>豁免仅可由用户本人提出；本轮差异清单 D1 为「无缺陷」项，未申请豁免。</li>
+<li>未登记本清单时，<code>complete S6</code> 必须拒绝。</li>
+</ul>
+</div>
+</body>
+</html>

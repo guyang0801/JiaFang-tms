@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>产品需求-租户管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>租户管理 · 产品需求（PRD）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>2026-11-26</td><td>人话评审稿（Q05~Q07 待裁决）</td><td>已评审</td></tr>
+<tr><td>V1.0</td><td>2026-11-26</td><td>依据参考版 PRD-30-1 与用户裁决升级为正式 PRD：登录标识改租户编码、套餐默认值、停用禁停、绑定域名删除、导入纳入本期；补全字段字典/公共块口径/验收标准</td><td>已冻结（2026-11-26 需求方确认）</td></tr>
+</tbody></table>
+<blockquote>落盘名：<code>产品需求-租户管理.md</code>（菜单级正本）。 事实源：客户 <code>PRD-30-系统管理</code> §5.1 + 同客户已验收参考版 <code>PRD-30-1-租户管理</code>（V1.5.2）+ 本项目裁决 DEC-008~012。</blockquote>
+<table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody>
+<tr><td>需求编号</td><td>MOD-009 / 菜单 01-租户管理（上游 PRD-30，参考 PRD-30-1）</td></tr>
+<tr><td>版本</td><td>V1.0（已冻结）</td></tr>
+<tr><td>来源</td><td>客户 PRD-30 §5.1、参考版 PRD-30-1、用户 2026-11-26「同意你的推荐」裁决</td></tr>
+<tr><td>提出人</td><td>物流部管理员 / 集团管理层</td></tr>
+<tr><td>冻结状态</td><td>已冻结（2026-11-26 需求方确认「两个都确认了」）</td></tr>
+</tbody></table>
+<h3>1. 背景与目标</h3>
+<p>佳禾/禾丰集团下辖 300+ 分公司。TMS 的数据隔离基准是 <strong>一个分公司 = 一个租户</strong>，租户之间数据物理不可见（登录时按租户编码进入对应租户上下文）。租户管理菜单是集团管理员&quot;给分公司开户&quot;的唯一入口：建租户、改资料、启停、删除、批量导入导出。</p>
+<ul>
+<li>集团总部占一个特殊租户（平台租户，芋道租户 1 改名「集团总部」），不运货、不装业务数据；</li>
+<li>每个分公司建一个业务租户，<strong>租户编码用集团内部分公司编号</strong>（如 JH-TJ-001）；</li>
+<li>承运商账号不是租户，是挂在分公司租户里的外部账号（归「承运商账号」菜单管，本菜单不管）。</li>
+</ul>
+<p>目标：管好 300 个租户的开户、修改、启停、删除。租户内部的业务组、角色、员工账号，由分公司管理员在「部门管理/角色管理/用户管理」做，本菜单一概不管（DEC-009）。</p>
+<h3>2. 目标与非目标</h3>
+<ul>
+<li><strong>目标</strong>：分公司视图（筛选/分页/列设置/高级搜索）、新增（连带管理员账号）、编辑、启停、删除/批量删除、详情、导入、导出、切换租户视角（顶栏）。</li>
+<li><strong>非目标</strong>：</li>
+<li>不做租户层级/父子字段，集团/业务组层级交部门树（DEC-009）；</li>
+<li>不做独立「套餐管理」菜单，套餐仅作新增时的默认值/两档下拉（DEC-010，挂账 G-TENANT-PKG）；</li>
+<li>不做绑定域名（DEC-012，统一入口 + 编码登录）；</li>
+<li>不在建租户时选业务组或分配角色（建好后在部门/角色菜单做）；</li>
+<li>账号额度不按套餐售卖。</li>
+</ul>
+<h3>3. 角色与权限</h3>
+<table><thead><tr><th>角色</th><th>可见范围</th><th>可操作</th><th>禁止操作</th></tr></thead><tbody>
+<tr><td>集团管理员（平台租户）</td><td>本菜单全部</td><td>增删改、启停、导入导出、切换租户视角</td><td>—</td></tr>
+<tr><td>集团管理层</td><td>只读</td><td>切换租户查看（顶栏，不属本菜单）</td><td>增删改</td></tr>
+<tr><td>分公司管理员</td><td>不可见</td><td>—</td><td>不能给自己或其他分公司开户</td></tr>
+</tbody></table>
+<h3>4. 范围与切片</h3>
+<table><thead><tr><th>页面/能力</th><th>形态</th><th>本期</th><th>说明</th></tr></thead><tbody>
+<tr><td>租户列表</td><td>平铺表格（无树、无统计卡）</td><td>✅</td><td>列见 §6/§7</td></tr>
+<tr><td>查询（关键字+高级搜索）</td><td>顶部搜索卡</td><td>✅</td><td>照抄客户档案形态（DESIGN.md §三）</td></tr>
+<tr><td>新增/编辑</td><td>右侧抽屉</td><td>✅</td><td>分「基本信息/租户配置」两组</td></tr>
+<tr><td>启停</td><td>行内按钮 + 二次确认</td><td>✅</td><td>停用红钮，有在途业务禁停</td></tr>
+<tr><td>删除/批量删除</td><td>行内红字按钮 + 二次确认</td><td>✅</td><td>逻辑删除、编码不回收</td></tr>
+<tr><td>详情</td><td>只读抽屉</td><td>✅</td><td>10 字段 + 操作记录时间线</td></tr>
+<tr><td>导入与任务中心</td><td>单抽屉 2 Tab</td><td>✅</td><td>8 列模板、按行校验、异步</td></tr>
+<tr><td>导出</td><td>卡头按钮 → 任务中心</td><td>✅</td><td>禁前端同步导出</td></tr>
+<tr><td>切换租户视角</td><td>顶栏组件（非本菜单）</td><td>✅</td><td><code>system:tenant:visit</code> 权限</td></tr>
+</tbody></table>
+<h3>5. 业务流程</h3>
+<p><strong>主流程（新建分公司）</strong>：填编码/名称/联系人/手机/套餐/额度/过期 → 系统建租户 + 建 <code>TENANT_ADMIN</code> 角色 + 建管理员账号 + 按套餐授权菜单 → 短信把「初始密码+租户编码」发到联系手机 → 状态置「待启用」→ 管理员核对后手动启用。</p>
+<p><strong>状态流转</strong>：待启用 →（启用）→ 启用 ⇄（停用/启用）→ 停用；（删除）→ 逻辑删除态（列表/登录/业务均不可见）。</p>
+<p><strong>启停</strong>：点「停用/启用」先弹二次确认——停用文案写明「该租户全部账号立即无法登录系统」（红钮），启用写明「该租户账号即可登录系统」；确认后服务端再校验，有在途业务禁停，拦截提示「该租户存在在途业务，禁停用」。</p>
+<p><strong>删除</strong>：行内红字按钮 + 二次确认（红钮，写明三重后果：列表移除 / 全部账号立即失效 / 不可恢复）。前置校验：①启用中禁删（须先停用）；②有在途业务禁删；③平台租户不显示删除。删除方式=逻辑删除，编码不回收复用。批量删除逐条校验，跳过不删并提示「成功 X 条、跳过 Y 条」。</p>
+<p><strong>导入</strong>：下载 8 列模板 → 按行校验（失败行单独拒绝，不整批失败）→ 异步任务中心 → 导入成功租户为「待启用」。平台租户不可导入/覆盖；编码不回收。</p>
+<p><strong>异常</strong>：租户编码重复（聚焦编码框）、名称重复、手机格式错（11 位）、账号额度用尽（本租户开号入口置灰）、停用后登录被拒（「该账号所属租户已停用」）。</p>
+<h3>6. 页面清单</h3>
+<table><thead><tr><th>页面</th><th>路由</th><th>形态</th><th>冻结原型出处</th><th>首期</th></tr></thead><tbody>
+<tr><td>租户列表</td><td><code>/system/tenant</code></td><td>list（平铺表格）</td><td>待 S3 原型直出</td><td>首期</td></tr>
+<tr><td>新增/编辑抽屉</td><td>抽屉</td><td>form（两组）</td><td>待 S3 原型直出</td><td>首期</td></tr>
+<tr><td>详情抽屉</td><td>抽屉</td><td>read-only</td><td>待 S3 原型直出</td><td>首期</td></tr>
+<tr><td>导入与任务中心</td><td>抽屉 2 Tab</td><td>导入 + 任务中心</td><td>待 S3 原型直出</td><td>首期</td></tr>
+</tbody></table>
+<h3>7. 字段字典</h3>
+<table><thead><tr><th>中文标签</th><th>key</th><th>doField</th><th>类型</th><th>必填</th><th>列表</th><th>表单</th><th>搜索</th><th>默认值</th><th>作用</th></tr></thead><tbody>
+<tr><td>租户编码</td><td>tenantCode</td><td>code（新增）</td><td>text</td><td>✅</td><td>✅</td><td>✅（建后只读）</td><td>✅</td><td>无</td><td><strong>登录标识</strong>，全局唯一，分公司编号如 JH-TJ-001；删除不回收</td></tr>
+<tr><td>租户名称</td><td>name</td><td>name</td><td>text</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>无</td><td>分公司全称，唯一</td></tr>
+<tr><td>联系人</td><td>contactName</td><td>contactName</td><td>text</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>无</td><td>该分公司对接人</td></tr>
+<tr><td>联系手机</td><td>contactMobile</td><td>contactMobile</td><td>text</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>无</td><td>收「初始密码+租户编码」短信，11 位校验</td></tr>
+<tr><td>租户套餐</td><td>packageId</td><td>packageId</td><td>select</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>分公司套餐</td><td>功能包；两档：分公司套餐/集团总部套餐</td></tr>
+<tr><td>账号额度</td><td>accountCount</td><td>accountCount</td><td>number</td><td>—</td><td>✅</td><td>✅</td><td>—</td><td>500</td><td>该租户开号上限，用尽拒绝</td></tr>
+<tr><td>过期时间</td><td>expireTime</td><td>expireTime</td><td>date</td><td>—</td><td>✅</td><td>✅</td><td>—</td><td>2099-12-31</td><td>到期回收，默认长期</td></tr>
+<tr><td>备注</td><td>remark</td><td>remark</td><td>text</td><td>—</td><td>—</td><td>✅</td><td>—</td><td>无</td><td>≤200 字</td></tr>
+<tr><td>状态</td><td>status</td><td>status</td><td>select</td><td>系统</td><td>✅</td><td>—</td><td>✅</td><td>待启用</td><td>待启用/启用/停用</td></tr>
+<tr><td>创建时间</td><td>createTime</td><td>createTime</td><td>date</td><td>系统</td><td>✅</td><td>—</td><td>✅</td><td>系统</td><td>照抄原生</td></tr>
+<tr><td>管理员账号</td><td>adminUsername</td><td>—（生成 users）</td><td>text</td><td>✅（建租户时）</td><td>—</td><td>✅</td><td>—</td><td>无</td><td>登录用户名（如 jh_tj001），不强制手机号；租户内唯一</td></tr>
+<tr><td>~~绑定域名~~</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td><strong>已删除</strong>（DEC-012）：统一入口+编码登录</td></tr>
+</tbody></table>
+<blockquote>后端改造：<code>TenantDO</code> 新增 <code>code</code> 字段；登录 <code>get-id-by-name</code> → <code>get-id-by-code</code>（登录页随 DEC-008 返工，见决策记录 T-06）。</blockquote>
+<h3>8. 公共块口径</h3>
+<blockquote>先读项目 UI 正本 <code>DESIGN.md</code>（事实源）+ <code>07-ui.md</code> / <code>ui-baseline-checklist.md</code>；下列每项给正本锚点与依据来源，不写无出处的&quot;沿用芋道&quot;。</blockquote>
+<table><thead><tr><th>项</th><th>本菜单口径</th><th>正本锚点（DESIGN.md 章节/文件名）</th><th>差异或裁决来源</th></tr></thead><tbody>
+<tr><td>高级搜索</td><td>统一 <code>TnSearch</code> 组件，红角标计数=已选条件数；抽屉与可见列同源；多关键字逗号分隔真实过滤（覆盖编码/名称/联系人/手机/套餐）</td><td>DESIGN.md §三 查询区、§六 公共块口径</td><td>平台 07-UI规范 §8；黄金件客户档案；参考版 PRD-30-1 §2</td></tr>
+<tr><td>列设置</td><td>锁定列（选择/序号/操作）恒冻结不参与配置；业务列拖拽排序、勾选显隐、冻结三档下拉；恢复默认需二次确认</td><td>DESIGN.md §四 表格与分页、§六</td><td>平台 07-UI规范 §9；黄金件客户档案</td></tr>
+<tr><td>分页</td><td><code>TnPagination</code> 六段 layout <code>total,sizes,prev,pager,next,jumper</code> 缺一不可；每页 10/20/30/50，默认 10</td><td>DESIGN.md §四、§六</td><td>平台 07-UI规范 §6.1；<code>component-registry.json</code> 正本</td></tr>
+<tr><td>导入导出</td><td>导出一律走任务中心异步，禁前端同步导出；导入六段固定结构（语义说明/填写要求/校验规则表/模板与下拉说明/上传区/操作区），Tab 名固定「导入租户」；枚举列按当前字典实时生成</td><td>DESIGN.md §六 导入导出</td><td>平台 07-UI规范 §11.10/V2.10；参考版 PRD-30-1 §2.1 裁决</td></tr>
+<tr><td>二次确认</td><td>不可逆操作（启停/删除/批量删除）用 <code>TnDialog</code> confirm，标题+内容+按钮三段；停用/删除=红钮并写明后果</td><td>DESIGN.md §六 二次确认、§八 状态与交互</td><td>平台 07-UI规范 §11.4；<code>component-registry.json</code> gateRules</td></tr>
+<tr><td>脏检查</td><td>新增/编辑抽屉离开前按契约字段比对，未保存拦截并二次确认；只针对本对象，禁全量流水</td><td>DESIGN.md §六 脏检查</td><td>平台 07-UI规范 §11.5/§11.11；需求方裁决</td></tr>
+</tbody></table>
+<h3>9. 验收口径</h3>
+<table><thead><tr><th>编号</th><th>验收点</th><th>判定标准</th><th>证据</th></tr></thead><tbody>
+<tr><td>A-01</td><td>列表</td><td>列与 §7 一致，多关键字查询命中，分页六段齐</td><td>S6 逐屏对照</td></tr>
+<tr><td>A-02</td><td>新增</td><td>必填缺一拦截（编码/名称/联系人/手机/管理员账号/套餐）；套餐默认「分公司套餐」；提交后列表新增</td><td>表单校验 + 逐屏对照</td></tr>
+<tr><td>A-03</td><td>编码唯一与只读</td><td>重复编码拦截聚焦；修改时编码只读</td><td>接口+UI 实测</td></tr>
+<tr><td>A-04</td><td>启停</td><td>二次确认可取消；停用后该租户账号登录被拒；有在途业务禁停</td><td>S6 实测</td></tr>
+<tr><td>A-05</td><td>删除</td><td>二次确认红钮；启用中禁删、平台租户无删除；删除后列表不显示、编码不可复用</td><td>S6 实测</td></tr>
+<tr><td>A-06</td><td>导入</td><td>下载模板→批量导入；重复编码行单独报错不整批失败；导入为「待启用」；失败明细可下载</td><td>任务中心</td></tr>
+<tr><td>A-07</td><td>导出</td><td>任务中心下载 .xlsx</td><td>任务中心</td></tr>
+<tr><td>A-08</td><td>列设置/高级搜索</td><td>同源、锁定列不可配置、角标计数正确</td><td>门禁 §8/§9 自动判</td></tr>
+<tr><td>A-09</td><td>权限</td><td>分公司管理员不可见本菜单</td><td>登录不同角色实测</td></tr>
+<tr><td>A-10</td><td>平台租户</td><td>行无启停/删除操作</td><td>逐屏对照</td></tr>
+</tbody></table>
+<h3>10. 开放问题与裁决</h3>
+<table><thead><tr><th>问题</th><th>结论</th><th>裁决人</th><th>日期</th></tr></thead><tbody>
+<tr><td>Q05 租户层级</td><td>A：租户只做分公司层，层级交部门树</td><td>用户（DEC-009）</td><td>2026-11-26</td></tr>
+<tr><td>Q06 套餐/额度/过期</td><td>参考口径：套餐必填默认分公司套餐、额度默认 500、过期默认 2099-12-31</td><td>用户（DEC-010）</td><td>2026-11-26</td></tr>
+<tr><td>Q07 停用前校验</td><td>参考口径：二次确认 + 服务端有在途业务禁停（判定留 S4）</td><td>用户（DEC-011）</td><td>2026-11-26</td></tr>
+<tr><td>登录标识</td><td>改判为租户编码（supersedes DEC-001/004）</td><td>用户（DEC-008）</td><td>2026-11-26</td></tr>
+<tr><td>绑定域名/导入</td><td>域名删除；导入纳入本期</td><td>用户（DEC-012）</td><td>2026-11-26</td></tr>
+</tbody></table>
+<h3>11. 变更记录</h3>
+<table><thead><tr><th>版本</th><th>变更内容</th><th>影响</th><th>是否重新冻结</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>由人话评审稿升级正式 PRD；登录标识改租户编码、补导入、补删除/启停规则、绑定域名删除</td><td>租户管理 PRD + 登录页返工（T-06）+ 后端 TenantDO 加 code</td><td>待首次冻结</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

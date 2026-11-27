@@ -1,0 +1,46 @@
+{
+  "name": "租户管理-启停二次确认弹窗",
+  "pageerror_whitelist": [
+    "ResizeObserver loop"
+  ],
+  "steps": [
+    {
+      "action": "goto",
+      "path": "/system/tenant/list"
+    },
+    {
+      "action": "wait",
+      "selector": ".el-table__row"
+    },
+    {
+      "action": "click",
+      "selector": "button:has-text('停用'):visible"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert_visible",
+      "selector": ".el-dialog:visible"
+    },
+    {
+      "action": "assert_visible",
+      "selector": "text=停用租户"
+    },
+    {
+      "action": "screenshot",
+      "path": "测试证据/租户管理/21-confirm-toggle-real.png"
+    },
+    {
+      "action": "click",
+      "selector": "button:has-text('取 消'):visible"
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    }
+  ],
+  "forbid_requests": [],
+  "assert_no_mock": true
+}

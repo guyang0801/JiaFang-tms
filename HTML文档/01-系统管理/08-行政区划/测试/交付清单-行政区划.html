@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>交付清单-行政区划 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>交付清单-行政区划</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27 00:10</td><td>S4 开发设计正本 + HTML 镜像推送（提请 S4 选审）</td><td>已推送</td></tr>
+<tr><td>V1.1</td><td>2026-11-27 00:29</td><td>S6 测试三件套（用例/记录/逐屏对照）+ 门禁报告 + 截图推送（提请 S6 确认）</td><td>已推送</td></tr>
+<tr><td>V1.2</td><td>2026-11-27 00:47</td><td><strong>范围变更后重打样</strong>：S2 V1.2（Q01 改判 B）+ S3 原型四件套（contract-area.yaml / area-columns.ts / index.vue 重做 / AreaForm.vue 重做）+ mock 件 + 原型冒烟报告 + 截图，提请 S3 原型确认</td><td>已推送</td></tr>
+<tr><td>V1.3</td><td>2026-11-27 00:57</td><td>S3 原型已确认冻结（原话「确认」，prototype_approval 四字段登记）；S4 开发设计 V1.2 重写推送，提请 S4 选审</td><td>已推送</td></tr>
+<tr><td>V1.4</td><td>2026-11-27 09:34</td><td>S5 毕业完成（mock 删除+registry 对账+毕业门禁 PASS）+ S6 重实测三件套推送（真接口、TC-01~TC-08 全 PASS），提请 S6 确认</td><td>已推送</td></tr>
+<tr><td>V1.5</td><td>2026-11-27 09:37</td><td>S6 用户确认「通过」；S7 交付说明（含区划字典升级运维提示）+ 布局门禁报告推送，提请 S7 交付确认</td><td>已推送</td></tr>
+</tbody></table>
+<p>| 测试用例/测试记录/逐屏对照（V1.2 重做版） | <code>MD文档/01-系统管理/08-行政区划/测试/测试用例-行政区划.md</code>、<code>测试记录-行政区划.md</code>、<code>逐屏对照清单-行政区划.md</code> | [x] | 真接口毕业态三件套（2026-11-27 09:34 对话摘要 + HTML 入口） |</p>
+<p>| 交付说明（S7，含运维提示） | <code>MD文档/01-系统管理/08-行政区划/测试/交付说明-行政区划.md</code> | [x] | 对话摘要 + HTML 入口（V1.5） |</p>
+<h3>本轮产物（S4 V1.2）</h3>
+<table><thead><tr><th>产物</th><th>路径</th><th>是否已推送</th><th>推送方式 / 备注</th></tr></thead><tbody>
+<tr><td>开发设计 V1.2</td><td><code>MD文档/01-系统管理/08-行政区划/开发设计/开发设计-行政区划.md</code></td><td>[x]</td><td>外壳重做版：契约/mock 落位、毕业判据（2026-11-27 00:57 对话摘要 + HTML 入口）</td></tr>
+<tr><td>契约冻结（prototype_approval）</td><td><code>tms-frontend/src/views/system/area/contract-area.yaml</code></td><td>[x]</td><td>approved / 需求方 / 2026-11-27T00:56:03 / tag prototype-approved-20261127-0056（同上）</td></tr>
+</tbody></table>
+<h3>本轮产物（S3 重打样 · DEC-AREA-006）</h3>
+<table><thead><tr><th>产物</th><th>路径</th><th>是否已推送</th><th>推送方式 / 备注</th></tr></thead><tbody>
+<tr><td>S2 范围变更 PRD V1.2</td><td><code>MD文档/01-系统管理/08-行政区划/产品需求/产品需求-行政区划.md</code></td><td>[x]</td><td>Q01 改判 B（2026-11-27 00:36 对话摘要 + HTML 入口）</td></tr>
+<tr><td>菜单契约</td><td><code>tms-frontend/src/views/system/area/contract-area.yaml</code></td><td>[x]</td><td>唯一真相源：fields id/name/ip/result；gates areaTree/areaIpQuery（同上）</td></tr>
+<tr><td>列常量</td><td><code>tms-frontend/src/views/system/area/area-columns.ts</code></td><td>[x]</td><td>编号/地名两列纯常量（同上）</td></tr>
+<tr><td>页面（重做）</td><td><code>tms-frontend/src/views/system/area/index.vue</code></td><td>[x]</td><td>TnTable 树模式 + 卡头黄金样式 + IP 查询入口；data-covers id,name（同上）</td></tr>
+<tr><td>弹窗（重做）</td><td><code>tms-frontend/src/views/system/area/AreaForm.vue</code></td><td>[x]</td><td>TnDialog + TnForm + TnInput；rules 单一字面量（同上）</td></tr>
+<tr><td>Mock 件</td><td><code>tms-frontend/src/mock/area.ts</code>（registry 已登记）</td><td>[x]</td><td>契约字段机械生成；VITE_MOCK=false 共享环境实际走真后端，S5 毕业删除（同上）</td></tr>
+<tr><td>机器证据</td><td><code>.workbuddy/area-proto-report.json</code>（原型冒烟 PASS）、prototype_gate PASS</td><td>[x]</td><td>SMOKE PASS：树加载/弹窗/空提交校验/正向查询全过（同上）</td></tr>
+<tr><td>截图</td><td><code>测试证据/行政区划-原型-list.png</code></td><td>[x]</td><td>原型页（真实区划数据）+ IP 查询弹窗回显（同上）</td></tr>
+</tbody></table>
+<h3>本轮产物（S6）</h3>
+<table><thead><tr><th>产物</th><th>路径</th><th>是否已推送</th><th>推送方式 / 备注</th></tr></thead><tbody>
+<tr><td>测试用例</td><td><code>MD文档/01-系统管理/08-行政区划/测试/测试用例-行政区划.md</code></td><td>[x]</td><td>TC-01~TC-07（2026-11-27 00:29 对话摘要 + HTML 入口）</td></tr>
+<tr><td>测试记录</td><td><code>MD文档/01-系统管理/08-行政区划/测试/测试记录-行政区划.md</code></td><td>[x]</td><td>TC-01~TC-06 PASS；BUG-AREA-001 修复留痕（同上）</td></tr>
+<tr><td>逐屏对照清单</td><td><code>MD文档/01-系统管理/08-行政区划/测试/逐屏对照清单-行政区划.md</code></td><td>[x]</td><td>主列表屏 + IP 查询弹窗两屏，结论一致（同上）</td></tr>
+<tr><td>截图</td><td><code>测试证据/行政区划-list.png</code>、<code>行政区划-dialog.png</code>、<code>行政区划-ipquery.png</code></td><td>[x]</td><td>真浏览器实测截图（同上）</td></tr>
+<tr><td>机器证据</td><td><code>.workbuddy/area-smoke-report.json</code>、<code>area-ip-report.json</code>、<code>area-form-validate-report.json</code></td><td>[x]</td><td>SMOKE PASS ×2、FORM VALIDATE PASS（同上）</td></tr>
+</tbody></table>
+<h3>本轮产物</h3>
+<table><thead><tr><th>产物</th><th>路径</th><th>是否已推送</th><th>推送方式 / 备注</th></tr></thead><tbody>
+<tr><td>行政区划开发设计（正本）</td><td><code>MD文档/01-系统管理/08-行政区划/开发设计/开发设计-行政区划.md</code></td><td>[x]</td><td>对话框摘要 + HTML 入口</td></tr>
+<tr><td>行政区划 PRD（已冻结正本）</td><td><code>MD文档/01-系统管理/08-行政区划/产品需求/产品需求-行政区划.md</code></td><td>[x]</td><td>V1.0 已冻结（S2 两次确认：沟通「三个都按推荐」、冻结「冻结」）</td></tr>
+<tr><td>PRD HTML 镜像</td><td><code>HTML文档/01-系统管理/08-行政区划/产品需求/产品需求-行政区划.html</code></td><td>[x]</td><td>浏览器直接打开</td></tr>
+<tr><td>导航脑图</td><td><code>HTML文档/导航脑图.html</code></td><td>[x]</td><td>0 项待收口</td></tr>
+</tbody></table>
+<h3>机器证据</h3>
+<ul>
+<li><code>ui_baseline_gate.mjs</code>：PASS（Profile=tn）</li>
+<li><code>build_nav_map.py --full</code>：PASS（渲染 35 个，脑图 0 项待收口）</li>
+<li><code>capability_gate.mjs --stage S4</code>：PASS（后端强制能力五项逐项不适用落点，见开发设计 §4）</li>
+<li>S3：按规则跳过（纯沿用菜单，原生页面已存在正式路由；用户裁决 DEC-AREA-001）</li>
+</ul>
+<h3>待用户确认</h3>
+<ul>
+<li><strong>S4 选审</strong>：开发设计 V1.0 请用户选择「审核 / 跳过」。</li>
+</ul>
+</div>
+</body>
+</html>

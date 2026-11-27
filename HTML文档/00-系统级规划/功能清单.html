@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>功能清单 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>功能清单（P2 / G2）</h2>
+<blockquote>版本记录表：<code>版本 | 日期 | 更新内容 | 状态</code></blockquote>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>2026-11-25</td><td>按菜单基线生成（后被用户纠正）</td><td>已作废</td></tr>
+<tr><td>V0.2</td><td>2026-11-25</td><td>按用户最终确认菜单重做：二级菜单=FEAT，按钮入actions；系统管理芋道原生；新增设置中心；运输合同管理合并；承运商端7一级；司机端3块</td><td>草稿（待 G2 确认）</td></tr>
+</tbody></table>
+<blockquote>机器真相源：<code>registries/features.yaml</code>。本功能树严格按用户确认的一二级菜单，不新增、不合并、不拆分。105 条 REQ 全部映射。</blockquote>
+<h3>1. 功能树</h3>
+<ul>
+<li><strong>管理端 · 01 工作台</strong></li>
+<li>我的桌面（P0 / 一期）</li>
+<li><strong>管理端 · 02 基础资料</strong></li>
+<li>项目管理（P0 / 一期）</li>
+<li>仓库信息管理（P0 / 一期）</li>
+<li>收货单位管理（P0 / 一期）</li>
+<li>货物信息（P0 / 一期）</li>
+<li>线路管理（P0 / 一期）</li>
+<li>作业要求配置（P0 / 一期）</li>
+<li><strong>管理端 · 03 设置中心</strong></li>
+<li>市场油价登记（P1 / 一期）</li>
+<li>油价联动系数（P1 / 一期）</li>
+<li>油价联动任务（P1 / 一期）</li>
+<li><strong>管理端 · 04 运力资源</strong></li>
+<li>承运商档案（P0 / 一期）</li>
+<li>司机档案（P0 / 一期）</li>
+<li>车辆档案（P0 / 一期）</li>
+<li>运力资源池（P0 / 一期）</li>
+<li>运输合同管理（P0 / 一期）</li>
+<li><strong>管理端 · 05 运输管理</strong></li>
+<li>订单管理（P0 / 一期）</li>
+<li>运单管理（P0 / 一期）</li>
+<li>在途管理（P0 / 一期）</li>
+<li><strong>管理端 · 06 异常管理</strong></li>
+<li>异常事件（P0 / 一期）</li>
+<li>异常规则配置（P0 / 一期）</li>
+<li><strong>管理端 · 07 成本与结算</strong></li>
+<li>成本账单（P0 / 一期）</li>
+<li>成本对账单（P0 / 一期）</li>
+<li>进项票管理（P1 / 一期）</li>
+<li>支付提报（P1 / 一期）</li>
+<li>支付管理（P1 / 一期）</li>
+<li><strong>管理端 · 08 报表分析</strong></li>
+<li>运输看板（P0 / 一期）</li>
+<li>成本分析（P1 / 二期）</li>
+<li>报表订阅配置（P1 / 二期）</li>
+<li><strong>管理端 · 09 系统管理</strong></li>
+<li>租户管理（P0 / 一期）</li>
+<li>组织管理（P0 / 一期）</li>
+<li>用户管理（P0 / 一期）</li>
+<li>角色管理（P0 / 一期）</li>
+<li>岗位管理（P0 / 一期）</li>
+<li>菜单管理（P0 / 一期）</li>
+<li>字典管理（P0 / 一期）</li>
+<li>行政区划（P0 / 一期）</li>
+<li>企业信息管理（P0 / 一期）</li>
+<li>承运商账号管理（P0 / 一期）</li>
+<li>消息中心（P0 / 一期）</li>
+<li>单据编号规则（P1 / 二期）</li>
+<li>操作日志与审计（P0 / 一期）</li>
+<li>定时任务（P1 / 二期）</li>
+<li>系统监控（P1 / 二期）</li>
+<li>数据备份与容灾（P1 / 二期）</li>
+<li><strong>承运商端 · 01 我的资料</strong></li>
+<li>企业资料（P0 / 一期）</li>
+<li>我的合同（P0 / 一期）</li>
+<li>司机管理（P0 / 一期）</li>
+<li>车辆管理（P0 / 一期）</li>
+<li>我的考核（P0 / 二期）</li>
+<li><strong>承运商端 · 02 运输管理</strong></li>
+<li>订单管理（P0 / 一期）</li>
+<li>配载管理（P0 / 一期）</li>
+<li>运单管理（P0 / 一期）</li>
+<li>在途管理（P0 / 一期）</li>
+<li><strong>承运商端 · 03 异常管理</strong></li>
+<li>收入事件管理（P0 / 一期）</li>
+<li>成本事件管理（P0 / 一期）</li>
+<li><strong>承运商端 · 04 应收管理</strong></li>
+<li>收入账单（P0 / 一期）</li>
+<li>收入对账单（P0 / 一期）</li>
+<li>发票管理（P1 / 二期）</li>
+<li><strong>承运商端 · 05 应付管理</strong></li>
+<li>成本账单（P0 / 一期）</li>
+<li>成本对账单（P0 / 一期）</li>
+<li>支付管理（P1 / 二期）</li>
+<li><strong>司机端 · 01 注册</strong></li>
+<li>微信注册/实名认证（P0 / 一期）</li>
+<li><strong>司机端 · 02 我的</strong></li>
+<li>我的资料/我的车辆（P0 / 一期）</li>
+<li><strong>司机端 · 03 运单</strong></li>
+<li>运单执行（P0 / 一期）</li>
+<li><strong>外部对接 · 01 招采（占位）</strong></li>
+<li>中标价同步（P0 / 二期（接口就绪后））</li>
+<li><strong>外部对接 · 02 ERP（占位）</strong></li>
+<li>计划推送/锁价/回传/核销（P0 / 二期（接口就绪后））</li>
+<li><strong>外部对接 · 03 小禾（占位）</strong></li>
+<li>到货预约排队（P1 / 二期（接口就绪后））</li>
+<li><strong>外部对接 · 04 地图/轨迹（占位）</strong></li>
+<li>地图服务与轨迹（P0 / 二期（接口就绪后））</li>
+<li><strong>外部对接 · 05 其他（占位）</strong></li>
+<li>电子签章等（P2 / 不做）</li>
+</ul>
+<h4>剔除/不做项留痕（不进功能树）</h4>
+<ul>
+<li>智能排线策略与执行（不做 / 033,034,035）</li>
+<li>客户询价与在线报价（不做 / 028）</li>
+<li>异常处理知识库（不做 / 062）</li>
+<li>费用分摊（不做 / 065）</li>
+<li>自定义报表取数（不做 / 082）</li>
+<li>功能开关灰度（不做 / 104）</li>
+<li>管理端移动审批与待办（二期（菜单未梳理） / 098,099）</li>
+</ul>
+<h3>2. 功能清单</h3>
+<table><thead><tr><th>FEAT</th><th>端</th><th>一级菜单</th><th>二级菜单</th><th>优先级</th><th>期次</th><th>映射 REQ</th><th>页内按钮/页签</th></tr></thead><tbody>
+<tr><td>FEAT-M-DESK-001</td><td>管理端</td><td>01 工作台</td><td>我的桌面</td><td>P0</td><td>一期</td><td>077</td><td>待办卡片（订单/运单/异常/回单）; 小地图; 卡片下钻</td></tr>
+<tr><td>FEAT-M-BASE-001</td><td>管理端</td><td>02 基础资料</td><td>项目管理</td><td>P0</td><td>一期</td><td>—</td><td>5级树; 末级挂订单/价格/作业要求; 上级汇总</td></tr>
+<tr><td>FEAT-M-BASE-002</td><td>管理端</td><td>02 基础资料</td><td>仓库信息管理</td><td>P0</td><td>一期</td><td>—</td><td>发货地台账; 站点/联系人</td></tr>
+<tr><td>FEAT-M-BASE-003</td><td>管理端</td><td>02 基础资料</td><td>收货单位管理</td><td>P0</td><td>一期</td><td>023</td><td>收货地（经销商非客户）; 签收联系人</td></tr>
+<tr><td>FEAT-M-BASE-004</td><td>管理端</td><td>02 基础资料</td><td>货物信息</td><td>P0</td><td>一期</td><td>022</td><td>货品/包装/体积/重量</td></tr>
+<tr><td>FEAT-M-BASE-005</td><td>管理端</td><td>02 基础资料</td><td>线路管理</td><td>P0</td><td>一期</td><td>017</td><td>N个收货单位集合; 里程接口查+存快照</td></tr>
+<tr><td>FEAT-M-BASE-006</td><td>管理端</td><td>02 基础资料</td><td>作业要求配置</td><td>P0</td><td>一期</td><td>052</td><td>租户默认+项目覆盖; 司机必传项</td></tr>
+<tr><td>FEAT-M-SET-001</td><td>管理端</td><td>03 设置中心</td><td>市场油价登记</td><td>P1</td><td>一期</td><td>—</td><td>发改委油价自动同步; 生效时间点维护</td></tr>
+<tr><td>FEAT-M-SET-002</td><td>管理端</td><td>03 设置中心</td><td>油价联动系数</td><td>P1</td><td>一期</td><td>—</td><td>项目×供应商系数; 涨降幅阈值→合同价系数</td></tr>
+<tr><td>FEAT-M-SET-003</td><td>管理端</td><td>03 设置中心</td><td>油价联动任务</td><td>P1</td><td>一期</td><td>—</td><td>定时任务; 到生效点自动生成新一版合同价</td></tr>
+<tr><td>FEAT-M-RES-001</td><td>管理端</td><td>04 运力资源</td><td>承运商档案</td><td>P0</td><td>一期</td><td>011</td><td>资质/联系人/合作状态</td></tr>
+<tr><td>FEAT-M-RES-002</td><td>管理端</td><td>04 运力资源</td><td>司机档案</td><td>P0</td><td>一期</td><td>042</td><td>证件/效期/所属承运商</td></tr>
+<tr><td>FEAT-M-RES-003</td><td>管理端</td><td>04 运力资源</td><td>车辆档案</td><td>P0</td><td>一期</td><td>042</td><td>车牌/车型/载重; 自有外协用来源字段</td></tr>
+<tr><td>FEAT-M-RES-004</td><td>管理端</td><td>04 运力资源</td><td>运力资源池</td><td>P0</td><td>一期</td><td>042</td><td>地图看闲车; 常驻地+司机定位</td></tr>
+<tr><td>FEAT-M-RES-005</td><td>管理端</td><td>04 运力资源</td><td>运输合同管理</td><td>P0</td><td>一期</td><td>012,013,014,015,016,018,019,063</td><td>合同台账+承运商合同价（中标价）合并; 计费规则与报价母版页签; 客户结算参考价(无应收); 无毛利试算; 油价联动结果展示</td></tr>
+<tr><td>FEAT-M-TRN-001</td><td>管理端</td><td>05 运输管理</td><td>订单管理</td><td>P0</td><td>一期</td><td>020,021,022,023,024,025,026,029</td><td>新建; 批量导入; 审核; 变更关闭; 全程跟踪</td></tr>
+<tr><td>FEAT-M-TRN-002</td><td>管理端</td><td>05 运输管理</td><td>运单管理</td><td>P0</td><td>一期</td><td>027,030,031,032,036,037,038,039,040,041,043,044,045,046,047,048,050,051,053</td><td>订单转运单; 指派承运商(不可拒单); 配送/干线派单方式; 司机车辆指派; 批量派单/改派; 打卡; 签收; 回单; 在途明细</td></tr>
+<tr><td>FEAT-M-TRN-003</td><td>管理端</td><td>05 运输管理</td><td>在途管理</td><td>P0</td><td>一期</td><td>047,048,049,050</td><td>地图监控视图(只读); 一车一单; 点车下钻轨迹; 预警侧栏</td></tr>
+<tr><td>FEAT-M-EXC-001</td><td>管理端</td><td>06 异常管理</td><td>异常事件</td><td>P0</td><td>一期</td><td>057,058,059,060</td><td>上报; 自动监控建单; 派单限时; 定责赔付; 闭环</td></tr>
+<tr><td>FEAT-M-EXC-002</td><td>管理端</td><td>06 异常管理</td><td>异常规则配置</td><td>P0</td><td>一期</td><td>054,055,056</td><td>异常类型库; 自动监控规则; 分级预警</td></tr>
+<tr><td>FEAT-M-SET-004</td><td>管理端</td><td>07 成本与结算</td><td>成本账单</td><td>P0</td><td>一期</td><td>064,066,067,068,074,076</td><td>预估账自动生成; 改价留痕; 中标价vs执行价; 导出</td></tr>
+<tr><td>FEAT-M-SET-005</td><td>管理端</td><td>07 成本与结算</td><td>成本对账单</td><td>P0</td><td>一期</td><td>067,069,070,071,073</td><td>账期汇总; 承运商在线对账; 差异调整; 对账确认锁账</td></tr>
+<tr><td>FEAT-M-SET-006</td><td>管理端</td><td>07 成本与结算</td><td>进项票管理</td><td>P1</td><td>一期</td><td>072</td><td>发票登记/匹配/认证</td></tr>
+<tr><td>FEAT-M-SET-007</td><td>管理端</td><td>07 成本与结算</td><td>支付提报</td><td>P1</td><td>一期</td><td>071</td><td>提报+审核; 推ERP待支付流水</td></tr>
+<tr><td>FEAT-M-SET-008</td><td>管理端</td><td>07 成本与结算</td><td>支付管理</td><td>P1</td><td>一期</td><td>075,094</td><td>ERP核销状态回传; 关账; 预付押金台账</td></tr>
+<tr><td>FEAT-M-RPT-001</td><td>管理端</td><td>08 报表分析</td><td>运输看板</td><td>P0</td><td>一期</td><td>078</td><td>准点率/异常率/在途车辆数; T+0</td></tr>
+<tr><td>FEAT-M-RPT-002</td><td>管理端</td><td>08 报表分析</td><td>成本分析</td><td>P1</td><td>二期</td><td>079</td><td>单吨成本/费用构成(无毛利)</td></tr>
+<tr><td>FEAT-M-RPT-003</td><td>管理端</td><td>08 报表分析</td><td>报表订阅配置</td><td>P1</td><td>二期</td><td>081</td><td>模板/周期/接收人</td></tr>
+<tr><td>FEAT-M-SYS-001</td><td>管理端</td><td>09 系统管理</td><td>租户管理</td><td>P0</td><td>一期</td><td>001</td><td>芋道原生命名; 分公司=租户; 与组织分开</td></tr>
+<tr><td>FEAT-M-SYS-002</td><td>管理端</td><td>09 系统管理</td><td>组织管理</td><td>P0</td><td>一期</td><td>007</td><td>芋道部门/组织原生; 与租户分开</td></tr>
+<tr><td>FEAT-M-SYS-003</td><td>管理端</td><td>09 系统管理</td><td>用户管理</td><td>P0</td><td>一期</td><td>002,008,100</td><td>芋道原生命名; 子账号按项目/片区授权; 登录安全策略</td></tr>
+<tr><td>FEAT-M-SYS-004</td><td>管理端</td><td>09 系统管理</td><td>角色管理</td><td>P0</td><td>一期</td><td>009,010</td><td>芋道原生命名; 功能权限+数据权限</td></tr>
+<tr><td>FEAT-M-SYS-005</td><td>管理端</td><td>09 系统管理</td><td>岗位管理</td><td>P0</td><td>一期</td><td>—</td><td>芋道原生命名</td></tr>
+<tr><td>FEAT-M-SYS-006</td><td>管理端</td><td>09 系统管理</td><td>菜单管理</td><td>P0</td><td>一期</td><td>—</td><td>芋道原生命名</td></tr>
+<tr><td>FEAT-M-SYS-007</td><td>管理端</td><td>09 系统管理</td><td>字典管理</td><td>P0</td><td>一期</td><td>003</td><td>芋道原生命名</td></tr>
+<tr><td>FEAT-M-SYS-008</td><td>管理端</td><td>09 系统管理</td><td>行政区划</td><td>P0</td><td>一期</td><td>—</td><td>芋道原生命名</td></tr>
+<tr><td>FEAT-M-SYS-009</td><td>管理端</td><td>09 系统管理</td><td>企业信息管理</td><td>P0</td><td>一期</td><td>—</td><td>芋道原生命名</td></tr>
+<tr><td>FEAT-M-SYS-010</td><td>管理端</td><td>09 系统管理</td><td>承运商账号管理</td><td>P0</td><td>一期</td><td>011</td><td>外部账号; 启停/到期回收</td></tr>
+<tr><td>FEAT-M-SYS-011</td><td>管理端</td><td>09 系统管理</td><td>消息中心</td><td>P0</td><td>一期</td><td>004</td><td>短信/企微/站内消息</td></tr>
+<tr><td>FEAT-M-SYS-012</td><td>管理端</td><td>09 系统管理</td><td>单据编号规则</td><td>P1</td><td>二期</td><td>006</td><td>芋道规则配置</td></tr>
+<tr><td>FEAT-M-SYS-013</td><td>管理端</td><td>09 系统管理</td><td>操作日志与审计</td><td>P0</td><td>一期</td><td>083,101</td><td>含导出审计</td></tr>
+<tr><td>FEAT-M-SYS-014</td><td>管理端</td><td>09 系统管理</td><td>定时任务</td><td>P1</td><td>二期</td><td>102</td><td>含油价联动任务运行</td></tr>
+<tr><td>FEAT-M-SYS-015</td><td>管理端</td><td>09 系统管理</td><td>系统监控</td><td>P1</td><td>二期</td><td>005,103</td><td>含接口调用日志与失败重试</td></tr>
+<tr><td>FEAT-M-SYS-016</td><td>管理端</td><td>09 系统管理</td><td>数据备份与容灾</td><td>P1</td><td>二期</td><td>105</td><td>—</td></tr>
+<tr><td>FEAT-C-INFO-001</td><td>承运商端</td><td>01 我的资料</td><td>企业资料</td><td>P0</td><td>一期</td><td>011</td><td>企业信息/资质维护</td></tr>
+<tr><td>FEAT-C-INFO-002</td><td>承运商端</td><td>01 我的资料</td><td>我的合同</td><td>P0</td><td>一期</td><td>012,015</td><td>查看与我有关在运输合同与价格</td></tr>
+<tr><td>FEAT-C-INFO-003</td><td>承运商端</td><td>01 我的资料</td><td>司机管理</td><td>P0</td><td>一期</td><td>042</td><td>司机档案自维护</td></tr>
+<tr><td>FEAT-C-INFO-004</td><td>承运商端</td><td>01 我的资料</td><td>车辆管理</td><td>P0</td><td>一期</td><td>042</td><td>车辆档案自维护</td></tr>
+<tr><td>FEAT-C-INFO-005</td><td>承运商端</td><td>01 我的资料</td><td>我的考核</td><td>P0</td><td>二期</td><td>061,080</td><td>只读月度结果/下钻</td></tr>
+<tr><td>FEAT-C-TRN-001</td><td>承运商端</td><td>02 运输管理</td><td>订单管理</td><td>P0</td><td>一期</td><td>020</td><td>查看指派给本单位订单</td></tr>
+<tr><td>FEAT-C-TRN-002</td><td>承运商端</td><td>02 运输管理</td><td>配载管理</td><td>P0</td><td>一期</td><td>039</td><td>承运商自主排车配载（甲方不配载）</td></tr>
+<tr><td>FEAT-C-TRN-003</td><td>承运商端</td><td>02 运输管理</td><td>运单管理</td><td>P0</td><td>一期</td><td>037,038,043,044,045,097</td><td>指派司机车辆; 节点进度; 回单查看; 承运商Web/小程序端载体</td></tr>
+<tr><td>FEAT-C-TRN-004</td><td>承运商端</td><td>02 运输管理</td><td>在途管理</td><td>P0</td><td>一期</td><td>047</td><td>地图看本单位在途车(只读)</td></tr>
+<tr><td>FEAT-C-EXC-001</td><td>承运商端</td><td>03 异常管理</td><td>收入事件管理</td><td>P0</td><td>一期</td><td>057,058</td><td>收入侧异常上报/查看</td></tr>
+<tr><td>FEAT-C-EXC-002</td><td>承运商端</td><td>03 异常管理</td><td>成本事件管理</td><td>P0</td><td>一期</td><td>057,058</td><td>成本侧异常上报/查看</td></tr>
+<tr><td>FEAT-C-AR-001</td><td>承运商端</td><td>04 应收管理</td><td>收入账单</td><td>P0</td><td>一期</td><td>066</td><td>应收运费账单(镜像)</td></tr>
+<tr><td>FEAT-C-AR-002</td><td>承运商端</td><td>04 应收管理</td><td>收入对账单</td><td>P0</td><td>一期</td><td>069,070</td><td>在线对账确认(唯一写动作)/提异议</td></tr>
+<tr><td>FEAT-C-AR-003</td><td>承运商端</td><td>04 应收管理</td><td>发票管理</td><td>P1</td><td>二期</td><td>072</td><td>开票信息</td></tr>
+<tr><td>FEAT-C-AP-001</td><td>承运商端</td><td>05 应付管理</td><td>成本账单</td><td>P0</td><td>一期</td><td>064</td><td>向司机端结算的成本视图(不进甲方账)</td></tr>
+<tr><td>FEAT-C-AP-002</td><td>承运商端</td><td>05 应付管理</td><td>成本对账单</td><td>P0</td><td>一期</td><td>067</td><td>对账明细</td></tr>
+<tr><td>FEAT-C-AP-003</td><td>承运商端</td><td>05 应付管理</td><td>支付管理</td><td>P1</td><td>二期</td><td>075</td><td>支付记录(司机侧)</td></tr>
+<tr><td>FEAT-D-001</td><td>司机端</td><td>01 注册</td><td>微信注册/实名认证</td><td>P0</td><td>一期</td><td>096</td><td>四证认证</td></tr>
+<tr><td>FEAT-D-002</td><td>司机端</td><td>02 我的</td><td>我的资料/我的车辆</td><td>P0</td><td>一期</td><td>096</td><td>证件效期; 车辆</td></tr>
+<tr><td>FEAT-D-003</td><td>司机端</td><td>03 运单</td><td>运单执行</td><td>P0</td><td>一期</td><td>043,044,045,053</td><td>装车打卡/卸车打卡; 拍照铅封; 电子签收; 异常上报; 无费用区块</td></tr>
+<tr><td>FEAT-EXT-001</td><td>外部对接</td><td>01 招采（占位）</td><td>中标价同步</td><td>P0</td><td>二期（接口就绪后）</td><td>091</td><td>后置期手工导入</td></tr>
+<tr><td>FEAT-EXT-002</td><td>外部对接</td><td>02 ERP（占位）</td><td>计划推送/锁价/回传/核销</td><td>P0</td><td>二期（接口就绪后）</td><td>084,092,093,094</td><td>后置期手工建单/导出</td></tr>
+<tr><td>FEAT-EXT-003</td><td>外部对接</td><td>03 小禾（占位）</td><td>到货预约排队</td><td>P1</td><td>二期（接口就绪后）</td><td>095</td><td>后置期绕过</td></tr>
+<tr><td>FEAT-EXT-004</td><td>外部对接</td><td>04 地图/轨迹（占位）</td><td>地图服务与轨迹</td><td>P0</td><td>二期（接口就绪后）</td><td>085,089</td><td>一期用司机定位</td></tr>
+<tr><td>FEAT-EXT-005</td><td>外部对接</td><td>05 其他（占位）</td><td>电子签章等</td><td>P2</td><td>不做</td><td>086,087,088,090</td><td>—</td></tr>
+<tr><td>FEAT-X-001</td><td>留痕</td><td>剔除项</td><td>智能排线策略与执行</td><td>P2</td><td>不做</td><td>033,034,035</td><td>甲方不配载; 清单降P2</td></tr>
+<tr><td>FEAT-X-002</td><td>留痕</td><td>剔除项</td><td>客户询价与在线报价</td><td>P1</td><td>不做</td><td>028</td><td>三方概念; 甲方无询价</td></tr>
+<tr><td>FEAT-X-003</td><td>留痕</td><td>剔除项</td><td>异常处理知识库</td><td>P2</td><td>不做</td><td>062</td><td>P2不做</td></tr>
+<tr><td>FEAT-X-004</td><td>留痕</td><td>剔除项</td><td>费用分摊</td><td>P2</td><td>不做</td><td>065</td><td>P2不做</td></tr>
+<tr><td>FEAT-X-005</td><td>留痕</td><td>剔除项</td><td>自定义报表取数</td><td>P2</td><td>不做</td><td>082</td><td>P2不做</td></tr>
+<tr><td>FEAT-X-006</td><td>留痕</td><td>剔除项</td><td>功能开关灰度</td><td>P2</td><td>不做</td><td>104</td><td>P2不做</td></tr>
+<tr><td>FEAT-X-007</td><td>留痕</td><td>本期未确认</td><td>管理端移动审批与待办</td><td>P1</td><td>二期（菜单未梳理）</td><td>098,099</td><td>按菜单基线注记：管理端移动审批后续单独讨论</td></tr>
+</tbody></table>
+<h3>3. 优先级矩阵</h3>
+<table><thead><tr><th>期次</th><th>P0</th><th>P1</th><th>P2</th><th>合计</th></tr></thead><tbody>
+<tr><td>一期</td><td>49</td><td>6</td><td>0</td><td>55</td></tr>
+<tr><td>二期</td><td>1</td><td>8</td><td>0</td><td>9</td></tr>
+<tr><td>二期（接口就绪后）</td><td>3</td><td>1</td><td>0</td><td>4</td></tr>
+<tr><td>不做</td><td>0</td><td>1</td><td>6</td><td>7</td></tr>
+</tbody></table>
+<h3>4. 裁决说明</h3>
+<ul>
+<li>系统管理恢复芋道原生命名；组织与租户分开（FEAT-M-SYS-001/002）。</li>
+<li>新增一级「03 设置中心」放油价联动三项（市场油价登记/联动系数/联动任务）；原「02 基础数据」改名「02 基础资料」。</li>
+<li>承运合同台账+承运商合同价合并为「运输合同管理」（FEAT-M-RES-005）。</li>
+<li>承运商端按最终 7 个一级：我的资料/运输管理/异常管理/应收管理/应付管理/报表管理（本期不建）；「我的考核」留在我的资料下；配载管理确认为承运商自主配载；异常管理改为收入事件/成本事件。</li>
+<li>司机端按 3 块：注册/我的/运单（装车打卡、卸车打卡等）；司机端零费用区块。</li>
+<li>外部对接仅占位、二期接口就绪后开发；一期手工兜底。</li>
+<li>已剔除项留痕（不进功能树）：智能排线、客户询价、费用分摊、异常知识库、功能开关灰度、车辆/充电/维修平台对接、电子签章（P2）。</li>
+</ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+import { chromium } from 'playwright-core'
+const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
+const browser = await chromium.launch({ headless: true, executablePath: EDGE })
+const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage()
+await page.goto('http://127.0.0.1:5175/login', { waitUntil: 'networkidle' })
+await page.fill('input[placeholder="请输入分公司编码"]', 'JH-HEAD')
+await page.fill('input[placeholder="请输入账号"]', 'admin')
+await page.fill('input[placeholder="请输入密码"]', 'admin123')
+await page.click('button.login-submit-btn')
+await page.waitForURL((u) => !String(u).includes('/login'), { timeout: 20000 }).catch(() => {})
+console.log('after-login-url=' + page.url())
+await page.goto('http://127.0.0.1:5175/system/user', { waitUntil: 'networkidle' }).catch(() => {})
+await page.waitForTimeout(2500)
+console.log('final-url=' + page.url())
+const btns = await page.locator('button').allInnerTexts()
+console.log('BUTTONS=' + JSON.stringify(btns.slice(0, 20)))
+await browser.close()

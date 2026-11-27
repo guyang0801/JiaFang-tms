@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>需求规格 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>需求基线（P1 / G1）</h2>
+<blockquote>版本记录表：<code>版本 | 日期 | 更新内容 | 状态</code></blockquote>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>2026-11-25</td><td>从客户原始 xlsx 机械提取 105 项需求，登记用户裁决与待请示冲突</td><td>草稿（待 G1 确认）</td></tr>
+<tr><td>V0.2</td><td>2026-11-25</td><td>用户确认功能菜单结构（尤其管理端）可作基线依据，补充真相源说明</td><td>草稿（待 G1 确认）</td></tr>
+<tr><td>V0.3</td><td>2026-11-25</td><td>裁决无应收/无毛利/Q6；温控保留待裁决，Registry 同步更新</td><td>草稿（待 G1 确认）</td></tr>
+<tr><td>V0.4</td><td>2026-11-25</td><td>裁决温控全不做（b）：纯温控 descoped，混合需求剔除温控字段；全部冲突关闭</td><td>草稿（待 G1 确认）</td></tr>
+</tbody></table>
+<blockquote><strong>真相源声明</strong>：需求 ID、属性、验收口径以 <code>registries/requirements.yaml</code> 为机器真相源，由客户原始 <code>TMS系统功能清单_V3.0_融合版.xlsx</code> 机械生成；本文件仅为人类阅读视图。<code>禾丰客户需求/</code> 下其余 md 均为未经审核的 AI 草稿，仅作参考，不构成本基线依据；资料冲突一律请示用户，见第 10 节。<strong>例外（用户 2026-11-25 确认）</strong>：功能菜单结构（尤其管理端）经用户确认，可作为功能边界依据；字段级、口径级细节仍按冲突逐项请示，不得据草稿自行取舍。</blockquote>
+<h3>1. 用户角色清单</h3>
+<table><thead><tr><th>角色</th><th>来源</th><th>主要职责</th></tr></thead><tbody>
+<tr><td>集团物流部管理员</td><td>原始清单 F 列</td><td>租户/组织/账号/权限、价格要素与规则统一维护、跨租户汇总</td></tr>
+<tr><td>分公司对接人</td><td>原始清单 F 列</td><td>项目/合同/线路维护、发货计划、运单指派、异常处理</td></tr>
+<tr><td>分公司业务员</td><td>原始清单 F 列</td><td>订单创建、批量导入、货物明细维护</td></tr>
+<tr><td>物流部调度</td><td>原始清单 F 列</td><td>派车单、线路模板、调度看板、异常派单</td></tr>
+<tr><td>财务结算</td><td>原始清单 F 列</td><td>计费规则、账单、对账、锁账、出账、核销回传</td></tr>
+<tr><td>物流部商务</td><td>原始清单 F 列</td><td>合同、承运商价格、报价母版、中标价同步</td></tr>
+<tr><td>承运商</td><td>原始清单 F 列</td><td>接收指派、自主排车派司机、异常上报、在线对账</td></tr>
+<tr><td>司机</td><td>原始清单 F 列</td><td>小程序接单、节点打卡、拍照、签收、异常上报</td></tr>
+<tr><td>收货方</td><td>原始清单 F 列（M5-03）</td><td>签收、实收数量确认</td></tr>
+<tr><td>系统管理员</td><td>原始清单 F 列</td><td>登录安全、审计、定时任务、监控、备份</td></tr>
+<tr><td>开发团队</td><td>原始清单 F 列</td><td>招采/ERP/小禾/地图等接口对接</td></tr>
+<tr><td>质量/内勤</td><td>原始清单 F 列</td><td>温控质检、纸面回单回收核销</td></tr>
+</tbody></table>
+<h3>2. 用户场景</h3>
+<ol>
+<li><strong>集团开号分权</strong>：集团物流部为 300+ 分公司建租户与子账号，按项目/片区划分可见范围（REQ-001/002/007~011）。</li>
+<li><strong>招采定价</strong>：集团组织月/季/年度招采，中标价同步进 TMS 生成承运商合同价（REQ-091、REQ-015）。</li>
+<li><strong>下单与锁价</strong>：ERP 推送发货计划转订单，转运单时锁定中标价快照（REQ-092、REQ-027、REQ-093）。</li>
+<li><strong>指派执行</strong>：禾丰把运单指派给承运商，承运商不得拒单、自主排车派司机（REQ-037/038/039；用户裁决 Q2）。</li>
+<li><strong>在途与签收</strong>：司机打卡、轨迹回传、到货预约（小禾）、收货方签收与电子回单（REQ-043~048、095）。</li>
+<li><strong>异常与结算</strong>：异常上报/闭环、计费、应付账单、承运商在线对账、锁账、ERP 付款核销回传（REQ-054~076）。</li>
+<li><strong>看数与导出</strong>：待办卡片、运输看板、按筛选导出并脱敏（REQ-077~083）。</li>
+</ol>
+<h3>3. 业务流程</h3>
+<p>以客户原始清单「2-流程节点映射」与 105 项功能为准的主链：</p>
+<pre><code>招采定标 → 中标价同步（REQ-091）
+  → ERP 发货计划推送 → 订单（幂等去重）（REQ-092/020/021）
+  → 订单转运单（拆/合）并锁定中标价快照（REQ-027/093）
+  → 禾丰指派承运商（不可拒单，REQ-037/038）
+  → 承运商排车派司机（REQ-039）
+  → 司机节点打卡/拍照 → 在途轨迹/围栏（REQ-043~048）
+  → 到货预约（小禾，REQ-095）→ 签收与电子回单（REQ-045）
+  → 异常闭环闸门（REQ-060）→ 计费与账单（REQ-063~067/076）
+  → 承运商在线对账（REQ-069/070）→ 锁账出账（REQ-071/073）
+  → ERP 付款与核销回传（REQ-094）</code></pre>
+<h3>4. 业务规则</h3>
+<table><thead><tr><th>规则</th><th>依据</th><th>状态</th></tr></thead><tbody>
+<tr><td>系统正式名称统一为「禾丰」，「佳禾」仅为未审核草稿中的历史字样</td><td>用户裁决 Q1</td><td>已定</td></tr>
+<tr><td>承运商不能拒单；禾丰指派给他就是他的；不设待接单池/超时回池/拒单改派</td><td>用户裁决 Q2</td><td>已定</td></tr>
+<tr><td>招采/ERP/小禾接口未就绪时走手工兜底，作为一期验收口径</td><td>用户裁决 Q3</td><td>已定</td></tr>
+<tr><td>PC 端采用芋道框架（<code>yudao-ui-admin-vue3</code> + JDK 17），不复议换栈</td><td>用户裁决 Q4</td><td>已定</td></tr>
+<tr><td>原始 md 资料仅作参考、遇冲突请示用户</td><td>用户裁决 Q7</td><td>已定</td></tr>
+<tr><td>三级租户中业务组按片区还是业务线</td><td>用户判定与系统设计无关，本流程不再裁决（Q5）</td><td>已关闭</td></tr>
+<tr><td>系统概要设计 V1.5 / 技术架构 V1.0 缺文件是否以本流程 P3/P4 产物为准</td><td>用户裁决 a：以本流程 P3/P4 产物为准（Q6）</td><td>已定</td></tr>
+<tr><td>订单未审核不可派车；重复上游单号幂等去重；时间窗倒挂禁止保存</td><td>原始清单验收要点（REQ-025/021/023）</td><td>来自客户原始资料</td></tr>
+<tr><td>异常未闭环不得进入对账/出账</td><td>原始清单 REQ-060</td><td>来自客户原始资料</td></tr>
+<tr><td>锁账后禁止改价改单，反锁需审批</td><td>原始清单 REQ-073</td><td>来自客户原始资料</td></tr>
+<tr><td>中标价快照运单生成后不可改，改价走异常运费调整并留痕</td><td>原始清单 REQ-093/076</td><td>来自客户原始资料</td></tr>
+<tr><td>运单状态采用 12 态固定顺序，以运行代码为权威源</td><td>未审核草稿声明 + 技能红线</td><td>参考，P3 复核</td></tr>
+</tbody></table>
+<h3>5. 功能需求</h3>
+<p>全部 105 项需求逐条映射到 <code>registries/requirements.yaml</code> 的 REQ ID；下表为按模块分组的阅读视图。「待请示」标记见第 10 节。</p>
+<table><thead><tr><th>REQ</th><th>功能编号</th><th>功能名称</th><th>优先级</th><th>备注</th></tr></thead><tbody>
+<tr><td><strong>M0 平台底座（6）</strong></td></tr>
+<tr><td>REQ-001</td><td>M0-01</td><td>多租户与分子公司独立运营</td><td>P0</td><td></td></tr>
+<tr><td>REQ-002</td><td>M0-02</td><td>子账号与业务组/片区分权</td><td>P0</td><td>按原始清单项目/片区口径</td></tr>
+<tr><td>REQ-003</td><td>M0-03</td><td>业务字典与扩展字段配置</td><td>P0</td><td></td></tr>
+<tr><td>REQ-004</td><td>M0-04</td><td>统一消息中心</td><td>P0</td><td></td></tr>
+<tr><td>REQ-005</td><td>M0-05</td><td>接口日志与失败重试</td><td>P1</td><td></td></tr>
+<tr><td>REQ-006</td><td>M0-06</td><td>单据编号规则</td><td>P1</td><td></td></tr>
+<tr><td><strong>M1 组织与权限（5）</strong></td></tr>
+<tr><td>REQ-007</td><td>M1-01</td><td>组织架构维护</td><td>P0</td><td></td></tr>
+<tr><td>REQ-008</td><td>M1-02</td><td>账号管理与批量开号</td><td>P0</td><td></td></tr>
+<tr><td>REQ-009</td><td>M1-03</td><td>角色与功能权限</td><td>P0</td><td></td></tr>
+<tr><td>REQ-010</td><td>M1-04</td><td>数据权限隔离</td><td>P0</td><td>按原始清单项目/片区口径</td></tr>
+<tr><td>REQ-011</td><td>M1-05</td><td>承运商与外部账号管理</td><td>P0</td><td></td></tr>
+<tr><td><strong>M2 合同与价格（8）</strong></td></tr>
+<tr><td>REQ-012</td><td>M2-01</td><td>合同台账（托运/承运两类）</td><td>P0</td><td></td></tr>
+<tr><td>REQ-013</td><td>M2-02</td><td>合同生效失效与续签提醒</td><td>P1</td><td></td></tr>
+<tr><td>REQ-014</td><td>M2-03</td><td>客户结算参考价（无应收语义）</td><td>P0</td><td>用户裁决：无应收铁律</td></tr>
+<tr><td>REQ-015</td><td>M2-04</td><td>承运商合同价（应付单价）</td><td>P0</td><td></td></tr>
+<tr><td>REQ-016</td><td>M2-05</td><td>报价母版库</td><td>P0</td><td></td></tr>
+<tr><td>REQ-017</td><td>M2-06</td><td>线路与里程基础数据</td><td>P0</td><td></td></tr>
+<tr><td>REQ-018</td><td>M2-07</td><td>油价联动与运价调整</td><td>P1</td><td>客户裁决改一期，P1 仅指清单优先级</td></tr>
+<tr><td>REQ-019</td><td>M2-08</td><td>报价试算（无毛利）</td><td>P1</td><td>用户裁决：不做毛利</td></tr>
+<tr><td><strong>M3 订单管理（10）</strong></td></tr>
+<tr><td>REQ-020</td><td>M3-01</td><td>运输订单创建</td><td>P0</td><td>温控字段随 REQ-024 待请示</td></tr>
+<tr><td>REQ-021</td><td>M3-02</td><td>订单批量导入与上游单号关联</td><td>P0</td><td></td></tr>
+<tr><td>REQ-022</td><td>M3-03</td><td>货物明细与包装信息</td><td>P0</td><td></td></tr>
+<tr><td>REQ-023</td><td>M3-04</td><td>收发货地址与时间窗</td><td>P0</td><td></td></tr>
+<tr><td>REQ-024</td><td>M3-05</td><td>温控与货值等特殊属性（温控已 descoped）</td><td>P1</td><td>用户裁决 b；货值/货品类型并入 REQ-022</td></tr>
+<tr><td>REQ-025</td><td>M3-06</td><td>订单审核与撤销审核</td><td>P0</td><td></td></tr>
+<tr><td>REQ-026</td><td>M3-07</td><td>订单变更、关闭与收货日期修正</td><td>P0</td><td></td></tr>
+<tr><td>REQ-027</td><td>M3-08</td><td>订单转运单（拆单/合单）</td><td>P0</td><td></td></tr>
+<tr><td>REQ-028</td><td>M3-09</td><td>客户询价与在线报价</td><td>P1</td><td></td></tr>
+<tr><td>REQ-029</td><td>M3-10</td><td>订单全程状态跟踪</td><td>P0</td><td></td></tr>
+<tr><td><strong>M4 计划与调度（13）</strong></td></tr>
+<tr><td>REQ-030</td><td>M4-01</td><td>配送计划编制</td><td>P1</td><td></td></tr>
+<tr><td>REQ-031</td><td>M4-02</td><td>干线计划</td><td>P1</td><td></td></tr>
+<tr><td>REQ-032</td><td>M4-03</td><td>派车单管理</td><td>P0</td><td></td></tr>
+<tr><td>REQ-033</td><td>M4-04</td><td>排线算法包接口契约</td><td>P1</td><td></td></tr>
+<tr><td>REQ-034</td><td>M4-05</td><td>智能排线-策略与参数配置</td><td>P2</td><td></td></tr>
+<tr><td>REQ-035</td><td>M4-06</td><td>智能排线-运力池与执行排线</td><td>P2</td><td></td></tr>
+<tr><td>REQ-036</td><td>M4-07</td><td>固定线路与预设线路</td><td>P0</td><td></td></tr>
+<tr><td>REQ-037</td><td>M4-08</td><td>承运商接单确认（按用户裁决调整）</td><td>P0</td><td><strong>用户裁决 Q2</strong></td></tr>
+<tr><td>REQ-038</td><td>M4-09</td><td>承运商接单与排车（不可拒单）</td><td>P0</td><td><strong>用户裁决 Q2</strong></td></tr>
+<tr><td>REQ-039</td><td>M4-10</td><td>司机与车辆指派</td><td>P0</td><td></td></tr>
+<tr><td>REQ-040</td><td>M4-11</td><td>批量调度与改派</td><td>P1</td><td></td></tr>
+<tr><td>REQ-041</td><td>M4-12</td><td>调度看板与未调度预警</td><td>P0</td><td>取消「待接单」预警语义</td></tr>
+<tr><td>REQ-042</td><td>M4-13</td><td>运力资源池</td><td>P0</td><td></td></tr>
+<tr><td><strong>M5 运输执行与可视化（11）</strong></td></tr>
+<tr><td>REQ-043</td><td>M5-01</td><td>司机小程序接单与节点打卡</td><td>P0</td><td></td></tr>
+<tr><td>REQ-044</td><td>M5-02</td><td>提货作业与拍照/铅封</td><td>P0</td><td></td></tr>
+<tr><td>REQ-045</td><td>M5-03</td><td>送货签收与电子回单</td><td>P0</td><td></td></tr>
+<tr><td>REQ-046</td><td>M5-04</td><td>纸面回单回收与核销</td><td>P1</td><td></td></tr>
+<tr><td>REQ-047</td><td>M5-05</td><td>在途轨迹采集与回放</td><td>P0</td><td></td></tr>
+<tr><td>REQ-048</td><td>M5-06</td><td>地图监控与电子围栏</td><td>P0</td><td></td></tr>
+<tr><td>REQ-049</td><td>M5-07</td><td>温控数据采集与曲线（已裁决不做）</td><td>P1</td><td>descoped；不做硬件接入</td></tr>
+<tr><td>REQ-050</td><td>M5-08</td><td>时效监控（迟到/等待/超时）</td><td>P0</td><td></td></tr>
+<tr><td>REQ-051</td><td>M5-09</td><td>实际里程、吨公里与满载率</td><td>P1</td><td></td></tr>
+<tr><td>REQ-052</td><td>M5-10</td><td>作业要求按客户/货主配置</td><td>P0</td><td></td></tr>
+<tr><td>REQ-053</td><td>M5-11</td><td>弱网离线与补传</td><td>P1</td><td></td></tr>
+<tr><td><strong>M6 异常管理（9）</strong></td></tr>
+<tr><td>REQ-054</td><td>M6-01</td><td>异常类型配置</td><td>P0</td><td></td></tr>
+<tr><td>REQ-055</td><td>M6-02</td><td>自动监控规则</td><td>P1</td><td></td></tr>
+<tr><td>REQ-056</td><td>M6-03</td><td>异常自动生成与分级预警</td><td>P1</td><td></td></tr>
+<tr><td>REQ-057</td><td>M6-04</td><td>异常人工上报</td><td>P0</td><td></td></tr>
+<tr><td>REQ-058</td><td>M6-05</td><td>异常派单与限时处理</td><td>P0</td><td></td></tr>
+<tr><td>REQ-059</td><td>M6-06</td><td>责任认定与赔付</td><td>P1</td><td></td></tr>
+<tr><td>REQ-060</td><td>M6-07</td><td>异常闭环与结算联动</td><td>P0</td><td></td></tr>
+<tr><td>REQ-061</td><td>M6-08</td><td>承运商考核评分</td><td>P1</td><td></td></tr>
+<tr><td>REQ-062</td><td>M6-09</td><td>异常处理模板与知识库</td><td>P2</td><td></td></tr>
+<tr><td><strong>M7 计费与结算（14）</strong></td></tr>
+<tr><td>REQ-063</td><td>M7-01</td><td>计费项与计费规则配置</td><td>P0</td><td></td></tr>
+<tr><td>REQ-064</td><td>M7-02</td><td>计费引擎与运单试算</td><td>P0</td><td></td></tr>
+<tr><td>REQ-065</td><td>M7-03</td><td>费用分摊规则</td><td>P2</td><td></td></tr>
+<tr><td>REQ-066</td><td>M7-04</td><td>运单级费用明细</td><td>P0</td><td></td></tr>
+<tr><td>REQ-067</td><td>M7-05</td><td>应付账单生成</td><td>P0</td><td></td></tr>
+<tr><td>REQ-068</td><td>M7-06</td><td>应收账单生成（已裁决不做）</td><td>P1</td><td>descoped；数据支撑归 REQ-094</td></tr>
+<tr><td>REQ-069</td><td>M7-07</td><td>在线对账平台（承运商端）</td><td>P0</td><td></td></tr>
+<tr><td>REQ-070</td><td>M7-08</td><td>对账差异与调整费用</td><td>P0</td><td></td></tr>
+<tr><td>REQ-071</td><td>M7-09</td><td>账单确认与出账</td><td>P0</td><td></td></tr>
+<tr><td>REQ-072</td><td>M7-10</td><td>税额与开票信息</td><td>P1</td><td></td></tr>
+<tr><td>REQ-073</td><td>M7-11</td><td>锁账与反锁账</td><td>P1</td><td></td></tr>
+<tr><td>REQ-074</td><td>M7-12</td><td>账单导出与电子留档</td><td>P0</td><td></td></tr>
+<tr><td>REQ-075</td><td>M7-13</td><td>预付、核销与押金</td><td>P1</td><td></td></tr>
+<tr><td>REQ-076</td><td>M7-14</td><td>中标价与执行价对比</td><td>P0</td><td></td></tr>
+<tr><td><strong>M8 报表与看板（7）</strong></td></tr>
+<tr><td>REQ-077</td><td>M8-01</td><td>我的桌面（待办卡片+地图）</td><td>P0</td><td>去掉「待接单」卡片语义</td></tr>
+<tr><td>REQ-078</td><td>M8-02</td><td>运输执行看板</td><td>P0</td><td></td></tr>
+<tr><td>REQ-079</td><td>M8-03</td><td>成本与费用分析（无毛利）</td><td>P1</td><td>用户裁决：不做毛利</td></tr>
+<tr><td>REQ-080</td><td>M8-04</td><td>承运商绩效报表</td><td>P1</td><td></td></tr>
+<tr><td>REQ-081</td><td>M8-05</td><td>自动报表与订阅推送</td><td>P1</td><td></td></tr>
+<tr><td>REQ-082</td><td>M8-06</td><td>自定义报表取数</td><td>P2</td><td></td></tr>
+<tr><td>REQ-083</td><td>M8-07</td><td>数据导出与操作审计</td><td>P0</td><td></td></tr>
+<tr><td><strong>M9 外部系统对接（12）</strong></td></tr>
+<tr><td>REQ-084</td><td>M9-01</td><td>集团 ERP（SAP/金蝶）对接</td><td>P0</td><td>Q3 兜底</td></tr>
+<tr><td>REQ-085</td><td>M9-02</td><td>中交兴路/北斗轨迹对接</td><td>P1</td><td></td></tr>
+<tr><td>REQ-086</td><td>M9-03</td><td>车辆管理平台对接</td><td>P2</td><td></td></tr>
+<tr><td>REQ-087</td><td>M9-04</td><td>充电桩平台对接</td><td>P2</td><td></td></tr>
+<tr><td>REQ-088</td><td>M9-05</td><td>维修平台对接</td><td>P2</td><td></td></tr>
+<tr><td>REQ-089</td><td>M9-07</td><td>地图与路径规划服务</td><td>P0</td><td></td></tr>
+<tr><td>REQ-090</td><td>M9-08</td><td>电子签章与回单存证</td><td>P2</td><td></td></tr>
+<tr><td>REQ-091</td><td>M9-09</td><td>招采系统对接（中标价格同步）</td><td>P0</td><td>Q3 兜底</td></tr>
+<tr><td>REQ-092</td><td>M9-10</td><td>ERP 发货计划与订单推送</td><td>P0</td><td>Q3 兜底</td></tr>
+<tr><td>REQ-093</td><td>M9-11</td><td>ERP 中标价锁定与执行价回传</td><td>P0</td><td>Q3 兜底</td></tr>
+<tr><td>REQ-094</td><td>M9-12</td><td>ERP 对账与付款核销协同</td><td>P0</td><td>Q3 兜底</td></tr>
+<tr><td>REQ-095</td><td>M9-13</td><td>小禾到货小程序对接（预约卸货排队）</td><td>P1</td><td>Q3 兜底</td></tr>
+<tr><td><strong>M10 移动端（4）</strong></td></tr>
+<tr><td>REQ-096</td><td>M10-01</td><td>司机小程序</td><td>P0</td><td></td></tr>
+<tr><td>REQ-097</td><td>M10-02</td><td>承运商 Web 端/小程序</td><td>P0</td><td>不含拒单交互（Q2）</td></tr>
+<tr><td>REQ-098</td><td>M10-03</td><td>管理端移动审批</td><td>P1</td><td></td></tr>
+<tr><td>REQ-099</td><td>M10-04</td><td>移动端消息与待办</td><td>P1</td><td>不含「待接单」待办（Q2）</td></tr>
+<tr><td><strong>M11 系统管理（6）</strong></td></tr>
+<tr><td>REQ-100</td><td>M11-01</td><td>用户登录与安全策略</td><td>P0</td><td>登录为首切片</td></tr>
+<tr><td>REQ-101</td><td>M11-02</td><td>操作日志与审计</td><td>P0</td><td></td></tr>
+<tr><td>REQ-102</td><td>M11-03</td><td>定时任务与数据归档</td><td>P1</td><td></td></tr>
+<tr><td>REQ-103</td><td>M11-04</td><td>系统监控与告警</td><td>P1</td><td></td></tr>
+<tr><td>REQ-104</td><td>M11-05</td><td>功能开关与灰度发布</td><td>P2</td><td></td></tr>
+<tr><td>REQ-105</td><td>M11-06</td><td>数据备份与容灾</td><td>P1</td><td></td></tr>
+</tbody></table>
+<h3>6. 非功能需求</h3>
+<p>可判定项（均取自客户原始清单验收要点或其直接推论）：</p>
+<table><thead><tr><th>项</th><th>指标</th><th>来源</th></tr></thead><tbody>
+<tr><td>批量导入</td><td>500 行订单 3 分钟内完成并给出成功/失败明细</td><td>REQ-021</td></tr>
+<tr><td>批量计费</td><td>1000 单 5 分钟内完成，与手工抽样一致率 100%</td><td>REQ-064</td></tr>
+<tr><td>接口成功率</td><td>ERP 四类接口、招采、小禾推送 ≥99%，失败重试并告警</td><td>REQ-084/091~095</td></tr>
+<tr><td>地图服务</td><td>地址解析成功率 ≥98%，测距 P95 ≤500ms</td><td>REQ-089</td></tr>
+<tr><td>消息时效</td><td>预警事件后企微群 10 秒内收到</td><td>REQ-004</td></tr>
+<tr><td>轨迹中断</td><td>≥30 分钟自动标红并启用第三方补齐</td><td>REQ-047</td></tr>
+<tr><td>日志留存</td><td>接口日志 ≥180 天；操作日志 ≥3 年</td><td>REQ-005/101</td></tr>
+<tr><td>并发单号</td><td>100 条并发不重复、不跳号</td><td>REQ-006</td></tr>
+<tr><td>弱网补传</td><td>恢复网络 3 分钟内自动补传，保留原始时间戳</td><td>REQ-053</td></tr>
+<tr><td>小程序性能</td><td>首页 3 秒内加载；安卓/iOS 主流程可用</td><td>REQ-096</td></tr>
+<tr><td>容灾</td><td>RPO ≤15 分钟、RTO ≤2 小时，演练恢复成功</td><td>REQ-105</td></tr>
+<tr><td>导出脱敏</td><td>导出内容与筛选一致，敏感字段按权限脱敏</td><td>REQ-083</td></tr>
+</tbody></table>
+<h3>7. 需求优先级</h3>
+<table><thead><tr><th>优先级</th><th>数量</th><th>说明</th></tr></thead><tbody>
+<tr><td>P0（上线必备）</td><td>62</td><td>客户原始清单标注，一期交付基线</td></tr>
+<tr><td>P1（一期后补）</td><td>33</td><td>原始清单标注；期次安排以 P8 开发路线图为准</td></tr>
+<tr><td>P2（规划项）</td><td>10</td><td>原始清单标注，不在一期</td></tr>
+</tbody></table>
+<p>油价联动（REQ-018）虽然清单优先级为 P1，但客户 2026-11-25 裁决改一期交付，已在 P0 项目章程第 6 节登记；此处保留原始清单优先级不改，避免篡改客户基线。</p>
+<h3>8. 需求验收标准</h3>
+<ol>
+<li>每条 REQ 的验收口径以 <code>registries/requirements.yaml</code> 的 <code>acceptance</code> 字段为准，逐条可测试。</li>
+<li>REQ-037/038 必须验证「承运商登录后无拒单按钮、无待接单池入口；指派后直接出现在其任务列表」。</li>
+<li>REQ-091~095 必须验证手工兜底路径：接口不可用时可通过 Excel 导入/人工登记/导出完成同等业务闭环。</li>
+<li>REQ-060 必须验证负向用例：存在未闭环异常时无法进入对账与出账。</li>
+<li>REQ-010 必须验证负向用例：A 分公司账号在列表、搜索、导出、接口调用中均无法获取 B 分公司数据。</li>
+<li>REQ-093 必须验证运单价格快照生成后不可改，改价仅通过异常调整并留痕。</li>
+<li>所有「待请示」REQ 在用户裁决前不得进入 P2 功能冻结或 S3 原型。</li>
+</ol>
+<h3>9. 追踪说明</h3>
+<p>追踪链：<code>REQ → FEAT → MOD → API → TC → EV</code>。</p>
+<p>本阶段产出 <code>registries/requirements.yaml</code>（105 条 REQ）。后续：P2 产出 FEAT 并闭合 REQ→FEAT；P6 产出 MOD 并闭合 FEAT→MOD；P5 产出 API；S6 产出 TC；S7 归档 EV。关联关系以 <code>registries/traceability.yaml</code> 为机器真相源，当前尚未生成，属后续阶段产物。</p>
+<h3>10. 待请示冲突清单</h3>
+<blockquote>用户声明：所有 md 为 AI 生成、未经审核，仅作参考；遇冲突需请示。原 5 项冲突中 4 项已裁决并落到 Registry（<code>note</code> / <code>status: descoped</code>），仅温控 2 项仍标 <code>pending_confirmation</code>。</blockquote>
+<table><thead><tr><th>REQ</th><th>冲突内容</th><th>裁决结果</th><th>依据</th></tr></thead><tbody>
+<tr><td>REQ-014 / M2-03</td><td>客户合同价（应收单价）</td><td><strong>已裁决：甲方无应收是铁律</strong>；菜单保留但改为客户结算参考价，不产生应收账</td><td>用户 2026-11-25</td></tr>
+<tr><td>REQ-019 / M2-08</td><td>报价试算与毛利测算</td><td><strong>已裁决：不做毛利</strong>；保留报价试算，去掉毛利测算与毛利字段</td><td>用户 2026-11-25</td></tr>
+<tr><td>REQ-068 / M7-06</td><td>应收账单生成</td><td><strong>已裁决：不做应收</strong>；条目标记 descoped（保留 105 项基线完整）；ERP 对账数据支撑由 REQ-094 承担</td><td>用户 2026-11-25</td></tr>
+<tr><td>REQ-079 / M8-03</td><td>成本与费用分析毛利率</td><td><strong>已裁决：不做毛利</strong>；保留单吨成本与费用构成，去毛利率</td><td>用户 2026-11-25</td></tr>
+<tr><td>REQ-024 / M3-05 + REQ-049 / M5-07</td><td>温控上下限、温度曲线等</td><td><strong>已裁决 b：温控全部不做</strong>（含硬件接入与人工填报字段）；纯温控条目标 descoped，混合需求逐项剔除温控字段（订单温控要求、签收温度、地图超温车辆、温度异常分级、温度饼图）</td><td>用户 2026-11-25</td></tr>
+</tbody></table>
+<p>Q5 已关闭；Q6 已裁决以 P3/P4 产物为准；温控已裁决全不做。全部冲突关闭，Registry 中 <code>pending_confirmation</code> 为 0，<code>descoped</code> 为 REQ-024/049/068。</p>
+</div>
+</body>
+</html>

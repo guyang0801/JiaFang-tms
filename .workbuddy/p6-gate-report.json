@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "tool": "planning_gate.mjs",
+  "sub": "check",
+  "generated_at": "2026-11-25T15:43:02.003Z",
+  "blocking": [],
+  "warnings": [],
+  "checks": [
+    {
+      "ok": true,
+      "code": "STAGE-FILE",
+      "msg": "产出物存在且非空：modules.md"
+    },
+    {
+      "ok": true,
+      "code": "STAGE-FILE",
+      "msg": "产出物存在且非空：dependency-graph.yaml"
+    },
+    {
+      "ok": true,
+      "code": "STATE-CONF",
+      "msg": "P6 已有用户确认记录"
+    }
+  ]
+}

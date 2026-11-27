@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>产品需求-行政区划 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>行政区划（地区管理） · 产品需求（PRD · S2 单文档）</h2>
+<blockquote>v2.25：S2 全部内容并入本文件——需求沟通、人话评审、正式 PRD、决策记录、交付清单都是本文章节，不再拆 5 份文档。v2.26：本菜单用独立 state（<code>.workbuddy/modules/MOD-009/menus/行政区划/workflow_state.json</code>）推进，不与其他菜单抢占 current_menu。 落盘名：<code>产品需求-行政区划.md</code>；两次 <code>await S2</code> 均用本文件同时作为 <code>--artifact</code> 和 <code>--delivery-list</code>。</blockquote>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>2026-11-26</td><td>沟通 + 人话评审稿（Q01~Q03 待裁决）</td><td>草稿</td></tr>
+<tr><td>V0.2</td><td>2026-11-26</td><td>用户裁决「三个都按推荐」：Q01 沿用原生页、Q02 保留 IP 查询、Q03 沿用原生菜单 id=271；全文按裁决定稿</td><td>已沟通裁决</td></tr>
+<tr><td>V1.0</td><td>2026-11-27</td><td>用户确认冻结（原话「冻结」），字段清单不再变动</td><td>已冻结</td></tr>
+<tr><td>V1.2</td><td>2026-11-27</td><td><strong>范围变更（Q01 改判 B）</strong>：用户原话「地区管理的UI风格需要和我们其他页面保持一致呀」——UI 外壳按项目 UI 正本重做（Tn 组件），后端接口沿用原生；DEC-AREA-001 作废，以 DEC-AREA-006 为准；S3 跳过撤销，打真实原型页</td><td>已冻结（范围变更）</td></tr>
+</tbody></table>
+<table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody>
+<tr><td>需求编号</td><td>MOD-009 / 08-行政区划（FEAT-M-SYS-008）</td></tr>
+<tr><td>版本</td><td>V1.0</td></tr>
+<tr><td>来源</td><td>用户 2026-11-26 原话「搞一下地区管理吧」；系统级规划 <code>功能清单.md</code> FEAT-M-SYS-008；<code>禾丰客户需求/PRD-30-系统管理.md</code>、<code>佳禾TMS管理端菜单基线.md</code>、<code>佳禾TMS菜单清单.md</code></td></tr>
+<tr><td>提出人</td><td>需求方（用户）</td></tr>
+<tr><td>冻结状态</td><td>已冻结（V1.0）</td></tr>
+<tr><td>冻结时间</td><td>2026-11-27 00:04</td></tr>
+</tbody></table>
+<h3>0. 交付清单（本文件内）</h3>
+<blockquote>每次必停点更新一行；<code>state.py</code> 按 basename 匹配本文件名并校验 <code>[x]</code> 与真实推送时间。 推送给用户的是本文件的 HTML 镜像 + <code>导航脑图.html</code>，不是 md 路径。</blockquote>
+<table><thead><tr><th>轮次</th><th>产出物</th><th>是否已推送</th><th>推送时间</th><th>用户确认原话</th></tr></thead><tbody>
+<tr><td>S2 沟通</td><td><code>产品需求-行政区划.md</code> §1~§6</td><td>[x]</td><td>2026-11-26 23:53</td><td>「三个都按推荐」</td></tr>
+<tr><td>S2 冻结</td><td><code>产品需求-行政区划.md</code> §7~§17（V1.0）</td><td>[x]</td><td>2026-11-27 00:04</td><td>「冻结」</td></tr>
+<tr><td>S2 范围变更</td><td><code>产品需求-行政区划.md</code> V1.2（Q01 改判 B：UI 外壳按项目正本重做）</td><td>[x]</td><td>2026-11-27 00:36</td><td>「地区管理的UI风格需要和我们其他页面保持一致呀」</td></tr>
+</tbody></table>
+<h3>1. 用户原始需求（S2 第 1 步）</h3>
+<blockquote>原话照录，不加工：</blockquote>
+<ul>
+<li>需求方本轮指令：「搞一下地区管理吧」（2026-11-26）。按项目菜单规划，「地区管理」对应 <strong>08-行政区划</strong>（芋道菜单 SQL 内名即「地区管理」），二者为同一菜单。</li>
+</ul>
+<blockquote>需求基线原文（不重建第二份需求源）：</blockquote>
+<ul>
+<li><code>features.yaml</code>：<code>FEAT-M-SYS-008</code> / 行政区划 / <code>管理端 / 09 系统管理 / 行政区划</code> / P0 / 一期 / actions「芋道原生命名」/ requirements 为空。</li>
+<li><code>佳禾TMS菜单清单.md</code>：「行政区划｜天枢已有｜✅复用｜—」。</li>
+<li><code>佳禾TMS管理端菜单基线.md</code>：「字典管理 / 行政区划 / 企业信息管理 / 菜单管理｜M0-03 及天枢已有｜✅复用」。</li>
+<li><code>PRD-30-系统管理.md</code>：「字典/行政区划/企业信息/菜单…｜复用/新建/P1｜…行政区划供区域分布」；主数据归属：「行政区划字典＝本模块（供运输看板区域分布）」。</li>
+<li>下游消费方：运输看板区域分布（PRD-24）、收货单位/仓库的「省/市/区」三级字段（PRD-02/PRD-03）——项目铁律「省市区统一三级 cascader」的字典来源即本菜单数据。</li>
+</ul>
+<h3>2. 助手复述的理解</h3>
+<ul>
+<li>要做的是：<strong>沿用</strong>芋道原生行政区划能力，把「地区管理」菜单在系统管理下挂好、验通——页面为只读地区树（编号/地名两级展示、虚拟化树表，数据为框架内置 GB/T 2260 区划字典，不可增删改），附带原生 IP 查询小工具；后端沿用原生 <code>AreaController</code>（<code>/system/area/tree</code>、<code>/system/area/get-by-ip</code>），一条不多一条不少。</li>
+<li>它的真正价值是<strong>供下游引用</strong>：省市区统一三级 cascader（<code>AreaSelect</code> 组件）、运输看板区域分布、收货单位/仓库的行政区划字段，都吃这份数据——所以本菜单验收重点是「树数据完整可查、菜单权限可控」。</li>
+<li>不在这次范围内的：区划数据的增删改（框架内置字典，升级随芋道版本，不做维护界面）、区划与其他业务的关联维护（归收货单位/仓库管理）、IP 库更换/扩展（归框架层）。</li>
+<li>裁决结论（Q01~Q03=A，2026-11-26「三个都按推荐」）：沿用原生页面、保留 IP 查询、沿用原生菜单 id=271。</li>
+</ul>
+<h3>3. 字段作用预检</h3>
+<blockquote>字段以芋道原生 <code>AreaNodeRespVO</code> 为基线；讲不清作用的字段不写进正式 PRD。</blockquote>
+<table><thead><tr><th>页面</th><th>字段</th><th>谁填</th><th>干什么用</th><th>不填会怎样</th><th>结论</th></tr></thead><tbody>
+<tr><td>地区树</td><td>编号 id</td><td>系统（内置字典）</td><td>行政区划标准编码（GB/T 2260 口径，如 110000=北京），下游 cascader/看板聚合的关联键</td><td>树无法展开关联</td><td>保留（只读）</td></tr>
+<tr><td>地区树</td><td>地名 name</td><td>系统（内置字典）</td><td>界面显示与看板聚合的名称</td><td>无法识别区划</td><td>保留（只读）</td></tr>
+<tr><td>地区树</td><td>子节点 children</td><td>系统（内置字典）</td><td>省→市→区县三级树结构</td><td>树断链</td><td>保留（只读，接口随节点返回）</td></tr>
+<tr><td>IP 查询弹窗</td><td>IP</td><td>用户输入</td><td>查询该 IP 归属地区名</td><td>不能提交（必填校验）</td><td>保留（Q02 裁决去留）</td></tr>
+<tr><td>IP 查询弹窗</td><td>地址 result</td><td>系统</td><td>回显查询结果（只读）</td><td>无</td><td>保留（只读回显）</td></tr>
+<tr><td>不在本菜单</td><td>新增/编辑/删除区划</td><td>—</td><td>区划为框架内置字典，国家标准数据不应由业务人员维护</td><td>—</td><td>删除维护入口（原生即无，保持）</td></tr>
+<tr><td>不在本菜单</td><td>区划关联业务（仓库/收货单位所在区划）</td><td>—</td><td>归各业务菜单维护</td><td>—</td><td>删除本菜单入口</td></tr>
+</tbody></table>
+<h3>4. 异议清单（抬杠留痕 · 待裁决）</h3>
+<blockquote>一次最多 3 条，按影响排序；用户裁决后写入本文 §15/§16。</blockquote>
+<table><thead><tr><th>编号</th><th>维度</th><th>异议</th><th>依据</th><th>原推荐方案＋不采纳后果</th><th>用户裁决</th><th>落点</th></tr></thead><tbody>
+<tr><td>Q01</td><td>页面形态</td><td>沿用芋道原生只读页（<code>el-table-v2</code> 虚拟化树表，约 3000+ 节点），还是按项目 UI 正本重做外壳（Tn* 组件全套）？</td><td>客户菜单基线「✅复用」；<code>FEAT-M-SYS-008</code> actions「芋道原生命名」；v2.21 先查存量；页面无搜索/分页/CRUD 需求，重做外壳无业务收益，且区县级节点量大、虚拟化树表性能必要</td><td>~~推荐 A：沿用原生页面原样~~ <strong>2026-11-27 改判 B</strong>：用户原话「地区管理的UI风格需要和我们其他页面保持一致呀」——外壳按项目 UI 正本重做（与租户/角色/岗位同一套 Tn 风格），后端接口沿用原生；树渲染用 TnTable 树模式（el-table tree-props），数据一次加载、本地无分页</td><td><strong>已裁决（B，用户 2026-11-27 改判原话见 §0）</strong></td><td>§10/§13/§15</td></tr>
+<tr><td>Q02</td><td>功能去留</td><td>原生页顶部「IP 查询」小工具（输 IP 返地区名）与行政区划字典用途无关，保留还是裁掉？</td><td>原生自带、零改动成本；客户需求未提及；留存可作运维排障工具，但会让业务用户困惑</td><td><strong>推荐 A：保留</strong>（原生自带零成本，页面只读无干扰）。裁掉则需改原生页面代码，反而引入改动面</td><td><strong>已裁决（A，用户 2026-11-26「三个都按推荐」）</strong></td><td>§10/§13/§15</td></tr>
+<tr><td>Q03</td><td>权限口径</td><td>菜单挂载与可见性怎么定：原生菜单 SQL 已有记录（id=271，系统管理目录下，sort=14，无按钮权限标识），项目库是否已导入需实测；可见性是否直接交角色管理勾选控制？</td><td><code>sql/mysql/ruoyi-vue-pro.sql</code> 菜单 271 记录；原生页面无 <code>@PreAuthorize</code> 按钮权限（只读页）；RBAC 口径归角色管理（FEAT-M-SYS-004）</td><td><strong>推荐 A：沿用原生菜单记录</strong>（S5 时实测项目库缺则补同一 id 记录），可见性由角色管理勾选控制，不新增按钮权限。不采纳（自定义权限标识）会偏离「芋道原生命名」口径且无安全增益</td><td><strong>已裁决（A，用户 2026-11-26「三个都按推荐」）</strong></td><td>§9/§14/§15</td></tr>
+</tbody></table>
+<h3>5. 按默认方案处理的小项</h3>
+<table><thead><tr><th>小项</th><th>默认怎么处理</th><th>理由</th></tr></thead><tbody>
+<tr><td>数据来源</td><td>框架内置区划字典（<code>AreaUtils</code> / area 数据文件），随芋道版本升级</td><td>原生口径；国家标准数据不应业务维护</td></tr>
+<tr><td>树加载</td><td>进页一次性拉全量地区树（<code>/system/area/tree</code>），前端虚拟化渲染</td><td>原生实现，性能已解决（el-table-v2 虚拟化）</td></tr>
+<tr><td>下游引用</td><td>省市区统一三级 cascader 用 <code>src/views/system/area/components/AreaSelect.vue</code></td><td>项目铁律「省市区统一三级 cascader」；登记为公共能力的事实来源</td></tr>
+<tr><td>国际化/多语言</td><td>不做</td><td>客户需求未提及</td></tr>
+<tr><td>区划备注/别名</td><td>不做</td><td>内置字典无此字段，需求未提及</td></tr>
+</tbody></table>
+<h3>6. 人话评审卡（S2 第 1 步给用户看）</h3>
+<h4>卡片 1：地区树（行政区划列表）</h4>
+<ul>
+<li><strong>谁会用到</strong>：系统管理员与需要查区划编码的调度/运维人员；更多场景是「别的页面引用它」（收货单位、仓库选省市区，运输看板按区划聚合）。</li>
+<li><strong>一进来能看到什么</strong>：一棵全国行政区划树——编号（国家标准编码）＋地名两列，省→市→区县逐级展开；数据是国家标准区划字典，<strong>只能看，不能增删改</strong>。</li>
+<li><strong>能做什么操作</strong>：展开/收起树节点、滚动浏览；没有查询条件、没有分页、没有新增编辑按钮——它是一份「查字典」用的只读清单。</li>
+<li><strong>做完之后变成什么状态</strong>：无状态变更；树数据随框架版本升级。</li>
+<li><strong>没数据/出错时看到什么</strong>：接口异常时页面提示加载失败；树为空的极端情况（框架字典损坏）属于框架级故障，按框架排障处理。</li>
+<li><strong>有疑问的地方</strong>：Q01——这页沿用芋道原生样式（推荐），还是按项目 UI 规范重做外壳？</li>
+</ul>
+<h4>卡片 2：IP 查询（原生小工具）</h4>
+<ul>
+<li><strong>谁会用到</strong>：运维/排障人员（比如查一笔异常登录来自哪个地区）。</li>
+<li><strong>一进来能看到什么</strong>：一个弹窗，输入 IP 地址。</li>
+<li><strong>能做什么操作</strong>：输入 IP 点「确定」，下方只读框回显该 IP 归属的地区名；IP 为空不能提交。</li>
+<li><strong>做完之后变成什么状态</strong>：只读查询，无落库、无状态变更。</li>
+<li><strong>没数据/出错时看到什么</strong>：查不到归属时显示「未知」。</li>
+<li><strong>有疑问的地方</strong>：Q02——这个与行政区划字典无关的小工具，保留（推荐）还是裁掉？</li>
+</ul>
+<h3>7. 背景与目标</h3>
+<ul>
+<li>背景：系统管理模块 16 个原生菜单按项目节奏逐个走 S2→S7；行政区划（地区管理）是其中唯一的纯只读字典页，客户菜单基线明确「天枢已有 ✅复用」。</li>
+<li>目标：菜单挂载验通、树数据完整可查、下游引用（省市区三级 cascader / 看板区域分布 / 收货单位仓库区划字段）有唯一事实源。</li>
+<li>验收主语：管理员与调度能打开菜单看到完整区划树；下游页面能正确引用同一份区划数据。</li>
+</ul>
+<h3>8. 非目标</h3>
+<ul>
+<li>不做区划数据维护（新增/编辑/删除/导入），数据为框架内置国家标准字典。</li>
+<li>不做区划搜索、分页、列设置等列表增强（原生虚拟化树表已覆盖浏览需求）。</li>
+<li>不做 IP 库更换、IP 库扩展、海外区划。</li>
+<li>不做区划与仓库/收货单位的关联维护界面（归各业务菜单）。</li>
+</ul>
+<h3>9. 角色与权限</h3>
+<table><thead><tr><th>角色</th><th>权限</th><th>依据</th></tr></thead><tbody>
+<tr><td>超级管理员 / 租户管理员</td><td>菜单可见（由角色管理勾选控制）</td><td>原生口径，页面无按钮权限标识（Q03）</td></tr>
+<tr><td>其他角色</td><td>按角色管理菜单授权决定可见性</td><td>FEAT-M-SYS-004 RBAC 口径</td></tr>
+<tr><td>只读性</td><td>页面无写操作，无越权写面</td><td>原生 <code>AreaController</code> 仅两个 GET 接口</td></tr>
+</tbody></table>
+<h3>10. 页面与切片</h3>
+<table><thead><tr><th>切片</th><th>内容</th><th>落点</th></tr></thead><tbody>
+<tr><td>地区树列表</td><td>只读树表（编号/地名），进页拉全量树，<strong>UI 外壳按项目正本重做</strong>：卡头（黄金实现样式）+ <code>TnTable</code> 树模式（tree-props 透传），无搜索/分页/勾选/操作列</td><td><code>tms-frontend/src/views/system/area/index.vue</code>（重做）</td></tr>
+<tr><td>IP 查询弹窗</td><td>输入 IP → 回显地区名（Q02=A 保留），弹窗用登记件 <code>TnDialog</code> + <code>TnForm</code> + <code>TnInput</code></td><td><code>tms-frontend/src/views/system/area/AreaForm.vue</code>（重做）</td></tr>
+<tr><td>列常量</td><td>编号/地名两列纯常量定义（配方页 A27 判据）</td><td><code>tms-frontend/src/views/system/area/area-columns.ts</code>（新增）</td></tr>
+<tr><td>契约</td><td>菜单契约（唯一真相源）</td><td><code>tms-frontend/src/views/system/area/contract-area.yaml</code>（新增）</td></tr>
+<tr><td>后端接口</td><td><code>/system/area/tree</code>、<code>/system/area/get-by-ip</code></td><td><code>yudao-module-system</code> 原生 <code>AreaController</code>（沿用，零改动）</td></tr>
+<tr><td>菜单挂载</td><td>系统管理目录下「地区管理」菜单（原生 SQL id=271；已实测项目库存在）</td><td>已核验（Q03，2026-11-27 JDBC 实查）</td></tr>
+<tr><td>下游引用</td><td>省市区三级 cascader 组件 <code>AreaSelect</code></td><td><code>src/views/system/area/components/AreaSelect.vue</code>（<strong>保持不动</strong>，原生组件被下游引用）</td></tr>
+</tbody></table>
+<h3>11. 业务流程</h3>
+<ol>
+<li>管理员登录 → 系统管理 → 地区管理。</li>
+<li>页面加载 <code>/system/area/tree</code>，渲染全国省→市→区县树。</li>
+<li>用户展开节点浏览编号与地名；（若 Q02 保留）点「IP 查询」输入 IP 回显归属地区。</li>
+<li>下游菜单（收货单位/仓库/看板）通过 <code>AreaSelect</code> cascader 或区划编码引用同一份数据。</li>
+</ol>
+<h3>12. 字段字典</h3>
+<table><thead><tr><th>字段</th><th>类型</th><th>来源</th><th>说明</th></tr></thead><tbody>
+<tr><td>id</td><td>Integer</td><td>内置区划字典</td><td>行政区划标准编码（如 110000）</td></tr>
+<tr><td>name</td><td>String</td><td>内置区划字典</td><td>地名</td></tr>
+<tr><td>children</td><td>List</td><td>内置区划字典</td><td>子级区划节点（省→市→区县）</td></tr>
+<tr><td>ip（弹窗入参）</td><td>String</td><td>用户输入</td><td>必填，查询归属地区</td></tr>
+<tr><td>result（弹窗出参）</td><td>String</td><td>系统</td><td>只读回显，查不到为「未知」</td></tr>
+</tbody></table>
+<h3>13. 公共块口径</h3>
+<blockquote>先读项目 UI 正本 <code>tms-frontend/DESIGN.md</code> + <code>07-ui.md</code> / <code>ui-baseline-checklist.md</code>。V1.2 起页面外壳按项目正本重做（DEC-AREA-006）：页面层只调用已登记 Tn 组件，禁裸 el-*（prototype_gate 第②层）。只读字典树无查询/分页/写操作，下列不适用项保持口径；能力名逐项留痕以过 CAP-2 对账。</blockquote>
+<table><thead><tr><th>项</th><th>本菜单口径</th><th>正本锚点（DESIGN.md 章节/文件名）</th><th>差异或裁决来源</th></tr></thead><tbody>
+<tr><td>关键字搜索</td><td><strong>不适用</strong>：只读字典树，无查询需求（页面不渲染查询区）</td><td>DESIGN.md §三 查询区（本页无此块）</td><td><code>capabilities.yaml</code>→<code>query.keyword</code>；V1.2 §13 口径</td></tr>
+<tr><td>高级搜索</td><td><strong>不适用</strong>：同上，无搜索面</td><td>DESIGN.md §三（本页无此块）</td><td><code>capabilities.yaml</code>→<code>query.advanced</code>；V1.2 §13 口径</td></tr>
+<tr><td>列设置</td><td><strong>不适用</strong>：仅编号/地名两列且只读，无列配置价值</td><td>DESIGN.md §四 表格与分页（本页无此块）</td><td><code>capabilities.yaml</code>→<code>table.columns</code>；V1.2 §13 口径</td></tr>
+<tr><td>批量操作条</td><td><strong>不适用</strong>：只读页无勾选批量操作</td><td>DESIGN.md §四（本页无此块）</td><td><code>capabilities.yaml</code>→<code>table.toolbar</code>；V1.2 §13 口径</td></tr>
+<tr><td>分页</td><td><strong>不适用</strong>：全量树一次性加载、树表内滚动，无分页语义</td><td>DESIGN.md §四（本页无此块）</td><td><code>capabilities.yaml</code>→<code>table.pagination</code>；V1.2 §13 口径</td></tr>
+<tr><td>表格</td><td>统一 <code>TnTable</code>（登记件）树模式：<code>row-key=id</code>、<code>tree-props</code> 经 <code>$attrs</code> 透传、列常量在 <code>area-columns.ts</code>；卡头复用黄金实现样式（post-card 同源）</td><td>DESIGN.md §四 表格、§六 公共块口径</td><td>DEC-AREA-006；<code>capabilities.yaml</code>（表格外壳）；配方页 A27 列常量判据</td></tr>
+<tr><td>表单抽屉</td><td><strong>不适用</strong>：无新增/编辑业务表单</td><td>DESIGN.md §五（本页无此块）</td><td><code>capabilities.yaml</code>→<code>form.drawer</code>；V1.2 §13 口径</td></tr>
+<tr><td>表单抽屉分组</td><td><strong>不适用</strong>：无业务表单</td><td>DESIGN.md §五（本页无此块）</td><td><code>capabilities.yaml</code>→<code>form.drawer-group</code>；V1.2 §13 口径</td></tr>
+<tr><td>弹窗（IP 查询）</td><td><code>TnDialog</code> + <code>TnForm</code>（带 prop 注册字段）+ <code>TnInput</code>：必填校验挂 <code>prop</code>（v2.19 登录页教训口径）；页脚 <code>TnButton</code></td><td>DESIGN.md §五 弹窗、§六</td><td>DEC-AREA-006；v2.19 表单校验必达；<code>capabilities.yaml</code>→<code>form.drawer</code>（弹窗族）</td></tr>
+<tr><td>详情抽屉</td><td><strong>不适用</strong>：树节点即详情</td><td>DESIGN.md §六（本页无此块）</td><td><code>capabilities.yaml</code>→<code>ui.detail-drawer</code>；V1.2 §13 口径</td></tr>
+<tr><td>导入</td><td><strong>不适用</strong>：区划为框架内置字典，禁止导入覆盖</td><td>DESIGN.md §六 导入导出</td><td>项目铁律；<code>capabilities.yaml</code>→<code>io.import</code></td></tr>
+<tr><td>导出</td><td><strong>不适用</strong>：字典数据无需导出（如需再走任务中心能力 <code>io.export</code>，本期不做）</td><td>DESIGN.md §六 导入导出</td><td>导出铁律（任务中心）；<code>capabilities.yaml</code>→<code>io.export</code></td></tr>
+<tr><td>二次确认</td><td><strong>不适用</strong>：页面无任何写操作，无确认场景</td><td>DESIGN.md §六 二次确认（本页无此块）</td><td><code>capabilities.yaml</code>→<code>ui.confirm</code></td></tr>
+<tr><td>脏检查</td><td><strong>不适用</strong>：IP 查询弹窗为只读查询（提交即回显，无持久化）</td><td>DESIGN.md §六 脏检查（本页无此块）</td><td><code>capabilities.yaml</code>→<code>ui.dirty-check</code></td></tr>
+<tr><td>省市区三级 cascader</td><td><strong>本页的公共能力出口</strong>：<code>AreaSelect</code> 组件为本项目「省市区统一三级 cascader」铁律的事实源，下游页面统一引用，不在各自页面手搓区划下拉；本组件保持原生不动</td><td>DESIGN.md §六 公共块口径</td><td>项目铁律 6；<code>src/views/system/area/components/AreaSelect.vue</code></td></tr>
+</tbody></table>
+<h3>14. 验收口径</h3>
+<ol>
+<li>管理员登录后，系统管理下可见「地区管理」菜单（按角色授权），打开不报错。</li>
+<li>地区树完整加载：省级 34 个节点（含直辖市/自治区/特别行政区），省→市→区县逐级可展开，编号与地名显示正确。</li>
+<li>页面无任何写操作入口（无新增/编辑/删除），接口面仅两个 GET（<code>/system/area/tree</code>、<code>/system/area/get-by-ip</code>）。</li>
+<li>IP 查询：空 IP 提交不发请求且出现必填校验提示；合法 IP 回显归属地区；查不到显示「未知」。</li>
+<li>菜单记录核验：项目库中「地区管理」菜单存在且指向 <code>system/area/index</code>（缺失则补录原生 id=271 记录）。</li>
+<li>下游引用可用：<code>AreaSelect</code> 组件能基于同一接口渲染三级 cascader（抽验一个下游页面或组件示例）。</li>
+</ol>
+<h3>15. 决策记录（S2 裁决台账）</h3>
+<table><thead><tr><th>编号</th><th>决策</th><th>状态</th></tr></thead><tbody>
+<tr><td>DEC-AREA-001</td><td>~~页面形态沿用芋道原生只读页~~ <strong>已作废（2026-11-27 用户改判）</strong></td><td>superseded by DEC-AREA-006</td></tr>
+<tr><td>DEC-AREA-002</td><td>IP 查询小工具保留</td><td>已裁决（Q02=A，2026-11-26「三个都按推荐」）</td></tr>
+<tr><td>DEC-AREA-003</td><td>菜单沿用原生 SQL id=271、可见性交角色管理勾选</td><td>已裁决（Q03=A，2026-11-26「三个都按推荐」；项目库记录 2026-11-27 实查存在）</td></tr>
+<tr><td>DEC-AREA-004</td><td>区划数据为框架内置字典，不提供维护界面</td><td>默认口径（原生即如此）</td></tr>
+<tr><td>DEC-AREA-005</td><td>唯一例外最小修复：<code>AreaForm.vue</code> 校验失败 reject 未捕获导致 unhandled rejection，改 <code>validate().catch(() =&gt; false)</code>（行为不变，S6 实测发现，BUG-AREA-001）</td><td>已裁决（S6 实测缺陷修复，2026-11-27）</td></tr>
+<tr><td>DEC-AREA-006</td><td><strong>UI 外壳按项目 UI 正本重做</strong>（与租户/角色/岗位同一套 Tn 风格）：页面层只调用已登记 Tn 组件、禁裸 el-*；后端接口沿用原生零改动；树渲染用 TnTable 树模式全量加载；AreaSelect 组件保持不动</td><td>已裁决（2026-11-27 用户原话「地区管理的UI风格需要和我们其他页面保持一致呀」，V1.2 范围变更）</td></tr>
+</tbody></table>
+<h3>16. 开放问题与裁决</h3>
+<table><thead><tr><th>编号</th><th>问题</th><th>用户裁决原话</th><th>日期</th></tr></thead><tbody>
+<tr><td>Q01</td><td>沿用原生页面 vs 重做外壳</td><td>初裁「三个都按推荐」（A）；2026-11-27 改判「地区管理的UI风格需要和我们其他页面保持一致呀」（B：外壳重做、后端沿用）</td><td>2026-11-26 / 2026-11-27</td></tr>
+<tr><td>Q02</td><td>IP 查询保留 vs 裁掉</td><td>「三个都按推荐」（A：保留）</td><td>2026-11-26</td></tr>
+<tr><td>Q03</td><td>菜单挂载与权限口径</td><td>「三个都按推荐」（A：沿用 id=271，可见性归角色管理）</td><td>2026-11-26</td></tr>
+</tbody></table>
+<h3>17. 变更记录</h3>
+<table><thead><tr><th>日期</th><th>变更</th><th>依据</th></tr></thead><tbody>
+<tr><td>2026-11-26</td><td>初稿 V0.1（沟通 + 人话评审稿）</td><td>用户原话「搞一下地区管理吧」</td></tr>
+<tr><td>2026-11-26</td><td>V0.2：Q01~Q03 按「三个都按推荐」裁决定稿为 V1.0 待冻结</td><td>用户裁决原话</td></tr>
+<tr><td>2026-11-27</td><td>V1.1：S6 实测发现原生页 unhandled rejection 缺陷，补 DEC-AREA-005 最小修复</td><td>BUG-AREA-001（测试记录-行政区划）</td></tr>
+<tr><td>2026-11-27</td><td>V1.2：范围变更——UI 外壳按项目正本重做（DEC-AREA-006），S3 跳过撤销</td><td>用户原话「地区管理的UI风格需要和我们其他页面保持一致呀」</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

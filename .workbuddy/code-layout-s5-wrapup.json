@@ -1,0 +1,21 @@
+{
+  "gate": "code_layout_gate",
+  "version": "1.0.0",
+  "stage": "S5",
+  "menu": "tenant",
+  "module": "system",
+  "backend_enabled": false,
+  "frontend_root": "tms-frontend",
+  "backend_root": "tms-backend",
+  "checked": {
+    "page": "src/views/system/tenant/index.vue",
+    "contract": "src/views/system/tenant/contract-tenant.yaml",
+    "api": "src/api/system/tenant/index.ts",
+    "mock_stray": 0,
+    "backend": 0,
+    "forbidden": 0
+  },
+  "violations": [],
+  "warnings": [],
+  "status": "PASS"
+}

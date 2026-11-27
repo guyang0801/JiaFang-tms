@@ -1,0 +1,202 @@
+{
+  "order": [
+    "MOD-009",
+    "MOD-002",
+    "MOD-003",
+    "MOD-004",
+    "MOD-005",
+    "MOD-006",
+    "MOD-007",
+    "MOD-001",
+    "MOD-008",
+    "MOD-010",
+    "MOD-011",
+    "MOD-012",
+    "MOD-013",
+    "MOD-014",
+    "MOD-016",
+    "MOD-015",
+    "MOD-017"
+  ],
+  "parallel_groups": [
+    {
+      "depth": 0,
+      "modules": [
+        "MOD-009"
+      ]
+    },
+    {
+      "depth": 1,
+      "modules": [
+        "MOD-002",
+        "MOD-015"
+      ]
+    },
+    {
+      "depth": 2,
+      "modules": [
+        "MOD-003"
+      ]
+    },
+    {
+      "depth": 3,
+      "modules": [
+        "MOD-004"
+      ]
+    },
+    {
+      "depth": 4,
+      "modules": [
+        "MOD-005",
+        "MOD-010"
+      ]
+    },
+    {
+      "depth": 5,
+      "modules": [
+        "MOD-006",
+        "MOD-011",
+        "MOD-016"
+      ]
+    },
+    {
+      "depth": 6,
+      "modules": [
+        "MOD-007",
+        "MOD-012"
+      ]
+    },
+    {
+      "depth": 7,
+      "modules": [
+        "MOD-001",
+        "MOD-008",
+        "MOD-013",
+        "MOD-014",
+        "MOD-017"
+      ]
+    }
+  ],
+  "module_states": {
+    "MOD-001": {
+      "dependencyState": "blocked",
+      "developmentCapability": "contract_pending",
+      "provides_api": false,
+      "scheduleAttr": "parallel_candidate"
+    },
+    "MOD-002": {
+      "dependencyState": "blocked",
+      "developmentCapability": "contract_pending",
+      "provides_api": true,
+      "scheduleAttr": "parallel_candidate"
+    },
+    "MOD-003": {
+      "dependencyState": "blocked",
+      "developmentCapability": "contract_pending",
+      "provides_api": true,
+      "scheduleAttr": "serial_only"
+    },
+    "MOD-004": {
+      "dependencyState": "blocked",
+      "developmentCapability": "contract_pending",
+      "provides_api": true,
+      "scheduleAttr": "serial_only"
+    },
+    "MOD-005": {
+      "dependencyState": "blocked",
+      "developmentCapability": "contract_pending",
+      "provides_api": true,
+      "scheduleAttr": "parallel_candidate"
+    },
+    "MOD-006": {
+      "dependencyState": "blocked",
+      "developmentCapability": "contract_pending",
+      "provides_api": true,
+      "scheduleAttr": "parallel_candidate"
+    },
+    "MOD-007": {
+      "dependencyState": "blocked",
+      "developmentCapability": "contract_pending",
+      "provides_api": true,
+      "scheduleAttr": "parallel_candidate"
+    },
+    "MOD-008": {
+      "dependencyState": "blocked",
+      "developmentCapability": "contract_pending",
+      "provides_api": false,
+      "scheduleAttr": "parallel_candidate"
+    },
+    "MOD-009": {
+      "dependencyState": "ready",
+      "developmentCapability": "contract_pending",
+      "provides_api": true,
+      "scheduleAttr": "serial_only"
+    },
+    "MOD-010": {
+      "dependencyState": "blocked",
+      "developmentCapability": "contract_pending",
+      "provides_api": false,
+      "scheduleAttr": "parallel_candidate"
+    },
+    "MOD-011": {
+      "dependencyState": "blocked",
+      "developmentCapability": "contract_pending",
+      "provides_api": true,
+      "scheduleAttr": "parallel_candidate"
+    },
+    "MOD-012": {
+      "dependencyState": "blocked",
+      "developmentCapability": "contract_pending",
+      "provides_api": false,
+      "scheduleAttr": "parallel_candidate"
+    },
+    "MOD-013": {
+      "dependencyState": "blocked",
+      "developmentCapability": "contract_pending",
+      "provides_api": false,
+      "scheduleAttr": "parallel_candidate"
+    },
+    "MOD-014": {
+      "dependencyState": "blocked",
+      "developmentCapability": "contract_pending",
+      "provides_api": false,
+      "scheduleAttr": "parallel_candidate"
+    },
+    "MOD-015": {
+      "dependencyState": "blocked",
+      "developmentCapability": "contract_pending",
+      "provides_api": false,
+      "scheduleAttr": "parallel_candidate"
+    },
+    "MOD-016": {
+      "dependencyState": "blocked",
+      "developmentCapability": "contract_pending",
+      "provides_api": false,
+      "scheduleAttr": "parallel_candidate"
+    },
+    "MOD-017": {
+      "dependencyState": "blocked",
+      "developmentCapability": "contract_pending",
+      "provides_api": true,
+      "scheduleAttr": "parallel_candidate"
+    }
+  },
+  "structural_critical_chain": [
+    "MOD-001",
+    "MOD-008",
+    "MOD-013",
+    "MOD-014",
+    "MOD-017"
+  ],
+  "schedule_critical_path": null,
+  "blocking_modules": [
+    "MOD-002",
+    "MOD-003",
+    "MOD-004",
+    "MOD-005",
+    "MOD-006",
+    "MOD-007",
+    "MOD-009"
+  ],
+  "has_effort": false
+}

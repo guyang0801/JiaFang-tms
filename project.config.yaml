@@ -1,0 +1,88 @@
+# 禾丰甲方 TMS · E2E Dev Workflow v2 项目配置
+# greenfield：先走 P0~P8 系统级规划，再进入模块级 S0~S7
+
+project:
+  name: "禾丰甲方 TMS（需求文档口径为佳禾，待 G0 确认）"
+  code: TMS
+  description: "甲方货主自用的外调运力 TMS，覆盖订单到应付结算主链"
+
+framework:
+  name: yudao
+  jdk: 17
+  backend_ref: master-jdk17
+  frontend_ref: master
+  source: gitee
+  frameworks_dir: _frameworks
+
+paths:
+  workspace: .
+  doc_root: .
+  md_zone: MD文档             # 唯一 md 正本区（菜单五类目录 + 系统级规划）
+  frontend_root: tms-frontend
+  backend_root: tms-backend
+  design_doc: tms-frontend/DESIGN.md
+  component_registry: tms-frontend/public/prototype-kit/component-registry.json
+  drafts: .workbuddy/drafts
+  source_materials: 禾丰客户需求   # 输入素材区：客户资料 + 早期 AI 草稿，保留原名，不参与 DOC-001 正本对账
+  html_zone: HTML文档             # 给人看的 HTML 阅览镜像 + 导航脑图（V2.5，正本落盘后由 build_nav_map.py 生成）
+
+repos:
+  frontend: tms-frontend
+  backend: tms-backend
+  readonly:
+    - yudao-ui-admin-vue3
+
+golden_sources: []
+
+menus:
+  - 登录|系统管理|simple|true
+  - 工作台-我的桌面|工作台|simple|false
+  - 订单管理|运输管理|complex|false
+  - 运单管理|运输管理|complex|false
+  - 在途管理|运输管理|complex|false
+  - 成本账单|成本与结算|complex|false
+  - 成本对账单|成本与结算|complex|false
+  - 进项票管理|成本与结算|complex|false
+  - 支付提报|成本与结算|complex|false
+  - 支付管理|成本与结算|complex|false
+  - 系统管理|系统管理|simple|false
+
+ui:
+  framework: vue3-element-plus
+  baseline: tms-frontend/DESIGN.md
+  primary: "#2563eb"
+
+# 公共能力清单：页面的公共块只调用已登记实现，禁手搓（capability_gate.mjs 卡点）
+capabilities:
+  registry: capabilities.yaml
+  required:
+    - query.keyword
+    - query.advanced
+    - table.columns
+    - table.toolbar
+    - table.pagination
+    - ui.dirty-check
+    - ui.confirm
+
+workflow:
+  mode: greenfield
+  checkpoint_policy: balanced
+  auto_freeze_prd: false
+  system_baseline: SYS-1.0.0
+  planning_doc_root: 00-系统级规划
+
+testing:
+  required_layers: [unit, integration, api, visual]
+  gate_script: 源码/scripts/gates/prototype_gate.mjs
+
+environment:
+  tools:
+    git: "*"
+    jdk: "17"
+    maven: "*"
+    node: ">=16.20"
+    pnpm: "*"
+  services:
+    backend_port: 48080
+    frontend_port: 80
+    health_path: /actuator/health

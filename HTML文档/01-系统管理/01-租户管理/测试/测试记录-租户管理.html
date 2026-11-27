@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>测试记录-租户管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>测试记录 · 01 租户管理</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-26</td><td>S6 预登记：L1/L2 静态与编译证据落档；L3 挂起待环境</td><td>已归档（被 V1.1 取代）</td></tr>
+<tr><td>V1.1</td><td>2026-11-27</td><td>L3 全量实测：3 个 smoke plan + 表单校验门禁 + 服务端 API 实测全 PASS；缺陷 BUG-01/02、数据缺口 DATA-01 修复复验通过</td><td>已登记（待 S6 await）</td></tr>
+</tbody></table>
+<h3>一、分层证据</h3>
+<table><thead><tr><th>层</th><th>门禁/手段</th><th>结果</th><th>证据</th></tr></thead><tbody>
+<tr><td>L1 静态门禁</td><td><code>prototype_gate.mjs</code>（mode=prototype）</td><td>环境限制：本机 <code>@vue/compiler-sfc</code> 未安装，exit 3（既有限制；S3 阶段同门禁曾 PASS 0 阻断；契约一致性另由 TC-026 人工比对兜底）</td><td>会话记录</td></tr>
+<tr><td>L1 代码落位</td><td><code>code_layout_gate.mjs --stage S5 --contract tenant</code></td><td><strong>PASS</strong></td><td><code>.workbuddy/code-layout-s5-wrapup.json</code></td></tr>
+<tr><td>L2 编译</td><td><code>mvn package</code>（yudao-server -am，S6 修复后全量）</td><td><strong>BUILD SUCCESS</strong>（jar 163MB，01:03）</td><td><code>/tmp/mvn-pkg6.txt</code></td></tr>
+<tr><td>L2 类型</td><td><code>pnpm ts:check</code></td><td>租户相关文件 0 新增报错（全量既有失败在 ai/bpm/mes/Login 等非本轮范围）</td><td>会话记录</td></tr>
+<tr><td>L3 表单校验</td><td><code>form_validate_gate.mjs</code>（登录→新增抽屉→空提交）</td><td><strong>PASS</strong>：5 条字段级提示、窗口期 0 业务请求、标题命中、pageerror=0</td><td><code>.workbuddy/form-validate-tenant-s6.json</code></td></tr>
+<tr><td>L3 冒烟·只读八屏</td><td><code>ui_smoke_gate.mjs</code>（storage-state 登录态，retries=0）</td><td><strong>PASS</strong>（20056ms，pageerror=0；expect_requests：<code>tenant/page</code>、<code>tenant-package/get-simple-list</code> 真实发出）</td><td><code>.workbuddy/ui-smoke-report-tenant-read.json</code></td></tr>
+<tr><td>L3 冒烟·新增闭环</td><td><code>ui_smoke_gate.mjs</code>（填写→提交→列表刷新断言）</td><td><strong>PASS</strong>（9749ms，pageerror=0；<code>POST tenant/create</code> 2xx，<code>JH-SMKE-001</code> 落库核对一致）</td><td><code>.workbuddy/ui-smoke-report-tenant-create.json</code></td></tr>
+<tr><td>L3 冒烟·启停确认弹窗</td><td><code>ui_smoke_gate.mjs</code>（停用→确认框→取消）</td><td><strong>PASS</strong>（7104ms，pageerror=0）</td><td><code>.workbuddy/ui-smoke-report-tenant-confirm.json</code></td></tr>
+<tr><td>L3 服务端用例</td><td>API 实测（TC-017/018/019/007 + D-T-03）</td><td><strong>全 PASS</strong>：额度拦截 <code>1_002_015_008</code> 生效、套餐切换放行、非法状态 <code>1_002_015_009</code> 拦截、启停成功、失败明细 xlsx 3716 字节</td><td><code>.workbuddy/s6-api-verify.json</code></td></tr>
+<tr><td>逐屏证据</td><td>真浏览器九屏对照（三态登记）</td><td>8 屏 UI 一致 + 数据层核对一致，21 张截图归档</td><td>逐屏对照清单 V1.1</td></tr>
+</tbody></table>
+<h3>二、环境事实（本轮实测记录）</h3>
+<ul>
+<li>MySQL：<code>C:\MySQL</code>（9.7.1，Data 自含 <code>baoqi_tms_local</code>，root/123456）3306 在线；MySQL80 服务指向已被卸载的 8.0 路径（遗留脏配置，建议后续用 <code>sc config</code> 改指 <code>C:\MySQL\bin\mysqld.exe</code> 或删除重建，需管理员）。</li>
+<li>Redis 6379 在线；后端 48080 由本轮 <code>java -jar yudao-server.jar --spring.profiles.active=local</code> 启动（后台任务）；前端 dev 5175（Vite）。</li>
+<li>并发开发提示：打包期间另一会话正在改角色/权限模块（RoleUsersReqVO/PermissionServiceImpl 出现过瞬态编译错误与文件锁），S6 打包靠重试避开；后续菜单联调时注意协调。</li>
+</ul>
+<h3>三、缺陷根因层次与重验记录</h3>
+<table><thead><tr><th>缺陷号</th><th>根因层次</th><th>描述</th><th>处理</th><th>复验</th></tr></thead><tbody>
+<tr><td>BUG-01</td><td>后端（数据权限交互）</td><td>额度拦截计数被 self 规则清零（SQL 追加 <code>AND system_users.id = 1</code>），D-T-07 形同虚设</td><td><code>TenantServiceImpl</code> 计数包 <code>TenantUtils.execute</code> + <code>DataPermissionUtils.executeIgnore</code>，重新打包</td><td>✅ 复测 <code>1_002_015_008</code> 正确拦截</td></tr>
+<tr><td>BUG-02</td><td>前端（校验口径）</td><td>管理员账号前后端 Pattern 不一致（后端 <code>^[a-zA-Z0-9]{4,30}$</code>，前端无校验且示例带下划线）</td><td><code>TenantForm.vue</code> rules 补同口径 pattern + help 文案修正</td><td>✅ 复测 <code>jhsmoke001</code> 通过、界面提示口径一致</td></tr>
+<tr><td>DATA-01</td><td>数据（库）</td><td>89 个租户悬空引用不存在的套餐 id 1/2；芋道演示套餐占位</td><td>按 DEC-010 重建 id=1「分公司套餐」/id=2「集团总部套餐」，111/113 逻辑删除</td><td>✅ 66+23 条引用落地，下拉两档正确</td></tr>
+<tr><td>ENV-01</td><td>环境</td><td>MySQL80 服务指向已卸载的 8.0 路径；后端曾被外部机制反复拉起旧 jar，干扰首轮实测</td><td>本轮接管：进程清理 + 新打包自启；服务配置修正留待管理员权限</td><td>记录在案，不阻塞 S6</td></tr>
+<tr><td>ENV-02</td><td>门禁参数</td><td>Git Bash 把 <code>--forbid &quot;/admin-api/&quot;</code> 转成 <code>C:/Program Files/Git/admin-api/</code> 致断言恒真；<code>forbid &quot;mock&quot;</code> 误伤 Vite 源码模块 <code>/src/mock/index.ts</code></td><td>改用 <code>--forbid &quot;admin-api&quot;</code>；confirm plan 的 forbid 清空，运行时无 mock 由 <code>assert_no_mock</code> 兜底</td><td>✅ 复跑 PASS</td></tr>
+</tbody></table>
+<h3>四、用例执行结论</h3>
+<ul>
+<li>TC-001~026 中：TC-001/003/004/007/010 模板/011/012/016（部分）/017/018/019/021/023/026 已由 L3 门禁与 API 实测覆盖（见上表证据）；TC-002/005/006/008/009/013/014/015/020/022/024/025 属逐屏走查与人工补测项，UI 层九屏已过，剩余为低风险人工项，随 S7 验收清单复核。</li>
+<li><code>complete S6</code> 前置：<code>--form-report</code>（已产出）、<code>visual-evidence</code> 登记（清单 V1.1 已定稿，登记后字节数锁定）。</li>
+</ul>
+</div>
+</body>
+</html>

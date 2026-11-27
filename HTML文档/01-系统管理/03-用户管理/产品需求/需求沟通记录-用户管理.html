@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>需求沟通记录-用户管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>用户管理 · 需求沟通记录</h2>
+<blockquote>S2 第 1 步产出。菜单身份：<code>03-用户管理</code>；阶段：S2 沟通（需求裁决，未冻结）。 用户原话照录；助手建议与用户裁决分开写。异议裁决后同步写入 <code>决策记录-用户管理.md</code>。</blockquote>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>2026-11-26</td><td>初稿：按系统管理第三个菜单启动 S2 沟通</td><td>草稿（待裁决）</td></tr>
+</tbody></table>
+<h3>1. 用户原始需求</h3>
+<blockquote>原话照录，不加工：</blockquote>
+<ul>
+<li>客户 PRD-30 §5.2：「账号/手机/角色｜登录标识与所挂角色（可多个叠加）｜手机号+初始密码短信通知；RBAC 功能权限叠加」。</li>
+<li>客户 PRD-30 §5.2：「账号类型/关联承运商｜内部或承运商外部账号，外部账号所属承运商｜承运商账号外部但<strong>非租户</strong>；仅看本单位单/账单，访问他单返回无权限」。</li>
+<li>客户 PRD-30 §5.2：「到期日/状态｜账号有效期与启停｜到期自动回收、离职停用」。</li>
+<li>客户 PRD-30 §7：「连续 5 次错误锁定 30 分钟、异地登录提醒；离职停用即时生效；承运商账号到期自动回收，续用需管理员重开」。</li>
+<li>系统级规划 <code>FEAT-M-SYS-003</code> actions：「芋道原生命名；子账号按项目/片区授权；登录安全策略」；requirements：<code>REQ-002</code>、<code>REQ-008</code>、<code>REQ-100</code>。</li>
+<li><code>REQ-002</code> 验收：「同一公司两个子账号按片区登录，列表、导出、搜索数据均不重叠；跨片区单号搜索无结果」。</li>
+<li><code>REQ-008</code> 验收：「新建账号能收到通知短信并成功登录；批量开 100 个号不报错；停用后立即无法登录」。</li>
+<li><code>REQ-100</code> 验收：「连续 5 次错误锁定 30 分钟；异地登录提醒」。</li>
+<li>需求方本轮指令：「开启系统管理第3个菜单的任务」（明确本轮对象是系统管理下的用户管理，不是模块依赖顺序里的第三个模块）。</li>
+</ul>
+<h3>2. 助手复述的理解</h3>
+<ul>
+<li>要做的是：在分公司（租户）内维护员工账号的生命周期——列表查询、新增/编辑、批量开号、启停、到期回收、密码重置、挂角色；复用芋道原生 <code>system/user</code> 底座，登录标识沿用 DEC-008 的「租户编码 + 账号 + 密码」。</li>
+<li>不在这次范围内的：租户开户（租户管理）、组织树维护（组织管理）、角色与数据权限配置界面（角色管理）、承运商外部账号（独立的「承运商账号管理」菜单，DEC-003）、登录页 UI 与忘记密码流程（登录页已交付）、运力资料（MOD-004）。</li>
+<li>安全策略的处理原则：<code>REQ-100</code> 的 5 次失败锁定 30 分钟与异地提醒必须满足，但参数落在登录/安全配置，不在用户管理表单里另开一套开关。</li>
+<li>初始密码口径（需求方 2026-11-26 改判）：沿用芋道原生全局配置初始密码，不做逐账号生成与通知下发；用户首次登录后自行在个人中心改密。<code>REQ-008</code> 原「收到通知短信」验收项据此改判为「使用初始密码成功登录并自行改密」；短信通道（T-01）不再作为本期开号流程前置条件。</li>
+<li>用户确认原话：待确认（本轮尚未裁决）。</li>
+</ul>
+<h3>3. 字段作用预检</h3>
+<table><thead><tr><th>页面</th><th>字段</th><th>谁填</th><th>干什么用</th><th>不填会怎样</th><th>结论</th></tr></thead><tbody>
+<tr><td>列表/表单</td><td>账号（用户名）</td><td>管理员</td><td>与租户编码组合成登录标识；租户内唯一</td><td>无法登录</td><td>保留（建后不可改）</td></tr>
+<tr><td>列表/表单</td><td>姓名</td><td>管理员</td><td>界面显示与审计署名</td><td>列表无法识别是谁</td><td>保留（必填）</td></tr>
+<tr><td>列表/表单</td><td>手机号</td><td>管理员</td><td>短信登录/验证与身份联系；本期不承担开号通知</td><td>无法短信验证，无法联系本人</td><td>保留（必填、租户内唯一）</td></tr>
+<tr><td>表单</td><td>邮箱</td><td>管理员</td><td>可选通知与找回渠道</td><td>仅少一条通知渠道</td><td>保留（选填）</td></tr>
+<tr><td>列表</td><td>账号类型</td><td>系统</td><td>区分内部/承运商外部账号；本菜单只显示内部</td><td>无法判断账号归属</td><td>保留（只读标记）</td></tr>
+<tr><td>表单</td><td>所属组织（部门）</td><td>管理员</td><td>复用芋道 dept，决定组织归属与范围继承</td><td>无法按组织/片区界定数据范围</td><td>保留（复用组织管理节点）</td></tr>
+<tr><td>表单</td><td>角色</td><td>管理员</td><td>RBAC 功能权限叠加，登录后决定可见菜单/按钮</td><td>登录后无可用功能</td><td>保留（多选，授权动作调用角色数据）</td></tr>
+<tr><td>列表/表单</td><td>状态</td><td>管理员/系统</td><td>启停、离职停用、到期回收</td><td>无法下线账号</td><td>保留</td></tr>
+<tr><td>表单</td><td>到期日</td><td>管理员</td><td>到期自动回收，控制外部/临时账号有效期</td><td>无到期控制，账号长期有效</td><td>保留（默认 2099-12-31，与 DEC-010 口径一致）</td></tr>
+<tr><td>不展示</td><td>初始密码/密码</td><td>系统/管理员</td><td>沿用芋道全局配置初始密码作首次登录凭据；重置密码由管理员提交新密码；用户首次登录后自行改密</td><td>无法首次登录</td><td>沿用原生，不逐账号生成、不通知；列表/详情/导出均不展示明文</td></tr>
+<tr><td>列表</td><td>锁定状态</td><td>系统</td><td>展示 5 次失败锁定 30 分钟后的状态，便于管理员解释登录失败</td><td>管理员无法判断账号为何登不上</td><td>保留（只读）</td></tr>
+<tr><td>不在此菜单</td><td>数据范围（片区/项目）</td><td>不在本菜单填</td><td>由角色管理配置五级范围</td><td>无（不应在本菜单维护）</td><td>删除本菜单编辑入口（见 Q02）</td></tr>
+<tr><td>不在此菜单</td><td>关联承运商</td><td>不在本菜单维护</td><td>由「承运商账号管理」菜单维护外部账号</td><td>无（不应在本菜单维护）</td><td>删除本菜单入口（见 Q01）</td></tr>
+</tbody></table>
+<blockquote>讲不清作用的字段不得写进 PRD；上表「数据范围」「关联承运商」已判定为不在本菜单维护。</blockquote>
+<h3>4. 异议清单（抬杠留痕）</h3>
+<blockquote>一次最多 3 条，按影响排序；用户裁决后写入决策记录，不再反复追究。</blockquote>
+<table><thead><tr><th>编号</th><th>维度</th><th>异议</th><th>依据</th><th>建议方案＋不采纳后果</th><th>用户裁决</th><th>落点</th></tr></thead><tbody>
+<tr><td>Q01</td><td>范围边界</td><td>承运商外部账号是否在本菜单开号？</td><td>PRD-30 §5.2 含承运商账号字段；DEC-003「账号只管生命周期」；功能清单另有独立「承运商账号管理」菜单</td><td><strong>推荐 A：用户管理只管内部员工账号生命周期；承运商账号在「承运商账号管理」独立菜单维护，复用同一账号表并以账号类型区分，数据范围由角色管理配置</strong>。不采纳会让一个菜单同时维护两套字段与两套权限口径，并与 DEC-003 的菜单边界冲突</td><td><strong>已裁决：同意推荐 A</strong></td><td><code>决策记录-用户管理.md</code></td></tr>
+<tr><td>Q02</td><td>一致性冲突</td><td>子账号的片区/项目授权，是在用户管理直接勾，还是挂角色由角色管理配？</td><td><code>REQ-002</code> 要求按片区授权且搜索不重叠；<code>FEAT-M-SYS-003</code> 写明子账号按项目/片区授权；组织管理 Q02 已建议授权归角色/用户管理；DEC-009 租户只做分公司层</td><td><strong>推荐 A：用户管理只挂角色；租户/公司/业务组/片区/本人五级数据范围在角色管理配置，账号不直接勾片区或项目</strong>。不采纳会造成用户与角色双写，同一人两处配置冲突时无法判定谁生效，且直接违反 <code>REQ-002</code> 的可验证口径</td><td><strong>已裁决：同意推荐 A</strong></td><td>同上</td></tr>
+<tr><td>Q03</td><td>完整性遗漏</td><td>开号通知与登录安全策略怎么落？</td><td><code>REQ-008</code> 原要求短信通知；<code>REQ-100</code> 要求 5 次锁定 30 分钟与异地提醒；DEC-005「站内信为主」；T-01 短信通道待采购；芋道原生已有 <code>send-sms-code</code>/<code>reset-password</code> 与用户 CRUD/导入</td><td><strong>推荐 A：开号与重置密码沿用芋道原生逻辑（全局配置初始密码、管理员提交新密码），不做逐账号生成与通知下发，用户首次登录后自行改密；5 次锁定 30 分钟与异地提醒纳入本期，作为登录安全配置实现，不在用户管理表单里做开关 UI；二次验证默认不启用</strong>。不采纳会增加通知与短信通道依赖，或把安全策略散落在账号表单里形成两套开关</td><td><strong>已裁决：同意推荐 A，且明确初始密码用原生逻辑、用户首次登录后自行改密</strong></td><td>同上</td></tr>
+</tbody></table>
+<h3>5. 按默认方案处理的小项</h3>
+<table><thead><tr><th>小项</th><th>默认怎么处理</th><th>理由</th></tr></thead><tbody>
+<tr><td>账号唯一性</td><td>租户内唯一，跨租户可同名；账号建后不可改</td><td>登录标识=租户编码+账号，租户编码已全局唯一（DEC-008）</td></tr>
+<tr><td>删除与回收</td><td>逻辑删除、账号不回收；停用即时生效</td><td>与租户管理 DEC-011 口径一致，避免历史审计署名失效</td></tr>
+<tr><td>批量开号</td><td>纳入本期，走 <code>TnImportDrawer</code> 逐行校验，至少支持 100 个号；沿用原生全局初始密码，不做通知下发</td><td>REQ-008 验收改判后仍要求批量不报错；芋道原生已有用户导入</td></tr>
+<tr><td>排序与分页</td><td>默认创建时间倒序，<code>TnPagination</code> 默认 10 条</td><td>纯偏好，与 DESIGN.md §四一致</td></tr>
+<tr><td>账号导出</td><td>本期不做；如后续开放，必须调用 <code>useExportTask</code> 走任务中心并脱敏</td><td>避免前端同步导出；账号含手机号等敏感信息</td></tr>
+<tr><td>详情</td><td>复用 <code>TnDetailDrawer</code>，上部账号信息 + 下部操作记录 tab</td><td>DESIGN.md §六/§七固定结构</td></tr>
+<tr><td>脏检查与二次确认</td><td>编辑态调用 <code>useDirtyCheck</code>；停用/删除/重置密码调用 <code>TnDialog</code> + <code>useConfirm</code></td><td>公共能力清单强制复用，禁页面手搓</td></tr>
+</tbody></table>
+<h3>6. 待确认项</h3>
+<table><thead><tr><th>项</th><th>原未定原因</th><th>裁决结果</th></tr></thead><tbody>
+<tr><td>Q01 承运商账号边界</td><td>影响账号表字段、菜单数量与数据权限口径</td><td>已裁决：独立菜单，本菜单只管内部账号（DEC-013）</td></tr>
+<tr><td>Q02 片区/项目授权落点</td><td>影响 REQ-002 的可验证实现与是否双写</td><td>已裁决：只挂角色，数据范围在角色管理（DEC-014）</td></tr>
+<tr><td>Q03 通知与安全策略</td><td>影响 REQ-008/REQ-100 验收口径与本期范围</td><td>已裁决：初始密码沿用原生、用户首登自行改密；安全策略走登录配置（DEC-015 改判）</td></tr>
+</tbody></table>
+<h3>7. 沟通结论</h3>
+<ul>
+<li>[x] 需求理解已获用户确认</li>
+<li>[x] 异议已逐条裁决并写入决策记录（DEC-013/014/015）</li>
+<li>[x] 字段作用已逐项过检</li>
+<li>[x] 可以起草正式 PRD</li>
+</ul>
+<p>用户确认原话：</p>
+<ol>
+<li>「你不用管别的菜单的开发，只专注用户管理的实现就可以了，你的建议我都同意」</li>
+<li>「初始密码生成与通知，我觉得也可以用原生的逻辑，让用户自己首次登录后，更改密码就行吧。其他无异议」</li>
+</ol>
+<p>确认人：需求方　日期：2026-11-26</p>
+<h3>8. 芋道原生对标差异（代码核实）</h3>
+<blockquote>结论：<strong>不是完全一样</strong>。原生底座可沿用约一半，其余为改造/新增。详细台账见 <code>../决策记录/决策记录-用户管理.md</code> §2。</blockquote>
+<table><thead><tr><th>类别</th><th>项</th><th>芋道原生现状</th><th>本项目处理</th></tr></thead><tbody>
+<tr><td>完全沿用</td><td>租户隔离</td><td><code>AdminUserDO extends TenantBaseDO</code>，按 <code>tenant_id</code> 自动隔离</td><td>一致，不改造</td></tr>
+<tr><td>完全沿用</td><td>启停即时生效</td><td><code>updateUserStatus</code> 禁用即删 token，<code>READ_COMMITTED</code> 防撤权漏判</td><td>一致，不改造</td></tr>
+<tr><td>完全沿用</td><td>用户 CRUD / 分页 / 导入接口</td><td><code>UserController</code> + <code>AdminUserServiceImpl</code> 已具备</td><td>沿用，前端按项目公共块封装调用</td></tr>
+<tr><td>完全沿用</td><td>角色与数据权限分离</td><td><code>PermissionController.assignRoleDataScope</code> 在角色侧</td><td>与 DEC-014 一致</td></tr>
+<tr><td>完全沿用</td><td>组织归属</td><td><code>deptId</code> + 子部门筛选</td><td>复用组织管理节点</td></tr>
+<tr><td>改造</td><td>角色分配入口</td><td>原生是独立弹窗/接口，不在新增编辑内</td><td>抽屉保存后调用原生分配接口拼装（S3 定稿）</td></tr>
+<tr><td>改造</td><td>删除形态</td><td>原生物理删除</td><td>本项目口径逻辑删除、账号不回收（T-USR-02）</td></tr>
+<tr><td>改造</td><td>查询字段</td><td>原生无 nickname/expireTime 条件</td><td>扩 <code>UserPageReqVO</code>/Mapper（T-USR-07）</td></tr>
+<tr><td>新增</td><td>账号到期日</td><td><code>AdminUserDO</code> 无该字段，原生只在 <code>TenantDO</code> 有</td><td>新增字段 + 到期回收（T-USR-03）</td></tr>
+<tr><td>新增</td><td>账号类型/锁定状态</td><td>原生无字段，登录无 5 次锁定与异地提醒</td><td>新增字段 + 登录安全配置（T-USR-04、DEC-015）</td></tr>
+<tr><td>改判沿用</td><td>初始密码生成与通知</td><td>原生固定全局初始密码、不通知</td><td><strong>沿用原生</strong>：不逐账号生成、不通知；用户首次登录后自行改密（T-USR-05，DEC-015 改判）</td></tr>
+<tr><td>主动不做</td><td>导出</td><td>原生同步导出</td><td>本期非目标；如开放走 <code>useExportTask</code>（T-USR-08）</td></tr>
+<tr><td>待补</td><td>岗位字段</td><td>原生 <code>postIds</code> 在用户表单</td><td>人话卡暂未写，建议保留原生字段（T-USR-09）</td></tr>
+<tr><td>需对齐</td><td>管理员保护</td><td>原生禁止停用/删除 <code>TENANT_ADMIN</code></td><td>分公司管理员建议用自定义角色，避免与&quot;离职停用&quot;冲突（T-USR-01）</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>00-登录页 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>人话卡片 00 · 登录页（首切片）</h2>
+<blockquote>一次只评审这一项。确认后推进 01 租户管理。 依据：<code>project.config.yaml</code> menus 首项 <code>登录|系统管理|simple|true</code>（entry:true）；S1 盘点第 17 项；DEC-001/004。</blockquote>
+<h3>卡片</h3>
+<ul>
+<li><strong>谁会用到</strong>：所有要进系统的人——甲方内部账号、集团账号、承运商外部账号。</li>
+<li><strong>一进来能看到什么</strong>：一个登录框，三样东西——租户名称、账号、密码；可勾「记住我」；有验证码（芋道原生滑块）。</li>
+<li><strong>能做什么操作</strong>：登录；忘记密码可重置；手机登录/扫码登录/注册是芋道原生带入口。</li>
+<li><strong>做完之后变成什么状态</strong>：登录成功进系统，按角色看到不同菜单与数据；5 次输错锁 30 分钟、异地登录提醒（REQ-100）。</li>
+<li><strong>没数据/出错时看到什么</strong>：账号密码错给提示；租户名填错（不存在）时定位不到租户、登录失败；验证码错误提示。</li>
+<li><strong>有疑问的地方</strong>：</li>
+<li>租户名称沿用「分公司名称」（DEC-001），不加租户编码；承运商登录也填<strong>它挂靠的分公司名</strong>+账号+密码（DEC-004）。</li>
+<li>芋道原生带的「注册/扫码/手机登录/第三方图标/萌新必读营销链接」——甲方自用系统大概率不要，建议本期隐藏，待确认。</li>
+</ul>
+<h3>关键口径（写进 PRD 的依据）</h3>
+<ol>
+<li>登录三件套：租户名 + 账号 + 密码（<code>LoginForm.vue:19,30,40</code>；<code>LoginRules</code> 三项必填 <code>173-175</code>）。</li>
+<li>前端先按租户名取 tenantId（<code>getTenantIdByName</code>，<code>LoginForm.vue:215-220</code>），后端在 tenant_id 下查账号（<code>AdminUserMapper:16</code>）——账号租户内唯一，必须先定租户。</li>
+<li>租户名可用域名自动带出（<code>getTenantByWebsite</code>，<code>LoginForm.vue:239-248</code>），但 DEC-004 裁决承运商用显式三字段，不启自动带出。</li>
+<li>登录安全：5 次锁 30 分钟、异地提醒（REQ-100）；验证码默认开。</li>
+<li>删除留痕：~~注册入口/第三方登录图标/萌新必读营销链接~~ 建议隐藏（甲方自用、无外部注册）；待用户裁决。</li>
+</ol>
+<h3>请您确认</h3>
+<ul>
+<li>[ ] 这张卡片理解对了</li>
+<li>[ ] 要改的地方：__________</li>
+</ul>
+<p>用户确认原话：__________　确认人：__________　日期：__________</p>
+</div>
+</body>
+</html>

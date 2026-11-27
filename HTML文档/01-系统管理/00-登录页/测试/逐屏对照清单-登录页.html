@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>逐屏对照清单-登录页 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>逐屏对照清单 · 00 登录页</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-26</td><td>登录页返工（DEC-008 登录标识改租户编码）后逐屏对照登记</td><td>已登记</td></tr>
+</tbody></table>
+<blockquote>对照对象：当前实现 <code>tms-frontend/src/views/Login/index.vue</code> + 契约 <code>tms-frontend/src/views/Login/contract-login.yaml</code>（V2.0，登录标识=租户编码）。 对照基准：<code>产品需求-登录页.md</code> V2.0（DEC-008）。 截图目录：<code>测试证据/登录页/</code>。</blockquote>
+<h3>一、逐屏结论</h3>
+<table><thead><tr><th>序号</th><th>屏名</th><th>结论</th><th>说明</th><th>截图/证据</th></tr></thead><tbody>
+<tr><td>1</td><td>登录主视图（账号登录）</td><td>一致</td><td>三字段为「分公司编码 / 账号 / 密码」，与契约 tenantCode/username/password 一致；必填星号齐全；底部说明为「承运商请使用挂靠分公司编码 + 账号 + 密码登录」。</td><td>测试证据/登录页/01-登录主视图.png</td></tr>
+<tr><td>2</td><td>忘记密码·短信自助重置视图</td><td>一致</td><td>字段为「分公司编码 / 手机号 / 短信验证码 / 新密码 / 确认新密码」，与契约 resetTenantCode/mobile/smsCode/newPassword/confirmPassword 一致；发码按钮与返回登录入口可见。</td><td>测试证据/登录页/02-忘记密码重置视图.png</td></tr>
+<tr><td>3</td><td>空表单提交校验</td><td>一致</td><td>不填任何字段点「登录」，出现 3 条校验提示（请输入分公司编码 / 请输入账号 / 请输入密码），窗口期内 0 个 /admin-api 请求，pageerror=0。</td><td>.workbuddy/form-validate-report.json</td></tr>
+<tr><td>4</td><td>编码登录端到端</td><td>一致</td><td>填「JH-HEAD / admin / admin123」提交，先请求 <code>get-id-by-code?code=JH-HEAD</code> 解析租户，再 <code>auth/login</code> 成功，最终跳转 <code>/index</code>；pageerror=0。</td><td>测试证据/登录页/03-编码登录结果.png</td></tr>
+</tbody></table>
+<h3>二、差异登记</h3>
+<p>无界面差异。原「分公司名称」已按 DEC-008 改为「分公司编码」，当前实现与 V2.0 契约一致，属预期变更而非缺陷。</p>
+<h3>三、未观测</h3>
+<p>无。</p>
+<h3>四、证据引用</h3>
+<ul>
+<li><code>测试证据/登录页/01-登录主视图.png</code>（登录主视图，1440×900）</li>
+<li><code>测试证据/登录页/02-忘记密码重置视图.png</code>（重置视图，1440×900）</li>
+<li><code>测试证据/登录页/03-编码登录结果.png</code>（编码登录后进入 /index）</li>
+<li><code>.workbuddy/form-validate-report.json</code>（表单校验门禁 PASS）</li>
+</ul>
+</div>
+</body>
+</html>

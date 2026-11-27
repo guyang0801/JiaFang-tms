@@ -1,0 +1,200 @@
+{
+  "policy": "balanced",
+  "mode": "greenfield",
+  "config_path": "C:\\工作文件\\15-天枢甲方TMS2026\\project.config.yaml",
+  "system_baseline": "SYS-1.0.0",
+  "stages": [
+    "P0",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8"
+  ],
+  "current": "S0",
+  "status": "running",
+  "awaiting_reason": "",
+  "confirmations": [
+    {
+      "stage": "P0",
+      "by": "user",
+      "note": "1/叫禾丰 2/承运商不能拒单。禾丰指派给他就是他的。 3/同意 4/用芋道框架 5/按片区还是业务线是啥意思？原始资料中，md文件都是ai生成的，还没经过审核的。所以只能作为参考，如遇冲突，需请示。",
+      "at": "2026-11-25T21:54:01"
+    },
+    {
+      "stage": "P1",
+      "by": "user",
+      "note": "C；Q5 业务组按片区还是按业务线,与系统设计没有关系；1、客户原始需求的说法也有可能错误，甲方没有应收，这是铁律；2、不做毛利；3、温控上下限、温度曲线这个客户具体的需求是什么；4、不做应收；5、不做毛利；6、a；b",
+      "at": "2026-11-25T22:32:26"
+    },
+    {
+      "stage": "P2",
+      "by": "user",
+      "note": "支付核销回传改为支付管理，进项票改为进项票管理，其余的没问题，3个文件更新后，可以通过了。下一步",
+      "at": "2026-11-25T23:14:57"
+    },
+    {
+      "stage": "P3",
+      "by": "user",
+      "note": "通过",
+      "at": "2026-11-25T23:32:16"
+    },
+    {
+      "stage": "P4",
+      "by": "user",
+      "note": "同意",
+      "at": "2026-11-25T23:34:16"
+    },
+    {
+      "stage": "P5",
+      "by": "user",
+      "note": "没问题，继续吧",
+      "at": "2026-11-25T23:36:21"
+    },
+    {
+      "stage": "P6",
+      "by": "user",
+      "note": "没问题",
+      "at": "2026-11-25T23:43:01"
+    },
+    {
+      "stage": "P7",
+      "by": "user",
+      "note": "没问题",
+      "at": "2026-11-25T23:44:12"
+    },
+    {
+      "stage": "P8",
+      "by": "user",
+      "note": "没问题",
+      "at": "2026-11-25T23:46:39"
+    }
+  ],
+  "stage_log": {
+    "P0": {
+      "entered_at": "2026-11-25T21:49:02",
+      "artifact": "C:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\系统级规划\\项目章程.md",
+      "artifact_bytes": 11556,
+      "completed_at": "2026-11-25T21:54:01",
+      "complete_note": ""
+    },
+    "P1": {
+      "entered_at": "2026-11-25T21:54:02",
+      "artifact": "C:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\系统级规划\\需求规格.md",
+      "artifact_bytes": 17934,
+      "completed_at": "2026-11-25T22:32:26",
+      "complete_note": ""
+    },
+    "P2": {
+      "entered_at": "2026-11-25T22:32:27",
+      "artifact": "C:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\系统级规划\\功能清单.md",
+      "artifact_bytes": 16273,
+      "completed_at": "2026-11-25T23:14:57",
+      "complete_note": ""
+    },
+    "P3": {
+      "entered_at": "2026-11-25T23:14:58",
+      "artifact": "C:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\系统级规划\\概要设计.md",
+      "artifact_bytes": 14753,
+      "completed_at": "2026-11-25T23:32:17",
+      "complete_note": ""
+    },
+    "P4": {
+      "entered_at": "2026-11-25T23:32:17",
+      "artifact": "C:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\系统级规划\\架构设计.md",
+      "artifact_bytes": 11549,
+      "completed_at": "2026-11-25T23:34:16",
+      "complete_note": ""
+    },
+    "P5": {
+      "entered_at": "2026-11-25T23:34:16",
+      "artifact": "C:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\系统级规划\\数据与接口设计.md",
+      "artifact_bytes": 11229,
+      "completed_at": "2026-11-25T23:36:21",
+      "complete_note": ""
+    },
+    "P6": {
+      "entered_at": "2026-11-25T23:36:21",
+      "artifact": "C:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\系统级规划\\模块清单.md",
+      "artifact_bytes": 5975,
+      "completed_at": "2026-11-25T23:43:02",
+      "complete_note": ""
+    },
+    "P7": {
+      "entered_at": "2026-11-25T23:43:02",
+      "artifact": "C:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\系统级规划\\依赖图说明.md",
+      "artifact_bytes": 4205,
+      "completed_at": "2026-11-25T23:44:13",
+      "complete_note": ""
+    },
+    "P8": {
+      "entered_at": "2026-11-25T23:44:13",
+      "artifact": "C:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\系统级规划\\开发路线图.md",
+      "artifact_bytes": 3940,
+      "completed_at": "2026-11-25T23:46:40",
+      "complete_note": ""
+    },
+    "S0": {
+      "entered_at": "2026-11-25T23:57:48"
+    }
+  },
+  "review_choices": {},
+  "visual_evidence": null,
+  "env_lock": {
+    "stage": "S0",
+    "status": "released",
+    "reason": "后台安装 pnpm/Node18/Python PATH + 克隆芋道前端仓（S0 环境补齐）",
+    "started_at": "2026-11-25T23:49:01",
+    "report": "C:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\env-check-report.json",
+    "report_summary": {
+      "pass": true,
+      "failed": [],
+      "generated_at": "2026-11-25T15:57:33.560Z"
+    },
+    "ready_at": "2026-11-25T23:57:42"
+  },
+  "module_index": {
+    "MOD-009": {
+      "state_path": "C:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\modules\\MOD-009\\workflow_state.json",
+      "graph": "C:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\系统级规划\\dependency-graph.yaml",
+      "topo_rank": 0,
+      "upstream_modules": [],
+      "attached_at": "2026-11-25T23:57:48"
+    }
+  },
+  "changes": [],
+  "archived": false,
+  "version": 2,
+  "updated_at": "2026-11-26T15:11:27",
+  "module_sync": {
+    "at": "2026-11-26T15:11:27",
+    "modules": {
+      "MOD-009": {
+        "state_path": "C:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\modules\\MOD-009\\workflow_state.json",
+        "stages_done": [
+          "S0",
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7"
+        ],
+        "s7_done": true
+      }
+    }
+  }
+}

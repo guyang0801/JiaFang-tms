@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>需求沟通记录 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>系统管理 需求沟通记录</h2>
+<blockquote>S2 第 1 步产出。原话照录；助手建议与用户裁决分开写。异议裁决后同步写入决策记录。 需求源：系统级规划冻结基线（<code>00-系统级规划/registries/</code> REQ/FEAT）+ 客户原始 PRD-30 与口径红线（<code>禾丰客户需求/</code>）。</blockquote>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>2026-11-26</td><td>从头按技能流程，第 1 步需求沟通</td><td>草稿</td></tr>
+<tr><td>V0.2</td><td>2026-11-26</td><td>第 1 轮裁决：Q01 沿用租户名、Q02 改判 12 项+任务注册位、Q04 站内信；Q03 用户追问承运商登录口径</td><td>草稿</td></tr>
+</tbody></table>
+<h3>1. 用户原始需求（原话照录，不加工）</h3>
+<ul>
+<li>「你按照菜单来列，这样我们的口径都是一样的。」</li>
+<li>「开始 MOD-009 开发（进入 S0 环境阶段，先盘点代码仓与环境）。」</li>
+<li>「后台装，先推进 S1-S4。」</li>
+<li>「不同意，一个菜单一个 prd。不要合到一起。」</li>
+<li>「系统管理中，写的很不详细。这块主要字段、逻辑等可完全参照芋道现有框架。我看现在字段很少呀，例如租户管理的字段只有4个才。」</li>
+<li>「UI 规范没说呀，要用我们自己的 ui 规范，不用芋道的。」</li>
+<li>「这些是要在产品需求中写的吗？还是说在 prd 中再写。那这个产品需求的意义是啥呢？有些罗嗦了是吧。」</li>
+<li>「你没有按照技能要求执行。把你生成的系统管理的需求全部删掉，然后从头按照技能流程执行吧。」</li>
+</ul>
+<h3>2. 助手复述的理解</h3>
+<ul>
+<li>要做的是：以芋道原生系统管理底座承载甲方 TMS 的 16 项系统管理能力；租户＝分公司强隔离、承运商外部账号非租户、集团只读汇总；本模块是全系统地基。</li>
+<li>不在这次范围内的：业务单据（MOD-005/007）、运力资料（MOD-004）、油价爬虫处理器本体（MOD-003）、企微/短信通道。</li>
+<li>交付口径（按用户反复强调）：<strong>一个菜单一份 PRD</strong>；PRD 写差异与口径，不自创字段、不硬抄芋道字段、不堆砌过程文档；UI 用自有规范（e2e 技能 tn-* 规范），不用芋道原生样式。</li>
+<li>用户确认原话：见 §1（待用户对本次沟通裁决确认）。</li>
+</ul>
+<h3>3. 字段作用预检</h3>
+<blockquote>针对新增/改造字段。沿用芋道的字段不逐条列，只指出处。</blockquote>
+<table><thead><tr><th>页面</th><th>字段</th><th>谁填</th><th>干什么用</th><th>不填会怎样</th><th>结论</th></tr></thead><tbody>
+<tr><td>企业信息管理</td><td>统一社会信用代码</td><td>系统管理员</td><td>进项票校验主体的唯一键</td><td>MOD-007 无法校验主体</td><td>保留</td></tr>
+<tr><td>承运商账号管理</td><td>carrierId/tenantId</td><td>系统管理员</td><td>外部账号挂租户内、定位承运商</td><td>隔离失效</td><td>保留</td></tr>
+<tr><td>承运商账号管理</td><td>expireTime/status</td><td>系统管理员</td><td>到期回收、启停</td><td>离职/到期仍可登录</td><td>保留</td></tr>
+<tr><td>单据编号规则</td><td>前缀/日期/流水</td><td>系统管理员</td><td>全模块统一取号</td><td>并发重号</td><td>保留</td></tr>
+<tr><td>租户管理</td><td>tenant_code</td><td>—</td><td>用户「沿用租户名称」裁决，不引入</td><td>不适用</td><td>删除</td></tr>
+</tbody></table>
+<h3>4. 异议清单（最多 3 条，按影响排序）</h3>
+<table><thead><tr><th>编号</th><th>维度</th><th>异议</th><th>依据</th><th>建议方案＋不采纳后果</th><th>用户裁决</th><th>落点</th></tr></thead><tbody>
+<tr><td>Q01</td><td>一致性冲突</td><td>规划写「登录用租户编码」，但芋道 <code>TenantDO</code> 只有 name，无 code</td><td>同一概念两种叫法；改登录链路动底座</td><td>建议沿用租户名称登录，不加 code；否则改 DO+登录+校验、回归面扩大</td><td><strong>A 沿用租户名称</strong></td><td>DEC-001</td></tr>
+<tr><td>Q02</td><td>范围边界</td><td>16 个 FEAT 中 4 个基线标 P1/二期（编号规则/定时任务/监控/备份容灾）</td><td>一句话覆盖两种工作量</td><td>建议本期 12 项 + 任务注册位；若全做，PRD/原型/测试面扩大约 1/3</td><td><strong>A 12 项+任务注册位</strong>（本轮改判，推翻上一轮&quot;16 项全做&quot;）</td><td>DEC-002</td></tr>
+<tr><td>Q03</td><td>完整性遗漏</td><td>企业信息、承运商账号为新增，字段与边界未定；与 MOD-004 可能重叠</td><td>两个新对象字段未说清</td><td>建议企业信息=甲方档案单表；承运商账号只管生命周期，运力归 MOD-004；否则双写冲突</td><td><strong>A 账号只管生命周期</strong>（用户以追问确认&quot;承运商不是租户&quot;）+ 登录口径见下方追问</td><td>DEC-003</td></tr>
+</tbody></table>
+<h4>Q03 追问：承运商登录要不要填名称（用户问）</h4>
+<ul>
+<li>用户原话：「承运商不是租户是吧，他登录的时候需要填名称吗，还是说只填账号和密码就行了？」</li>
+<li>助手查证结论（基于代码）：</li>
+<li>承运商<strong>不是租户</strong>，是外部账号挂在租户内，靠角色+数据范围隔离——用户理解正确。</li>
+<li>芋道登录机制：<code>VITE_APP_TENANT_ENABLE=true</code> 时「租户名称」框必填（<code>LoginForm.vue:19,173</code>）；前端先 <code>getTenantIdByName(租户名)</code> 拿 tenantId，后端在 tenant_id 下查账号（<code>AdminAuthServiceImpl:86</code>、<code>AdminUserMapper:16</code>）。</li>
+<li><code>AdminUserDO</code> 继承 <code>TenantBaseDO</code>，账号是<strong>租户内唯一</strong>（不同租户可同名），故必须先定租户才能查用户。</li>
+<li>芋道原生 <code>getTenantByWebsite</code>（<code>LoginForm.vue:239-248</code>）可按域名自动带出租户名 → 承运商端若用独立域名，租户名自动填，承运商视觉上只需账号+密码。</li>
+<li>用户裁决：<strong>三字段显式填挂靠租户名</strong>（承运商登录页沿用租户名+账号+密码三件套，租户名填其挂靠的分公司；不改登录链路）。</li>
+</ul>
+<blockquote>补充：消息通道用户裁决 A 站内信为主；UI 规范正本来源用户答「e2e 技能里有」（tn-* 规范，写入 DESIGN.md）。</blockquote>
+<h3>5. 按默认方案处理的小项</h3>
+<table><thead><tr><th>小项</th><th>默认怎么处理</th><th>理由</th></tr></thead><tbody>
+<tr><td>组织/岗位/菜单/行政区划</td><td>芋道原生沿用，字段指出处</td><td>S1 盘点确认可用</td></tr>
+<tr><td>角色/用户</td><td>沿用 RBAC，片区数据权限按甲方五级口径</td><td>REQ-002/009/010</td></tr>
+<tr><td>字典</td><td>沿用，12 态设只读</td><td>规划铁律</td></tr>
+<tr><td>消息/日志/监控页</td><td>沿用原生</td><td>S1 盘点</td></tr>
+<tr><td>公共块</td><td>读项目黄金件，不凭记忆重写</td><td>技能约束</td></tr>
+<tr><td>字段写法</td><td>沿用指芋道出处，新增/改造逐字段写作用</td><td>用户反馈</td></tr>
+</tbody></table>
+<h3>6. 待确认项</h3>
+<table><thead><tr><th>项</th><th>为什么还没定</th><th>暂停原因</th><th>何时解决</th></tr></thead><tbody>
+<tr><td>无</td><td>Q01~Q03 + 2 补充项本轮裁决</td><td>—</td><td>—</td></tr>
+</tbody></table>
+<h3>7. 沟通结论</h3>
+<ul>
+<li>[x] 需求理解已获用户确认（第 1 轮裁决 Q01~Q04 + 承运商登录追问）</li>
+<li>[x] 异议已逐条裁决并写入决策记录（DEC-001~005）</li>
+<li>[x] 字段作用已逐项过检</li>
+<li>[x] 可以进入第 2 步人话评审版</li>
+</ul>
+<p>用户裁决原话：Q01 沿用租户名称；Q02 12 项+任务注册位（本轮改判）；Q03 账号只管生命周期；承运商登录三字段显式填挂靠租户名；Q04 站内信为主。　确认人：用户　日期：2026-11-26</p>
+</div>
+</body>
+</html>

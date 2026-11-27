@@ -1,0 +1,410 @@
+# 公共能力清单（项目侧唯一登记处）
+#
+# 纪律（需求方 2026-11-26 拍板）：高级搜索抽屉 / 表单抽屉分组 / 列设置 / 批量操作条 /
+# 导入 / 导出 / 分页 / 脏检查 / 二次确认 等公共块，必须先封成项目侧组件或方法并登记在本清单，
+# 页面只做调用拼装；清单里没有的实现，禁止在页面手搓。
+#
+# 字段：
+#   id            能力唯一标识（门禁按 id 去重，required 里也写 id）
+#   name/aliases  PRD「公共块口径」对账用的中文名与别名
+#   layer         frontend | backend | shared
+#   kind          component | util | service
+#   reuse         mandatory（强制复用，门禁卡）/ recommended（建议复用）
+#   prd_required  S2 时是否要求 PRD 公共块口径出现该能力名
+#   stages        参与门禁的阶段
+#   providers     ref=组件名或方法名；status=available|planned；path=相对 frontend_root（frontend）/ backend_root（backend）
+#   registered    ref 是否已进 registry/*.yaml 与 component-registry.json
+
+version: 1
+
+capabilities:
+  - id: query.keyword
+    name: 关键字搜索
+    layer: frontend
+    kind: component
+    reuse: mandatory
+    prd_required: true
+    aliases: [关键字查询, 查询区]
+    stages: [S2, S3]
+    providers:
+      - ref: TnSearch
+        status: available
+        path: src/components/TnSearch/src/TnSearch.vue
+        registered: true
+
+  - id: query.advanced
+    name: 高级搜索
+    layer: frontend
+    kind: component
+    reuse: mandatory
+    prd_required: true
+    aliases: [高级查询, 高级搜索抽屉]
+    stages: [S2, S3]
+    providers:
+      - ref: TnQueryDrawer
+        status: available
+        path: src/components/TnQueryDrawer/src/TnQueryDrawer.vue
+        registered: true
+
+  - id: table.columns
+    name: 列设置
+    layer: frontend
+    kind: component
+    reuse: mandatory
+    prd_required: true
+    aliases: [列配置, 显隐排序]
+    stages: [S2, S3]
+    providers:
+      - ref: TnColumnSetting
+        status: available
+        path: src/components/TnColumnSetting/src/TnColumnSetting.vue
+        registered: true
+
+  - id: table.toolbar
+    name: 批量操作条
+    layer: frontend
+    kind: component
+    reuse: mandatory
+    prd_required: true
+    aliases: [批量操作, 列表工具条]
+    stages: [S2, S3]
+    providers:
+      - ref: TnTableToolbar
+        status: available
+        path: src/components/TnTableToolbar/src/TnTableToolbar.vue
+        registered: true
+
+  - id: table.pagination
+    name: 分页
+    layer: frontend
+    kind: component
+    reuse: mandatory
+    prd_required: true
+    aliases: [分页器]
+    stages: [S2, S3]
+    providers:
+      - ref: TnPagination
+        status: available
+        path: src/components/TnPagination/src/TnPagination.vue
+        registered: true
+
+  - id: ui.dirty-check
+    name: 脏检查
+    layer: frontend
+    kind: util
+    reuse: mandatory
+    prd_required: true
+    aliases: [未保存提示, 离开拦截]
+    stages: [S2, S3]
+    providers:
+      - ref: useDirtyCheck
+        status: available
+        path: src/hooks/web/useDirtyCheck.ts
+        registered: true
+
+  - id: ui.confirm
+    name: 二次确认
+    layer: frontend
+    kind: component
+    reuse: mandatory
+    prd_required: true
+    aliases: [确认弹窗, 危险操作确认]
+    stages: [S2, S3]
+    providers:
+      - ref: TnDialog
+        status: available
+        path: src/components/TnDialog/src/TnDialog.vue
+        registered: true
+      - ref: useConfirm
+        status: available
+        path: src/hooks/web/useConfirm.ts
+        # 状态机 hook，不是 registry 里的 UI 组件；弹窗本体 TnDialog 已登记
+        registered: false
+
+  - id: form.drawer
+    name: 表单抽屉
+    layer: frontend
+    kind: component
+    reuse: mandatory
+    prd_required: true
+    aliases: [新增编辑抽屉, 三段式抽屉]
+    stages: [S2, S3]
+    providers:
+      - ref: TnDrawer
+        status: available
+        path: src/components/TnDrawer/src/TnDrawer.vue
+        registered: true
+
+  - id: form.drawer-group
+    name: 表单抽屉分组
+    layer: frontend
+    kind: component
+    reuse: mandatory
+    prd_required: true
+    aliases: [分组表单]
+    stages: [S2, S3]
+    providers:
+      - ref: TnFormSection
+        status: available
+        path: src/components/TnFormSection/src/TnFormSection.vue
+        registered: true
+
+  - id: ui.detail-drawer
+    name: 详情抽屉
+    layer: frontend
+    kind: component
+    reuse: mandatory
+    prd_required: true
+    aliases: [详情页, 详情弹窗, 详情抽屉]
+    stages: [S2, S3]
+    providers:
+      - ref: TnDetailDrawer
+        status: available
+        path: src/components/TnDetailDrawer/src/TnDetailDrawer.vue
+        registered: true
+
+  - id: io.import
+    name: 导入
+    layer: frontend
+    kind: component
+    reuse: mandatory
+    prd_required: true
+    aliases: [批量导入, 导入任务]
+    stages: [S2, S3]
+    # S5 扩展：任务中心条目支持任务级 download 回调与自定义按钮文案（download/downloadLabel），
+    # 供导入失败明细下载等任务型下载复用；导出类任务仍走 downloadTask(id) 适配
+    providers:
+      - ref: TnImportDrawer
+        status: available
+        path: src/components/TnImportDrawer/src/TnImportDrawer.vue
+        registered: true
+
+  - id: io.export
+    name: 导出
+    layer: frontend
+    kind: util
+    reuse: mandatory
+    prd_required: true
+    aliases: [批量导出, 导出任务中心]
+    stages: [S2, S3]
+    providers:
+      - ref: useExportTask
+        status: available
+        path: src/hooks/web/useExportTask.ts
+        registered: true
+
+  - id: ui.permission-tree
+    name: 权限树
+    layer: frontend
+    kind: component
+    reuse: mandatory
+    prd_required: false
+    aliases: [菜单权限树, 部门权限树, 勾选树, 权限勾选树]
+    stages: [S2, S3]
+    providers:
+      - ref: TnPermissionTree
+        status: available
+        path: src/components/TnPermissionTree/src/TnPermissionTree.vue
+        registered: true
+
+  - id: ui.org-tree
+    name: 组织树
+    layer: frontend
+    kind: component
+    reuse: mandatory
+    prd_required: false
+    aliases: [左侧组织树, 组织树面板, 树导航, 左树右表]
+    stages: [S2, S3]
+    providers:
+      - ref: TnOrgTree
+        status: available
+        path: src/components/TnOrgTree/src/TnOrgTree.vue
+        registered: true
+
+  - id: ui.user-picker
+    name: 用户选择器
+    layer: frontend
+    kind: component
+    reuse: mandatory
+    prd_required: false
+    aliases: [选人弹窗, 成员选择器, 批量选人]
+    stages: [S2, S3]
+    providers:
+      - ref: TnUserPicker
+        status: available
+        path: src/components/TnUserPicker/src/TnUserPicker.vue
+        registered: true
+
+  - id: ui.dropdown
+    name: 下拉菜单
+    layer: frontend
+    kind: component
+    reuse: mandatory
+    prd_required: false
+    aliases: [操作列更多, 更多按钮, 下拉]
+    stages: [S2, S3]
+    providers:
+      - ref: TnDropdown
+        status: available
+        path: src/components/TnDropdown/src/TnDropdown.vue
+        registered: true
+
+  # ---- 后端公共能力：S5 先查本段；available 直接调用，planned 先封装同名方法再调用（禁逐菜单手搓）----
+  - id: backend.page
+    name: 后端分页原语
+    layer: backend
+    kind: util
+    reuse: mandatory
+    prd_required: false
+    design_required: true
+    stages: [S4]
+    providers:
+      - ref: BaseMapperX.selectPage
+        status: available
+        path: yudao-framework/yudao-spring-boot-starter-mybatis/src/main/java/cn/iocoder/yudao/framework/mybatis/core/mapper/BaseMapperX.java
+        registered: false
+
+  - id: backend.query.advanced
+    name: 后端高级搜索条件解析
+    layer: backend
+    kind: util
+    reuse: recommended
+    prd_required: false
+    design_required: true
+    stages: [S4]
+    aliases: [QueryConditionResolver.apply]
+    providers:
+      - ref: QueryConditionResolver.apply
+        status: planned
+        evidence: yudao-module-system/src/main/java/cn/iocoder/yudao/module/system/dal/mysql/tenant/TenantMapper.java
+
+  - id: backend.user.lookup
+    name: 用户批量查询映射
+    layer: backend
+    kind: service
+    reuse: mandatory
+    prd_required: false
+    design_required: true
+    stages: [S4]
+    providers:
+      - ref: AdminUserApi.getUserMap
+        status: available
+        path: yudao-module-system/src/main/java/cn/iocoder/yudao/module/system/api/user/AdminUserApi.java
+        registered: false
+
+  - id: backend.creator.nickname
+    name: 创建人昵称填充
+    layer: backend
+    kind: util
+    reuse: recommended
+    prd_required: false
+    design_required: true
+    stages: [S4]
+    aliases: [UserDisplayUtils.fillCreatorNames]
+    providers:
+      - ref: UserDisplayUtils.fillCreatorNames
+        status: planned
+        evidence: yudao-module-system/src/main/java/cn/iocoder/yudao/module/system/controller/admin/tenant/TenantController.java
+
+  - id: backend.excel.read
+    name: Excel 导入读取
+    layer: backend
+    kind: util
+    reuse: mandatory
+    prd_required: false
+    design_required: true
+    stages: [S4]
+    providers:
+      - ref: ExcelUtils.read
+        status: available
+        path: yudao-framework/yudao-spring-boot-starter-excel/src/main/java/cn/iocoder/yudao/framework/excel/core/util/ExcelUtils.java
+        registered: false
+
+  - id: backend.excel.write
+    name: Excel 导出写出
+    layer: backend
+    kind: util
+    reuse: mandatory
+    prd_required: false
+    design_required: true
+    stages: [S4]
+    providers:
+      - ref: ExcelUtils.write
+        status: available
+        path: yudao-framework/yudao-spring-boot-starter-excel/src/main/java/cn/iocoder/yudao/framework/excel/core/util/ExcelUtils.java
+        registered: false
+
+  - id: backend.export.task
+    name: 异步导出任务中心
+    layer: backend
+    kind: service
+    reuse: recommended
+    prd_required: false
+    design_required: true
+    stages: [S4]
+    aliases: [ExportTaskService.submit]
+    providers:
+      - ref: ExportTaskService.submit
+        status: available
+        path: yudao-module-system/src/main/java/cn/iocoder/yudao/module/system/service/common/ExportTaskService.java
+        evidence: yudao-module-system/src/main/java/cn/iocoder/yudao/module/system/service/tenant/TenantExportTaskService.java
+
+  - id: backend.import.failure
+    name: 导入失败明细下载
+    layer: backend
+    kind: service
+    reuse: recommended
+    prd_required: false
+    design_required: true
+    stages: [S4]
+    aliases: [ImportResult.downloadFailureExcel]
+    providers:
+      - ref: ImportResult.downloadFailureExcel
+        status: planned
+        evidence: yudao-module-system/src/main/java/cn/iocoder/yudao/module/system/controller/admin/user/UserController.java
+
+  - id: backend.record.status
+    name: 记录状态变更
+    layer: backend
+    kind: service
+    reuse: recommended
+    prd_required: false
+    design_required: true
+    stages: [S4]
+    aliases: [RecordStatusService.updateStatus]
+    providers:
+      - ref: RecordStatusService.updateStatus
+        status: planned
+        evidence: yudao-module-system/src/main/java/cn/iocoder/yudao/module/system/service/tenant/TenantServiceImpl.java
+
+  - id: backend.record.unique-check
+    name: 唯一性校验器
+    layer: backend
+    kind: util
+    reuse: recommended
+    prd_required: false
+    design_required: true
+    stages: [S4]
+    aliases: [UniqueChecker.check]
+    providers:
+      - ref: UniqueChecker.check
+        status: planned
+        evidence: yudao-module-system/src/main/java/cn/iocoder/yudao/module/system/service/tenant/TenantServiceImpl.java
+
+  - id: backend.audit.log
+    name: 审计与操作日志
+    layer: backend
+    kind: service
+    reuse: mandatory
+    prd_required: false
+    design_required: true
+    stages: [S4]
+    providers:
+      - ref: ApiAccessLog
+        status: available
+        path: yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/apilog/core/annotation/ApiAccessLog.java
+        registered: false
+      - ref: OperateLogApi.getOperateLogPage
+        status: available
+        path: yudao-module-system/src/main/java/cn/iocoder/yudao/module/system/api/logger/OperateLogApi.java
+        registered: false

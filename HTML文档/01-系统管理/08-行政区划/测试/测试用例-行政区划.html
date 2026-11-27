@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>测试用例-行政区划 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>初稿（V1.2 外壳重做版，TC-01~TC-08）</td><td>已发布</td></tr>
+</tbody></table>
+<h2>测试用例 · 行政区划（系统管理 08）</h2>
+<blockquote>S6 用例设计（V1.2 外壳重做版）。基线：<code>产品需求-行政区划.md</code> V1.2（DEC-AREA-006）+ 契约 <code>contract-area.yaml</code>（S3 已冻结）。用例聚焦「树完整可查、只读、IP 查询、菜单挂载、UI 一致性」。</blockquote>
+<table><thead><tr><th>编号</th><th>用例</th><th>前置</th><th>步骤</th><th>预期</th><th>优先级</th></tr></thead><tbody>
+<tr><td>TC-01</td><td>菜单可见与页面加载</td><td>admin 登录（租户 JH-HEAD）</td><td>系统管理 → 地区管理</td><td>菜单可见，页面打开无报错（pageerror=0），标题含品牌「宝奇平台」</td><td>P0</td></tr>
+<tr><td>TC-02</td><td>地区树完整加载（真接口）</td><td>已进页面</td><td>观察树表</td><td>TnTable 两列树表：110000 北京市、120000 天津市…省级行齐全，逐级可展开；网络面有 <code>GET /admin-api/system/area/tree</code></td><td>P0</td></tr>
+<tr><td>TC-03</td><td>只读无写操作</td><td>已进页面</td><td>检查页面控件与网络面</td><td>无新增/编辑/删除入口；业务网络面仅 <code>tree</code>、<code>get-by-ip</code> 两个 GET</td><td>P0</td></tr>
+<tr><td>TC-04</td><td>IP 查询空提交被拦</td><td>弹窗已打开</td><td>不填 IP 直接点「确 定」</td><td>不发出业务请求（无 <code>/admin-api/</code> 命中）；出现「IP 地址不能为空」校验提示；pageerror=0</td><td>P0</td></tr>
+<tr><td>TC-05</td><td>IP 查询合法 IP 回显</td><td>弹窗已打开</td><td>填 <code>114.114.114.114</code> 点「确 定」</td><td>发出 <code>GET /admin-api/system/area/get-by-ip</code>；提示「查询成功」；地址框回显（如「江苏省 南京市」；查不到显示「未知」）</td><td>P1</td></tr>
+<tr><td>TC-06</td><td>菜单记录核验</td><td>连接项目库</td><td>查 <code>system_menu</code> id=271</td><td>记录存在：<code>地区管理</code>、component=<code>system/area/index</code>、status=0 启用、deleted=0</td><td>P1</td></tr>
+<tr><td>TC-07</td><td>下游引用可用（AreaSelect）</td><td>任一引用省市区 cascader 的页面/示例</td><td>抽验三级联动</td><td><code>AreaSelect</code> 基于 <code>/system/area/tree</code> 渲染三级 cascader</td><td>P2</td></tr>
+<tr><td>TC-08</td><td>UI 一致性走查</td><td>已进页面</td><td>对照冻结原型截图与租户管理等同源页面</td><td>卡头（竖条标题+右侧主按钮）、TnTable、TnDialog/TnForm 风格与项目规范一致，无裸 el-* 视觉痕迹</td><td>P0</td></tr>
+</tbody></table>
+<blockquote>接口口径：页面业务网络面只允许 <code>/system/area/tree</code>、<code>/system/area/get-by-ip</code> 两个 GET（PRD §14-3）。 运行态说明：共享 dev 环境 <code>VITE_MOCK_ORGANIZATION=true</code> 属组织管理菜单 scope；本菜单无任何 mock 服务（<code>__mockServed__</code> 空）。</blockquote>
+</div>
+</body>
+</html>

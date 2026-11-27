@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>逐屏对照清单-行政区划 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>逐屏对照清单 · 行政区划（系统管理 08）</h2>
+<blockquote>S6 逐屏对照（V1.2 外壳重做版，2026-11-27）。冻结基准 = <strong>S3 已确认冻结的原型截图</strong>（<code>测试证据/行政区划-原型-list.png</code>，prototype_approval 2026-11-27T00:56:03）+ 已冻结 PRD V1.2 §10/§13/§14。下表逐屏比对冻结原型与当前实现（真接口毕业态）。</blockquote>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>冻结原型 vs 毕业实现两屏对照（结论一致）</td><td>已发布</td></tr>
+</tbody></table>
+<h3>逐屏结论表</h3>
+<table><thead><tr><th>序号</th><th>屏</th><th>冻结口径要点</th><th>当前实现实测</th><th>结论</th></tr></thead><tbody>
+<tr><td>1</td><td>地区树列表主屏</td><td>卡头「全部地区」竖条标题 + 灰字副题 + 右侧主按钮「IP 查询」；TnTable 两列树表（编号/地名）逐级展开；无搜索/分页/勾选/操作列；业务网络面仅 <code>GET /admin-api/system/area/tree</code></td><td>截图 <code>测试证据/行政区划-毕业-list.png</code>：卡头布局与冻结原型一致；110000 北京市…330000 浙江省省级行齐全可展开；无写操作控件；真接口命中 tree</td><td>一致</td></tr>
+<tr><td>2</td><td>IP 查询弹窗</td><td>TnDialog「IP 查询」+ TnForm（IP 必填星号、地址只读回显）+ 页脚「取 消/确 定」；空提交不发请求出校验提示；合法 IP 回显归属（查不到「未知」）</td><td>毕业截图：弹窗结构与冻结原型一致；form_validate_gate PASS（0 请求 + 「IP 地址不能为空」+ pageerror=0 + 品牌标题）；114.114.114.114 回显「江苏省 南京市」+「查询成功」提示</td><td>一致</td></tr>
+</tbody></table>
+<h3>差异清单与处置</h3>
+<table><thead><tr><th>编号</th><th>差异</th><th>处置</th></tr></thead><tbody>
+<tr><td>D1</td><td>毕业态数据与原型态数据细节差异（原型曾以真后端数据评审，两者本就同源）</td><td>无需处置：S3 起原型即真数据评审，毕业态完全同源</td></tr>
+<tr><td>D2</td><td>侧边栏可见「审计日志 / OAuth 2.0 / 三方登录」等芋道内置菜单</td><td>非本菜单范围：菜单可见性归角色管理统一管控（FEAT-M-SYS-004），后续菜单收口时统一裁剪</td></tr>
+</tbody></table>
+<h3>截图索引（冻结版 vs 当前实现）</h3>
+<ul>
+<li>冻结版（S3 确认原型，主列表屏 + IP 弹窗态）：<code>测试证据/行政区划-原型-list.png</code></li>
+<li>当前实现（真接口毕业态，主列表屏 + IP 弹窗回显）：<code>测试证据/行政区划-毕业-list.png</code></li>
+</ul>
+<h3>未观测项</h3>
+<ul>
+<li>无（TC-01~TC-06、TC-08 全部实测；TC-07 下游完整联动留待首个引用 cascader 的业务菜单 S6 覆盖，已在用例表注明）</li>
+</ul>
+</div>
+</body>
+</html>

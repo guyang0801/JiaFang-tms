@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>项目章程 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>项目章程（P0 / G0）</h2>
+<blockquote>版本记录表：<code>版本 | 日期 | 更新内容 | 状态</code></blockquote>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>2026-11-25</td><td>基于客户需求资料起草，待 G0 项目目标确认</td><td>草稿</td></tr>
+<tr><td>V0.2</td><td>2026-11-25</td><td>用户裁决 Q1~Q4，补充资料权威性约束，G0 确认</td><td>待冻结</td></tr>
+</tbody></table>
+<h3>1. 项目背景</h3>
+<p>为禾丰（用户 2026-11-25 裁决：正式名称统一为「禾丰」；需求文档中的「佳禾」仅为未审核草稿里的历史字样，见第 11 节 Q1）建设<strong>甲方货主自用的外调运力 TMS</strong>。客户原始功能基线为 <code>TMS系统功能清单_V3.0_融合版.xlsx</code>：9 个 sheet / 105 项功能 / 12 个模块，其中一期上线 62 项 P0、二期 33 项 P1、三期 10 项 P2。</p>
+<p>现状评估（<code>佳禾需求与现有TMS差异对照.md</code>）：现有天枢主线真正可运行的只有主数据 6 页、系统管理框架与登录页；12 个模块中 9 个基本空白，订单、调度、运输执行、异常、计费对账、外部对接「等于从零起」。一期 62 项 P0 中现有能力只能对上约 8 项。</p>
+<p>因此本项目按 <strong>greenfield</strong> 推进：业务主体从零新建，仅复用天枢已有的组织/用户/角色/字典/主数据底座；先做系统级规划（P0~P8），再逐模块进入 S0~S7。</p>
+<p>依据文档：</p>
+<ul>
+<li><code>禾丰客户需求/佳禾需求与现有TMS差异对照.md</code></li>
+<li><code>禾丰客户需求/佳禾TMS功能架构方案.md</code></li>
+<li><code>禾丰客户需求/PRD-00-总索引.md</code></li>
+<li><code>禾丰客户需求/佳禾TMS菜单清单.md</code></li>
+<li><code>禾丰客户需求/_PRD生成口径红线.md</code></li>
+</ul>
+<h3>2. 建设目标</h3>
+<p><strong>一句话目标</strong>：建成一套支撑甲方货主「发货计划 → 订单 → 运单派给承运商 → 司机执行打卡 → 回单签收 → 应付账单 → 在线对账 → ERP 付款核销」全链路的运输管理系统，一期交付 62 项 P0 能力。</p>
+<p>可验证的目标拆解：</p>
+<ol>
+<li><strong>主链路贯通</strong>：订单 → 运单（＝派车单＝一车货）→ 执行/签收/回单 → 账单，端到端可演示、可测试。</li>
+<li><strong>状态统一</strong>：运单严格使用 12 态固定顺序，权威源为天枢运行代码与《佳禾TMS统一状态字典》V8.0，禁止态零命中。</li>
+<li><strong>钱流单一</strong>：TMS 只有「应付」一条钱流；中标价（＝合同价）为唯一价源，默认执行价＝中标价，改价留痕，对账完成才锁账。</li>
+<li><strong>租户隔离</strong>：分公司＝租户＝唯一甲方（300+ 租户），集团跨租户只读汇总；租户间数据互不可见。</li>
+<li><strong>三端协同</strong>：管理端、承运商端、司机端（微信小程序）按各自职责落地，承运商端以只读为主、唯一写动作为在线对账，司机端零费用。</li>
+<li><strong>外部依赖可降级</strong>：招采中标价同步、ERP 四接口、小禾到货预约均有手工兜底通道，接口未就绪不阻断一期交付。</li>
+</ol>
+<h3>3. 核心业务问题</h3>
+<ol>
+<li>现有系统没有订单、计划调度、派车、司机作业、在途地图、异常闭环、计费引擎、账单、在线对账及三大外部对接代码，主链路能力为零。</li>
+<li>状态口径历史上被纠偏 7 次，PRD/截图/SQL 初始化脚本与运行代码不一致，存在 13 态/14 态/待接单等错误口径混入风险。</li>
+<li>价源与记账口径需锁死：合同价与中标价实为同一笔钱，执行价不是第二价源；异常运费调整是唯一改价通道，异常未闭环不得锁账/进支付。</li>
+<li>三个外部系统（招采、ERP、小禾）的接口规格与联调资源在需求清单中标注「未确认」，是一期关键路径上的最大不确定性。</li>
+<li>300+ 分公司各自为独立甲方，数据权限、项目 5 级树末级挂业务、集团只读汇总等规则若不在地基阶段定死，后期无法低成本纠正。</li>
+</ol>
+<h3>4. 目标用户与角色</h3>
+<table><thead><tr><th>用户</th><th>角色定位</th><th>主要使用场景</th></tr></thead><tbody>
+<tr><td>集团物流部管理员</td><td>跨租户只读汇总、总部口径维护</td><td>价格要素/规则统一维护，查看集团汇总</td></tr>
+<tr><td>分公司物流对接人</td><td>租户内业务主办</td><td>维护项目/线路/运力，下达发货计划，指派运单，处理异常</td></tr>
+<tr><td>分公司/集团财务</td><td>应付复核与对账</td><td>账单复核、中标价 vs 执行价对比、锁账与核销回传</td></tr>
+<tr><td>承运商调度</td><td>外部协作方</td><td>查看指派运单、自主排车派司机、异常上报、在线对账</td></tr>
+<tr><td>司机</td><td>执行末梢（微信小程序）</td><td>接任务、装/卸货打卡、异常上报、电子回单</td></tr>
+<tr><td>集团管理层</td><td>看数</td><td>运输看板、成本分析（二期）</td></tr>
+</tbody></table>
+<h3>5. 业务边界</h3>
+<p><strong>做</strong>：</p>
+<ul>
+<li>三级租户（集团—分公司—业务组）、RBAC 与数据权限；分公司＝租户。</li>
+<li>主数据：项目（最多 5 级树）、仓库（发货地）、收货单位（经销商＝收货人）、货物、线路、作业要求配置；承运商/司机/车辆/资源池、承运合同与价格。</li>
+<li>运输执行：订单、运单、12 态状态机、在途监控、打卡、电子回单、异常事件与规则。</li>
+<li>计费结算（仅应付）：中标价快照、预估账、执行价计算与改价留痕、应付账单、在线对账、锁账、ERP 核销回传。</li>
+<li>三端协同与外部对接（招采/ERP/小禾），每个接口配手工兜底。</li>
+</ul>
+<p><strong>不做</strong>（甲方口径禁区）：</p>
+<ul>
+<li>外部客户/客户档案、应收、收入、毛利、销项票、冷链/温度、货主单位、运营单位。</li>
+<li>三方物流公司的车管中心、网货平台（TMS 内自建）、货源大厅、对外报价/询价。</li>
+<li>现场端独立 App（动作并入司机端，见 <code>佳禾TMS功能架构方案.md</code> K5）。</li>
+<li>智能排线/配载优化（P2 规划项，一期不做；甲方只派给承运商，不配载不排车）。</li>
+</ul>
+<h3>6. 项目范围</h3>
+<ul>
+<li>以一期 62 项 P0 为交付基线；管理端 9 个一级菜单中与 P0 相关的部分 + 承运商端 P0 菜单 + 司机端 2 个 tab。</li>
+<li>44 份 PRD 草稿中标注「一期」的条目；系统管理（租户/角色/用户/岗位/字典）为批次 0 地基。</li>
+<li>油价联动 M2-07 及相关系数规则由二期改一期（2026-11-25 裁决，见 <code>PRD-00-总索引.md</code> V0.3）。</li>
+<li>三大外部对接保留菜单位置并按接口就绪度投入；接口未就绪时以 Excel 导入/人工登记/导出兜底交付。</li>
+<li>本期首个可运行切片按流程铁律为<strong>登录认证页</strong>，后续按依赖批次 1→8 推进。</li>
+</ul>
+<h3>7. 非目标范围</h3>
+<p>明确排除：二期 33 项 P1（成本分析、报表订阅、承运商考核、开票回款等）、三期 10 项 P2（智能排线、网货平台对接等）；旧版 Vue2 页面仅作参考，不纳入当前构建线；天枢既有「客户档案管理」三方历史页不改造、不挂入甲方主干菜单，作为独立事项另行请示。</p>
+<h3>8. 约束条件</h3>
+<ul>
+<li><strong>流程约束</strong>：E2E Dev Workflow v2.1，greenfield 模式，阶段集合 P0~P8 + S0~S7 + S8；G0~G7 与各模块 S2/S6/S7 必停，门禁非 0 不得声明完成。</li>
+<li><strong>技术约束</strong>：PC 端框架已裁决采用 <code>yudao-ui-admin-vue3</code>（Vue3 + Element Plus），JDK 17；存量天枢为 RuoYi-Vue3，底座复用方式在 P4 技术架构阶段细化（Q4 已定框架，不再复议换栈）。</li>
+<li><strong>状态约束</strong>：12 态固定顺序，权威源为运行代码；状态字典 V8.0 等文档仅作参考；禁止态（待竞价/待指派/承运商待接单/13 态/14 态等）不得出现。</li>
+<li><strong>业务硬规则</strong>：指派即出预估账；中标价单源；异常未闭环不许锁账/进支付；TMS 不做资金支付（ERP 付款）；<strong>承运商不能拒单——禾丰指派给承运商即归其执行</strong>（Q2 已裁决，取消「待接单池/拒单/改派」口径）。</li>
+<li><strong>环境约束</strong>：技能门禁 Node ≥ 16.20（本机 16.20.0 已满足）；芋道前端 dev/build 建议 Node ≥ 18，升级在 S0 环境阶段判定。</li>
+<li><strong>资料权威性约束（用户新增）</strong>：<code>禾丰客户需求/</code> 下 58 份 md 均为 AI 生成、未经审核，只能作为参考，不得当作权威真相源；资料之间冲突、或资料与用户裁决冲突时，必须停下请示用户，不得自行取舍。<strong>例外</strong>：功能菜单结构（尤其管理端）经用户 2026-11-25 确认，可作为功能边界依据；字段级、口径级细节仍须逐项请示。</li>
+<li><strong>资料约束</strong>：44 份 PRD 均为「草稿（待老爷评审）」，尚未冻结；系统概要设计 V1.5 / 技术架构 V1.0 被 PRD 引用但未在本工作区落盘，P3/P4 需补齐或复核（Q6）。</li>
+</ul>
+<h3>9. 成功标准</h3>
+<table><thead><tr><th>标准</th><th>判定方法</th></tr></thead><tbody>
+<tr><td>一期 62 项 P0 交付并可复核</td><td>逐项对照 <code>TMS系统功能清单_V3.0_融合版.xlsx</code> P0 标记，进入 P2 功能清单 Registry 并逐项验收</td></tr>
+<tr><td>12 态口径一致</td><td>页面/契约/PRD 与状态字典 V8.0 逐态比对，禁止态命中数为 0</td></tr>
+<tr><td>主链路端到端跑通</td><td>真实浏览器从订单创建到账单锁账/核销回传走通，S6 烟测门禁 exit 0</td></tr>
+<tr><td>异常阻断有效</td><td>负向用例：存在未闭环异常时锁账与支付提报被阻断</td></tr>
+<tr><td>租户隔离有效</td><td>负向用例：A 分公司账号查询不到 B 分公司运单/账单</td></tr>
+<tr><td>价源与改价留痕</td><td>派单锁定中标价快照；默认执行价＝中标价；账单改价日志完整（人/时/前后值/原因）</td></tr>
+<tr><td>外部依赖可降级</td><td>招采/ERP/小禾三接口各有手工兜底通道，接口不可用时主链路仍能完成闭环</td></tr>
+<tr><td>三端职责边界</td><td>承运商端唯一写动作＝在线对账；司机端页面零费用字段</td></tr>
+</tbody></table>
+<h3>10. 版本规划</h3>
+<table><thead><tr><th>版本</th><th>范围</th><th>依据</th></tr></thead><tbody>
+<tr><td>一期</td><td>62 项 P0：系统管理地基、基础数据、运力资源与价格、订单/运单/在途、异常、应付账单对账、运输看板、司机端、承运商端 P0</td><td>差异对照分期表；PRD-00 批次 0~7 中「一期」条目；油价联动改一期</td></tr>
+<tr><td>二期</td><td>33 项 P1：成本分析、报表订阅、承运商考核、开票回款等</td><td>PRD-00 标注「二期」条目</td></tr>
+<tr><td>三期</td><td>10 项 P2：智能排线、网货平台对接等</td><td>差异对照分期表；架构方案 R9/R10</td></tr>
+</tbody></table>
+<p>与 <code>P2 功能清单</code> 的 MVP 标记对齐由后续 P2 阶段以 Registry 机器校验。</p>
+<h3>11. 开放问题与裁决</h3>
+<table><thead><tr><th>编号</th><th>问题</th><th>结论 / 当前状态</th><th>裁决人</th><th>日期</th></tr></thead><tbody>
+<tr><td>Q1</td><td>目录名「禾丰」与需求文档口径「佳禾」不一致</td><td><strong>已裁决：统一使用「禾丰」</strong>；「佳禾」仅作为未审核草稿中的历史字样，不作为正式命名</td><td>用户</td><td>2026-11-25</td></tr>
+<tr><td>Q2</td><td>承运商是否接单/拒单</td><td><strong>已裁决：承运商不能拒单，禾丰指派给他就是他的</strong>；不设待接单池/拒单/改派口径，12 态不变</td><td>用户</td><td>2026-11-25</td></tr>
+<tr><td>Q3</td><td>三大接口未确认是否同意手工兜底</td><td><strong>已裁决：同意</strong>，接口未就绪走手工兜底作为一期验收口径</td><td>用户</td><td>2026-11-25</td></tr>
+<tr><td>Q4</td><td>PC 端框架选择</td><td><strong>已裁决：用芋道框架</strong>（<code>yudao-ui-admin-vue3</code> + JDK 17）</td><td>用户</td><td>2026-11-25</td></tr>
+<tr><td>Q5</td><td>三级租户中「业务组」按片区还是业务线划分</td><td><strong>用户判定：与系统设计无关，本流程不再裁决</strong>；REQ-002/010 按原始清单「项目/片区」隔离口径保留，若后续模块实现确需细化再请示</td><td>用户</td><td>2026-11-25</td></tr>
+<tr><td>Q6</td><td>系统概要设计 V1.5 / 技术架构 V1.0 工作区缺文件</td><td><strong>已裁决：以本流程 P3/P4 产物为准</strong>，原引用仅作背景</td><td>用户</td><td>2026-11-25</td></tr>
+<tr><td>Q7</td><td>原始 md 资料权威性</td><td><strong>用户声明</strong>：全部为 AI 生成、未经审核，仅作参考；遇冲突必须请示用户，不得自行取舍</td><td>用户</td><td>2026-11-25</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

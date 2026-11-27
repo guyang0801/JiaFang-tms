@@ -1,0 +1,81 @@
+{
+  "name": "租户管理-新增提交闭环",
+  "pageerror_whitelist": [
+    "ResizeObserver loop"
+  ],
+  "steps": [
+    {
+      "action": "goto",
+      "path": "/system/tenant/list"
+    },
+    {
+      "action": "wait",
+      "selector": ".el-table__row"
+    },
+    {
+      "action": "click",
+      "selector": "button:has-text('新增租户')"
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "fill",
+      "selector": "input[placeholder='如 JH-TJ-001']",
+      "value": "JH-SMKE-001"
+    },
+    {
+      "action": "fill",
+      "selector": "input[placeholder='请输入分公司全称']",
+      "value": "冒烟测试分公司"
+    },
+    {
+      "action": "fill",
+      "selector": "input[placeholder='请输入联系人']",
+      "value": "冒烟"
+    },
+    {
+      "action": "fill",
+      "selector": "input[placeholder='请输入 11 位联系手机']",
+      "value": "13900009901"
+    },
+    {
+      "action": "fill",
+      "selector": "input[placeholder='请输入管理员账号']",
+      "value": "jhsmoke001"
+    },
+    {
+      "action": "assert_visible",
+      "selector": ".el-drawer:visible [data-token='packageId']"
+    },
+    {
+      "action": "screenshot",
+      "path": "测试证据/租户管理/19-form-filled-real.png"
+    },
+    {
+      "action": "click",
+      "selector": "button:has-text('确 定')"
+    },
+    {
+      "action": "wait",
+      "ms": 3500
+    },
+    {
+      "action": "assert_visible",
+      "selector": "text=冒烟测试分公司"
+    },
+    {
+      "action": "screenshot",
+      "path": "测试证据/租户管理/20-create-result-real.png"
+    }
+  ],
+  "expect_requests": [
+    "POST /admin-api/system/tenant/create",
+    "GET /admin-api/system/tenant/page"
+  ],
+  "forbid_requests": [
+    "mock"
+  ],
+  "assert_no_mock": true
+}

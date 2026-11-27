@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>决策记录-用户管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>决策记录 · 用户管理（03-用户管理）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>v1.0</td><td>2026-11-26</td><td>首版：S2 沟通 Q01~Q03 裁决 + 芋道原生对标差异登记</td><td>生效</td></tr>
+<tr><td>v1.1</td><td>2026-11-26</td><td>DEC-015 改判：初始密码沿用芋道原生、用户首登自行改密；T-USR-05 改为沿用</td><td>生效</td></tr>
+<tr><td>v1.2</td><td>2026-11-26</td><td>DEC-016 新增：S3 原型评审 4 条修订（导出/组织树/重置密码/操作人列）；T-USR-08 改判</td><td>生效</td></tr>
+<tr><td>v1.3</td><td>2026-11-26</td><td>DEC-017 新增：S4 评审修复裁决（查重 scope/重置密码服务端化/删 token/解锁机制/启用校验到期/挂角色失败口径/username 全局唯一升级裁决）</td><td>生效</td></tr>
+</tbody></table>
+<blockquote>菜单级决策台账。沟通记录看过程，本文件看结论。用户裁决后写入，不再反复追究。</blockquote>
+<h3>1. 决策清单</h3>
+<table><thead><tr><th>编号</th><th>阶段</th><th>议题</th><th>可选方案</th><th>结论</th><th>裁决人</th><th>时间</th><th>落点</th></tr></thead><tbody>
+<tr><td>DEC-013</td><td>S2</td><td>承运商外部账号边界（Q01）</td><td>A 归用户管理；B 归独立「承运商账号管理」</td><td><strong>B：用户管理只管内部员工账号生命周期；承运商账号在独立菜单维护，复用同一账号表并以账号类型区分，数据范围由角色管理配置</strong>（与 DEC-003 一致）</td><td>用户</td><td>2026-11-26</td><td>需求沟通记录 §4 Q01；本菜单人话评审卡 2/5</td></tr>
+<tr><td>DEC-014</td><td>S2</td><td>片区/项目授权落点（Q02）</td><td>A 用户管理直接勾；B 只挂角色、数据范围在角色管理配</td><td><strong>B：用户管理只挂角色；租户/公司/业务组/片区/本人五级范围在角色管理配置，账号不直接勾片区/项目</strong>，避免双写</td><td>用户</td><td>2026-11-26</td><td>需求沟通记录 §4 Q02；<code>FEAT-M-SYS-003</code>/REQ-002</td></tr>
+<tr><td>DEC-015</td><td>S2</td><td>开号通知与登录安全策略（Q03，2026-11-26 改判）</td><td>A 短信+账号表单开关；B 站内信为主、短信留配置位、安全策略走登录配置；C 沿用芋道原生初始密码、用户首登自行改密</td><td><strong>C（改判）：开号与重置密码沿用芋道原生逻辑——全局配置初始密码、不逐账号生成、不通知下发；用户首次登录后自行在个人中心改密。5 次失败锁定 30 分钟与异地提醒纳入本期，作为登录安全配置实现，不在用户管理表单做开关 UI；二次验证默认不启用。REQ-008 原「收到通知短信」验收项改为「用初始密码成功登录并自行改密」</strong></td><td>用户</td><td>2026-11-26</td><td>需求沟通记录 §4 Q03；REQ-008（改判）/REQ-100</td></tr>
+<tr><td>DEC-016</td><td>S3</td><td>原型评审 4 条修订（2026-11-26）</td><td>A 维持 V1.0 原型；B 按评审意见修订</td><td><strong>B：①导出放开，走 <code>useExportTask</code> 任务中心异步，任务在导入抽屉任务页签展示，禁前端同步导出；②列表左侧加组织架构树过滤（原型态局部组件 <code>UserOrgTree</code>，S5 评估沉淀公共 <code>TnTreePanel</code> 并登记，节点维护归组织管理菜单）；③重置密码改为一键重置为全局初始密码，仅二次确认、去掉手动输入新密码弹窗；④列表新增「操作人」列（默认隐藏，不参与高级搜索；S4 后端 <code>UserRespVO</code> 补返回 <code>creator</code>）</strong></td><td>用户</td><td>2026-11-26</td><td>PRD V1.1 §2/§4/§7/§8；contract-user.yaml（gates+creator）</td></tr>
+<tr><td>DEC-017</td><td>S4</td><td>开发设计评审修复裁决（2026-11-26，阻塞 1/3/4/5 + 重要 6/7/8）</td><td>A 按 V1.0 设计冻结；B 按评审修复后再冻结</td><td><strong>B：①username/导入查重含逻辑删除 scope（公共 <code>UniqueChecker.check</code> + <code>ALL_LOGICAL_ROWS</code>，与租户菜单 V1.2 同源修法）；②重置密码服务端化——新增 <code>PUT /system/user/reset-password</code>，服务端读 <code>USER_INIT_PASSWORD_KEY</code>，前端只传 id，明文密码不出后端（堵密码泄露面）；③逻辑删除与停用同链路清 token（含 OAuth2 access/refresh）；④锁定复位：登录成功惰性判断到期复位 + 管理员「解锁」按钮（<code>system:user:update</code>），已锁定不可删除；⑤启用校验 <code>expire_time &gt; now</code>，过期必须先改到期日，防到期 Job 循环停用；⑥挂角色失败不回滚创建，前端明确提示并引导编辑重试、写审计；⑦公共 <code>ExportTaskService</code> 由租户菜单 S5 先交付，本菜单禁并行自带封装；⑧username 唯一性升级跨菜单裁决（建议全局唯一，与租户管理 V1.2 L114 对齐），S5 前由需求方+两菜单 owner 会签落定（PRD §10 Q05）</strong></td><td>用户（评审意见采纳）</td><td>2026-11-26</td><td>开发设计 V1.1 §1/§3/§4/§6/§7；G-U01~G-U09</td></tr>
+</tbody></table>
+<p>用户确认原话：</p>
+<ol>
+<li>「你不用管别的菜单的开发，只专注用户管理的实现就可以了，你的建议我都同意」</li>
+<li>「初始密码生成与通知，我觉得也可以用原生的逻辑，让用户自己首次登录后，更改密码就行吧。其他无异议」</li>
+</ol>
+<p>（均为 2026-11-26）</p>
+<h3>2. 芋道原生对标差异（代码核实，口径已确认，S4 落实现方案）</h3>
+<table><thead><tr><th>编号</th><th>差异点</th><th>芋道原生现状（代码证据）</th><th>本项目口径</th><th>处理方向</th></tr></thead><tbody>
+<tr><td>T-USR-01</td><td>超级管理员/租户管理员保护</td><td><code>AdminUserServiceImpl.validateUserNotAdmin</code> 禁止停用/删除 <code>SUPER_ADMIN</code> 与 <code>TENANT_ADMIN</code></td><td>离职停用即时生效</td><td><strong>已采纳推荐</strong>：分公司管理员用自定义角色，不占 <code>TENANT_ADMIN</code>；超级管理员仍保留保护。S4 与角色菜单口径对齐</td></tr>
+<tr><td>T-USR-02</td><td>删除形态</td><td><code>deleteUser</code>/<code>deleteUserList</code> 调 <code>userMapper.deleteById</code>，物理删除并清 token/角色/岗位</td><td>逻辑删除、账号不回收</td><td>需改造删除逻辑（或显式改口径为物理删除），S4 裁决</td></tr>
+<tr><td>T-USR-03</td><td>账号到期日</td><td><code>AdminUserDO</code>/<code>UserRespVO</code> 无 <code>expireTime</code>；<code>expireTime</code> 只在 <code>TenantDO</code></td><td>账号级到期自动回收</td><td>新增账号字段 + 到期扫描/回收任务，S4 设计</td></tr>
+<tr><td>T-USR-04</td><td>账号类型/锁定状态</td><td>原生无 <code>accountType</code>/<code>lockStatus</code> 字段；登录仅验证码 + 登录日志，无 5 次失败锁定、无异地提醒</td><td>只读账号类型、锁定状态展示；REQ-100 必须满足</td><td>账号字段新增；锁定/异地提醒在登录链路实现（DEC-015），S4 设计</td></tr>
+<tr><td>T-USR-05</td><td>初始密码与通知</td><td>导入用全局 <code>USER_INIT_PASSWORD_KEY</code> 固定初始密码，无逐账号生成、无通知下发</td><td><strong>沿用原生</strong>：不逐账号生成、不通知；用户首登自行改密，页面不展示明文</td><td>不改代码；PRD 写清首登改密口径，S4 只核对配置</td></tr>
+<tr><td>T-USR-06</td><td>角色分配入口</td><td>原生为独立接口 <code>system:permission:assign-user-role</code> + 独立&quot;分配角色&quot;弹窗，不在新增/编辑接口内</td><td>人话卡 2 写在抽屉内&quot;挂角色&quot;</td><td>前端在保存后调用原生分配接口拼装，或保留独立按钮；S3 原型前定稿</td></tr>
+<tr><td>T-USR-07</td><td>查询字段</td><td><code>UserPageReqVO</code> 仅 username/mobile/status/createTime/deptId/roleId，无 nickname/expireTime</td><td>高级搜索要按姓名、到期日筛选</td><td>扩查询 VO 与 Mapper 条件，S4 设计</td></tr>
+<tr><td>T-USR-08</td><td>导出</td><td>原生 <code>/system/user/export-excel</code> 为同步前端导出</td><td><strong>改判（DEC-016）</strong>：本期做，走 <code>useExportTask</code> 任务中心异步；禁前端同步导出</td><td>S4 后端补 <code>/system/user/export-task</code> 系列接口；前端已按任务中心口径实现</td></tr>
+<tr><td>T-USR-09</td><td>岗位字段</td><td>原生 <code>postIds</code> 在用户表单与 DO 中</td><td>人话卡暂未写</td><td>建议保留原生岗位字段，S3 原型补入</td></tr>
+<tr><td>T-USR-10</td><td>操作人署名</td><td><code>AdminUserDO</code> 有 <code>creator</code>/<code>updater</code>（BaseDO 自动填充），但 <code>UserRespVO</code> 未返回</td><td>列表新增「操作人」列（DEC-016）</td><td>S4 后端 <code>UserRespVO</code> 补 <code>creator</code> 返回；前端列已就位（默认隐藏）</td></tr>
+</tbody></table>
+<h3>3. 沿用原生、无需改造的部分</h3>
+<ul>
+<li>租户隔离：<code>AdminUserDO extends TenantBaseDO</code>，<code>selectByUsername</code> 等查询自动带 <code>tenant_id</code>；与&quot;一个分公司=一个租户&quot;一致。</li>
+<li>启停即时生效：<code>updateUserStatus</code> 禁用时删除 token，并用 <code>READ_COMMITTED</code> 避免撤权漏判。</li>
+<li>用户 CRUD、分页、导入接口、角色/数据权限分别在 <code>UserController</code> 与 <code>PermissionController</code>，<code>assignRoleDataScope</code> 已在角色侧。</li>
+<li>初始密码：沿用 <code>USER_INIT_PASSWORD_KEY</code> 全局配置，不做逐账号生成与通知下发；用户首次登录后自行改密（DEC-015 改判）。</li>
+<li>组织归属：<code>deptId</code> + 子部门筛选，复用组织管理节点（DEC-009/组织树）。</li>
+<li>登录页已按 DEC-008 增加租户编码查询（<code>getTenantIdByCode</code>），不在用户管理内重复实现。</li>
+</ul>
+<h3>4. 变更记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>变更</th><th>原因</th></tr></thead><tbody>
+<tr><td>v1.0</td><td>2026-11-26</td><td>建立菜单级决策记录</td><td>用户裁决 Q01~Q03，并完成芋道原生代码对标</td></tr>
+<tr><td>v1.2</td><td>2026-11-26</td><td>新增 DEC-016；T-USR-08 改判；新增 T-USR-10</td><td>用户 S3 原型评审提出 4 条修改意见</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

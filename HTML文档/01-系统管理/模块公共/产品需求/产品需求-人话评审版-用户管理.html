@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>产品需求-人话评审版-用户管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>用户管理 · 需求评审版（人话版）</h2>
+<blockquote>S2 第 1 步给用户看的评审卡。用页面级卡片讲人话，确认&quot;我理解得对不对&quot;。 本文件不是验收依据、不冻结原型、不替代正式 PRD。正式原型在 PRD 冻结后的 S3 才做。</blockquote>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>2026-11-26</td><td>初稿：按系统管理第三个菜单出稿</td><td>草稿（待确认）</td></tr>
+</tbody></table>
+<h3>1. 我理解这套功能要做什么</h3>
+<ul>
+<li>给谁用：物流部管理员、分公司系统管理员；集团管理员跨租户只读查看。</li>
+<li>解决什么问题：把 300 个分公司内部的员工账号统一管起来——开号、改资料、启停、到期回收、重置密码、挂角色，并保证登录与隔离口径跟租户管理、组织管理、角色管理对得上。</li>
+<li>这次先做 / 暂不做：先做账号列表 + 新增/编辑 + 批量开号 + 启停/到期回收/重置密码 + 挂角色；暂不做承运商外部账号（归「承运商账号管理」）、不配数据范围（归角色管理）、不建组织树（归组织管理）、不做账号导出、不在本菜单配登录安全开关。</li>
+</ul>
+<h3>2. 页面级需求卡片</h3>
+<h4>卡片 1：账号列表</h4>
+<ul>
+<li><strong>谁会用到</strong>：物流部管理员、分公司系统管理员；集团管理员只读。</li>
+<li><strong>一进来能看到什么</strong>：当前租户内的账号列表，显示账号、姓名、手机号、所属组织、角色、状态、到期日、锁定状态；顶部关键字搜索 + 高级搜索，表格可列设置、分页。</li>
+<li><strong>能做什么操作</strong>：新增账号、批量导入、批量启停、行内编辑/停用/删除、点行看详情；公共块统一调用 <code>TnSearch</code>、<code>TnQueryDrawer</code>、<code>TnColumnSetting</code>、<code>TnTableToolbar</code>、<code>TnPagination</code>。</li>
+<li><strong>做完之后变成什么状态</strong>：新增为&quot;启用&quot;，停用后该账号立即无法登录，删除后进逻辑删除态且账号不回收。</li>
+<li><strong>没数据/出错时看到什么</strong>：空列表提示&quot;请先在角色管理配置角色，再新增账号&quot;；跨租户查询只返回本租户数据，不显示其他分公司账号。</li>
+<li><strong>有疑问的地方</strong>：片区/项目授权到底挂账号还是挂角色，待你裁决（Q02）。</li>
+</ul>
+<h4>卡片 2：新增/编辑账号抽屉</h4>
+<ul>
+<li><strong>谁会用到</strong>：管理员。</li>
+<li><strong>一进来能看到什么</strong>：分「基本信息」「归属与授权」两组。基本信息：账号、姓名、手机号、邮箱、到期日；归属与授权：所属组织（来自组织管理）、角色（多选，来自角色管理）。账号类型只读显示&quot;内部账号&quot;。</li>
+<li><strong>能做什么操作</strong>：填写并保存；必填缺失字段级提示；手机号租户内重复时聚焦手机号框；编辑态离开前脏检查拦截；启停/删除走二次确认。</li>
+<li><strong>做完之后变成什么状态</strong>：保存后按 DEC-008 的「租户编码 + 账号 + 密码」登录；沿用芋道全局配置初始密码，不发通知，用户首次登录后自行在个人中心改密，页面不展示明文。</li>
+<li><strong>没数据/出错时看到什么</strong>：未建角色时提示先到角色管理配置；未建组织时所属组织可留空但不影响保存；手机号重复给出明确提示。</li>
+<li><strong>有疑问的地方</strong>：已裁决——承运商外部账号归独立菜单（Q01）；初始密码用原生逻辑、用户首登自行改密（Q03）。</li>
+</ul>
+<h4>卡片 3：批量开号与导入</h4>
+<ul>
+<li><strong>谁会用到</strong>：物流部管理员（一次给一个分公司开多个号）。</li>
+<li><strong>一进来能看到什么</strong>：<code>TnImportDrawer</code> 导入抽屉，模板列为账号/姓名/手机号/所属组织/角色/到期日；按行校验并显示失败原因。</li>
+<li><strong>能做什么操作</strong>：下载模板、上传、逐行预览、只导入通过校验的行；至少支持 100 个号一次导入。</li>
+<li><strong>做完之后变成什么状态</strong>：导入成功的账号为&quot;启用&quot;，使用芋道全局配置初始密码登录，不发通知、用户首登自行改密；失败行不入库，可下载失败清单修正后重导。</li>
+<li><strong>没数据/出错时看到什么</strong>：模板列缺失或手机号重复时逐行报错，不整批回滚已通过的行。</li>
+<li><strong>有疑问的地方</strong>：已裁决——通知不做（Q03）；本期导出不做，如果确实需要账号导出请明确告知（默认调用 <code>useExportTask</code> 走任务中心）。</li>
+</ul>
+<h4>卡片 4：启停、到期回收与密码重置</h4>
+<ul>
+<li><strong>谁会用到</strong>：管理员。</li>
+<li><strong>一进来能看到什么</strong>：行内&quot;停用/启用&quot;&quot;重置密码&quot;&quot;删除&quot;按钮，危险操作红钮；列表显示锁定状态（5 次失败锁定 30 分钟）。</li>
+<li><strong>能做什么操作</strong>：点按钮先二次确认；停用写明&quot;该账号立即无法登录&quot;；重置密码沿用芋道原生（管理员提交新密码），不做自动通知；到期账号自动回收为停用，续用需管理员重开。</li>
+<li><strong>做完之后变成什么状态</strong>：启用⇄停用；到期→停用；删除→逻辑删除态。</li>
+<li><strong>没数据/出错时看到什么</strong>：账号处于锁定态时管理员可查看锁定原因并解锁；离职停用即时生效，不允许&quot;下月再停&quot;。</li>
+<li><strong>有疑问的地方</strong>：已裁决——5 次锁定与异地提醒作为登录安全配置实现，不在本菜单做开关 UI（Q03）。</li>
+</ul>
+<h4>卡片 5：与组织、角色的分工（不在本菜单配置）</h4>
+<ul>
+<li><strong>谁会用到</strong>：管理员在配置角色时。</li>
+<li><strong>一进来能看到什么</strong>：本菜单维护好的账号与组织归属，会作为角色授权的对象；五级数据范围（租户/公司/业务组/片区/本人）在角色管理配置。</li>
+<li><strong>能做什么操作</strong>：本菜单只挂角色，不勾片区/项目、不维护承运商归属；授权在角色管理/承运商账号管理做。</li>
+<li><strong>做完之后变成什么状态</strong>：账号停用后，引用它的授权自动失效；组织节点停用后，挂在该节点下的账号不可登录。</li>
+<li><strong>没数据/出错时看到什么</strong>：角色管理未配数据范围时提示先配，不在本菜单补配。</li>
+<li><strong>有疑问的地方</strong>：是否允许&quot;账号级例外授权&quot;，待你裁决（Q01/Q02）。</li>
+</ul>
+<h3>3. 公共块调用口径（预登记，正式 PRD 再逐项锚定）</h3>
+<blockquote>项目铁律：清单里的公共块必须先调用已封装实现，页面禁手搓。下列组件均已在 <code>capabilities.yaml</code> 登记且实现可用，锚点来自 <code>tms-frontend/DESIGN.md</code> §六。</blockquote>
+<table><thead><tr><th>公共块</th><th>调用哪个组件/方法</th><th>DESIGN.md 锚点</th><th>本菜单用法</th></tr></thead><tbody>
+<tr><td>关键字搜索</td><td><code>TnSearch</code></td><td>§三、§六</td><td>账号/姓名/手机号单框查询</td></tr>
+<tr><td>高级搜索</td><td><code>TnSearch</code> 发 <code>advanced</code> + <code>TnQueryDrawer</code></td><td>§三、§六</td><td>组织、角色、状态、到期日组合筛选</td></tr>
+<tr><td>列设置</td><td><code>TnColumnSetting</code></td><td>§四、§六</td><td>选择列与操作列恒冻结，业务列可显隐排序</td></tr>
+<tr><td>批量操作条</td><td><code>TnTableToolbar</code></td><td>§四、§六</td><td>批量启停/导入入口，危险动作最右</td></tr>
+<tr><td>分页</td><td><code>TnPagination</code></td><td>§四、§六</td><td>六段 layout，默认 10 条</td></tr>
+<tr><td>表单抽屉</td><td><code>TnDrawer</code></td><td>§五、§六</td><td>新增/编辑账号，调用页面骨架</td></tr>
+<tr><td>表单抽屉分组</td><td><code>TnFormSection</code></td><td>§五、§六</td><td>「基本信息」「归属与授权」两组</td></tr>
+<tr><td>详情抽屉</td><td><code>TnDetailDrawer</code></td><td>§六、§七</td><td>上部账号信息 + 下部操作记录 tab</td></tr>
+<tr><td>导入</td><td><code>TnImportDrawer</code></td><td>§六</td><td>批量开号模板与逐行校验</td></tr>
+<tr><td>导出</td><td>本期不做；如开放则调用 <code>useExportTask</code></td><td>§六</td><td>必须走任务中心异步，禁前端同步导出</td></tr>
+<tr><td>脏检查</td><td><code>useDirtyCheck</code></td><td>§六</td><td>编辑态离开前按契约字段比对拦截</td></tr>
+<tr><td>二次确认</td><td><code>TnDialog</code> + <code>useConfirm</code></td><td>§六</td><td>停用/删除/重置密码三段确认</td></tr>
+</tbody></table>
+<h3>4. 草稿线框（可选）</h3>
+<ul>
+<li>草稿线框：本次未画。</li>
+<li>标注：草稿仅供理解，不作验收依据。</li>
+</ul>
+<h3>5. 请您确认</h3>
+<ul>
+<li>[x] 上面的理解对了</li>
+<li>[x] Q01：承运商外部账号归本菜单还是独立菜单？（已确认：独立「承运商账号管理」，本菜单只管内部账号）</li>
+<li>[x] Q02：片区/项目授权挂账号还是挂角色？（已确认：只挂角色，片区/项目在角色管理配）</li>
+<li>[x] Q03：开号通知与安全策略怎么落？（已确认改判：初始密码沿用芋道原生、不发通知、用户首登自行改密；5 次锁定/异地提醒走登录安全配置；二次验证默认不启用）</li>
+<li>[x] 要改的地方：无（需求方原话「你的建议我都同意」）</li>
+</ul>
+<p>用户确认原话：</p>
+<ol>
+<li>「你不用管别的菜单的开发，只专注用户管理的实现就可以了，你的建议我都同意」</li>
+<li>「初始密码生成与通知，我觉得也可以用原生的逻辑，让用户自己首次登录后，更改密码就行吧。其他无异议」</li>
+</ol>
+<p>确认人：需求方　日期：2026-11-26</p>
+<blockquote>补充说明：初始密码已改判为沿用芋道原生逻辑（全局配置初始密码、不通知、用户首登自行改密）。代码核实后发现仍有芋道原生不覆盖的改造/新增点（账号到期、锁定状态、逻辑删除、角色分配入口等），不改变上述三项裁决，明细见 <code>03-用户管理/产品需求/需求沟通记录-用户管理.md</code> §8 与 <code>03-用户管理/决策记录/决策记录-用户管理.md</code> §2。</blockquote>
+</div>
+</body>
+</html>

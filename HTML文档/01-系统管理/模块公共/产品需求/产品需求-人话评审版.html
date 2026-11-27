@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>产品需求-人话评审版 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>系统管理 人话评审版 · 逐项评审索引（S2 第 2 步）</h2>
+<blockquote>按用户反馈改为一项一项过，不一次性铺开。每项一张人话卡片，放 <code>逐项评审/</code> 目录。 按依赖关系：第 0 项登录页（config <code>entry: true</code> 首切片）→ 第 1 项租户管理 → 其余按 FEAT 顺序。</blockquote>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>2026-11-26</td><td>12 项一次铺开</td><td>已废弃（用户反馈看不过来）</td></tr>
+<tr><td>V0.2</td><td>2026-11-26</td><td>改逐项评审；补入首切片登录页</td><td>草稿</td></tr>
+<tr><td>V0.3</td><td>2026-11-26</td><td>00 登录页已冻结；01 租户管理卡片出稿（Q05~Q07 待裁决）</td><td>草稿</td></tr>
+<tr><td>V0.4</td><td>2026-11-26</td><td>01 租户管理卡片归位到菜单正本目录，修正此前自造逐项评审区的落位错误</td><td>草稿</td></tr>
+<tr><td>V0.5</td><td>2026-11-26</td><td>03 用户管理 S2 沟通出稿，按需求方指令从 02 组织管理切换</td><td>草稿</td></tr>
+<tr><td>V0.6</td><td>2026-11-26</td><td>03 用户管理 Q01~Q03 已裁决（DEC-013~015），待正式 PRD</td><td>草稿</td></tr>
+<tr><td>V0.7</td><td>2026-11-26</td><td>DEC-015 改判：初始密码沿用芋道原生、用户首登自行改密</td><td>草稿</td></tr>
+</tbody></table>
+<h3>逐项评审进度</h3>
+<table><thead><tr><th>序</th><th>菜单</th><th>卡片文件</th><th>状态</th></tr></thead><tbody>
+<tr><td>00</td><td>登录页（首切片，entry=true）</td><td><code>逐项评审/00-登录页.md</code></td><td>已通过（PRD 已冻结）</td></tr>
+<tr><td>01</td><td>租户管理</td><td><code>../01-租户管理/产品需求/产品需求-租户管理.md</code></td><td><strong>评审中</strong>（Q05~Q07 待裁决）</td></tr>
+<tr><td>02</td><td>组织管理</td><td><code>逐项评审/02-组织管理.md</code></td><td>待评审</td></tr>
+<tr><td>03</td><td>用户管理</td><td><code>产品需求-人话评审版-用户管理.md</code></td><td>已裁决（DEC-013~015），待正式 PRD</td></tr>
+<tr><td>04</td><td>角色管理</td><td><code>逐项评审/04-角色管理.md</code></td><td>待评审</td></tr>
+<tr><td>05</td><td>岗位管理</td><td><code>逐项评审/05-岗位管理.md</code></td><td>待评审</td></tr>
+<tr><td>06</td><td>菜单管理</td><td><code>逐项评审/06-菜单管理.md</code></td><td>待评审</td></tr>
+<tr><td>07</td><td>字典管理</td><td><code>逐项评审/07-字典管理.md</code></td><td>待评审</td></tr>
+<tr><td>08</td><td>行政区划</td><td><code>逐项评审/08-行政区划.md</code></td><td>待评审</td></tr>
+<tr><td>09</td><td>企业信息管理</td><td><code>逐项评审/09-企业信息管理.md</code></td><td>待评审</td></tr>
+<tr><td>10</td><td>承运商账号管理</td><td><code>逐项评审/10-承运商账号管理.md</code></td><td>待评审</td></tr>
+<tr><td>11</td><td>消息中心</td><td><code>逐项评审/11-消息中心.md</code></td><td>待评审</td></tr>
+<tr><td>12</td><td>操作日志与审计</td><td><code>逐项评审/12-操作日志与审计.md</code></td><td>待评审</td></tr>
+<tr><td>13</td><td>定时任务（仅注册位）</td><td><code>逐项评审/13-定时任务.md</code></td><td>待评审</td></tr>
+</tbody></table>
+<blockquote>4 项 P1（单据编号规则/定时任务归档/系统监控告警/备份容灾）按 DEC-002 本期仅登记，不写人话卡片。 评审纪律：一次只评审一项，用户确认后推进下一项；全部评审完才起草正式 PRD。</blockquote>
+</div>
+</body>
+</html>

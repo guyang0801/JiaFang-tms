@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "tool": "env-check.mjs",
+  "generated_at": "2026-11-25T15:57:33.560Z",
+  "pass": true,
+  "required": [
+    "Node.js",
+    "Git",
+    "pnpm",
+    "Python",
+    "JDK",
+    "Maven",
+    "浏览器通道",
+    "MySQL",
+    "Redis",
+    "项目配置",
+    "前端仓"
+  ],
+  "node_min_hard": "16.20",
+  "node_min_recommended": "18",
+  "config": {
+    "jdk": "17",
+    "maven": "*\"",
+    "mysqlVersion": "",
+    "redisVersion": "",
+    "backendPort": "8088",
+    "frontendPort": "80",
+    "healthPath": "/actuator/health",
+    "mysqlPort": "3306",
+    "redisPort": "6379",
+    "frontendRoot": "tms-frontend"
+  },
+  "checks": [
+    {
+      "name": "Node.js",
+      "key": "Node.js",
+      "ok": true,
+      "version": "26.13.1",
+      "output": "v26.13.1",
+      "cmd": "C:\\Program Files\\nodejs\\node.exe --version"
+    },
+    {
+      "name": "Git",
+      "key": "Git",
+      "ok": true,
+      "version": "2.56.0",
+      "output": "git version 2.56.0.windows.4",
+      "cmd": "git --version"
+    },
+    {
+      "name": "pnpm",
+      "key": "pnpm",
+      "ok": true,
+      "version": "9.15.9",
+      "output": "9.15.9",
+      "cmd": "pnpm.cmd --version"
+    },
+    {
+      "name": "Python",
+      "key": "Python",
+      "ok": true,
+      "version": "3.14.3",
+      "output": "Python 3.14.3",
+      "cmd": "python --version"
+    },
+    {
+      "name": "JDK",
+      "key": "JDK",
+      "ok": true,
+      "version": "17.0.21",
+      "output": "openjdk version \"17.0.21\" 2026-10-20",
+      "cmd": "java -version"
+    },
+    {
+      "name": "Maven",
+      "key": "Maven",
+      "ok": true,
+      "version": "3.6.3",
+      "output": "Apache Maven 3.6.3 (cecedd343002696d0abb50b32b541b8a6ba2883f)",
+      "cmd": "mvn.cmd -v"
+    },
+    {
+      "name": "浏览器通道",
+      "key": "浏览器通道",
+      "ok": true,
+      "version": "1 found",
+      "output": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+      "cmd": "browser channel probe"
+    },
+    {
+      "name": "MySQL",
+      "key": "MySQL",
+      "ok": true,
+      "version": "",
+      "output": "3306:port open",
+      "cmd": "tcp 127.0.0.1:3306"
+    },
+    {
+      "name": "Redis",
+      "key": "Redis",
+      "ok": true,
+      "version": "",
+      "output": "6379:port open",
+      "cmd": "tcp 127.0.0.1:6379"
+    },
+    {
+      "name": "项目配置",
+      "key": "项目配置",
+      "ok": true,
+      "version": "",
+      "output": "..\\..\\..\\..\\工作文件\\15-天枢甲方TMS2026\\project.config.yaml",
+      "cmd": "config probe"
+    },
+    {
+      "name": "前端仓",
+      "key": "前端仓",
+      "ok": true,
+      "version": "",
+      "output": "tms-frontend",
+      "cmd": "frontend root probe"
+    }
+  ],
+  "failed": [],
+  "warnings": []
+}

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>开发设计-角色管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>开发设计 · 角色管理（系统管理 04）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>首版：S4 设计（含封装审计）</td><td>已冻结</td></tr>
+<tr><td>V1.1</td><td>2026-11-27</td><td>按跨菜单协同评审修订 6 阻塞项 + 4 建议项</td><td>已冻结</td></tr>
+</tbody></table>
+<blockquote>S4 产出 · V1.1。前端一致性承诺 + 后端接口设计 + 封装审计（本菜单：<strong>全部调用已登记件，零新封装</strong>）+ 测试要点 + 自检。 上游：<code>产品需求/产品需求-角色管理.md</code> V0.5（S2 冻结 + S3 已验收「可以了」）；契约 <code>contract-role.yaml</code>（S3 已随原型验收，本阶段不改契约）。 后端事实已实核（2026-11-27）：<code>RoleController</code> 在 <code>controller/admin/permission/</code>、<code>RoleDO extends TenantBaseDO</code>、<code>UserDisplayUtils/QueryConditionResolver/ExportTaskService</code> 均已在仓 <code>service/common/</code> 落地。 V1.1：按跨菜单协同评审修订 6 个阻塞项（预置角色跨菜单矛盾、UserPageReqVO 双 owner 冲突、缺薄适配器落位、commonStatus 时序不实、演示数据纪律冲突、成员抽屉例外未声明）并采纳 4 条建议（撤权验证手段、操作人禁透 user id、assign-users 并发语义、权限码口径）。<strong>1、2 为跨菜单裁决项，结论已按评审建议倾向落笔，待租户/用户菜单 owner 确认。</strong></blockquote>
+<h3>1. 契约对齐</h3>
+<ul>
+<li>契约路径：<code>tms-frontend/src/views/system/role/contract-role.yaml</code></li>
+<li>页面/路由：<code>/system/role</code>（菜单 <code>role</code>，paradigm <code>tn</code>）</li>
+<li>数据令牌（12 项，与契约 signature 一致，S5 不得增删）：<code>name, code, type, sort, status, remark, createTime, operator, dataScope, dataScopeDeptIds, menuIds, userIds</code></li>
+<li>主从联动键：无（单列表页；详情四页签为同实体聚合展示，非主从结构）</li>
+<li>导出任务接口：走公共 <code>useExportTask</code> → 异步任务三接口（创建任务 / 任务查询 / 结果下载）；原生 <code>/system/role/export-excel</code> 保留不接 UI（对齐 DEC-POST-004 禁同步下载）</li>
+</ul>
+<h3>2. UI 一致性承诺 + 封装审计</h3>
+<p>用户既定铁律：公共块先封装后调用，页面只做拼装。逐块审计结论（S3 已实现形态即承诺，S5 不得回退）：</p>
+<table><thead><tr><th>公共块</th><th>落点</th><th>调用/封装决策</th><th>依据</th></tr></thead><tbody>
+<tr><td>页面骨架</td><td><code>index.vue</code></td><td>调用 Tn* 登记件拼装（查询区/卡头/表格/分页四层）</td><td>S3 已实现</td></tr>
+<tr><td>关键字+高级搜索</td><td><code>index.vue</code></td><td>调用 <code>TnSearch</code> + <code>TnQueryDrawer</code>（操作符模式，条件 tag 可移除）</td><td>registry stable，capability <code>query.keyword</code>/<code>query.advanced</code></td></tr>
+<tr><td>卡头按钮区</td><td><code>index.vue</code></td><td>调用 <code>TnTableToolbar</code>（as-primary-bar，data-covers 委派）</td><td>registry stable，capability <code>table.toolbar</code></td></tr>
+<tr><td>表格</td><td><code>index.vue</code></td><td>调用 <code>TnTable</code> + <code>role-columns.ts</code>（含操作人列，<code>:ops-width=300</code> + <code>TnDropdown</code> 收纳）</td><td>registry stable，capability <code>ui.dropdown</code></td></tr>
+<tr><td>列设置</td><td><code>index.vue</code></td><td>调用 <code>TnColumnSetting</code>（锁定列恒显示）</td><td>registry stable，capability <code>table.columns</code></td></tr>
+<tr><td>分页</td><td><code>index.vue</code></td><td>调用 <code>TnPagination</code> 六段</td><td>registry stable，capability <code>table.pagination</code></td></tr>
+<tr><td>新增/编辑抽屉</td><td><code>RoleForm.vue</code></td><td>调用 <code>TnDrawer</code>+<code>TnFormSection</code>，code 系统生成只读，脏检查走 <code>useDirtyCheck</code></td><td>registry stable，capability <code>form.drawer</code>/<code>ui.dirty-check</code></td></tr>
+<tr><td>功能权限抽屉</td><td><code>RoleAssignMenuForm.vue</code></td><td>调用 <code>TnDrawer</code> + <code>TnPermissionTree</code>（只加载可见菜单 <code>visibleMenusOf</code>，隐藏菜单不进树）</td><td>registry stable，capability <code>ui.permission-tree</code></td></tr>
+<tr><td>数据权限抽屉</td><td><code>RoleDataPermissionForm.vue</code></td><td>调用 <code>TnDrawer</code> + <code>TnPermissionTree</code>（部门树五档）</td><td>registry stable</td></tr>
+<tr><td>详情抽屉</td><td><code>RoleDetailDrawer.vue</code></td><td>调用 <code>TnDetailDrawer</code> 四页签；审计 tab 为「待接入」占位（禁假时间线，D-T-02），S5 接真实审计接口</td><td>registry stable，capability <code>ui.detail-drawer</code></td></tr>
+<tr><td>成员抽屉</td><td><code>RoleMembersDrawer.vue</code></td><td>原生 table 规避列 prop 契约限制（S3 评审通过形态）；勾选列 <code>TnCheckbox</code>（<code>:model-value</code> 非白名单写法）、<code>TnSearch :show-advanced=false</code>、<code>TnPagination</code>、<code>TnDialog</code>+<code>useConfirm</code></td><td>S3 已验收</td></tr>
+<tr><td>用户选择器</td><td><code>TnUserPicker</code></td><td><strong>复用登记件</strong>（组合搜索：TnSearch 关键字 + TnQueryDrawer 高级；禁再手搓选择弹窗）</td><td>registry stable，capability <code>ui.user-picker</code></td></tr>
+<tr><td>导出任务中心</td><td><code>RoleExportTask.vue</code></td><td>调用 <code>useExportTask</code> 任务中心，无同步下载</td><td>铁律</td></tr>
+<tr><td>状态选项</td><td><code>role-options.ts</code></td><td><strong>依赖声明（评审阻塞项 4）</strong>：<code>commonStatus.ts</code> 为岗位菜单 S5 新增件（尚不在仓），角色 <code>statusMetaOf</code> S5 转调 <code>commonStatusMetaOf</code>，<strong>交付时序为岗位先交付、角色依赖其后</strong>；若岗位延期则将 commonStatus 抽到更早的公共批次先行落地，不由角色侧自建等价实现</td><td>岗位 V1.1 §2；一处封装多菜单复用</td></tr>
+</tbody></table>
+<p>封装纪律承诺：</p>
+<ul>
+<li>S5 页面层禁止裸 <code>el-*</code>（TnUserPicker/TnPermissionTree 等登记件内部的 El* 已按 registry allowed 放行）、禁止硬编码 hex/字号/圆角。</li>
+<li>本菜单<strong>零新封装</strong>：S3 阶段已把缺口补齐（TnPermissionTree/TnUserPicker/TnDropdown），S4 无新增登记件计划；<code>commonStatus.ts</code> 由岗位菜单 S5 封装、角色<strong>声明依赖并后行交付</strong>（见 §2 状态选项行）。</li>
+<li>后端「操作人」填充<strong>直接调静态封装 <code>UserDisplayUtils</code></strong>，不复制进 Controller 私有方法（租户菜单 §5.1 禁项对齐）。</li>
+</ul>
+<h3>3. 按钮与状态</h3>
+<table><thead><tr><th>按钮</th><th>权限码</th><th>触发状态</th><th>接口</th><th>结果状态</th></tr></thead><tbody>
+<tr><td>新增角色</td><td><code>system:role:create</code></td><td>表单抽屉（新建，code 系统生成）</td><td>POST <code>/system/role/create</code></td><td>列表刷新 + Toast</td></tr>
+<tr><td>编辑</td><td><code>system:role:update</code></td><td>表单抽屉（回显；内置角色不显示）</td><td>PUT <code>/system/role/update</code></td><td>列表刷新</td></tr>
+<tr><td>功能权限</td><td><code>system:permission:assign-role-menu</code></td><td>功能权限抽屉（三级树）</td><td>POST <code>/system/permission/assign-role-menu</code></td><td>保存即生效（登录后可见）</td></tr>
+<tr><td>数据权限</td><td><code>system:permission:assign-role-data-scope</code></td><td>数据权限抽屉（五档+部门树）</td><td>POST <code>/system/permission/assign-role-data-scope</code></td><td>保存即生效</td></tr>
+<tr><td>成员·批量添加</td><td><code>system:role:update</code></td><td>TnUserPicker 多选 → 二次确认（N 个账号）</td><td>POST <code>/system/role/assign-users</code></td><td>追加式绑定，原角色保留</td></tr>
+<tr><td>成员·移除（单个/批量）</td><td><code>system:role:update</code></td><td>行内移除 / 勾选「批量移除（N）」→ 二次确认</td><td>DELETE <code>/system/role/remove-user</code>、<code>/system/role/remove-users</code></td><td>只解绑「用户↔当前角色」</td></tr>
+<tr><td>启用/停用</td><td><code>system:role:update</code></td><td>二次确认（「更多」内；停用即撤权）</td><td>PUT <code>/system/role/update</code>（全量提交，<strong>设计阶段定死</strong>；原生无 <code>update-status</code> 端点）</td><td>状态标签翻转</td></tr>
+<tr><td>删除</td><td><code>system:role:delete</code></td><td>二次确认（「更多」内红字；引用校验后端拦截）</td><td>DELETE <code>/system/role/delete</code></td><td>行移除</td></tr>
+<tr><td>批量删除</td><td><code>system:role:delete</code></td><td>工具条二次确认</td><td>DELETE <code>/system/role/delete-list</code></td><td>选中行移除</td></tr>
+<tr><td>导出</td><td><code>system:role:export</code></td><td><code>useExportTask</code> 异步任务</td><td>任务三接口（公共 <code>ExportTaskService</code>，见 §4 缺口）</td><td>任务中心下载</td></tr>
+<tr><td>详情</td><td><code>system:role:query</code></td><td>名称超链打开 <code>TnDetailDrawer</code></td><td>GET <code>/system/role/get</code> + 权限/成员聚合</td><td>四页签只读</td></tr>
+</tbody></table>
+<p>状态机：</p>
+<pre><code>启用(0/1 CommonStatusEnum) --停用确认(PUT /update 全量提交)--&gt; 停用(停用即撤权) --启用确认--&gt; 启用
+内置角色(TENANT_ADMIN/集团驻场只读, type=system)：名称超链可看详情，编辑/启停/删除不渲染，成员入口直显（非「更多」）
+任意自定义角色 --删除确认--&gt; 软删；被用户引用时后端报错原文透出（ROLE_NOT_EXISTS/引用校验）</code></pre>
+<h3>4. 后端设计</h3>
+<ul>
+<li>DO/表：<code>RoleDO</code>（<code>system_roles</code>）<strong>已核实 extends <code>TenantBaseDO</code></strong>，租户隔离由 <code>TenantLineInterceptor</code> 自动完成，零手写租户 SQL；<code>UserRoleDO</code>（用户-角色关联）不改。</li>
+<li><strong>预置角色归属（评审阻塞项 1，跨菜单裁决项）</strong>：更正 V1.0 不实声明——<strong>芋道原生建租户只联动 <code>TENANT_ADMIN</code></strong>；「集团驻场只读」为本项目新增角色，且租户管理 V1.2（已冻结）create 联动清单（租户 + TENANT_ADMIN + 管理员账号 + 套餐授权）不含它。登记 <strong>gap-role-preset-readonly</strong>：该角色当前无人负责创建，归属二选一待裁决——①租户菜单补 create 联动变更流（按变更流程走，不动已冻结 PRD 正文）；②本菜单初始化脚本/运维手工建，登记到公共批次。裁决前 AT-13 不得判通过（验收以缺口闭环为前提）。AT-13（预置角色）走 S4/S5 联调验证，AT-08（选择器组合搜索）为独立用例，编号勿混。</li>
+<li><strong>操作人归一口径（评审建议采纳）</strong>：<code>RoleRespVO</code> 增加 <code>creatorName</code> + <code>updaterName</code>（展示层字段）；Controller 的 <code>page</code>/<code>get</code> 两处直接调静态封装 <code>UserDisplayUtils.fillCreatorNames(...)</code>（updater 变体同理，<strong>禁止复制进 Controller 私有方法</strong>）；system/seed 归「系统」，空值归「-」。<strong>前端只取 <code>updaterName || creatorName</code>，空值归 <code>&#x27;-&#x27;</code>，禁回退原始 <code>updater/creator</code> 值（禁止透出 user id / seed）</strong>——V1.1 已同步修 <code>index.vue</code> 归一逻辑。</li>
+<li>VO/DTO：</li>
+<li><code>RolePageReqVO</code> 增加 <code>keyword</code>（角色名称模糊）<strong>与 <code>conditions</code>（<code>List&lt;QueryCondition&gt;</code> 通用结构，与租户/用户/岗位菜单同口径）</strong>；<code>RoleSaveReqVO</code> 不动。</li>
+<li><strong><code>UserPageReqVO</code> 归用户菜单单一 owner（评审阻塞项 2，跨菜单裁决项）</strong>：用户管理 V1.1 G-U06 已规划 +nickname+expireTime 区间+conditions，本文档不再并列申报，<strong>落位清单该行改「无（用户菜单 owner）」</strong>；终局 VO = <code>nickname + keyword + conditions + expireTime 区间</code> 一次改到位（V1.1 按评审建议倾向落笔，待用户菜单 owner 确认）。角色菜单仅<strong>声明依赖</strong>：S5 联调时该 VO 必须已含 <code>roleId/nickname/keyword/conditions</code>，若未就绪按缺口登记阻塞联调，不自行改文件。</li>
+<li>高级搜索链路：<code>RoleServiceImpl.getRolePage</code> 构建查询时调既有封装 <strong><code>QueryConditionResolver.apply(query, keyword, conditions, fieldMetas)</code></strong>，<code>fieldMetas</code> 覆盖 name（模糊）/code（精确）/type/status/createTime 与 <code>TnQueryDrawer</code> 字段同源；不自行解析 conditions。</li>
+<li>成员批量绑定/解绑（Q-R04/Q-R07 落点，4 个新端点进 <code>RoleController</code>，前端 API 已按此路径实现）：</li>
+<li><code>GET /system/role/user-page</code>：透传 <code>roleId+分页+keyword+conditions</code> 到 <code>userService.getUserPage</code>（复用 <code>UserPageReqVO.roleId</code> 原生过滤）。</li>
+<li><code>POST /system/role/assign-users</code>：<code>PermissionService</code> 新增 <code>assignRoleUsers(roleId, userIds)</code>——逐用户取现有 roleIds <strong>并集后重设</strong>（追加式不覆盖），批量收集旧授权一次性写入，事务包裹。</li>
+<li><code>DELETE /system/role/remove-user</code> / <code>DELETE /system/role/remove-users</code>：<code>PermissionService</code> 新增 <code>removeRoleUsers(roleId, userIds)</code>——仅从各用户 roleIds 中剔除当前 roleId，不影响其他角色；事务包裹，写操作日志。</li>
+<li>内置角色保护：create/update/delete/update 入口 <code>validateRole</code> 补 <code>type=system</code> 校验（前端已隐藏入口，后端兜底）；code 建后锁定（update 请求忽略 code 变更）。</li>
+<li>审计操作日志：详情四页签「操作日志」接框架操作日志（<code>@LogRecord</code>/OperateLog）按角色维度查询。<strong>演示数据纪律对齐租户 D-T-02（评审阻塞项 5）：禁排假时间线</strong>——V1.1 已将详情审计 tab 改为「待接入」占位（删 V1.0 演示条目）；成员抽屉演示成员移出组件、mock 只进 <code>src/mock/role.ts</code>（CL4，对齐岗位 V1.2 mock 行写法），S5 接真实接口后随毕业删除。</li>
+<li>Mapper/Service：<code>RoleMapper.selectPage</code> 交给 <code>QueryConditionResolver</code>（<code>backend.page</code> 分页原语不变）；成员/绑定解绑事务见上表。</li>
+<li>事务边界：单表写操作沿用原生；<code>assign-users</code>/<code>remove-users</code> 为批量授权写，<strong>Service 层 <code>@Transactional</code> 包裹</strong>，部分失败整体回滚。</li>
+<li>幂等策略：<code>assign-users</code> 并集重设天然幂等（重复提交结果一致）；<code>remove-users</code> 剔除不存在绑定不报错（幂等）；create 幂等由前端一次提交 + 后端名称唯一校验保证。</li>
+<li><strong>assign-users 并发语义（评审建议采纳，注明接受）</strong>：逐用户「读旧-并集-重设」与芋道原生 <code>assign-user-role</code> 同险——两个管理员并发操作同一用户时有丢失更新风险；<strong>本设计注明接受、不加锁</strong>（与原生口径一致，后人不得当 bug 修）。</li>
+<li><strong>权限码口径（评审建议采纳）</strong>：① <code>GET /system/role/user-page</code> 读端点登记 <code>system:role:query</code>；② 成员写操作（assign-users/remove-user/remove-users）统一 <strong><code>system:role:update</code></strong>——与用户菜单 <code>system:permission:assign-user-role</code>（原生全量重设语义）是<strong>两个入口、两套权限码，PRD 有意</strong>（Q-R04 按角色视角的追加式窄授权，不给角色管理员全量重设用户角色的能力）；③ 用户菜单挂角色保留原生全量重设。两菜单联调 checklist 增加一条：<strong>「用户编辑抽屉必须预填现有角色」</strong>（防用户侧全量重设覆盖角色侧追加的授权）。</li>
+<li>错误码：沿用原生 <code>ROLE_NOT_EXISTS</code>、名称重复错误码；「内置角色禁改禁删」「用户被引用删除报错」原文透出，前端 Toast 原文。</li>
+<li>缺口登记（gap-role-export-task）：角色导出<strong>对接租户/用户/岗位统一三口径——公共 <code>ExportTaskService</code> 薄适配</strong>（与岗位 V1.1 §4 同口径），gap 仅指「角色侧薄适配层 + 角色导出模板」待补；前端 mock 任务三接口仅作联调兜底，<strong>毕业以真实后端公共 <code>ExportTaskService</code> 可用为准，若未交付按「mock 过渡」标注、不判「已交付」</strong>。<code>/export-excel</code> 保留不接 UI。</li>
+<li>存量核查项（非缺口）：<code>RoleDO</code> 虽为 TenantBaseDO，S5 联调时需实核存量角色行 <code>tenant_id</code> 是否已由租户初始化逻辑回填（含 1 租户内置角色）；若有空值行按岗位 gap-post-tenant-migrate 同口径补迁移脚本，单列登记不并入本设计实现。</li>
+</ul>
+<p>后端公共能力落点（全部调用已封装实现，不手搓）：</p>
+<table><thead><tr><th>能力 id</th><th>能力名</th><th>落点</th></tr></thead><tbody>
+<tr><td><code>backend.page</code></td><td>后端分页原语</td><td><code>RoleMapper</code> 继承 <code>BaseMapperX</code>，<code>selectPage</code> 走 <code>PageResult</code>，不手写 count/limit</td></tr>
+<tr><td><code>backend.query.advanced</code></td><td>后端高级搜索条件解析</td><td><code>RoleServiceImpl.getRolePage</code> 调 <code>QueryConditionResolver.apply(...)</code>；用户侧同构复用</td></tr>
+<tr><td><code>backend.user.lookup</code></td><td>用户批量查询映射</td><td>Controller 调 <code>adminUserApi.getUserMap(userIds)</code> 批量取用户，禁止逐行查库</td></tr>
+<tr><td><code>backend.creator.nickname</code></td><td>操作人昵称填充</td><td>直接调静态 <code>UserDisplayUtils.fillCreatorNames(...)</code>，不复制进 Controller 私有方法</td></tr>
+<tr><td><code>backend.audit.log</code></td><td>审计与操作日志</td><td>沿用 <code>TenantBaseDO</code> creator/updater + 框架操作日志（<code>@LogRecord</code>），角色不新增手写日志表</td></tr>
+<tr><td><code>backend.excel.write</code></td><td>Excel 导出写出</td><td>角色导出经公共 <code>ExportTaskService</code> 薄适配，写出复用同一 <code>ExcelUtils.write</code> 原语（原生 <code>/export-excel</code> 已用，保留不接 UI）；不在角色侧手写 Excel 生成</td></tr>
+<tr><td><code>backend.excel.read</code></td><td>Excel 导入读取</td><td>本期不做角色导入（PRD §6 口径）；如后续开放统一并入公共导入能力专项、用 <code>ExcelUtils.read</code>，不在角色侧手写解析</td></tr>
+<tr><td><code>backend.export.task</code></td><td>异步导出任务中心</td><td>角色为<strong>薄适配公共 <code>ExportTaskService</code></strong>；gap-role-export-task 跟踪角色侧适配与模板</td></tr>
+</tbody></table>
+<h3>5. 代码文件落位清单</h3>
+<blockquote>相对各自仓根；S5 按表落地，<code>complete S5</code> 用 <code>code_layout_gate.mjs</code> 对账。</blockquote>
+<table><thead><tr><th>产物</th><th>固定路径</th><th>状态</th></tr></thead><tbody>
+<tr><td>页面</td><td><code>tms-frontend/src/views/system/role/index.vue</code></td><td>修改（操作人归一已落；S5 对接 keyword/conditions 实参、状态项转调 commonStatus）</td></tr>
+<tr><td>表单抽屉</td><td><code>tms-frontend/src/views/system/role/RoleForm.vue</code></td><td>修改（同上状态项）</td></tr>
+<tr><td>功能权限抽屉</td><td><code>tms-frontend/src/views/system/role/RoleAssignMenuForm.vue</code></td><td>无</td></tr>
+<tr><td>数据权限抽屉</td><td><code>tms-frontend/src/views/system/role/RoleDataPermissionForm.vue</code></td><td>无</td></tr>
+<tr><td>详情抽屉</td><td><code>tms-frontend/src/views/system/role/RoleDetailDrawer.vue</code></td><td>修改（审计 tab 改「待接入」占位，删假时间线；S5 接真实审计接口）</td></tr>
+<tr><td>成员抽屉</td><td><code>tms-frontend/src/views/system/role/RoleMembersDrawer.vue</code></td><td>修改（demoMembers 移出组件，回退数据改读 mock；S5 切真实 <code>/system/role/user-page</code>）</td></tr>
+<tr><td>导出任务</td><td><code>tms-frontend/src/views/system/role/RoleExportTask.vue</code></td><td>修改（对齐公共 <code>ExportTaskService</code> 任务三接口口径）</td></tr>
+<tr><td>页面级 Mock</td><td><code>tms-frontend/src/mock/role.ts</code></td><td>新增（成员演示行移入；<strong>MockRoute 式</strong>——<code>role.user-page</code> 经 <code>registry.ts</code>+<code>main.ts</code> 装载由适配器拦截，页面层零 mock import，gate 判据；S5 接真实接口后删文件+registry 记录）</td></tr>
+<tr><td>列定义</td><td><code>tms-frontend/src/views/system/role/role-columns.ts</code></td><td>无</td></tr>
+<tr><td>选项</td><td><code>tms-frontend/src/views/system/role/role-options.ts</code></td><td>修改（状态项转调 commonStatus，其余保留）</td></tr>
+<tr><td>契约</td><td><code>tms-frontend/src/views/system/role/contract-role.yaml</code></td><td>无（S3 已验收）</td></tr>
+<tr><td>API</td><td><code>tms-frontend/src/api/system/role/index.ts</code></td><td>修改（按需对齐 keyword/conditions 实参；4 个成员端点路径已定不再改）</td></tr>
+<tr><td>选择器登记件（复用不改）</td><td><code>tms-frontend/src/components/TnUserPicker/src/TnUserPicker.vue</code></td><td>无</td></tr>
+<tr><td><strong>封装复用</strong></td><td><code>tms-frontend/src/constants/commonStatus.ts</code></td><td>岗位菜单 S5 新增，角色纯调用（依赖其后交付）</td></tr>
+<tr><td>Controller</td><td><code>tms-backend/yudao-module-system/.../controller/admin/permission/RoleController.java</code></td><td>修改（+4 个成员端点；page/get 调 <code>UserDisplayUtils</code> 填操作人；<strong>路径已实核 <code>controller/admin/permission/</code></strong>）</td></tr>
+<tr><td>VO</td><td><code>tms-backend/.../controller/admin/permission/vo/role/RoleRespVO.java</code></td><td>修改（+creatorName/updaterName）</td></tr>
+<tr><td>VO</td><td><code>tms-backend/.../controller/admin/permission/vo/role/RolePageReqVO.java</code></td><td>修改（+keyword、+conditions 通用结构）</td></tr>
+<tr><td>VO</td><td><code>tms-backend/.../controller/admin/user/vo/user/UserPageReqVO.java</code></td><td><strong>无（用户菜单单一 owner，评审阻塞项 2 裁决项）</strong>——终局 VO=nickname+keyword+conditions+expireTime 区间由用户菜单一次改到位；角色仅声明依赖（G-U06），未就绪则按缺口登记阻塞联调</td></tr>
+<tr><td>Service</td><td><code>tms-backend/.../service/permission/RoleService.java</code></td><td>无</td></tr>
+<tr><td>ServiceImpl</td><td><code>tms-backend/.../service/permission/RoleServiceImpl.java</code></td><td>修改（getRolePage 调 <code>QueryConditionResolver.apply</code>；validateRole 补内置保护）</td></tr>
+<tr><td>Service</td><td><code>tms-backend/.../service/permission/PermissionService.java</code></td><td>修改（+assignRoleUsers/+removeRoleUsers）</td></tr>
+<tr><td>ServiceImpl</td><td><code>tms-backend/.../service/permission/PermissionServiceImpl.java</code></td><td>修改（两方法实现，事务包裹）</td></tr>
+<tr><td>DO</td><td><code>tms-backend/.../dal/dataobject/permission/RoleDO.java</code></td><td>无（已 extends TenantBaseDO，实核）</td></tr>
+<tr><td>Mapper</td><td><code>tms-backend/.../dal/mysql/permission/RoleMapper.java</code></td><td>修改（keyword/conditions 交给 <code>QueryConditionResolver</code>）</td></tr>
+<tr><td>导出薄适配器</td><td><code>tms-backend/.../service/permission/RoleExportTaskService.java</code></td><td><strong>新增（评审阻塞项 3）</strong>——gap-role-export-task 的「角色侧薄适配层」本体：装配角色导出模板并调公共 <code>ExportTaskService.submit/get</code>（对齐岗位 V1.2 薄适配落位，如公共批次另有约定则跟齐）</td></tr>
+<tr><td>公共封装（复用不改）</td><td><code>tms-backend/.../service/common/{UserDisplayUtils,QueryConditionResolver,ExportTaskService}.java</code></td><td>无</td></tr>
+</tbody></table>
+<h3>6. 测试要点</h3>
+<table><thead><tr><th>用例号</th><th>覆盖点</th><th>判定标准</th></tr></thead><tbody>
+<tr><td>AT-01</td><td>列表令牌</td><td>12 令牌齐全含操作人，与契约逐一对应</td></tr>
+<tr><td>AT-02</td><td>关键字搜索</td><td>keyword 命中角色名称（模糊），结果正确</td></tr>
+<tr><td>AT-03</td><td>高级搜索</td><td>TnQueryDrawer 名称/标识/类型/状态/创建时间区间操作符模式；<strong>判定含后端命中验证：conditions 经 <code>QueryConditionResolver</code> 解析后查询结果正确</strong></td></tr>
+<tr><td>AT-04</td><td>新增/编辑</td><td>code 系统生成只读、建后锁定；必填（name/sort/status）缺一不提交；脏检查拦截</td></tr>
+<tr><td>AT-05</td><td>功能权限树</td><td>只显示可见菜单（隐藏菜单不进树）；勾父带子、半选一并提交；保存即生效</td></tr>
+<tr><td>AT-06</td><td>数据权限</td><td>原生五档；指定部门必勾；多角色取最宽；A 租户拿不到 B 租户数据（TenantBaseDO 原生隔离）</td></tr>
+<tr><td>AT-07</td><td>成员批量配置</td><td>批量添加追加式不覆盖；重复勾选不重复插入；移除（单个/批量）只解绑当前角色；勾选列+表头全选仅当前筛选集；二次确认写明 N 个账号</td></tr>
+<tr><td>AT-08</td><td>选择器组合搜索</td><td>关键字模糊匹配账号/姓名（keyword 参数）；高级条件 nickname/mobile/postId/status 经后端解析命中</td></tr>
+<tr><td>AT-09</td><td>内置角色保护</td><td>前端不渲染编辑/启停/删除；后端 validateRole 兜底拒绝（system:role:update 直调被拦）</td></tr>
+<tr><td>AT-10</td><td>启停/删除</td><td>停用撤权<strong>验证手段写明（评审建议采纳）</strong>：以「重新登录后权限变化」为验收基准（联调时如实核缓存主动刷新链路可用，可升级为即时生效口径并留痕）；删除引用校验报错原文透出；「更多」删除项红字</td></tr>
+<tr><td>AT-11</td><td>操作人回显</td><td>列表/详情操作人<strong>只取 updaterName/creatorName 昵称</strong>，system/seed→「系统」、空→「-」，<strong>禁透出原始 user id/seed</strong>；实现为直接调 <code>UserDisplayUtils</code>，Controller 无私有样板</td></tr>
+<tr><td>AT-12</td><td>导出</td><td>异步任务（mock 闭环），无同步下载；毕业以真实公共 <code>ExportTaskService</code> 可用为准</td></tr>
+<tr><td>AT-13</td><td>预置角色</td><td><code>TENANT_ADMIN</code> 原生联动可验；<strong>「集团驻场只读」以 gap-role-preset-readonly 闭环为前提</strong>（归属裁决 + 落地后才可判通过），角色管理里可查看维护</td></tr>
+<tr><td>AT-14</td><td>封装纪律</td><td>页面 0 裸 <code>el-*</code>，<strong>例外范围显式声明（评审阻塞项 6）</strong>：<code>RoleMembersDrawer.vue</code> 成员列表用原生 table + <code>TnCheckbox</code> 的 <code>:model-value</code> 写法（PRD 卡片6 载明、S3 评审通过形态，不算违规）；除此之外任何区域出现裸 <code>el-*</code> 即违规。零新封装（commonStatus 依赖岗位封装）；审计 tab「待接入」占位、成员演示数据只进 <code>src/mock/role.ts</code>，S5 全部替换真实接口并删 mock</td></tr>
+</tbody></table>
+<h3>7. 开发自检</h3>
+<ul>
+<li>[ ] 字段、令牌、doField 与契约一致（12 令牌不增删，operator 归一只取昵称字段、禁透 user id/seed）</li>
+<li>[ ] 公共块全部对照封装审计表：调用登记件，本菜单零新封装</li>
+<li>[ ] 页面无裸 <code>el-*</code>（唯一例外：RoleMembersDrawer 原生 table 成员列表，见 AT-14 显式声明）、无硬编码令牌字面量</li>
+<li>[ ] 按钮权限与接口权限一致（system:role:* + system:permission:assign-role-menu/assign-role-data-scope；user-page 读=system:role:query；成员写=system:role:update，与用户菜单 assign-user-role 两套码为 PRD 有意）</li>
+<li>[ ] 必填校验前后端一致（name/sort/status 必填，code 系统生成）</li>
+<li>[ ] 成员 4 端点路径与前端 API 严格一致（user-page/assign-users/remove-user/remove-users）；assign/remove 事务包裹、并集重设幂等；assign-users 并发丢失更新风险已注明接受（与原生同险）</li>
+<li>[ ] 导出走任务中心，无同步下载；缺口已登记 gap-role-export-task 且<strong>薄适配器 RoleExportTaskService 已列入落位清单</strong>（毕业以真实后端可用为准）</li>
+<li>[ ] 缺口已登记，无静默假实现；审计 tab 为「待接入」占位（禁假时间线）、成员演示数据只进 <code>src/mock/role.ts</code>，S5 替换真实接口并删 mock</li>
+<li>[ ] 代码文件落位清单已填，路径符合 13-code-layout.md（Controller 已实核 <code>controller/admin/permission/</code>）</li>
+<li>[ ] 操作人填充直接调 <code>UserDisplayUtils</code> 静态方法，Controller 无私有样板（租户菜单禁项对齐）</li>
+<li>[ ] 高级搜索 conditions 通用结构进 VO，复用 <code>QueryConditionResolver</code>，不自行解析</li>
+<li>[ ] 公共能力时序如实声明：<code>UserDisplayUtils</code>/<code>QueryConditionResolver</code>/<code>ExportTaskService</code> 已在仓无依赖；<strong><code>commonStatus</code> 由岗位 S5 先交付、角色依赖其后（岗位延期则抽公共批次先行）</strong>；<code>UserPageReqVO</code> 归用户菜单 owner，未就绪按缺口登记阻塞联调</li>
+<li>[ ] 跨菜单裁决项已挂牌：gap-role-preset-readonly（集团驻场只读归属）+ UserPageReqVO owner 归属，待租户/用户菜单 owner 确认后闭环</li>
+<li>[ ] 存量角色 <code>tenant_id</code> 回填核查项已列入 S5 联调</li>
+<li>[ ] 两菜单联调 checklist 已加「用户编辑抽屉必须预填现有角色」</li>
+</ul>
+<h3>变更记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>说明</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>首版：S3 验收（「可以了」）后产出。对齐 PRD V0.5 / 契约 12 令牌；零新封装（复用 commonStatus 决策）；后端设计含成员 4 端点、QueryConditionResolver 复用、UserDisplayUtils 操作人填充、内置保护、gap-role-export-task；后端事实（RoleDO 基类/公共封装在仓/Controller 路径）已实核</td></tr>
+<tr><td>V1.1</td><td>2026-11-27</td><td>按跨菜单协同评审修订：①预置角色更正不实声明并登记 gap-role-preset-readonly（芋道原生只联动 TENANT_ADMIN，跨菜单裁决项）；②UserPageReqVO 归用户菜单单一 owner、角色声明依赖（跨菜单裁决项）；③落位清单补 <code>RoleExportTaskService.java</code> 薄适配器行；④commonStatus 时序如实改为「岗位先交付、角色依赖其后」，删「无等待依赖」不实自检；⑤演示数据对齐租户 D-T-02：审计 tab 改「待接入」占位、demoMembers 移入 <code>src/mock/role.ts</code>（代码已同步改）；⑥AT-14/自检显式声明成员抽屉原生 table 例外范围；⑦采纳建议：AT-10 写明撤权验证手段、操作人禁透 user id/seed（前端归一已同步修）、assign-users 并发风险注明接受、权限码三处口径写明 + 联调 checklist 增「预填现有角色」</td></tr>
+<tr><td>V1.2</td><td>2026-11-27</td><td>S5 落地记录：后端 9 文件落地（RoleQueryConditionVO/RoleExportTaskVO/RoleUsersReqVO/RoleExportTaskService 新增，RoleController+7 端点、RolePageReqVO/RoleRespVO/RoleMapper/RoleServiceImpl/PermissionService(Impl)/UserRoleMapper 修改），<code>mvn -o -am clean compile</code> 全量通过；前端 conditions 实参切换（api 类型化 + index.vue buildParams 对齐岗位范式），<code>vue-tsc</code> 角色相关 0 错误；mock 路由式装载（VITE_MOCK 开关，毕业=关开关+删文件）。裁决闭环：<strong>UserPageReqVO owner 项已在仓闭环</strong>——用户菜单已交付终局 VO（nickname/keyword/conditions/expireTime），<code>/system/role/user-page</code> 直用原生字段，无需角色侧改文件；登记 gap-role-user-post-filter（岗位筛选 postId 不在用户菜单条件白名单，前端透传、后端暂忽略，待用户菜单扩白名单）</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

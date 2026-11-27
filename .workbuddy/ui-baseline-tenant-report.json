@@ -1,0 +1,16 @@
+{
+  "gate": "ui_baseline_gate",
+  "version": "1.1.0",
+  "config": "C:\\工作文件\\15-天枢甲方TMS2026\\project.config.yaml",
+  "profile": {
+    "name": "tn",
+    "version": "1.0.0",
+    "source": "file",
+    "file": "C:\\Users\\guyan\\.codebuddy\\skills\\e2e-dev-workflow\\profiles\\tn\\profile.yaml"
+  },
+  "baseline": "C:\\工作文件\\15-天枢甲方TMS2026\\tms-frontend\\DESIGN.md",
+  "prd": "C:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\01-租户管理\\产品需求\\产品需求-租户管理.md",
+  "violations": [],
+  "status": "PASS",
+  "generated_at": "2026-11-26T07:57:08.494Z"
+}

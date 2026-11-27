@@ -1,0 +1,4469 @@
+{
+  "schema_version": 2,
+  "result": "PASS",
+  "tool": "ui_smoke_gate.mjs",
+  "generated_at": "2026-11-26T17:15:16.468Z",
+  "plan": "c:/工作文件/15-天枢甲方TMS2026/MD文档/01-系统管理/05-岗位管理/测试/ui-smoke-plan-岗位管理.json",
+  "plan_sha256": "cda84788c563539c5eccfed878bf88549eeeed0a06928557eabf5097b8f5b95e",
+  "target_url": "http://127.0.0.1:5175",
+  "storage_state": false,
+  "started_at": "2026-11-26T17:15:16.468Z",
+  "tool_version": 2,
+  "steps": 30,
+  "whitelistCount": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "ok": true,
+      "failure": null,
+      "pageerrors": [],
+      "bad": [],
+      "requests": [
+        "GET /login",
+        "GET /@vite/client",
+        "GET /prototype-kit/tokens.css",
+        "GET /logo.gif",
+        "GET /src/main.ts",
+        "GET /@id/__x00__virtual:element-plus-style",
+        "GET /__uno.css",
+        "GET /src/plugins/svgIcon/index.ts",
+        "GET /src/plugins/vueI18n/index.ts",
+        "GET /src/store/index.ts",
+        "GET /src/components/index.ts",
+        "GET /src/plugins/elementPlus/index.ts",
+        "GET /src/styles/index.scss",
+        "GET /src/router/index.ts",
+        "GET /src/directives/index.ts",
+        "GET /node_modules/.vite/deps/vue.js",
+        "GET /src/App.vue",
+        "GET /src/permission.ts",
+        "GET /src/plugins/tongji/index.ts",
+        "GET /src/utils/Logger.ts",
+        "GET /node_modules/.vite/deps/vue-dompurify-html.js",
+        "GET /node_modules/.vite/deps/vue3-print-nb.js",
+        "GET /node_modules/.pnpm/vite@8.2.1_@types+node@24.1_ab7261a6390276616417b281eefa9a65/node_modules/vite/dist/client/env.mjs",
+        "GET /node_modules/.vite/deps/pinia.js",
+        "GET /node_modules/.vite/deps/pinia-plugin-persistedstate.js",
+        "GET /node_modules/.vite/deps/vue-i18n.js",
+        "GET /src/store/modules/locale.ts",
+        "GET /src/config/locale.ts",
+        "GET /@id/__x00__virtual:svg-icons-register",
+        "GET /node_modules/.vite/deps/@iconify_vue.js",
+        "GET /@id/__x00__virtual:offline-icons",
+        "GET /node_modules/.pnpm/@iconify+json@2.2.470/node_modules/@iconify/json/json/ep.json",
+        "GET /node_modules/.pnpm/@iconify+json@2.2.470/node_modules/@iconify/json/json/fa.json",
+        "GET /node_modules/.pnpm/@iconify+json@2.2.470/node_modules/@iconify/json/json/fa-solid.json",
+        "GET /src/components/Icon/index.ts",
+        "GET /src/components/Permission/index.ts",
+        "GET /node_modules/.vite/deps/element-plus.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_loading_style_css.js",
+        "GET /node_modules/.vite/deps/vue-router.js",
+        "GET /src/router/modules/remaining.ts",
+        "GET /src/router/bootstrapTarget.ts",
+        "GET /src/utils/social.ts",
+        "GET /src/directives/permission/hasRole.ts",
+        "GET /src/directives/permission/hasPermi.ts",
+        "GET /src/components/ConfigGlobal/src/ConfigGlobal.vue",
+        "GET /src/utils/is.ts",
+        "GET /src/store/modules/app.ts",
+        "GET /src/hooks/web/useDesign.ts",
+        "GET /src/hooks/web/useCache.ts",
+        "GET /src/components/RouterSearch/index.vue",
+        "GET /@id/__x00__plugin-vue:export-helper",
+        "GET /node_modules/.vite/deps/runtime-dom.esm-bundler-C03XxZpC.js",
+        "GET /node_modules/.vite/deps/vue.runtime.esm-bundler-CeR-xc_h.js",
+        "GET /src/config/axios/service.ts",
+        "GET /src/utils/auth.ts",
+        "GET /src/hooks/web/useTitle.ts",
+        "GET /src/hooks/web/useNProgress.ts",
+        "GET /src/hooks/web/usePageLoading.ts",
+        "GET /src/store/modules/dict.ts",
+        "GET /src/store/modules/user.ts",
+        "GET /src/store/modules/permission.ts",
+        "GET /src/utils/routeTitle.ts",
+        "GET /src/locales/zh-CN.ts",
+        "GET /src/locales/en.ts",
+        "GET /node_modules/.vite/deps/element-plus_es_locale_lang_zh-cn.js",
+        "GET /node_modules/.vite/deps/element-plus_es_locale_lang_en.js",
+        "GET /node_modules/.vite/deps/dist-B8LXwpC5.js",
+        "GET /src/components/Icon/src/Icon.vue",
+        "GET /src/components/Icon/src/IconSelect.vue",
+        "GET /src/components/Icon/src/registry.ts",
+        "GET /src/components/Permission/src/Permission.vue",
+        "GET /node_modules/.vite/deps/element-plus_es_components_base_style_css.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-loading.css",
+        "GET /node_modules/.vite/deps/es-qewzezpy.js",
+        "GET /node_modules/.vite/deps/scrollbar-CB4ZVYq4.js",
+        "GET /node_modules/.vite/deps/upload-CYBp8OCT.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_config-provider_style_css.js",
+        "GET /node_modules/.vite/deps/@vueuse_core.js",
+        "GET /src/utils/index.ts",
+        "GET /src/utils/layout.ts",
+        "GET /src/utils/color.ts",
+        "GET /node_modules/.vite/deps/element-plus_es_components_message_style_css.js",
+        "GET /src/hooks/web/useI18n.ts",
+        "GET /src/utils/routerHelper.ts",
+        "GET /src/styles/global.module.scss",
+        "GET /node_modules/.vite/deps/element-plus_es.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_dialog_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_select_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_option_style_css.js",
+        "GET /src/utils/routeParams.ts",
+        "GET /node_modules/.vite/deps/web-storage-cache.js",
+        "GET /node_modules/.vite/deps/nprogress.js",
+        "GET /node_modules/.pnpm/nprogress@0.2.0/node_modules/nprogress/nprogress.css",
+        "GET /node_modules/.vite/deps/axios.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_message-box_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_notification_style_css.js",
+        "GET /node_modules/.vite/deps/qs.js",
+        "GET /src/config/axios/config.ts",
+        "GET /src/config/axios/errorCode.ts",
+        "GET /src/config/axios/requestCancellation.ts",
+        "GET /src/config/axios/serviceError.ts",
+        "GET /src/utils/encrypt.ts",
+        "GET /node_modules/.vite/deps/rolldown-runtime-DpEnGzO4.js",
+        "GET /src/api/system/dict/dict.data.ts",
+        "GET /node_modules/.vite/deps/lodash-es.js",
+        "GET /src/api/login/index.ts",
+        "GET /src/store/modules/tagsView.ts",
+        "GET /node_modules/.vite/deps/element-plus_es_components_icon_style_css.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/base.css",
+        "GET /node_modules/.vite/deps/element-plus_es_components_popover_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_pagination_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_tabs_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_tab-pane_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_scrollbar_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_divider_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_input_style_css.js",
+        "GET /src/components/Icon/src/data.ts",
+        "GET /src/hooks/web/useConfigGlobal.ts",
+        "GET /node_modules/.vite/deps/isNil-BnNFrCWH.js",
+        "GET /node_modules/.vite/deps/isPlainObject-c8ssBMrT.js",
+        "GET /node_modules/.vite/deps/error-Dlu_i0DK.js",
+        "GET /node_modules/.vite/deps/set-oWnY4j8u.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-config-provider.css",
+        "GET /node_modules/.vite/deps/css-DbYDm_MC.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-dialog.css",
+        "GET /node_modules/.vite/deps/element-plus_es_components_badge_style_css.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-message.css",
+        "GET /node_modules/.vite/deps/css-BO_i3XIk.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_tag_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_option-group_style_css.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-select.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-option.css",
+        "GET /node_modules/.vite/deps/element-plus_es_components_button_style_css.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-message-box.css",
+        "GET /node_modules/.vite/deps/element-plus_es_components_progress_style_css.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-notification.css",
+        "GET /node_modules/.vite/deps/crypto-js.js",
+        "GET /node_modules/.vite/deps/jsencrypt.js",
+        "GET /src/config/axios/index.ts",
+        "GET /node_modules/.vite/deps/union-CwqFE-Sa.js",
+        "GET /node_modules/.vite/deps/@element-plus_icons-vue.js",
+        "GET /node_modules/.vite/deps/dayjs.js",
+        "GET /node_modules/.vite/deps/merge-DVECaywP.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-divider.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-pagination.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-input.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-popover.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-scrollbar.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-tab-pane.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-tabs.css",
+        "GET /node_modules/.vite/deps/_baseAssignValue-B11w35Io.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-overlay.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-badge.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-popper.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-tag.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-option-group.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-button.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-progress.css",
+        "GET /hm.js",
+        "GET /hm.gif",
+        "GET /src/mock/index.ts",
+        "GET /src/mock/registry.ts",
+        "GET /src/mock/adapter-core.ts",
+        "GET /src/mock/organization.ts",
+        "GET /src/mock/post.ts",
+        "GET /src/mock/dict.ts",
+        "GET /src/mock/role.ts",
+        "GET /src/mock/area.ts",
+        "GET /src/mock/generator.ts",
+        "GET /src/views/Login/index.vue",
+        "GET /src/components/TnButton/index.ts",
+        "GET /src/components/TnCheckbox/index.ts",
+        "GET /src/components/TnForm/index.ts",
+        "GET /src/components/TnInput/index.ts",
+        "GET /src/components/Verifition/src/Verify.vue",
+        "GET /src/components/TnButton/src/TnButton.vue",
+        "GET /src/components/TnCheckbox/src/TnCheckbox.vue",
+        "GET /src/components/TnForm/src/TnForm.vue",
+        "GET /src/components/TnInput/src/TnInput.vue",
+        "GET /src/components/Verifition/src/Verify/index.ts",
+        "GET /node_modules/.vite/deps/element-plus_es_components_checkbox_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_form_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_form-item_style_css.js",
+        "GET /src/components/TnHelpTip/index.ts",
+        "GET /src/components/Verifition/src/Verify/VerifySlide.vue",
+        "GET /src/components/Verifition/src/Verify/VerifyPoints.vue",
+        "GET /src/components/Verifition/src/Verify/VerifyPictureWord.vue",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-form.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-checkbox.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-form-item.css",
+        "GET /src/components/TnHelpTip/src/TnHelpTip.vue",
+        "GET /src/components/Verifition/src/utils/util.ts",
+        "GET /src/components/Verifition/src/utils/ase.ts",
+        "GET /admin-api/system/tenant/get-id-by-code",
+        "POST /admin-api/system/auth/login",
+        "GET /admin-api/system/dict-data/simple-list",
+        "GET /admin-api/system/auth/get-permission-info",
+        "GET /src/layout/Layout.vue",
+        "GET /src/views/Home/Index.vue",
+        "GET /src/components/Highlight/src/Highlight.vue",
+        "GET /src/components/Echart/src/Echart.vue",
+        "GET /node_modules/.vite/deps/element-plus_es_components_link_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_card_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_skeleton_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_row_style_css.js",
+        "GET /src/components/CountTo/src/CountTo.vue",
+        "GET /node_modules/.vite/deps/element-plus_es_components_col_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_avatar_style_css.js",
+        "GET /src/views/Home/echarts-data.ts",
+        "GET /src/assets/imgs/avatar.gif",
+        "GET /src/components/Backtop/index.ts",
+        "GET /src/layout/components/Setting/index.ts",
+        "GET /src/layout/components/useRenderLayout.tsx",
+        "GET /node_modules/.vite/deps/element-plus_es_components_skeleton-item_style_css.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-skeleton.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-link.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-card.css",
+        "GET /src/plugins/echarts/index.ts",
+        "GET /node_modules/.vite/deps/echarts_lib_component_markPoint.js",
+        "GET /node_modules/.vite/deps/echarts_lib_component_markLine.js",
+        "GET /node_modules/.vite/deps/echarts_lib_component_markArea.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-row.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-col.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-avatar.css",
+        "GET /src/components/Backtop/src/Backtop.vue",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-skeleton-item.css",
+        "GET /src/layout/components/Setting/src/Setting.vue",
+        "GET /src/layout/components/Setting/src/useSetting.ts",
+        "GET /src/layout/components/Menu/index.ts",
+        "GET /src/layout/components/TabMenu/index.ts",
+        "GET /src/layout/components/TagsView/index.ts",
+        "GET /src/layout/components/Logo/index.ts",
+        "GET /src/layout/components/AppView.vue",
+        "GET /src/layout/components/ToolHeader.vue",
+        "GET /node_modules/.vite/deps/echarts_core.js",
+        "GET /node_modules/.vite/deps/echarts_charts.js",
+        "GET /node_modules/.vite/deps/echarts_components.js",
+        "GET /node_modules/.vite/deps/echarts_renderers.js",
+        "GET /node_modules/.vite/deps/extension-BLmhnL3M.js",
+        "GET /node_modules/.vite/deps/installMarkPoint-2hmX2ieQ.js",
+        "GET /node_modules/.vite/deps/installMarkLine-DbwQByJY.js",
+        "GET /node_modules/.vite/deps/installMarkArea-CLlbCzgx.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_backtop_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_drawer_style_css.js",
+        "GET /src/layout/components/ThemeSwitch/index.ts",
+        "GET /src/layout/components/Setting/src/components/ColorRadioPicker.vue",
+        "GET /src/layout/components/Setting/src/components/InterfaceDisplay.vue",
+        "GET /src/layout/components/Setting/src/components/LayoutRadioPicker.vue",
+        "GET /src/layout/components/Menu/src/Menu.vue",
+        "GET /src/layout/components/TabMenu/src/TabMenu.vue",
+        "GET /src/layout/components/TagsView/src/TagsView.vue",
+        "GET /src/layout/components/Logo/src/Logo.vue",
+        "GET /src/layout/components/Footer/index.ts",
+        "GET /node_modules/.vite/deps/graphic-CC2I13um.js",
+        "GET /node_modules/.vite/deps/util-B3UsS4Zc.js",
+        "GET /node_modules/.vite/deps/api-DVR8Mysf.js",
+        "GET /node_modules/.vite/deps/parseGeoJson-D7zxLAVZ.js",
+        "GET /node_modules/.vite/deps/Axis-Bg45Fpty.js",
+        "GET /node_modules/.vite/deps/install-DXt-1ugr.js",
+        "GET /node_modules/.vite/deps/install-BMED0CFL.js",
+        "GET /node_modules/.vite/deps/install-Ce11kZgS.js",
+        "GET /node_modules/.vite/deps/AxisModel-DmnVBM0U.js",
+        "GET /node_modules/.vite/deps/customGraphicKeyframeAnimation-sas1m6AR.js",
+        "GET /node_modules/.vite/deps/install-vngqYxn_.js",
+        "GET /node_modules/.vite/deps/installCanvasRenderer-BlO-XY2w.js",
+        "GET /node_modules/.vite/deps/installSVGRenderer-CAbxQcBt.js",
+        "GET /node_modules/.vite/deps/MarkerView-9XayvGoA.js",
+        "GET /node_modules/.vite/deps/SymbolDraw-BfnmFp1l.js",
+        "GET /node_modules/.vite/deps/LineDraw-KgMskoQi.js",
+        "GET /node_modules/.vite/deps/CoordinateSystem-Cq3QSlSw.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-backtop.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-drawer.css",
+        "GET /src/layout/components/ThemeSwitch/src/ThemeSwitch.vue",
+        "GET /node_modules/.vite/deps/element-plus_es_components_switch_style_css.js",
+        "GET /src/hooks/web/useWatermark.ts",
+        "GET /src/layout/components/TagsView/src/helper.ts",
+        "GET /src/layout/components/ContextMenu/index.ts",
+        "GET /src/hooks/web/useTagsView.ts",
+        "GET /src/assets/imgs/logo.png",
+        "GET /src/layout/components/Footer/src/Footer.vue",
+        "GET /node_modules/.vite/deps/axisNiceTicks-ymXQKXC7.js",
+        "GET /node_modules/.vite/deps/createSeriesData-CQ_klgi2.js",
+        "GET /src/layout/components/Message/index.ts",
+        "GET /src/layout/components/Collapse/index.ts",
+        "GET /src/layout/components/UserInfo/index.ts",
+        "GET /src/layout/components/Screenfull/index.ts",
+        "GET /src/layout/components/Breadcrumb/index.ts",
+        "GET /src/layout/components/SizeDropdown/index.ts",
+        "GET /src/layout/components/LocaleDropdown/index.ts",
+        "GET /src/layout/components/TenantVisit/index.vue",
+        "GET /src/views/fms/components/account-set/FmsAccountSetSwitch.vue",
+        "GET /src/utils/permission.ts",
+        "GET /node_modules/.vite/deps/labelGuideHelper-CekRsvZC.js",
+        "GET /node_modules/.vite/deps/labelLayoutHelper-2czW0KZd.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-switch.css",
+        "GET /node_modules/.vite/deps/element-plus_es_components_menu_style_css.js",
+        "GET /src/layout/components/Menu/src/components/useRenderMenuItem.tsx",
+        "GET /src/layout/components/Menu/src/helper.ts",
+        "GET /src/layout/components/Menu/src/menuRoute.ts",
+        "GET /src/layout/components/ContextMenu/src/ContextMenu.vue",
+        "GET /src/layout/components/TabMenu/src/helper.ts",
+        "GET /src/layout/components/Message/src/Message.vue",
+        "GET /src/layout/components/Collapse/src/Collapse.vue",
+        "GET /src/layout/components/UserInfo/src/UserInfo.vue",
+        "GET /src/layout/components/Screenfull/src/Screenfull.vue",
+        "GET /src/layout/components/Breadcrumb/src/Breadcrumb.vue",
+        "GET /src/layout/components/SizeDropdown/src/SizeDropdown.vue",
+        "GET /src/layout/components/LocaleDropdown/src/LocaleDropdown.vue",
+        "GET /src/api/system/tenant/index.ts",
+        "GET /src/hooks/web/useMessage.ts",
+        "GET /src/api/fms/config/account-user/index.ts",
+        "GET /src/views/fms/store/fms.ts",
+        "GET /src/views/fms/components/account-set/FmsAccountSetGuide.vue",
+        "GET /node_modules/.vite/deps/element-plus_es_components_tooltip_style_css.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-menu.css",
+        "GET /node_modules/.vite/deps/element-plus_es_components_sub-menu_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_menu-item_style_css.js",
+        "GET /src/layout/components/Menu/src/components/useRenderMenuTitle.tsx",
+        "GET /src/utils/tree.ts",
+        "GET /node_modules/.vite/deps/element-plus_es_components_dropdown_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_dropdown-menu_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_dropdown-item_style_css.js",
+        "GET /src/utils/formatTime.ts",
+        "GET /src/api/system/notify/message/index.ts",
+        "GET /src/layout/components/UserInfo/src/components/LockDialog.vue",
+        "GET /src/layout/components/UserInfo/src/components/LockPage.vue",
+        "GET /src/store/modules/lock.ts",
+        "GET /src/hooks/web/useLocale.ts",
+        "GET /src/components/Dialog/src/Dialog.vue",
+        "GET /node_modules/.vite/deps/element-plus_es_components_result_style_css.js",
+        "GET /src/api/fms/closing/period/index.ts",
+        "GET /src/api/fms/config/account-set/index.ts",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-tooltip.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-sub-menu.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-menu-item.css",
+        "GET /node_modules/.vite/deps/element-plus_es_components_button-group_style_css.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-dropdown.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-dropdown-item.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-dropdown-menu.css",
+        "GET /src/hooks/web/useValidator.ts",
+        "GET /src/hooks/web/useNow.ts",
+        "GET /node_modules/.vite/deps/element-plus_es_components_breadcrumb_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_breadcrumb-item_style_css.js",
+        "GET /src/layout/components/Breadcrumb/src/helper.ts",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-result.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-button-group.css",
+        "GET /src/utils/dateUtil.ts",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-breadcrumb.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-breadcrumb-item.css",
+        "GET /20260517/blob_1778998103688.png",
+        "GET /admin-api/system/tenant/simple-list",
+        "GET /admin-api/system/notify-message/get-unread-count",
+        "GET /zmdi.json",
+        "GET /mdi.json",
+        "GET /ion.json",
+        "GET /simple-icons.json",
+        "GET /icon-park-outline.json",
+        "GET /material-symbols.json",
+        "GET /devicon.json",
+        "GET /ant-design.json",
+        "GET /tabler.json",
+        "GET /system/post",
+        "GET /src/views/Error/404.vue",
+        "GET /src/components/Error/src/Error.vue",
+        "GET /src/assets/svgs/404.svg",
+        "GET /src/assets/svgs/500.svg",
+        "GET /src/assets/svgs/403.svg",
+        "GET /src/views/system/post/index.vue",
+        "GET /src/components/TnColumnSetting/index.ts",
+        "GET /src/components/TnDialog/index.ts",
+        "GET /src/components/TnPagination/index.ts",
+        "GET /src/components/TnQueryDrawer/index.ts",
+        "GET /src/components/TnSearch/index.ts",
+        "GET /src/components/TnStatusTag/index.ts",
+        "GET /src/components/TnTable/index.ts",
+        "GET /src/components/TnTableToolbar/index.ts",
+        "GET /src/api/system/post/index.ts",
+        "GET /src/hooks/web/useConfirm.ts",
+        "GET /src/hooks/web/useExportTask.ts",
+        "GET /src/views/system/post/post-columns.ts",
+        "GET /src/constants/commonStatus.ts",
+        "GET /src/views/system/post/PostForm.vue",
+        "GET /src/views/system/post/PostDetail.vue",
+        "GET /src/views/system/post/PostImport.vue",
+        "GET /src/components/TnTableToolbar/src/TnTableToolbar.vue",
+        "GET /src/components/TnDialog/src/TnDialog.vue",
+        "GET /src/components/TnPagination/src/TnPagination.vue",
+        "GET /src/components/TnColumnSetting/src/TnColumnSetting.vue",
+        "GET /src/components/TnStatusTag/src/TnStatusTag.vue",
+        "GET /src/components/TnSearch/src/TnSearch.vue",
+        "GET /src/components/TnQueryDrawer/src/TnQueryDrawer.vue",
+        "GET /src/components/TnQueryDrawer/src/operators.ts",
+        "GET /src/components/TnTable/src/TnTable.vue",
+        "GET /src/components/TnImportDrawer/index.ts",
+        "GET /src/components/TnDrawer/index.ts",
+        "GET /src/components/TnFormSection/index.ts",
+        "GET /src/components/TnInputNumber/index.ts",
+        "GET /src/components/TnSelect/index.ts",
+        "GET /src/hooks/web/useDirtyCheck.ts",
+        "GET /src/utils/constants.ts",
+        "GET /src/components/TnDetailDrawer/index.ts",
+        "GET /src/components/TnImportDrawer/src/TnImportDrawer.vue",
+        "GET /src/components/TnDrawer/src/TnDrawer.vue",
+        "GET /src/components/TnDatePicker/index.ts",
+        "GET /node_modules/.vite/deps/element-plus_es_components_table_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_table-column_style_css.js",
+        "GET /src/components/TnFormSection/src/TnFormSection.vue",
+        "GET /src/components/TnInputNumber/src/TnInputNumber.vue",
+        "GET /src/components/TnSelect/src/TnSelect.vue",
+        "GET /src/components/TnDetailDrawer/src/TnDetailDrawer.vue",
+        "GET /src/components/TnDatePicker/src/TnDatePicker.vue",
+        "GET /node_modules/.vite/deps/element-plus_es_components_input-number_style_css.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-table.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-table-column.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-input-number.css",
+        "GET /node_modules/.vite/deps/element-plus_es_components_date-picker_style_css.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-date-picker-panel.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-date-picker.css",
+        "GET /admin-api/system/post/page",
+        "POST /admin-api/system/post/create"
+      ],
+      "requestEvidence": [
+        {
+          "method": "GET",
+          "path": "/login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/prototype-kit/tokens.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/logo.gif",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/main.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/@vite/client",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/@id/__x00__virtual:element-plus-style",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/__uno.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/store/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/plugins/vueI18n/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/plugins/svgIcon/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/plugins/elementPlus/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/styles/index.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/router/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/directives/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/App.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/vue.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/plugins/tongji/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/permission.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/Logger.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/vite@8.2.1_@types+node@24.1_ab7261a6390276616417b281eefa9a65/node_modules/vite/dist/client/env.mjs",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/vue3-print-nb.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/vue-dompurify-html.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/pinia-plugin-persistedstate.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/store/modules/locale.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/config/locale.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/pinia.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/vue-i18n.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/@id/__x00__virtual:offline-icons",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/@iconify_vue.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/@id/__x00__virtual:svg-icons-register",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/@iconify+json@2.2.470/node_modules/@iconify/json/json/ep.json?import",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/@iconify+json@2.2.470/node_modules/@iconify/json/json/fa.json?import",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Icon/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Permission/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_loading_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/vue-router.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/router/bootstrapTarget.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/is.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/ConfigGlobal/src/ConfigGlobal.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/social.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/store/modules/app.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/directives/permission/hasRole.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/directives/permission/hasPermi.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/router/modules/remaining.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/auth.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useTitle.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useDesign.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/RouterSearch/index.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/@id/__x00__plugin-vue:export-helper",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useCache.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useNProgress.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/config/axios/service.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/App.vue?vue&type=style&index=0&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/vue.runtime.esm-bundler-CeR-xc_h.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/usePageLoading.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/store/modules/dict.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/store/modules/permission.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/routeTitle.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/store/modules/user.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_locale_lang_zh-cn.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_locale_lang_en.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Icon/src/registry.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Icon/src/Icon.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/@iconify+json@2.2.470/node_modules/@iconify/json/json/fa-solid.json?import",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_base_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Permission/src/Permission.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Icon/src/IconSelect.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-loading.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/dist-B8LXwpC5.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/locales/zh-CN.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/locales/en.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/runtime-dom.esm-bundler-C03XxZpC.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/scrollbar-CB4ZVYq4.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_config-provider_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/upload-CYBp8OCT.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_dialog_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/color.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/layout.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/styles/global.module.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_message_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_select_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useI18n.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_option_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/RouterSearch/index.vue?vue&type=style&index=0&scoped=5edff920&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/routeParams.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/web-storage-cache.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/nprogress@0.2.0/node_modules/nprogress/nprogress.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/nprogress.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/routerHelper.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/@vueuse_core.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/config/axios/errorCode.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_message-box_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_notification_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/config/axios/config.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/config/axios/serviceError.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/config/axios/requestCancellation.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/rolldown-runtime-DpEnGzO4.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/encrypt.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/system/dict/dict.data.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/qs.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/axios.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/es-qewzezpy.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/login/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/store/modules/tagsView.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Icon/src/Icon.vue?vue&type=style&index=0&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_icon_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_divider_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_pagination_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_input_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_popover_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_scrollbar_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Icon/src/IconSelect.vue?vue&type=style&index=0&scoped=101352c5&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_tab-pane_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Icon/src/data.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/error-Dlu_i0DK.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_tabs_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/isNil-BnNFrCWH.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/set-oWnY4j8u.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useConfigGlobal.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/isPlainObject-c8ssBMrT.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/base.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-config-provider.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/css-DbYDm_MC.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-dialog.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_badge_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-message.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/css-BO_i3XIk.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_tag_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_option-group_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-select.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-option.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_button_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-message-box.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_progress_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/lodash-es.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-notification.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/config/axios/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/jsencrypt.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/crypto-js.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/dayjs.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-pagination.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-divider.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-scrollbar.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-popover.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-input.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-tab-pane.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-tabs.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-overlay.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-badge.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/merge-DVECaywP.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/_baseAssignValue-B11w35Io.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-popper.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-tag.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/union-CwqFE-Sa.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-option-group.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-button.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-progress.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/@element-plus_icons-vue.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/hm.js?a1ff8825baa73c3a78eb96aa40325abc",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/mock/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/mock/registry.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/mock/adapter-core.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/mock/post.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/mock/role.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/mock/organization.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/mock/area.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/mock/dict.ts?t=1795712141357",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/mock/generator.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/hm.gif?hca=7CC795C52F7D1D1B&cc=1&ck=1&cl=24-bit&ds=1280x720&vl=720&et=0&ja=0&ln=zh-cn&lo=0&rnd=1031851509&si=a1ff8825baa73c3a78eb96aa40325abc&v=1.3.2&lv=1&sn=54305&r=0&ww=1280&u=http%3A%2F%2F127.0.0.1%3A5175%2Flogin&tt=%E5%AE%9D%E5%A5%87%E5%B9%B3%E5%8F%B0",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/Login/index.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnButton/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnCheckbox/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnForm/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnInput/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Verifition/src/Verify.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/Login/index.vue?vue&type=style&index=0&scoped=374a0b31&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnButton/src/TnButton.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnCheckbox/src/TnCheckbox.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnInput/src/TnInput.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnForm/src/TnForm.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Verifition/src/Verify/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnInput/src/TnInput.vue?vue&type=style&index=0&scoped=52778d33&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnButton/src/TnButton.vue?vue&type=style&index=0&scoped=fb36363c&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnCheckbox/src/TnCheckbox.vue?vue&type=style&index=0&scoped=388be1dc&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_form_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_checkbox_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_form-item_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnHelpTip/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Verifition/src/Verify.vue?vue&type=style&index=0&lang.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnForm/src/TnForm.vue?vue&type=style&index=0&scoped=fecb8102&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Verifition/src/Verify/VerifyPoints.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Verifition/src/Verify/VerifySlide.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Verifition/src/Verify/VerifyPictureWord.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-form.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-checkbox.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-form-item.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnHelpTip/src/TnHelpTip.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Verifition/src/utils/util.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Verifition/src/utils/ase.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnHelpTip/src/TnHelpTip.vue?vue&type=style&index=0&scoped=9b21e7b6&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/hm.gif?hca=7CC795C52F7D1D1B&cc=1&ck=1&cl=24-bit&ds=1280x720&vl=720&et=0&ja=0&ln=zh-cn&lo=0&rnd=1033283459&si=a1ff8825baa73c3a78eb96aa40325abc&su=http%3A%2F%2F127.0.0.1%3A5175%2Flogin&v=1.3.2&lv=1&api=4_0&sn=54305&r=0&ww=1280&u=http%3A%2F%2F127.0.0.1%3A5175%2Flogin&tt=%E5%AE%9D%E5%A5%87%E5%B9%B3%E5%8F%B0",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin-api/system/tenant/get-id-by-code?code=JH-HEAD",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/admin-api/system/auth/login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin-api/system/dict-data/simple-list",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin-api/system/auth/get-permission-info",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/Layout.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/Home/Index.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/Layout.vue?t=1795712966560&vue&type=script&lang.tsx",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Highlight/src/Highlight.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/Layout.vue?vue&type=style&index=0&scoped=cff1d096&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_skeleton_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_link_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_card_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Echart/src/Echart.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_row_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_col_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_avatar_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/assets/imgs/avatar.gif?import",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/CountTo/src/CountTo.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/Home/echarts-data.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Backtop/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_skeleton-item_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Setting/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-link.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Highlight/src/Highlight.vue?vue&type=script&lang.tsx",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/useRenderLayout.tsx?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-skeleton.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-card.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/plugins/echarts/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/echarts_lib_component_markPoint.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/echarts_lib_component_markLine.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/echarts_lib_component_markArea.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-row.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-col.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-avatar.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Backtop/src/Backtop.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Setting/src/useSetting.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-skeleton-item.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Setting/src/Setting.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TabMenu/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TagsView/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Logo/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/AppView.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/echarts_core.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/ToolHeader.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/echarts_charts.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/echarts_components.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/echarts_renderers.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/installMarkPoint-2hmX2ieQ.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/installMarkLine-DbwQByJY.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_backtop_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/installMarkArea-CLlbCzgx.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_drawer_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/ThemeSwitch/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Setting/src/components/ColorRadioPicker.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Setting/src/components/InterfaceDisplay.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/src/Menu.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TabMenu/src/TabMenu.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Setting/src/components/LayoutRadioPicker.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TagsView/src/TagsView.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Logo/src/Logo.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Footer/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/util-B3UsS4Zc.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/api-DVR8Mysf.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/ToolHeader.vue?vue&type=style&index=0&scoped=c45b27d3&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/parseGeoJson-D7zxLAVZ.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/ToolHeader.vue?t=1795712966560&vue&type=script&lang.tsx",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/Axis-Bg45Fpty.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/extension-BLmhnL3M.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/graphic-CC2I13um.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/install-Ce11kZgS.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/install-BMED0CFL.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/customGraphicKeyframeAnimation-sas1m6AR.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/install-DXt-1ugr.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/AxisModel-DmnVBM0U.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/MarkerView-9XayvGoA.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-drawer.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/SymbolDraw-BfnmFp1l.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/installCanvasRenderer-BlO-XY2w.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/CoordinateSystem-Cq3QSlSw.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/installSVGRenderer-CAbxQcBt.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/LineDraw-KgMskoQi.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-backtop.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_switch_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useWatermark.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Setting/src/components/ColorRadioPicker.vue?vue&type=style&index=0&scoped=f1d700a8&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/ThemeSwitch/src/ThemeSwitch.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TagsView/src/helper.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/src/Menu.vue?t=1795712966560&vue&type=script&lang.tsx",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/src/Menu.vue?vue&type=style&index=0&scoped=c3357e93&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/assets/imgs/logo.png?import",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Setting/src/components/LayoutRadioPicker.vue?vue&type=style&index=0&scoped=a9589d16&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/ContextMenu/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TabMenu/src/TabMenu.vue?t=1795712966560&vue&type=script&lang.tsx",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TabMenu/src/TabMenu.vue?vue&type=style&index=0&scoped=e7b1b211&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/src/Menu.vue?vue&type=style&index=1&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useTagsView.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TagsView/src/TagsView.vue?vue&type=style&index=0&scoped=e96e521b&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Footer/src/Footer.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Message/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Collapse/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/createSeriesData-CQ_klgi2.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/UserInfo/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Screenfull/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Breadcrumb/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/SizeDropdown/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/LocaleDropdown/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TenantVisit/index.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/permission.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/fms/components/account-set/FmsAccountSetSwitch.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/labelGuideHelper-CekRsvZC.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/labelLayoutHelper-2czW0KZd.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/axisNiceTicks-ymXQKXC7.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/install-vngqYxn_.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-switch.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_menu_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/src/helper.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/src/components/useRenderMenuItem.tsx?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/src/menuRoute.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TabMenu/src/helper.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/ContextMenu/src/ContextMenu.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Message/src/Message.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Collapse/src/Collapse.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/UserInfo/src/UserInfo.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Screenfull/src/Screenfull.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Breadcrumb/src/Breadcrumb.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/system/tenant/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/SizeDropdown/src/SizeDropdown.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/LocaleDropdown/src/LocaleDropdown.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useMessage.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/fms/config/account-user/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/fms/components/account-set/FmsAccountSetGuide.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/fms/store/fms.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_tooltip_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-menu.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_sub-menu_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_menu-item_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/src/components/useRenderMenuTitle.tsx",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_dropdown_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_dropdown-item_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_dropdown-menu_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/system/notify/message/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Message/src/Message.vue?vue&type=style&index=0&scoped=59fbfa3a&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/tree.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Collapse/src/Collapse.vue?vue&type=style&index=0&scoped=f6fa75b3&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/formatTime.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/UserInfo/src/components/LockDialog.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/store/modules/lock.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/UserInfo/src/UserInfo.vue?vue&type=style&index=0&scoped=c0b6bbba&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Screenfull/src/Screenfull.vue?vue&type=style&index=0&scoped=00fb095c&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/UserInfo/src/components/LockPage.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Breadcrumb/src/Breadcrumb.vue?vue&type=style&index=0&scoped=905e27d9&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/SizeDropdown/src/SizeDropdown.vue?vue&type=style&index=0&scoped=56ae0eab&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Breadcrumb/src/Breadcrumb.vue?t=1795712966560&vue&type=script&lang.tsx",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useLocale.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/LocaleDropdown/src/LocaleDropdown.vue?vue&type=style&index=0&scoped=89201b53&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_result_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/fms/closing/period/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-tooltip.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/fms/config/account-set/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Dialog/src/Dialog.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-sub-menu.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_button-group_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-menu-item.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-dropdown-item.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-dropdown.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-dropdown-menu.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/UserInfo/src/components/LockDialog.vue?vue&type=style&index=0&scoped=b7345022&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useValidator.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/UserInfo/src/components/LockPage.vue?vue&type=style&index=0&scoped=73781e62&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useNow.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_breadcrumb_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_breadcrumb-item_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Breadcrumb/src/helper.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-result.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Dialog/src/Dialog.vue?vue&type=style&index=0&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-button-group.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/dateUtil.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-breadcrumb.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-breadcrumb-item.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/assets/imgs/logo.png",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/hm.gif?hca=7CC795C52F7D1D1B&cc=1&ck=1&cl=24-bit&ds=1280x720&vl=720&et=0&ja=0&ln=zh-cn&lo=0&rnd=2086112733&si=a1ff8825baa73c3a78eb96aa40325abc&su=http%3A%2F%2F127.0.0.1%3A5175%2Flogin&v=1.3.2&lv=1&api=4_0&sn=54306&r=0&ww=1280&u=http%3A%2F%2F127.0.0.1%3A5175%2Findex&tt=%E5%AE%9D%E5%A5%87%E5%B9%B3%E5%8F%B0",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin-api/system/tenant/simple-list",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin-api/system/notify-message/get-unread-count",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/assets/imgs/avatar.gif",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/mdi.json?icons=format-size",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/tabler.json?icons=ai",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/simple-icons.json?icons=civicrm%2Cerpnext%2Cspringboot",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/zmdi.json?icons=fullscreen",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/ant-design.json?icons=mobile",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/ion.json?icons=home-outline%2Clanguage-sharp",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/devicon.json?icons=antdesign",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/material-symbols.json?icons=cloud-outline",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/icon-park-outline.json?icons=mall-bag",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/system/post",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/prototype-kit/tokens.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/logo.gif",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/@vite/client",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/main.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/vue.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/vue-dompurify-html.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/vue3-print-nb.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/runtime-dom.esm-bundler-C03XxZpC.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/vue.runtime.esm-bundler-CeR-xc_h.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/rolldown-runtime-DpEnGzO4.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/vite@8.2.1_@types+node@24.1_ab7261a6390276616417b281eefa9a65/node_modules/vite/dist/client/env.mjs",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/@id/__x00__virtual:element-plus-style",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/__uno.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/plugins/vueI18n/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/plugins/svgIcon/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/store/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/vue-i18n.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/@iconify_vue.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/pinia.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/pinia-plugin-persistedstate.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/plugins/elementPlus/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/styles/index.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/directives/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/router/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/dist-B8LXwpC5.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_loading_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/App.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/plugins/tongji/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/Logger.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/permission.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/vue-router.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/es-qewzezpy.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/scrollbar-CB4ZVYq4.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/upload-CYBp8OCT.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_base_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/error-Dlu_i0DK.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/isNil-BnNFrCWH.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/union-CwqFE-Sa.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_locale_lang_en.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/set-oWnY4j8u.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/@element-plus_icons-vue.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/dayjs.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/merge-DVECaywP.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/isPlainObject-c8ssBMrT.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/_baseAssignValue-B11w35Io.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/store/modules/locale.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/directives/permission/hasPermi.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/router/bootstrapTarget.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-loading.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/social.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/is.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useDesign.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/config/locale.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/ConfigGlobal/src/ConfigGlobal.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/directives/permission/hasRole.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Icon/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Permission/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useCache.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/@id/__x00__virtual:offline-icons",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/@iconify+json@2.2.470/node_modules/@iconify/json/json/ep.json?import",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/router/modules/remaining.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/@id/__x00__plugin-vue:export-helper",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/App.vue?vue&type=style&index=0&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/store/modules/app.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/RouterSearch/index.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/auth.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useTitle.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useNProgress.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/config/axios/service.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/usePageLoading.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_locale_lang_zh-cn.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_config-provider_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/@vueuse_core.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/store/modules/dict.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/store/modules/user.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/routeTitle.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/store/modules/permission.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/base.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/web-storage-cache.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/@id/__x00__virtual:svg-icons-register",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_message_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_dialog_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_select_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_option_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/nprogress.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/axios.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_message-box_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_notification_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/qs.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/lodash-es.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_badge_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/css-DbYDm_MC.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_scrollbar_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/css-BO_i3XIk.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_tag_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_option-group_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_input_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_button_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_progress_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useI18n.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/@iconify+json@2.2.470/node_modules/@iconify/json/json/fa.json?import",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/layout.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/styles/global.module.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/config/axios/errorCode.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/config/axios/config.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/routeParams.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/RouterSearch/index.vue?vue&type=style&index=0&scoped=5edff920&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/color.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/config/axios/serviceError.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-config-provider.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Icon/src/registry.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Icon/src/Icon.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/config/axios/requestCancellation.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/system/dict/dict.data.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Icon/src/IconSelect.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-dialog.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-message.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/store/modules/tagsView.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/nprogress@0.2.0/node_modules/nprogress/nprogress.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/login/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-select.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Permission/src/Permission.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-option.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-message-box.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/encrypt.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-notification.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-badge.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-overlay.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-scrollbar.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-popper.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-tag.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-option-group.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-progress.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-input.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-button.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/@iconify+json@2.2.470/node_modules/@iconify/json/json/fa-solid.json?import",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/locales/zh-CN.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_icon_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_popover_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_pagination_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_tabs_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_tab-pane_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_divider_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/locales/en.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/routerHelper.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/crypto-js.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/jsencrypt.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Icon/src/Icon.vue?vue&type=style&index=0&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/config/axios/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useConfigGlobal.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Icon/src/IconSelect.vue?vue&type=style&index=0&scoped=101352c5&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-popover.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-pagination.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-tab-pane.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-tabs.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-divider.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Icon/src/data.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/hm.js?a1ff8825baa73c3a78eb96aa40325abc",
+          "status": 304
+        },
+        {
+          "method": "GET",
+          "path": "/hm.gif?hca=7CC795C52F7D1D1B&cc=1&ck=1&cl=24-bit&ds=1280x720&vl=720&ep=4388%2C4388&et=3&ja=0&ln=zh-cn&lo=0&rnd=1897913125&si=a1ff8825baa73c3a78eb96aa40325abc&su=http%3A%2F%2F127.0.0.1%3A5175%2Flogin&v=1.3.2&lv=1&sn=54306&r=0&ww=1280&u=http%3A%2F%2F127.0.0.1%3A5175%2Findex",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/mock/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/mock/registry.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/mock/adapter-core.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/mock/post.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/mock/organization.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/mock/role.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/mock/area.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/mock/dict.ts?t=1795712141357",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/mock/generator.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/hm.gif?hca=7CC795C52F7D1D1B&cc=1&ck=1&cl=24-bit&ds=1280x720&vl=720&et=0&ja=0&ln=zh-cn&lo=0&lt=1795713305&rnd=162160841&si=a1ff8825baa73c3a78eb96aa40325abc&v=1.3.2&lv=2&sn=54310&r=0&ww=1280&u=http%3A%2F%2F127.0.0.1%3A5175%2Fsystem%2Fpost&tt=%E5%AE%9D%E5%A5%87%E5%B9%B3%E5%8F%B0",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin-api/system/auth/get-permission-info",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/Error/404.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Error/src/Error.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/assets/svgs/404.svg?import",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/assets/svgs/500.svg?import",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/assets/svgs/403.svg?import",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/Layout.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/system/post/index.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/Layout.vue?t=1795712966560&vue&type=script&lang.tsx",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/Layout.vue?vue&type=style&index=0&scoped=cff1d096&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnButton/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnTableToolbar/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnDialog/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnPagination/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnColumnSetting/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnStatusTag/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnSearch/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnQueryDrawer/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnTable/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/system/post/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useConfirm.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useExportTask.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/formatTime.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/system/post/post-columns.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/system/post/PostImport.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/system/post/PostForm.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/constants/commonStatus.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useMessage.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/system/post/index.vue?vue&type=style&index=0&scoped=f97b2985&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/system/post/PostDetail.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Backtop/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Setting/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/useRenderLayout.tsx?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnButton/src/TnButton.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnPagination/src/TnPagination.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnDialog/src/TnDialog.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnTableToolbar/src/TnTableToolbar.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnImportDrawer/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnStatusTag/src/TnStatusTag.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnDrawer/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnColumnSetting/src/TnColumnSetting.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnQueryDrawer/src/operators.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnSearch/src/TnSearch.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnQueryDrawer/src/TnQueryDrawer.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnTable/src/TnTable.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnForm/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnFormSection/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnInputNumber/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnInput/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnSelect/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useDirtyCheck.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/system/post/PostForm.vue?vue&type=style&index=0&scoped=45096547&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnDetailDrawer/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/system/post/PostDetail.vue?vue&type=style&index=0&scoped=93646c38&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Backtop/src/Backtop.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/constants.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Setting/src/useSetting.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TabMenu/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TagsView/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Logo/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Setting/src/Setting.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/AppView.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/ToolHeader.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnButton/src/TnButton.vue?vue&type=style&index=0&scoped=fb36363c&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_backtop_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_drawer_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnPagination/src/TnPagination.vue?vue&type=style&index=0&scoped=aef5510b&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnStatusTag/src/TnStatusTag.vue?vue&type=style&index=0&scoped=d4fc76e9&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnTableToolbar/src/TnTableToolbar.vue?vue&type=style&index=0&scoped=fa140ea6&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnColumnSetting/src/TnColumnSetting.vue?vue&type=style&index=0&scoped=1af42e5a&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnCheckbox/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnImportDrawer/src/TnImportDrawer.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnDialog/src/TnDialog.vue?vue&type=style&index=0&scoped=101a4fd5&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnSearch/src/TnSearch.vue?vue&type=style&index=0&scoped=2892924b&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnTable/src/TnTable.vue?vue&type=style&index=0&scoped=c501595b&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnDatePicker/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnFormSection/src/TnFormSection.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnQueryDrawer/src/TnQueryDrawer.vue?vue&type=style&index=0&scoped=e262f133&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnInputNumber/src/TnInputNumber.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnDrawer/src/TnDrawer.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnForm/src/TnForm.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_table_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_table-column_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnInput/src/TnInput.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnSelect/src/TnSelect.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/src/Menu.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TabMenu/src/TabMenu.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnDetailDrawer/src/TnDetailDrawer.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/ThemeSwitch/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Logo/src/Logo.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Setting/src/components/ColorRadioPicker.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Footer/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Setting/src/components/LayoutRadioPicker.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TagsView/src/TagsView.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Setting/src/components/InterfaceDisplay.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/ToolHeader.vue?vue&type=style&index=0&scoped=c45b27d3&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-backtop.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-drawer.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/ToolHeader.vue?t=1795712966560&vue&type=script&lang.tsx",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_form_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_form-item_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_tooltip_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_checkbox_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_switch_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnCheckbox/src/TnCheckbox.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnImportDrawer/src/TnImportDrawer.vue?vue&type=style&index=0&scoped=4346541e&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnInputNumber/src/TnInputNumber.vue?vue&type=style&index=0&scoped=b87fb664&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_input-number_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnDatePicker/src/TnDatePicker.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnHelpTip/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnForm/src/TnForm.vue?vue&type=style&index=0&scoped=fecb8102&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-table-column.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnFormSection/src/TnFormSection.vue?vue&type=style&index=0&scoped=018cce70&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/src/Menu.vue?vue&type=style&index=0&scoped=c3357e93&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnInput/src/TnInput.vue?vue&type=style&index=0&scoped=52778d33&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-table.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnSelect/src/TnSelect.vue?vue&type=style&index=0&scoped=984cc450&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnDrawer/src/TnDrawer.vue?vue&type=style&index=0&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/src/Menu.vue?vue&type=style&index=1&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TabMenu/src/TabMenu.vue?vue&type=style&index=0&scoped=e7b1b211&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnDetailDrawer/src/TnDetailDrawer.vue?vue&type=style&index=0&scoped=8e2365f5&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/src/Menu.vue?t=1795712966560&vue&type=script&lang.tsx",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TabMenu/src/TabMenu.vue?t=1795712966560&vue&type=script&lang.tsx",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/ThemeSwitch/src/ThemeSwitch.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/assets/imgs/logo.png?import",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Setting/src/components/ColorRadioPicker.vue?vue&type=style&index=0&scoped=f1d700a8&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Footer/src/Footer.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Setting/src/components/LayoutRadioPicker.vue?vue&type=style&index=0&scoped=a9589d16&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TagsView/src/helper.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/ContextMenu/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useTagsView.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TagsView/src/TagsView.vue?vue&type=style&index=0&scoped=e96e521b&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Message/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useWatermark.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Collapse/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/UserInfo/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Screenfull/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Breadcrumb/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/SizeDropdown/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/LocaleDropdown/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TenantVisit/index.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/permission.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_menu_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/fms/components/account-set/FmsAccountSetSwitch.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-form.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-form-item.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-tooltip.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-checkbox.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-switch.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnCheckbox/src/TnCheckbox.vue?vue&type=style&index=0&scoped=388be1dc&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-input-number.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_date-picker_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnDatePicker/src/TnDatePicker.vue?vue&type=style&index=0&scoped=b1b95610&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnHelpTip/src/TnHelpTip.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/src/components/useRenderMenuItem.tsx?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_sub-menu_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_menu-item_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/src/helper.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/src/menuRoute.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Message/src/Message.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/UserInfo/src/UserInfo.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TabMenu/src/helper.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Collapse/src/Collapse.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/ContextMenu/src/ContextMenu.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Breadcrumb/src/Breadcrumb.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Screenfull/src/Screenfull.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/SizeDropdown/src/SizeDropdown.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-menu.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/LocaleDropdown/src/LocaleDropdown.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/system/tenant/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/fms/config/account-user/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-date-picker-panel.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_dropdown_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_dropdown-menu_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_dropdown-item_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_avatar_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/fms/store/fms.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-date-picker.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/fms/components/account-set/FmsAccountSetGuide.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnHelpTip/src/TnHelpTip.vue?vue&type=style&index=0&scoped=9b21e7b6&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/src/components/useRenderMenuTitle.tsx",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-sub-menu.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-menu-item.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_button-group_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_result_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/system/notify/message/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Message/src/Message.vue?vue&type=style&index=0&scoped=59fbfa3a&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/assets/imgs/avatar.gif?import",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Collapse/src/Collapse.vue?vue&type=style&index=0&scoped=f6fa75b3&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/UserInfo/src/UserInfo.vue?vue&type=style&index=0&scoped=c0b6bbba&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/store/modules/lock.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/UserInfo/src/components/LockPage.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/UserInfo/src/components/LockDialog.vue?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/tree.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Breadcrumb/src/Breadcrumb.vue?vue&type=style&index=0&scoped=905e27d9&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Screenfull/src/Screenfull.vue?vue&type=style&index=0&scoped=00fb095c&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Breadcrumb/src/Breadcrumb.vue?t=1795712966560&vue&type=script&lang.tsx",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/SizeDropdown/src/SizeDropdown.vue?vue&type=style&index=0&scoped=56ae0eab&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useLocale.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/LocaleDropdown/src/LocaleDropdown.vue?vue&type=style&index=0&scoped=89201b53&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-dropdown.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-dropdown-menu.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-dropdown-item.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-avatar.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/fms/closing/period/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/fms/config/account-set/index.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-button-group.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-result.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Dialog/src/Dialog.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_breadcrumb_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_breadcrumb-item_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useNow.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/UserInfo/src/components/LockPage.vue?vue&type=style&index=0&scoped=73781e62&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useValidator.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/UserInfo/src/components/LockDialog.vue?vue&type=style&index=0&scoped=b7345022&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Breadcrumb/src/helper.ts?t=1795712966560",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Dialog/src/Dialog.vue?vue&type=style&index=0&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-breadcrumb.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-breadcrumb-item.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/dateUtil.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/assets/imgs/logo.png",
+          "status": 304
+        },
+        {
+          "method": "GET",
+          "path": "/hm.gif?hca=7CC795C52F7D1D1B&cc=1&ck=1&cl=24-bit&ds=1280x720&vl=720&et=0&ja=0&ln=zh-cn&lo=0&lt=1795713305&rnd=871801558&si=a1ff8825baa73c3a78eb96aa40325abc&su=http%3A%2F%2F127.0.0.1%3A5175%2Fsystem%2Fpost&v=1.3.2&lv=2&api=4_0&sn=54310&r=0&ww=1280&u=http%3A%2F%2F127.0.0.1%3A5175%2Fsystem%2Fpost&tt=%E5%AE%9D%E5%A5%87%E5%B9%B3%E5%8F%B0",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin-api/system/notify-message/get-unread-count",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin-api/system/tenant/simple-list",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin-api/system/post/page?pageNo=1&pageSize=10",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/zmdi.json?icons=fullscreen",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/mdi.json?icons=format-size",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/ion.json?icons=language-sharp",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/admin-api/system/post/create",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin-api/system/post/page?pageNo=1&pageSize=10",
+          "status": 200
+        }
+      ],
+      "durationMs": 12216
+    }
+  ],
+  "name": "岗位管理-S6浏览器冒烟"
+}

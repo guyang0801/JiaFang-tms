@@ -1,0 +1,152 @@
+{
+  "name": "租户管理-八屏只读冒烟",
+  "pageerror_whitelist": [
+    "ResizeObserver loop"
+  ],
+  "steps": [
+    {
+      "action": "goto",
+      "path": "/system/tenant/list"
+    },
+    {
+      "action": "wait",
+      "selector": ".el-table__row"
+    },
+    {
+      "action": "assert_visible",
+      "selector": ".el-table__row"
+    },
+    {
+      "action": "screenshot",
+      "path": "测试证据/租户管理/12-list-real.png"
+    },
+    {
+      "action": "click",
+      "selector": "button:has-text('高级搜索')"
+    },
+    {
+      "action": "assert_visible",
+      "selector": ".el-drawer:visible"
+    },
+    {
+      "action": "screenshot",
+      "path": "测试证据/租户管理/13-advanced-real.png"
+    },
+    {
+      "action": "click",
+      "selector": ".el-drawer:visible .el-drawer__close-btn"
+    },
+    {
+      "action": "wait",
+      "ms": 600
+    },
+    {
+      "action": "click",
+      "selector": "button:has-text('列设置')"
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "screenshot",
+      "path": "测试证据/租户管理/14-columns-real.png"
+    },
+    {
+      "action": "click",
+      "selector": "body"
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "click",
+      "selector": "button:has-text('新增租户')"
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "assert_visible",
+      "selector": ".el-drawer:visible [data-token='packageId']"
+    },
+    {
+      "action": "assert_visible",
+      "selector": ".el-drawer:visible"
+    },
+    {
+      "action": "screenshot",
+      "path": "测试证据/租户管理/15-form-create-real.png"
+    },
+    {
+      "action": "click",
+      "selector": "button:has-text('取 消')"
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "click",
+      "selector": "[data-gate='tenantDetail']:visible"
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "assert_visible",
+      "selector": ".el-drawer:visible"
+    },
+    {
+      "action": "screenshot",
+      "path": "测试证据/租户管理/16-detail-real.png"
+    },
+    {
+      "action": "click",
+      "selector": ".el-drawer:visible .el-drawer__close-btn"
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "click",
+      "selector": "button:has-text('导入')"
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "assert_visible",
+      "selector": ".el-drawer:visible"
+    },
+    {
+      "action": "screenshot",
+      "path": "测试证据/租户管理/17-import-real.png"
+    },
+    {
+      "action": "click",
+      "selector": "button:has-text('任务中心')"
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "screenshot",
+      "path": "测试证据/租户管理/18-task-center-real.png"
+    }
+  ],
+  "expect_requests": [
+    "GET /admin-api/system/tenant/page",
+    "GET /admin-api/system/tenant-package/get-simple-list"
+  ],
+  "forbid_requests": [
+    "mock"
+  ],
+  "assert_no_mock": true
+}

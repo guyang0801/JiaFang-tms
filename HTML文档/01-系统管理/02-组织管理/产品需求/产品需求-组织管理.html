@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>产品需求-组织管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>组织管理 · 产品需求（PRD · S2 单文档）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>2026-11-26</td><td>人话评审稿（Q01~Q03 待裁决）</td><td>已评审</td></tr>
+<tr><td>V1.0</td><td>2026-11-26</td><td>需求方裁决：租户级隔离、最多五级、层级自定义、复用芋道部门树</td><td>已被 V1.1 取代</td></tr>
+<tr><td>V1.1</td><td>2026-11-26</td><td>补入导入导出（DEC-ORG-005）</td><td>已被 V2.0 取代</td></tr>
+<tr><td>V2.0</td><td>2026-11-26</td><td>按技能 v2.25 合并为 S2 单文档：沟通/人话/PRD/决策/交付清单一文打尽</td><td>已被 V2.1 取代</td></tr>
+<tr><td>V2.1</td><td>2026-11-27</td><td>需求方修订：树内置 0 级根组织（系统预置），其余组织均在根下衍生；新增=在当前选中组织下新增子部门；删除「自定义层级名称」字段（导入模板变 7 列，DEC-ORG-006）</td><td>已冻结</td></tr>
+</tbody></table>
+<table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody>
+<tr><td>需求编号</td><td>MOD-009 / 菜单 02-组织管理（FEAT-M-SYS-002 / REQ-007）</td></tr>
+<tr><td>版本</td><td>V2.1（已冻结）</td></tr>
+<tr><td>来源</td><td>需求方 2026-11-26 明确需求 + 2026-11-27 修订 + 客户 PRD-30 §5.1 + features.yaml</td></tr>
+<tr><td>提出人</td><td>集团物流部管理员 / 分公司系统管理员</td></tr>
+<tr><td>冻结状态</td><td>已冻结（需求方原话「冻结」）</td></tr>
+<tr><td>冻结时间</td><td>2026-11-27</td></tr>
+</tbody></table>
+<h3>0. 交付清单（本文件内）</h3>
+<table><thead><tr><th>轮次</th><th>产出物</th><th>是否已推送</th><th>推送时间</th><th>用户确认原话</th></tr></thead><tbody>
+<tr><td>S2 沟通</td><td><code>产品需求-组织管理.md</code> §1~§6</td><td>[x]</td><td>2026-11-26 21:45</td><td>组织管理模块需要支持多级组织架构，对标芋道现有的实现方式</td></tr>
+<tr><td>S2 冻结</td><td><code>产品需求-组织管理.md</code> §7~§17</td><td>[x]</td><td>2026-11-26 22:17</td><td>加导入导出；PRD 冻结待确认</td></tr>
+</tbody></table>
+<h3>1. 用户原始需求（S2 第 1 步）</h3>
+<ul>
+<li>客户 PRD-30 §2：「集团—法人—业务组三级建模，数据隔离，集团跨公司汇总」。</li>
+<li>客户 PRD-30 §2：「按项目、片区、货主划可见范围」→ 甲方无货主，删除货主级。</li>
+<li>客户 PRD-30 §5.1：「租户 ID/组织层级：分公司唯一标识，集团—法人—业务组三级；最多三级、业务组下挂片区/项目末级」。</li>
+<li>需求方 2026-11-26 明确需求：</li>
+</ul>
+<ol>
+<li><strong>权限隔离</strong>：集团管理员登录后，仅可维护集团总部的组织架构；分公司管理员登录后，仅可维护其所属分公司的组织架构，数据相互隔离，不可跨组织操作。</li>
+<li><strong>层级灵活</strong>：系统不限制组织架构的具体层级划分方式（如一级部门、二级部门、三级部门等由用户自行定义），只需支持最多五级的层级结构即可。</li>
+<li><strong>配置自由</strong>：各级组织的名称、层级数量、节点划分完全由用户自行配置，系统不做强制约束，只要满足最多五级的层级支持能力即可。</li>
+</ol>
+<ul>
+<li>需求方补充：「加导入导出」。</li>
+<li>需求方 2026-11-27 修订：组织树要有默认的 0 级根组织，其他组织都在该组织下衍生；新增时选了哪个组织，就在该组织下增加子部门；没有「自定义层级名称」。</li>
+</ul>
+<h3>2. 助手复述的理解</h3>
+<ul>
+<li>要做的是：对标芋道现有部门树，按租户隔离维护组织架构；集团管理员只管集团总部，分公司管理员只管本分公司；任意租户内树顶为系统预置的 0 级根组织，其余组织均在根下衍生，层级数量、节点划分由用户配置；本期支持导入导出。</li>
+<li>不在这次范围内的：租户开户（租户管理）、账号生命周期与登录安全策略（用户管理）、功能/数据权限授权界面（角色管理/用户管理）、承运商组织节点、货主级/运营单位/功能灰度。</li>
+<li>用户确认原话：见 §1 需求方三条；PRD 冻结待确认。</li>
+</ul>
+<h3>3. 字段作用预检</h3>
+<table><thead><tr><th>页面</th><th>字段</th><th>谁填</th><th>干什么用</th><th>不填会怎样</th><th>结论</th></tr></thead><tbody>
+<tr><td>组织树</td><td>组织名称</td><td>管理员</td><td>展示与同级唯一识别</td><td>无法在树中区分节点</td><td>保留</td></tr>
+<tr><td>组织树</td><td>父节点</td><td>管理员（0 级根组织系统预置，其余组织均在根下衍生）</td><td>决定层级与数据归属</td><td>无法计算上下级与继承范围</td><td>保留</td></tr>
+<tr><td>组织树</td><td>层级名称</td><td>—</td><td>—</td><td>—</td><td>删除（V2.1：需求方确认无「自定义层级名称」）</td></tr>
+<tr><td>组织树</td><td>组织编码</td><td>管理员/系统生成</td><td>租户内稳定引用键</td><td>无稳定引用键</td><td>保留（租户内唯一）</td></tr>
+<tr><td>组织树</td><td>状态</td><td>管理员</td><td>启停；停用后该节点及下级账号不可用</td><td>无法下线组织</td><td>保留</td></tr>
+<tr><td>组织树</td><td>负责人</td><td>管理员</td><td>业务对接与通知对象</td><td>仅信息缺失，不阻断</td><td>保留（选填）</td></tr>
+<tr><td>组织树</td><td>数据范围标记</td><td>不在此菜单填</td><td>说明该节点可被角色引用；实际授权在角色/用户管理</td><td>无（不应在本菜单维护）</td><td>删除本菜单编辑入口</td></tr>
+</tbody></table>
+<h3>4. 异议清单（抬杠留痕）</h3>
+<table><thead><tr><th>编号</th><th>维度</th><th>异议</th><th>建议方案＋不采纳后果</th><th>用户裁决</th><th>落点</th></tr></thead><tbody>
+<tr><td>Q01</td><td>一致性冲突</td><td>组织层级另起一套表还是复用芋道部门树</td><td>复用 <code>system_dept</code> + <code>tenant_id</code> 最小扩展；否则与部门管理双写</td><td>复用芋道（DEC-ORG-001）</td><td>§15</td></tr>
+<tr><td>Q02</td><td>范围边界</td><td>五级数据范围在哪里配</td><td>本菜单只维护树，授权在角色/用户管理；否则两处维护冲突</td><td>授权不在本菜单（DEC-ORG-002）</td><td>§15</td></tr>
+<tr><td>Q03</td><td>完整性遗漏</td><td>片区/项目末级本期建到哪层</td><td>用户自定义层级名称与划分，系统只限最多五级；固定语义会挡住甲方自由划分</td><td>用户自定义，最多五级（DEC-ORG-003）</td><td>§15</td></tr>
+</tbody></table>
+<h3>5. 按默认方案处理的小项</h3>
+<table><thead><tr><th>小项</th><th>默认怎么处理</th><th>理由</th></tr></thead><tbody>
+<tr><td>组织编码唯一性</td><td>租户内唯一，不强制全局唯一（租户编码才全局唯一）</td><td>组织是树内节点，引用走父子路径</td></tr>
+<tr><td>停用/删除</td><td>二次确认 + 有在途业务禁停用；逻辑删除、编码不回收</td><td>与租户管理 DEC-011 一致</td></tr>
+<tr><td>排序</td><td>同级手动排序，默认按创建时间</td><td>纯偏好，不影响验收</td></tr>
+<tr><td>导入导出</td><td>本期做：导入 <code>TnImportDrawer</code>、导出 <code>useExportTask</code> 任务中心，仅限当前租户范围</td><td>需求方「加导入导出」（DEC-ORG-005）</td></tr>
+</tbody></table>
+<h3>6. 人话评审卡（S2 第 1 步给用户看）</h3>
+<h4>卡片 1：组织架构树</h4>
+<ul>
+<li><strong>谁会用到</strong>：集团/分公司管理员，集团管理层只读。</li>
+<li><strong>一进来能看到什么</strong>：树，树顶为系统预置的 0 级根组织；节点显示名称、编码、状态、负责人；支持按名称查、展开收起。</li>
+<li><strong>能做什么操作</strong>：新增下级、编辑、启停、删除、移动、同级排序；点击节点看详情；根组织不可删/不可停用/不可移动。</li>
+<li><strong>做完之后变成什么状态</strong>：新建为启用；停用后该节点及下级账号不可登录；删除后逻辑删除态。</li>
+<li><strong>没数据/出错时看到什么</strong>：根组织系统预置，空树指根下暂无子组织；有在途业务禁停用/禁删提示原因。</li>
+<li><strong>有疑问的地方</strong>：无。</li>
+</ul>
+<h4>卡片 2：新增/编辑组织抽屉</h4>
+<ul>
+<li><strong>谁会用到</strong>：管理员。</li>
+<li><strong>一进来能看到什么</strong>：上级组织（第一个字段，默认=左侧树当前选中节点；未选中节点时「新增组织」按钮置灰不可点）、组织名称、组织编码、负责人、状态、排序、备注；单信息块布局。</li>
+<li><strong>能做什么操作</strong>：填写并保存；选中的组织即新节点的上级，在该组织下增加子部门；同级名称重复拦截。</li>
+<li><strong>做完之后变成什么状态</strong>：保存后立即出现在树中，可被角色管理引用为数据范围。</li>
+<li><strong>没数据/出错时看到什么</strong>：必填字段级提示；编码租户内重复时聚焦编码框。</li>
+<li><strong>有疑问的地方</strong>：无。</li>
+</ul>
+<h4>卡片 3：启停与删除</h4>
+<ul>
+<li><strong>谁会用到</strong>：管理员。</li>
+<li><strong>一进来能看到什么</strong>：行内「停用/启用」「删除」按钮，危险操作红钮。</li>
+<li><strong>能做什么操作</strong>：二次确认；启用说明账号可登录，停用/删除写明后果。</li>
+<li><strong>做完之后变成什么状态</strong>：启用⇄停用；删除→逻辑删除，编码不回收。</li>
+<li><strong>没数据/出错时看到什么</strong>：有在途业务禁停用/禁删；根节点不可删。</li>
+<li><strong>有疑问的地方</strong>：无。</li>
+</ul>
+<h4>卡片 4：导入与导出</h4>
+<ul>
+<li><strong>谁会用到</strong>：集团/分公司管理员，批量初始化或备份本租户组织树。</li>
+<li><strong>一进来能看到什么</strong>：卡头「导入」「导出」按钮；导入抽屉含模板下载、8 列填写说明、校验规则表、上传区与任务 Tab。</li>
+<li><strong>能做什么操作</strong>：下载模板→上传→逐行校验→失败行单独拒绝、成功行建节点；导出提交任务后到任务中心下载 <code>.xlsx</code>。</li>
+<li><strong>做完之后变成什么状态</strong>：导入成功的组织为启用；导出任务完成后生成可下载文件。</li>
+<li><strong>没数据/出错时看到什么</strong>：跨租户父节点、超过五级、同级重名按行拒绝；导出无数据时生成空模板。</li>
+<li><strong>有疑问的地方</strong>：无。</li>
+</ul>
+<h4>卡片 5：与数据范围的关系（不在本菜单配置）</h4>
+<ul>
+<li><strong>谁会用到</strong>：管理员配置角色时（在角色管理完成）。</li>
+<li><strong>一进来能看到什么</strong>：本菜单维护的组织节点，作为角色数据范围可选来源（租户/公司/业务组/片区/本人五级）。</li>
+<li><strong>能做什么操作</strong>：本菜单不做授权，只提供节点；授权在角色管理/用户管理做。</li>
+<li><strong>做完之后变成什么状态</strong>：节点停用后引用它的角色范围自动失效。</li>
+<li><strong>没数据/出错时看到什么</strong>：无可选节点时提示先建组织。</li>
+<li><strong>有疑问的地方</strong>：无。</li>
+</ul>
+<h3>7. 背景与目标</h3>
+<p>集团下辖 300+ 分公司，租户已按分公司建模（一个分公司 = 一个租户，DEC-008）。组织树是账号数据范围的业务载体：集团总部和每个分公司租户各有自己的组织架构，互不看见、互不可改。</p>
+<p>本菜单对标芋道现有部门管理实现，复用部门树与租户隔离能力，提供一套「系统内置 0 级根组织、其余组织在根下自由衍生、层级数量和节点划分由用户配置，系统只保证根下最多五级」的组织架构维护能力，并支持按租户隔离的导入导出。</p>
+<p>目标：集团管理员只维护集团总部（平台租户 1）组织树；分公司管理员只维护所属 <code>tenant_id</code> 组织树；任意租户内最多五级灵活架构；支持批量导入导出。</p>
+<h3>8. 非目标</h3>
+<ul>
+<li>不做租户开户/启停/删除（租户管理）。</li>
+<li>不做账号生命周期与登录安全策略（用户管理）。</li>
+<li>不做功能权限与五级数据范围授权界面（角色管理/用户管理，DEC-ORG-002）。</li>
+<li>不做承运商组织节点；不做货主单位/运营单位/功能灰度。</li>
+<li>不强制业务层级语义，不规定必须建满五级。</li>
+<li>不做跨租户批量导入导出：集团管理员不得导入/导出分公司组织。</li>
+</ul>
+<h3>9. 角色与权限</h3>
+<table><thead><tr><th>角色</th><th>可见范围</th><th>可操作</th><th>禁止操作</th></tr></thead><tbody>
+<tr><td>集团管理员（平台租户 1）</td><td>仅 <code>tenant_id=1</code> 集团总部组织树</td><td>树内增删改、启停、移动、排序、导入、导出</td><td>查看/修改/导入/导出任何分公司组织</td></tr>
+<tr><td>分公司管理员（业务租户）</td><td>仅所属 <code>tenant_id</code> 组织树</td><td>树内增删改、启停、移动、排序、导入、导出</td><td>查看/修改/导入/导出集团及其他分公司组织</td></tr>
+<tr><td>集团管理层</td><td>当前租户组织树只读</td><td>查看</td><td>增删改</td></tr>
+<tr><td>普通员工</td><td>不可见本菜单</td><td>—</td><td>—</td></tr>
+</tbody></table>
+<p>服务端强制：所有接口从登录态注入 <code>tenant_id</code>，请求体 <code>tenantId</code> 一律忽略；跨租户 <code>deptId</code> 视为不存在，返回无权限且不泄露节点信息并写审计；租户视角切换权限不授予本菜单跨租户维护能力。</p>
+<h3>10. 页面与切片</h3>
+<table><thead><tr><th>页面</th><th>路由</th><th>形态</th><th>冻结原型出处</th><th>首期/后续</th></tr></thead><tbody>
+<tr><td>组织架构树</td><td><code>/system/organization</code></td><td>树形表格 + 左侧树导航</td><td>待 S3</td><td>首期</td></tr>
+<tr><td>新增/编辑组织抽屉</td><td>同上</td><td>表单抽屉（组织信息 · 单信息块，上级组织为第一字段）</td><td>待 S3</td><td>首期</td></tr>
+<tr><td>启停/删除/移动</td><td>同上</td><td>行内操作 + 二次确认 + 拖拽</td><td>待 S3</td><td>首期</td></tr>
+<tr><td>详情</td><td>同上</td><td>只读抽屉 + 上级路径 + 下级数量</td><td>待 S3</td><td>首期</td></tr>
+<tr><td>导入/导出</td><td>同上</td><td><code>TnImportDrawer</code> / <code>useExportTask</code> 任务中心</td><td>待 S3</td><td>首期</td></tr>
+</tbody></table>
+<h3>11. 业务流程</h3>
+<p><strong>新增</strong>：必须先在左侧树选中一个组织；工具栏「新增组织」未选中节点时置灰不可点，选中后默认父节点 = 当前选中组织；「新增下级」行内入口不变 → 填名称、组织编码、排序 → 提交。服务端校验：父节点属于当前租户；深度 = 父深度 + 1 ≤ 5；同级名称唯一；组织编码租户内唯一。</p>
+<p><strong>移动</strong>：拖拽到新父节点→服务端校验深度 ≤5、不能挂到自身子孙、跨租户目标拒绝→整棵子树深度重算。</p>
+<p><strong>启停</strong>：二次确认；停用节点置灰，其下级及引用该节点的账号按芋道数据范围规则失效；有在途业务服务端禁停。</p>
+<p><strong>删除</strong>：二次确认红钮，写明下级一并逻辑删除、引用范围失效；逻辑删除，编码不回收。</p>
+<p><strong>层级边界</strong>：树顶为系统预置的 0 级根组织（不可删除/停用/移动），其余组织均在根下衍生；根下第 1 级至第 5 级，最多五级；第 5 级无「新增下级」，服务端兜底拦截。用户可只建 1 级或建满 5 级，层级数量与节点划分由用户配置。</p>
+<p><strong>导入</strong>：下载 7 列模板（父节点编码/组织名称/组织编码/排序/状态/负责人/备注）→按行校验，失败行单独拒绝→异步任务中心。服务端逐行校验父节点编码属于当前租户、深度 ≤5、同级名称唯一、编码租户内唯一；跨租户父节点按失败行拒绝。导入成功为启用。</p>
+<p><strong>导出</strong>：卡头「导出」→<code>useExportTask</code> 异步任务→任务中心下载 <code>.xlsx</code>；只导出当前租户组织树，含上级路径与层级深度；禁前端同步导出。</p>
+<p><strong>异常</strong>：跨租户操作→无权限+审计；超过 5 级→“最多支持五级组织架构”；同级重名/编码重复→聚焦输入框；循环挂载→“不能将节点挂到自己的下级”。</p>
+<h3>12. 字段字典</h3>
+<table><thead><tr><th>中文标签</th><th>key</th><th>doField</th><th>类型</th><th>必填</th><th>inList</th><th>inForm</th><th>inSearch</th><th>默认值</th><th>作用</th></tr></thead><tbody>
+<tr><td>组织 ID</td><td>id</td><td>id</td><td>number</td><td>系统</td><td>—</td><td>—</td><td>—</td><td>系统</td><td>树节点唯一标识</td></tr>
+<tr><td>所属租户</td><td>tenantId</td><td>tenantId</td><td>number</td><td>系统</td><td>—</td><td>—</td><td>—</td><td>登录态注入</td><td>权限隔离基准，页面不可改</td></tr>
+<tr><td>父节点</td><td>parentId</td><td>parentId</td><td>number</td><td>是（根除外）</td><td>✅</td><td>✅</td><td>—</td><td>无</td><td>决定层级与数据归属</td></tr>
+<tr><td>组织名称</td><td>name</td><td>name</td><td>text</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>无</td><td>展示与同级唯一识别</td></tr>
+<tr><td>层级深度</td><td>depth</td><td>—（父链计算）</td><td>number</td><td>系统</td><td>✅</td><td>—</td><td>—</td><td>根 0，其余父链计算</td><td>展示与五级边界校验</td></tr>
+<tr><td>组织编码</td><td>code</td><td>code</td><td>text</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>空</td><td>租户内唯一，供外部引用</td></tr>
+<tr><td>排序</td><td>sort</td><td>sort</td><td>number</td><td>—</td><td>—</td><td>✅</td><td>—</td><td>0</td><td>同级展示顺序</td></tr>
+<tr><td>状态</td><td>status</td><td>status</td><td>select</td><td>系统</td><td>✅</td><td>—</td><td>✅</td><td>启用</td><td>启用/停用</td></tr>
+<tr><td>负责人</td><td>leader</td><td>leader</td><td>text</td><td>—</td><td>✅</td><td>✅</td><td>—</td><td>空</td><td>业务对接人</td></tr>
+<tr><td>备注</td><td>remark</td><td>remark</td><td>text</td><td>—</td><td>—</td><td>✅</td><td>—</td><td>空</td><td>≤200 字</td></tr>
+</tbody></table>
+<p>复用芋道 <code>system_dept</code> 的 <code>id/parent_id/name/sort/status/leader/remark/tenant_id</code>，最小扩展 <code>code</code>；深度由父链计算不落库成枚举；<code>level_label</code> 概念已随 V2.1 删除。S4 核实原表字段与唯一索引（T-ORG-01）。</p>
+<h3>13. 公共块口径</h3>
+<table><thead><tr><th>项</th><th>本菜单口径</th><th>正本锚点（DESIGN.md 章节）</th><th>差异或裁决来源</th></tr></thead><tbody>
+<tr><td>关键字搜索</td><td>调用 <code>TnSearch</code>，按组织名称/编码模糊匹配</td><td>DESIGN.md §三 查询区、§六 公共块口径</td><td>公共能力清单 <code>query.keyword</code></td></tr>
+<tr><td>高级搜索</td><td>调用 <code>TnQueryDrawer</code>，条件行与可见列同源</td><td>DESIGN.md §三、§六</td><td>公共能力清单 <code>query.advanced</code></td></tr>
+<tr><td>列设置</td><td>调用 <code>TnColumnSetting</code>，锁定列恒显示，业务列可配置</td><td>DESIGN.md §四 表格与分页、§六</td><td>公共能力清单 <code>table.columns</code></td></tr>
+<tr><td>批量操作条</td><td>调用 <code>TnTableToolbar</code>，批量启停/删除共用二次确认</td><td>DESIGN.md §六</td><td>公共能力清单 <code>table.toolbar</code></td></tr>
+<tr><td>分页</td><td>调用 <code>TnPagination</code>，六段 layout，默认 10 条/页</td><td>DESIGN.md §四、§六</td><td>公共能力清单 <code>table.pagination</code></td></tr>
+<tr><td>表单抽屉</td><td>调用 <code>TnDrawer</code> 三段式，新增/编辑复用</td><td>DESIGN.md §六 表单抽屉</td><td>公共能力清单 <code>form.drawer</code></td></tr>
+<tr><td>表单抽屉分组</td><td>调用 <code>TnFormSection</code> 分两组</td><td>DESIGN.md §六</td><td>公共能力清单 <code>form.drawer-group</code></td></tr>
+<tr><td>详情抽屉</td><td>调用 <code>TnDetailDrawer</code> 只读展示</td><td>DESIGN.md §六</td><td>公共能力清单 <code>ui.detail-drawer</code></td></tr>
+<tr><td>脏检查</td><td>调用 <code>useDirtyCheck</code>，未保存离开前确认</td><td>DESIGN.md §六 脏检查</td><td>公共能力清单 <code>ui.dirty-check</code></td></tr>
+<tr><td>二次确认</td><td>调用 <code>TnDialog</code> + <code>useConfirm</code>，危险操作红钮</td><td>DESIGN.md §六 二次确认、§八</td><td>公共能力清单 <code>ui.confirm</code></td></tr>
+<tr><td>导入</td><td>调用 <code>TnImportDrawer</code>，8 列模板、按行校验、异步任务中心、仅当前租户</td><td>DESIGN.md §六 导入导出</td><td>公共能力清单 <code>io.import</code>；DEC-ORG-005</td></tr>
+<tr><td>导出</td><td>调用 <code>useExportTask</code> 任务中心异步导出，禁前端同步导出</td><td>DESIGN.md §六 导入导出</td><td>公共能力清单 <code>io.export</code>；DEC-ORG-005</td></tr>
+</tbody></table>
+<h3>14. 验收口径</h3>
+<table><thead><tr><th>编号</th><th>验收点</th><th>判定标准</th><th>证据</th></tr></thead><tbody>
+<tr><td>A-01</td><td>集团管理员隔离</td><td>仅见平台租户组织树；传分公司 deptId 增删改均返回无权限并写审计</td><td>浏览器+接口负向</td></tr>
+<tr><td>A-02</td><td>分公司管理员隔离</td><td>仅见本租户组织树；看不到集团及其他分公司节点</td><td>浏览器+接口负向</td></tr>
+<tr><td>A-03</td><td>五级边界</td><td>第 5 级无新增下级；提交第 6 级被服务端拒绝</td><td>UI+接口</td></tr>
+<tr><td>A-04</td><td>层级自由</td><td>层级数量/划分由用户自定义，系统不强制语义</td><td>逐屏对照</td></tr>
+<tr><td>A-05</td><td>同级唯一</td><td>同级名称重复拦截并聚焦；编码租户内唯一</td><td>表单+接口</td></tr>
+<tr><td>A-06</td><td>移动防环与深度</td><td>不能挂自身子孙；移动后超 5 级拦截</td><td>接口负向</td></tr>
+<tr><td>A-07</td><td>启停/删除</td><td>二次确认可取消；停用后范围失效；逻辑删除编码不回收</td><td>S6 实测</td></tr>
+<tr><td>A-08</td><td>导入</td><td>7 列模板；跨租户父节点/超 5 级按行拒绝不整批失败；导入为启用</td><td>任务中心+接口负向</td></tr>
+<tr><td>A-09</td><td>导出</td><td>走任务中心异步 <code>.xlsx</code>；仅当前租户含上级路径与深度；无同步导出</td><td>任务中心+逐屏</td></tr>
+<tr><td>A-10</td><td>脏检查</td><td>未保存关闭抽屉弹确认，取消不丢数据</td><td>S6 实测</td></tr>
+<tr><td>A-11</td><td>公共块调用</td><td>全部调用登记件，页面零手搓</td><td>prototype_gate+走查</td></tr>
+<tr><td>A-12</td><td>根组织内置</td><td>树顶 0 级根组织系统预置、唯一；不可删/停用/移动；新增必须先在左侧树选中上级组织（未选中「新增组织」置灰），新增挂当前选中组织下</td><td>逐屏+接口负向</td></tr>
+</tbody></table>
+<h3>15. 决策记录（S2 全程裁决台账）</h3>
+<table><thead><tr><th>编号</th><th>阶段</th><th>议题</th><th>结论</th><th>裁决人</th><th>日期</th><th>落点</th></tr></thead><tbody>
+<tr><td>DEC-ORG-001</td><td>S2</td><td>层级实现方式</td><td>复用芋道部门树 + <code>tenant_id</code> 最小扩展，不另建表</td><td>用户</td><td>2026-11-26</td><td>§7/§10/§12</td></tr>
+<tr><td>DEC-ORG-002</td><td>S2</td><td>数据范围归属</td><td>本菜单只维护树，授权在角色/用户管理</td><td>用户</td><td>2026-11-26</td><td>§9/§11</td></tr>
+<tr><td>DEC-ORG-003</td><td>S2</td><td>层级数量与命名</td><td>用户自定义，系统只限最多五级</td><td>用户</td><td>2026-11-26</td><td>§8/§11/§14</td></tr>
+<tr><td>DEC-ORG-004</td><td>S2</td><td>权限隔离边界</td><td>按租户硬隔离，跨租户无权限并写审计</td><td>用户</td><td>2026-11-26</td><td>§9/§11/§14</td></tr>
+<tr><td>DEC-ORG-005</td><td>S2</td><td>导入导出是否纳入本期</td><td>本期做：导入 <code>TnImportDrawer</code>、导出 <code>useExportTask</code> 任务中心，仅当前租户</td><td>用户</td><td>2026-11-26</td><td>§10/§11/§13/§14</td></tr>
+<tr><td>DEC-ORG-006</td><td>S3</td><td>根组织与层级名称（V2.1 修订）</td><td>树内置 0 级根组织（系统预置、唯一），其余组织均在根下衍生；新增即挂当前选中组织下（未选中默认根）；删除「自定义层级名称」字段</td><td>用户</td><td>2026-11-27</td><td>§3/§6/§11/§12/§14</td></tr>
+</tbody></table>
+<p>待办：T-ORG-01 芋道 <code>system_dept</code> 字段与唯一索引 S4 核实；T-ORG-02 五级深度以服务端强制为准。</p>
+<h3>16. 开放问题与裁决</h3>
+<table><thead><tr><th>问题</th><th>结论</th><th>裁决人</th><th>日期</th></tr></thead><tbody>
+<tr><td>沟通裁决 Q01~Q03 + 权限隔离 + 导入导出</td><td>已裁决，见 §15 DEC-ORG-001~005</td><td>用户</td><td>2026-11-26</td></tr>
+<tr><td>PRD 冻结</td><td>已冻结（需求方原话「冻结」，S3 原型同步冻结，进入 S4）</td><td>用户</td><td>2026-11-27</td></tr>
+</tbody></table>
+<h3>17. 变更记录</h3>
+<table><thead><tr><th>版本</th><th>变更内容</th><th>影响</th><th>是否重新冻结</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>需求裁决：隔离、五级、层级自定义、复用芋道</td><td>PRD + dept 扩展</td><td>已被取代</td></tr>
+<tr><td>V1.1</td><td>补入导入导出</td><td>页面增导入导出、后端增校验与任务</td><td>已被取代</td></tr>
+<tr><td>V2.0</td><td>按技能 v2.25 合并为 S2 单文档</td><td>5 份文档合并为本文；旧稿归档</td><td>已被取代</td></tr>
+<tr><td>V2.1</td><td>需求方修订：0 级根组织内置、新增挂选中组织、删除自定义层级名称（DEC-ORG-006）</td><td>契约 tokens 移除 levelLabel；导入模板 7 列；mock/表单/详情/列常量同步</td><td>已冻结（2026-11-27）</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

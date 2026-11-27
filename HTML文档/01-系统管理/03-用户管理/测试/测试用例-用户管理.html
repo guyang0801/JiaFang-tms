@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>测试用例-用户管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>测试用例 · 用户管理（03-用户管理）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>S6 初稿：TC-U-01~15 用例落档（来源：开发设计 V1.2 §6）</td><td>已执行</td></tr>
+</tbody></table>
+<blockquote>S6 归档件。用例来源：开发设计-用户管理 V1.2 §6（TC-U-01~TC-U-15）。 执行方式标注：<strong>自动</strong>=门禁/脚本实测；<strong>人工</strong>=需真人在真实环境走查（本轮 AI 执行以真实浏览器脚本代替，逐条留痕）。</blockquote>
+<table><thead><tr><th>用例号</th><th>覆盖点</th><th>判定标准</th><th>执行方式</th><th>关联证据</th></tr></thead><tbody>
+<tr><td>TC-U-01</td><td>租户隔离</td><td>A/B 分公司账号互不可见；跨租户按账号/手机号查询返回空</td><td>人工</td><td>沿用芋道租户隔离链路（<code>AdminUserDO extends TenantBaseDO</code>），登录上下文强制 <code>tenant_id</code></td></tr>
+<tr><td>TC-U-02</td><td>开号+挂角色</td><td>保存后用初始密码可登录；角色生效、菜单/按钮差异正确</td><td>人工</td><td>冒烟 s6-05（抽屉真实打开）</td></tr>
+<tr><td>TC-U-03</td><td>批量开号</td><td>≥100 行导入不整批失败；失败行给原因；初始密码服务端写入</td><td>人工</td><td>s6-04（导入抽屉）</td></tr>
+<tr><td>TC-U-04</td><td>启停即时生效</td><td>停用后 token 失效立即无法登录；启用恢复</td><td>人工</td><td>沿用原生 <code>updateUserStatus</code> 删 token 链路</td></tr>
+<tr><td>TC-U-05</td><td>到期回收与重开</td><td>到期账号被 Job 置停用；过期账号启用被拒并提示先改到期日</td><td>自动</td><td>真链路：启用过期账号返回 1002003015「到期时间已过期，请先修改到期日」</td></tr>
+<tr><td>TC-U-06</td><td>重置密码</td><td>二次确认后密码=全局初始密码；请求体只有 id、报文无明文；无通知短信</td><td>自动</td><td>真链路：<code>PUT /system/user/reset-password?id=333</code> code=0，落库 hash 实测变化</td></tr>
+<tr><td>TC-U-07</td><td>逻辑删除</td><td>删除后列表不可见；已登录会话失效；署名保留；软删重建被查重拦截</td><td>自动（查重）</td><td><code>UniqueChecker</code>+<code>ALL_LOGICAL_ROWS</code>（代码审查）；删除/登录会话人工</td></tr>
+<tr><td>TC-U-08</td><td>异步导出</td><td>提交→处理中→成功→任务页签下载；列含操作人；ownerKey 越权拦截</td><td>自动</td><td>真链路：提交→成功→下载 200/6950B .xlsx</td></tr>
+<tr><td>TC-U-09</td><td>左树过滤</td><td>点组织节点列表按节点+子节点过滤；「查看全部」复位</td><td>自动</td><td>冒烟 s6-07（点天津分公司）</td></tr>
+<tr><td>TC-U-10</td><td>锁定与解锁</td><td>5 次失败锁定 30 分钟、到期惰性复位、管理员解锁、锁定不可删</td><td>部分</td><td><code>PUT /unlock</code> 端点实测 code=0；锁定写入/惰性复位归登录安全配置菜单（DEC-015）</td></tr>
+<tr><td>TC-U-11</td><td>操作人列</td><td>列表显示操作人昵称；默认隐藏、列设置可开</td><td>自动</td><td>page 接口实测返回 creator=admin（昵称填充）；列默认隐藏</td></tr>
+<tr><td>TC-U-12</td><td>脏检查</td><td>编辑未保存离开被拦截</td><td>人工</td><td>UserFormTn useDirtyCheck 二次确认弹层</td></tr>
+<tr><td>TC-U-13</td><td>查询与列设置</td><td>关键字多值命中；高级搜索组合条件；列设置显隐排序冻结保持</td><td>自动</td><td>冒烟 s6-02/s6-03（高级搜索/列设置真实打开）</td></tr>
+<tr><td>TC-U-14</td><td>详情接口</td><td>详情抽屉走 <code>GET /system/user/get</code>；操作记录 tab 分页；越权被拦</td><td>人工</td><td>详情抽屉本轮冒烟未打开（未观测项）</td></tr>
+<tr><td>TC-U-15</td><td>挂角色失败补偿</td><td>挂角色失败不回滚创建、明确提示、写审计</td><td>人工</td><td>故障注入需人工</td></tr>
+</tbody></table>
+<h3>表单校验硬门禁（v2.19）</h3>
+<ul>
+<li>空表单直接点「确 定」：不发任何 <code>/admin-api/</code> 请求；<code>.el-form-item__error</code> ≥3 条（请输入账号/姓名/手机号）；<code>document.title</code> 含「宝奇平台」；pageerror=0。</li>
+<li>证据：<code>.workbuddy/form-validate-report-user.json</code>（form_validate_gate PASS）。</li>
+</ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>交付说明-行政区划 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>交付说明 · 行政区划（系统管理 08）</h2>
+<blockquote>S7 交付纪要（2026-11-27）。菜单：MOD-009 / 08-行政区划（FEAT-M-SYS-008，芋道原生「地区管理」）；最终形态：<strong>UI 外壳按项目正本重做 + 后端原生接口零改动</strong>（DEC-AREA-006）。</blockquote>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>S7 交付说明（含区划字典升级运维提示与已知边界）</td><td>待确认</td></tr>
+</tbody></table>
+<h3>一、交付概览</h3>
+<table><thead><tr><th>项</th><th>结论</th></tr></thead><tbody>
+<tr><td>阶段完成</td><td>S0~S6 全部完成（S3 首轮按规则跳过后于 V1.2 范围变更重打样并确认）；S7 本轮收口</td></tr>
+<tr><td>代码改动面</td><td>仅前端 4 个文件（index.vue 重做 / AreaForm.vue 重做 / area-columns.ts / contract-area.yaml 新增）+ 一次性 mock 件（已毕业删除）；后端与数据库零改动</td></tr>
+<tr><td>运行态</td><td>真接口（<code>/system/area/tree</code>、<code>/system/area/get-by-ip</code>），mock 已毕业删除且 registry 对账一致</td></tr>
+<tr><td>验收结论</td><td>TC-01~TC-08 全 PASS（测试记录-行政区划.md）；prototype_gate 毕业模式 PASS；form_validate PASS；UI 与租户/角色/岗位同源风格一致</td></tr>
+</tbody></table>
+<h3>二、改动清单（代码落位）</h3>
+<table><thead><tr><th>文件</th><th>动作</th></tr></thead><tbody>
+<tr><td><code>tms-frontend/src/views/system/area/index.vue</code></td><td>重做外壳（TnTable 树模式 + 卡头黄金样式 + IP 查询入口）</td></tr>
+<tr><td><code>tms-frontend/src/views/system/area/AreaForm.vue</code></td><td>重做（TnDialog + TnForm + TnInput；formRules 单一必填来源）</td></tr>
+<tr><td><code>tms-frontend/src/views/system/area/area-columns.ts</code></td><td>新增（编号/地名列常量）</td></tr>
+<tr><td><code>tms-frontend/src/views/system/area/contract-area.yaml</code></td><td>新增（菜单契约，含 prototype_approval 冻结四字段）</td></tr>
+<tr><td><code>tms-frontend/src/views/system/area/project-allow.txt</code></td><td>新增（import 白名单）</td></tr>
+<tr><td><code>tms-frontend/src/mock/area.ts</code> + <code>registry.ts</code></td><td>S5 毕业时已删除并同步对账</td></tr>
+<tr><td><code>tms-frontend/src/views/system/area/components/AreaSelect.vue</code></td><td>保持不动（省市区三级 cascader 公共出口，下游引用）</td></tr>
+<tr><td>后端 / SQL / 菜单记录</td><td>零改动（菜单 id=271 原生记录已实测存在）</td></tr>
+</tbody></table>
+<h3>三、运维提示（部署后必读）</h3>
+<h4>1. 行政区划字典升级（数据来源与更新通道）</h4>
+<ul>
+<li>区划数据<strong>不在数据库</strong>：打包于框架 jar <code>yudao-spring-boot-starter-biz-ip/src/main/resources/area.csv</code>（<code>id,name,type,parentId</code>，3600+ 行），后端启动时读入内存，无热更新。</li>
+<li>国家区划调整后（撤县设区/更名等，一年一两次）：</li>
+<li><strong>常规</strong>：升级芋道框架版本（官方随国家区划更新 CSV），重打包部署；</li>
+<li><strong>应急</strong>：直接编辑该 <code>area.csv</code> 后重打 jar 并重启后端，即时生效。</li>
+<li><strong>纪律</strong>：改 CSV 时<strong>禁止修改已有行的 id</strong>（id 是下游 cascader/主数据的引用键）；改名只改 <code>name</code>，新增只追加行。</li>
+<li>下游主数据（收货单位/仓库等）存「区划 id + 名称快照」：字典改名后历史单据显示旧名、新录入用新名，不影响既有数据。</li>
+</ul>
+<h4>2. 菜单与权限</h4>
+<ul>
+<li>菜单记录为芋道原生 <code>system_menu</code> id=271（component=<code>system/area/index</code>，status=0 启用）；可见性由角色管理的菜单授权控制，未授权角色不可见。</li>
+<li>页面纯只读，无按钮权限点，无越权写面。</li>
+</ul>
+<h4>3. 运行开关</h4>
+<ul>
+<li>共享 dev 环境的 mock 按菜单 scope 开关（<code>VITE_MOCK_*</code>）；本菜单无 mock 依赖，生产构建不受影响。</li>
+</ul>
+<h3>四、已知边界（如实交付）</h3>
+<ol>
+<li><code>AreaSelect</code> 三级 cascader 的完整联动走查，随首个引用它的下游业务菜单（收货单位/仓库）S6 一并覆盖（组件已抽验引用同一接口）。</li>
+<li>侧边栏「审计日志/OAuth2.0/三方登录」等芋道内置菜单可见性，归系统管理整体菜单收口统一裁剪，不在本菜单处理。</li>
+<li>区划数据维护界面按 DEC-AREA-004 不提供（用户 2026-11-27 拍板维持只读）；如客户后续明确要求，按「自定义区划表 + 启动合并」方案另起二期。</li>
+</ol>
+<h3>五、机器证据索引</h3>
+<table><thead><tr><th>证据</th><th>路径</th><th>结论</th></tr></thead><tbody>
+<tr><td>S3 原型冻结</td><td><code>contract-area.yaml</code> prototype_approval</td><td>approved / 2026-11-27T00:56:03 / prototype-approved-20261127-0056</td></tr>
+<tr><td>毕业门禁</td><td><code>.workbuddy/area-grad-report.json</code> + prototype_gate graduated 输出</td><td>PASS（四条件全过）</td></tr>
+<tr><td>表单校验必达</td><td><code>.workbuddy/area-form-validate-report.json</code></td><td>PASS（空提交 0 请求 + 校验提示 + 品牌标题 + pageerror=0）</td></tr>
+<tr><td>冒烟走查</td><td><code>.workbuddy/area-grad-plan.json</code> / <code>area-proto-report.json</code></td><td>PASS（登录态注入，expect 覆盖契约两 API）</td></tr>
+<tr><td>截图</td><td><code>测试证据/行政区划-原型-list.png</code>（冻结原型）、<code>行政区划-毕业-list.png</code>（当前实现）</td><td>逐屏对照一致（逐屏对照清单-行政区划.md）</td></tr>
+<tr><td>文档布局</td><td><code>doc_layout_gate.mjs --reader</code> 报告</td><td>0 待收口（本轮见交付清单）</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

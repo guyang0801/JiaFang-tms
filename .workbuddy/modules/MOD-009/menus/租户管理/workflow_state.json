@@ -1,0 +1,234 @@
+{
+  "policy": "balanced",
+  "mode": "legacy",
+  "config_path": null,
+  "system_baseline": null,
+  "stages": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7"
+  ],
+  "current": "S7",
+  "status": "confirmed",
+  "awaiting_reason": "",
+  "confirmations": [
+    {
+      "stage": "S2",
+      "by": "user",
+      "note": "Q01沿用租户名称;Q02 12项+任务注册位;Q03账号只管生命周期;承运商登录三字段挂靠租户名;Q04站内信为主;登录页人话卡片通过",
+      "at": "2026-11-26T12:10:31"
+    },
+    {
+      "stage": "S2",
+      "by": "user",
+      "note": "登录页 PRD 冻结通过，进 S3 做登录页原型",
+      "at": "2026-11-26T12:14:23"
+    },
+    {
+      "stage": "S3",
+      "menu": "租户管理",
+      "by": "user",
+      "note": "原型审核通过",
+      "at": "2026-11-26T21:44:47"
+    },
+    {
+      "stage": "S4",
+      "menu": "租户管理",
+      "by": "user",
+      "note": "冻结，进入下一步吧",
+      "at": "2026-11-26T22:59:35"
+    },
+    {
+      "stage": "S5",
+      "menu": "租户管理",
+      "by": "user",
+      "note": "确认 S5：真实接口+公共方法接入完成，D-T-03/D-T-07 闭环，套餐选项接口驱动",
+      "at": "2026-11-27T00:11:28"
+    },
+    {
+      "stage": "S6",
+      "menu": "租户管理",
+      "by": "user",
+      "note": "确认 S6：L3 三冒烟+表单校验+API 实测全 PASS，九屏对照一致，BUG-01/02 修复复验通过",
+      "at": "2026-11-27T08:35:27"
+    },
+    {
+      "stage": "S7",
+      "menu": "租户管理",
+      "by": "user",
+      "note": "确认 S7 验收：验收清单 9 项 PASS，遗留 7 项非阻断，租户管理菜单毕业",
+      "at": "2026-11-27T09:27:57"
+    }
+  ],
+  "stage_log": {
+    "S0": {
+      "entered_at": "2026-11-26T00:00:33",
+      "completed_at": "2026-11-26T00:00:38",
+      "complete_note": ""
+    },
+    "S1": {
+      "entered_at": "2026-11-26T00:00:47",
+      "completed_at": "2026-11-26T00:02:26",
+      "complete_note": ""
+    },
+    "S2": {
+      "entered_at": "2026-11-26T22:08:30",
+      "completed_at": "2026-11-26T12:14:23",
+      "complete_note": ""
+    },
+    "S3": {
+      "entered_at": "2026-11-26T12:14:24",
+      "completed_at": "2026-11-26T13:29:41",
+      "complete_note": "租户管理原型冻结：列表+表单+详情+导入，prototype_gate/ui_assets/build PASS，用户原话「原型审核通过」",
+      "artifact": "c:/工作文件/15-天枢甲方TMS2026/tms-frontend/src/views/system/tenant/index.vue",
+      "artifact_bytes": 22327
+    },
+    "S4": {
+      "entered_at": "2026-11-26T22:23:44",
+      "review_choice": "skip",
+      "review_choice_note": "冻结，进入下一步吧",
+      "artifact": "c:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\01-租户管理\\开发设计\\开发设计-租户管理.md",
+      "artifact_bytes": 22308,
+      "completed_at": "2026-11-26T22:58:54",
+      "complete_note": "用户原话：冻结，进入下一步吧；S4 V1.2 按评审修订后冻结"
+    },
+    "S5": {
+      "entered_at": "2026-11-26T23:01:00",
+      "artifact": "c:\\工作文件\\15-天枢甲方TMS2026\\tms-frontend\\src\\views\\system\\tenant\\index.vue",
+      "completed_at": "2026-11-27T00:11:30",
+      "complete_note": "用户原话「确认」；S5 实现：租户业务接真实接口与后端公共方法（QueryConditionResolver/UniqueChecker/UserDisplayUtils/ExportTaskService/ImportResult/RecordStatusService），D-T-03 失败明细下载与 D-T-07 额度拦截闭环，套餐选项接口驱动；mvn compile/code_layout_"
+    },
+    "S6": {
+      "entered_at": "2026-11-27T00:11:35",
+      "form_report": "c:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\form-validate-tenant-s6.json",
+      "visual_evidence": "c:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\01-租户管理\\测试\\逐屏对照清单-租户管理.md",
+      "artifact": "c:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\01-租户管理\\测试\\测试记录-租户管理.md",
+      "completed_at": "2026-11-27T08:35:27",
+      "complete_note": "用户原话「确认」；S6 实测闭环：ui_smoke×3 + form_validate_gate + 服务端 API 实测全 PASS，九屏对照一致（visual-evidence 已登记），缺陷 BUG-01/02、数据缺口 DATA-01 修复复验通过"
+    },
+    "S7": {
+      "entered_at": "2026-11-27T08:35:34",
+      "artifact": "c:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\01-租户管理\\测试\\交付说明-租户管理.md",
+      "completed_at": "2026-11-27T09:27:58",
+      "complete_note": "用户原话「确认」（即需求方代表签字）；S2~S7 全流程完成：PRD V1.0 冻结 / S3 原型冻结 / 设计 V1.4 / 契约 V1.2 / S5 实现收尾 / S6 实测全 PASS / S7 验收提请"
+    }
+  },
+  "review_choices": {
+    "S4": {
+      "choice": "skip",
+      "note": "冻结，进入下一步吧",
+      "by": "user",
+      "at": "2026-11-26T22:58:54"
+    }
+  },
+  "visual_evidence": {
+    "checklist": "c:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\01-租户管理\\测试\\逐屏对照清单-租户管理.md",
+    "bytes": 5377,
+    "note": "九屏真浏览器实测全部一致：L3 三冒烟 PASS + 表单校验 PASS + API 实测全过；缺陷 BUG-01/02 修复复验通过",
+    "at": "2026-11-27T01:07:43"
+  },
+  "env_lock": {
+    "stage": "S5",
+    "status": "released",
+    "reason": "MySQL80 服务指向的 mysqld.exe 已不存在，3306 无法启动；需安装 MySQL 8 或提供可用远程库与测试账号，才能做真实登录毕业",
+    "started_at": "2026-11-26T13:49:17",
+    "report": "c:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\env-check-current.json",
+    "report_summary": {
+      "pass": true,
+      "failed": [],
+      "generated_at": "2026-11-26T06:15:47.981Z"
+    },
+    "ready_at": "2026-11-26T14:15:52"
+  },
+  "module_index": {},
+  "changes": [
+    {
+      "change": null,
+      "id": null,
+      "status": "approved",
+      "impact_report": "C:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\impact-report-MOD-009.json",
+      "affected": {},
+      "note": "忘记密码改成短信自助重置，接口先做好，短信采购到位后配置即可用",
+      "approved_at": "2026-11-26T14:59:49"
+    },
+    {
+      "change": "MOD",
+      "id": "MOD-009",
+      "status": "approved",
+      "impact_report": "C:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\change-impact-MOD-009.json",
+      "affected": {
+        "feats": [],
+        "mods": [
+          "MOD-009",
+          "MOD-001",
+          "MOD-002",
+          "MOD-003",
+          "MOD-004",
+          "MOD-005",
+          "MOD-006",
+          "MOD-007",
+          "MOD-008",
+          "MOD-013",
+          "MOD-014",
+          "MOD-017",
+          "MOD-012",
+          "MOD-011",
+          "MOD-016",
+          "MOD-010",
+          "MOD-015"
+        ],
+        "apis": [],
+        "tcs": [],
+        "evs": []
+      },
+      "note": "忘记密码改成短信自助重置，接口先做好，短信采购到位后配置即可用",
+      "approved_at": "2026-11-26T14:59:58"
+    },
+    {
+      "change": "MOD",
+      "id": "MOD-009",
+      "status": "approved",
+      "impact_report": "C:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\change-impact-login-code.json",
+      "affected": {
+        "feats": [],
+        "mods": [
+          "MOD-009",
+          "MOD-001",
+          "MOD-002",
+          "MOD-003",
+          "MOD-004",
+          "MOD-005",
+          "MOD-006",
+          "MOD-007",
+          "MOD-008",
+          "MOD-013",
+          "MOD-014",
+          "MOD-017",
+          "MOD-012",
+          "MOD-011",
+          "MOD-016",
+          "MOD-010",
+          "MOD-015"
+        ],
+        "apis": [],
+        "tcs": [],
+        "evs": []
+      },
+      "note": "先返工登录页吧",
+      "approved_at": "2026-11-26T16:00:21"
+    }
+  ],
+  "archived": false,
+  "version": 2,
+  "updated_at": "2026-11-27T09:27:58",
+  "current_menu": "租户管理",
+  "contract": "c:\\工作文件\\15-天枢甲方TMS2026\\tms-frontend\\src\\views\\system\\tenant\\contract-tenant.yaml",
+  "menu_switches": [],
+  "menu_scope": "租户管理",
+  "base_state": "C:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\modules\\MOD-009\\workflow_state.json"
+}

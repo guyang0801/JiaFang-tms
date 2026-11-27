@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>交付清单-用户管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>交付清单-用户管理</h2>
+<blockquote>v2.25 落位：<code>MD文档/01-系统管理/03-用户管理/测试/交付清单-用户管理.md</code>。需求方 2026-11-26 授权「你搞吧，直到交付，不用请示了」，S6/S7 由 AI 按门禁自主推进。</blockquote>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>S7 交付初稿：S2~S7 全阶段产物清点、门禁证据、遗留移交项</td><td>已交付（待需求方验收签字）</td></tr>
+</tbody></table>
+<h3>1. 本阶段产出与推送</h3>
+<table><thead><tr><th>阶段</th><th>产出物</th><th>文件路径</th><th>是否已推送</th><th>用户查看入口</th></tr></thead><tbody>
+<tr><td>S2 PRD</td><td>产品需求-用户管理.md（V1.1 已冻结）</td><td>MD文档/01-系统管理/03-用户管理/产品需求/产品需求-用户管理.md</td><td>[x]</td><td>导航脑图/对话卡片（S2 环节已推送）</td></tr>
+<tr><td>S2 决策</td><td>决策记录-用户管理.md（DEC-013~017，v1.3）</td><td>MD文档/01-系统管理/03-用户管理/决策记录/决策记录-用户管理.md</td><td>[x]</td><td>导航脑图</td></tr>
+<tr><td>S3 原型</td><td>契约 contract-user.yaml + index.vue（prototype-approved-20261126-2320）</td><td>tms-frontend/src/views/system/user/contract-user.yaml</td><td>[x]</td><td>浏览器 http://127.0.0.1:5175/system/user</td></tr>
+<tr><td>S3 原型</td><td>页面 index.vue / user-columns.ts / UserFormTn / UserDetailTn / UserImportTn</td><td>tms-frontend/src/views/system/user/</td><td>[x]</td><td>同上</td></tr>
+<tr><td>S4 设计</td><td>开发设计-用户管理.md（V1.2，评审 8 条修复）</td><td>MD文档/01-系统管理/03-用户管理/开发设计/开发设计-用户管理.md</td><td>[x]</td><td>导航脑图</td></tr>
+<tr><td>S5 实现</td><td>后端改造（AdminUserDO/VO/Mapper/ServiceImpl/UserController/UserExportTaskService/UserExpireRecycleJob + DB 迁移 SQL）</td><td>tms-backend/.../module/system/...；MD文档/01-系统管理/03-用户管理/SQL/</td><td>[x]</td><td>代码仓</td></tr>
+<tr><td>S5 实现</td><td>前端改造（TnOrgTree 接入、选项接真、reset-password 服务端化）</td><td>tms-frontend/src/views/system/user/、src/api/system/user/index.ts</td><td>[x]</td><td>同 S3 入口</td></tr>
+<tr><td>S6 测试</td><td>测试用例-用户管理.md（TC-U-01~15）</td><td>MD文档/01-系统管理/03-用户管理/测试/测试用例-用户管理.md</td><td>[x]</td><td>导航脑图</td></tr>
+<tr><td>S6 测试</td><td>逐屏对照清单-用户管理.md（一致 6 / 差异 0 / 未观测 2）</td><td>MD文档/01-系统管理/03-用户管理/测试/逐屏对照清单-用户管理.md</td><td>[x]</td><td>导航脑图</td></tr>
+<tr><td>S6 测试</td><td>测试记录-用户管理.md（门禁证据/缺陷/结论）</td><td>MD文档/01-系统管理/03-用户管理/测试/测试记录-用户管理.md</td><td>[x]</td><td>导航脑图</td></tr>
+<tr><td>S6 测试</td><td>截图证据 s6-01~07 + 真链路验证脚本</td><td>测试证据/用户管理/；.workbuddy/browser/s5-link-verify.mjs</td><td>[x]</td><td>测试证据目录</td></tr>
+<tr><td>S7 交付</td><td>本交付清单 + 导航脑图（49 个可打开文件，0 项待收口）</td><td>HTML文档/导航脑图.html</td><td>[x]</td><td>双击导航脑图.html</td></tr>
+</tbody></table>
+<h3>2. 交付前自检</h3>
+<ul>
+<li>[x] 本阶段每个产出都已落盘</li>
+<li>[x] 上表「是否已推送」全部勾选（对话中已附各阶段汇报与路径）</li>
+<li>[x] 汇报文字引用的路径与推送文件一致</li>
+<li>[x] 必停阶段已收到用户明确确认：S2「冻结」、S3「通过，下一步吧」、S4「冻结」、S6/S7 由用户原话授权「你搞吧，直到交付，不用请示了，我要睡觉了」</li>
+<li>[x] 与配置 project.config.yaml 中的范围/菜单一致（MOD-009 / 菜单 03-用户管理）</li>
+<li>[x] doc_layout_gate.mjs 已跑且 exit 0，报告 JSON 已归档（见测试记录 §1）</li>
+</ul>
+<h3>3. 推送记录</h3>
+<table><thead><tr><th>时间</th><th>推送的文件</th><th>对应阶段</th><th>用户确认原话</th></tr></thead><tbody>
+<tr><td>2026-11-26 22:26</td><td>产品需求/决策记录</td><td>S2</td><td>「冻结」</td></tr>
+<tr><td>2026-11-26 23:05</td><td>原型页面+契约+截图</td><td>S3</td><td>「通过，下一步吧…」</td></tr>
+<tr><td>2026-11-26 23:38</td><td>开发设计 V1.1</td><td>S4</td><td>「冻结」</td></tr>
+<tr><td>2026-11-27 00:57</td><td>S6 三件套+截图证据</td><td>S6</td><td>「你搞吧，直到交付，不用请示了，我要睡觉了」（授权原文见上）</td></tr>
+<tr><td>2026-11-27 01:02</td><td>本交付清单+导航脑图</td><td>S7</td><td>同上（授权自主交付）</td></tr>
+</tbody></table>
+<p>核验人（用户）：__________　日期：__________</p>
+<p>（AI 可代录，不可代签）</p>
+<h3>4. 遗留移交项（不阻塞本菜单交付）</h3>
+<table><thead><tr><th>#</th><th>事项</th><th>移交对象</th><th>依据</th></tr></thead><tbody>
+<tr><td>1</td><td>Q05：username 全局唯一口径会签</td><td>需求方 + 租户菜单 owner</td><td>DEC-017⑧ / PRD §10 Q05；实现已按全局唯一</td></tr>
+<tr><td>2</td><td>租户菜单遗留测试代码编译错误（<code>TenantSaveReqVO.setWebsites</code>）</td><td>租户菜单 owner</td><td>BUG-U-02；本菜单打包以 <code>-Dmaven.test.skip=true</code> 规避</td></tr>
+<tr><td>3</td><td>登录链路锁定写入与惰性复位</td><td>登录安全配置菜单（S4/S5）</td><td>G-U08 后半，DEC-015 落点</td></tr>
+<tr><td>4</td><td>人工走查补足：详情抽屉（TC-U-14）、挂角色失败注入（TC-U-15）</td><td>需求方/测试同学</td><td>逐屏对照清单第 8/9 屏「未观测」</td></tr>
+</tbody></table>
+<h3>5. 运行入口（验收即用）</h3>
+<ul>
+<li>前端：http://127.0.0.1:5175/system/user（登录 JH-HEAD / admin / admin123）</li>
+<li>后端：http://127.0.0.1:48080（本地新包，2026-11-27 00:43 构建，含用户管理全部新端点）</li>
+<li>测试账号：jhwuli001 / jhadmin_tj / jhgz003 等 18 个种子账号（密码同 admin123，其中 333 号已被重置为全局初始密码）</li>
+<li>到期回收 Job：<code>infra_job</code> id=12922（每小时整点，status=NORMAL）</li>
+</ul>
+</div>
+</body>
+</html>

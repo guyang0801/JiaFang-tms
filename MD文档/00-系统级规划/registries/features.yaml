@@ -1,0 +1,538 @@
+# 功能清单 Registry（机器真相源）
+# 骨架：用户 2026-11-25 最终确认的菜单结构（管理端含新增「设置中心」，系统管理芋道原生命名）
+# 每个 FEAT = 一个确认过的二级菜单；页内按钮/页签写 actions，不单列 FEAT
+schema_version: 1
+system_baseline: SYS-1.0.0
+features:
+  - id: FEAT-M-DESK-001
+    title: "我的桌面"
+    menu: "管理端 / 01 工作台 / 我的桌面"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-077]
+    actions: "待办卡片（订单/运单/异常/回单）; 小地图; 卡片下钻"
+  - id: FEAT-M-BASE-001
+    title: "项目管理"
+    menu: "管理端 / 02 基础资料 / 项目管理"
+    priority: P0
+    phase: "一期"
+    requirements: []
+    actions: "5级树; 末级挂订单/价格/作业要求; 上级汇总"
+  - id: FEAT-M-BASE-002
+    title: "仓库信息管理"
+    menu: "管理端 / 02 基础资料 / 仓库信息管理"
+    priority: P0
+    phase: "一期"
+    requirements: []
+    actions: "发货地台账; 站点/联系人"
+  - id: FEAT-M-BASE-003
+    title: "收货单位管理"
+    menu: "管理端 / 02 基础资料 / 收货单位管理"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-023]
+    actions: "收货地（经销商非客户）; 签收联系人"
+  - id: FEAT-M-BASE-004
+    title: "货物信息"
+    menu: "管理端 / 02 基础资料 / 货物信息"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-022]
+    actions: "货品/包装/体积/重量"
+  - id: FEAT-M-BASE-005
+    title: "线路管理"
+    menu: "管理端 / 02 基础资料 / 线路管理"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-017]
+    actions: "N个收货单位集合; 里程接口查+存快照"
+  - id: FEAT-M-BASE-006
+    title: "作业要求配置"
+    menu: "管理端 / 02 基础资料 / 作业要求配置"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-052]
+    actions: "租户默认+项目覆盖; 司机必传项"
+  - id: FEAT-M-SET-001
+    title: "市场油价登记"
+    menu: "管理端 / 03 设置中心 / 市场油价登记"
+    priority: P1
+    phase: "一期"
+    requirements: []
+    actions: "发改委油价自动同步; 生效时间点维护"
+  - id: FEAT-M-SET-002
+    title: "油价联动系数"
+    menu: "管理端 / 03 设置中心 / 油价联动系数"
+    priority: P1
+    phase: "一期"
+    requirements: []
+    actions: "项目×供应商系数; 涨降幅阈值→合同价系数"
+  - id: FEAT-M-SET-003
+    title: "油价联动任务"
+    menu: "管理端 / 03 设置中心 / 油价联动任务"
+    priority: P1
+    phase: "一期"
+    requirements: []
+    actions: "定时任务; 到生效点自动生成新一版合同价"
+  - id: FEAT-M-RES-001
+    title: "承运商档案"
+    menu: "管理端 / 04 运力资源 / 承运商档案"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-011]
+    actions: "资质/联系人/合作状态"
+  - id: FEAT-M-RES-002
+    title: "司机档案"
+    menu: "管理端 / 04 运力资源 / 司机档案"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-042]
+    actions: "证件/效期/所属承运商"
+  - id: FEAT-M-RES-003
+    title: "车辆档案"
+    menu: "管理端 / 04 运力资源 / 车辆档案"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-042]
+    actions: "车牌/车型/载重; 自有外协用来源字段"
+  - id: FEAT-M-RES-004
+    title: "运力资源池"
+    menu: "管理端 / 04 运力资源 / 运力资源池"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-042]
+    actions: "地图看闲车; 常驻地+司机定位"
+  - id: FEAT-M-RES-005
+    title: "运输合同管理"
+    menu: "管理端 / 04 运力资源 / 运输合同管理"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-012,REQ-013,REQ-014,REQ-015,REQ-016,REQ-018,REQ-019,REQ-063]
+    actions: "合同台账+承运商合同价（中标价）合并; 计费规则与报价母版页签; 客户结算参考价(无应收); 无毛利试算; 油价联动结果展示"
+  - id: FEAT-M-TRN-001
+    title: "订单管理"
+    menu: "管理端 / 05 运输管理 / 订单管理"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-020,REQ-021,REQ-022,REQ-023,REQ-024,REQ-025,REQ-026,REQ-029]
+    actions: "新建; 批量导入; 审核; 变更关闭; 全程跟踪"
+  - id: FEAT-M-TRN-002
+    title: "运单管理"
+    menu: "管理端 / 05 运输管理 / 运单管理"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-027,REQ-030,REQ-031,REQ-032,REQ-036,REQ-037,REQ-038,REQ-039,REQ-040,REQ-041,REQ-043,REQ-044,REQ-045,REQ-046,REQ-047,REQ-048,REQ-050,REQ-051,REQ-053]
+    actions: "订单转运单; 指派承运商(不可拒单); 配送/干线派单方式; 司机车辆指派; 批量派单/改派; 打卡; 签收; 回单; 在途明细"
+  - id: FEAT-M-TRN-003
+    title: "在途管理"
+    menu: "管理端 / 05 运输管理 / 在途管理"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-047,REQ-048,REQ-049,REQ-050]
+    actions: "地图监控视图(只读); 一车一单; 点车下钻轨迹; 预警侧栏"
+  - id: FEAT-M-EXC-001
+    title: "异常事件"
+    menu: "管理端 / 06 异常管理 / 异常事件"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-057,REQ-058,REQ-059,REQ-060]
+    actions: "上报; 自动监控建单; 派单限时; 定责赔付; 闭环"
+  - id: FEAT-M-EXC-002
+    title: "异常规则配置"
+    menu: "管理端 / 06 异常管理 / 异常规则配置"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-054,REQ-055,REQ-056]
+    actions: "异常类型库; 自动监控规则; 分级预警"
+  - id: FEAT-M-SET-004
+    title: "成本账单"
+    menu: "管理端 / 07 成本与结算 / 成本账单"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-064,REQ-066,REQ-067,REQ-068,REQ-074,REQ-076]
+    actions: "预估账自动生成; 改价留痕; 中标价vs执行价; 导出"
+  - id: FEAT-M-SET-005
+    title: "成本对账单"
+    menu: "管理端 / 07 成本与结算 / 成本对账单"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-067,REQ-069,REQ-070,REQ-071,REQ-073]
+    actions: "账期汇总; 承运商在线对账; 差异调整; 对账确认锁账"
+  - id: FEAT-M-SET-006
+    title: "进项票管理"
+    menu: "管理端 / 07 成本与结算 / 进项票管理"
+    priority: P1
+    phase: "一期"
+    requirements: [REQ-072]
+    actions: "发票登记/匹配/认证"
+  - id: FEAT-M-SET-007
+    title: "支付提报"
+    menu: "管理端 / 07 成本与结算 / 支付提报"
+    priority: P1
+    phase: "一期"
+    requirements: [REQ-071]
+    actions: "提报+审核; 推ERP待支付流水"
+  - id: FEAT-M-SET-008
+    title: "支付管理"
+    menu: "管理端 / 07 成本与结算 / 支付管理"
+    priority: P1
+    phase: "一期"
+    requirements: [REQ-075,REQ-094]
+    actions: "ERP核销状态回传; 关账; 预付押金台账"
+  - id: FEAT-M-RPT-001
+    title: "运输看板"
+    menu: "管理端 / 08 报表分析 / 运输看板"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-078]
+    actions: "准点率/异常率/在途车辆数; T+0"
+  - id: FEAT-M-RPT-002
+    title: "成本分析"
+    menu: "管理端 / 08 报表分析 / 成本分析"
+    priority: P1
+    phase: "二期"
+    requirements: [REQ-079]
+    actions: "单吨成本/费用构成(无毛利)"
+  - id: FEAT-M-RPT-003
+    title: "报表订阅配置"
+    menu: "管理端 / 08 报表分析 / 报表订阅配置"
+    priority: P1
+    phase: "二期"
+    requirements: [REQ-081]
+    actions: "模板/周期/接收人"
+  - id: FEAT-M-SYS-001
+    title: "租户管理"
+    menu: "管理端 / 09 系统管理 / 租户管理"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-001]
+    actions: "芋道原生命名; 分公司=租户; 与组织分开"
+  - id: FEAT-M-SYS-002
+    title: "组织管理"
+    menu: "管理端 / 09 系统管理 / 组织管理"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-007]
+    actions: "芋道部门/组织原生; 与租户分开"
+  - id: FEAT-M-SYS-003
+    title: "用户管理"
+    menu: "管理端 / 09 系统管理 / 用户管理"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-002,REQ-008,REQ-100]
+    actions: "芋道原生命名; 子账号按项目/片区授权; 登录安全策略"
+  - id: FEAT-M-SYS-004
+    title: "角色管理"
+    menu: "管理端 / 09 系统管理 / 角色管理"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-009,REQ-010]
+    actions: "芋道原生命名; 功能权限+数据权限"
+  - id: FEAT-M-SYS-005
+    title: "岗位管理"
+    menu: "管理端 / 09 系统管理 / 岗位管理"
+    priority: P0
+    phase: "一期"
+    requirements: []
+    actions: "芋道原生命名"
+  - id: FEAT-M-SYS-006
+    title: "菜单管理"
+    menu: "管理端 / 09 系统管理 / 菜单管理"
+    priority: P0
+    phase: "一期"
+    requirements: []
+    actions: "芋道原生命名"
+  - id: FEAT-M-SYS-007
+    title: "字典管理"
+    menu: "管理端 / 09 系统管理 / 字典管理"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-003]
+    actions: "芋道原生命名"
+  - id: FEAT-M-SYS-008
+    title: "行政区划"
+    menu: "管理端 / 09 系统管理 / 行政区划"
+    priority: P0
+    phase: "一期"
+    requirements: []
+    actions: "芋道原生命名"
+  - id: FEAT-M-SYS-009
+    title: "企业信息管理"
+    menu: "管理端 / 09 系统管理 / 企业信息管理"
+    priority: P0
+    phase: "一期"
+    requirements: []
+    actions: "芋道原生命名"
+  - id: FEAT-M-SYS-010
+    title: "承运商账号管理"
+    menu: "管理端 / 09 系统管理 / 承运商账号管理"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-011]
+    actions: "外部账号; 启停/到期回收"
+  - id: FEAT-M-SYS-011
+    title: "消息中心"
+    menu: "管理端 / 09 系统管理 / 消息中心"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-004]
+    actions: "短信/企微/站内消息"
+  - id: FEAT-M-SYS-012
+    title: "单据编号规则"
+    menu: "管理端 / 09 系统管理 / 单据编号规则"
+    priority: P1
+    phase: "二期"
+    requirements: [REQ-006]
+    actions: "芋道规则配置"
+  - id: FEAT-M-SYS-013
+    title: "操作日志与审计"
+    menu: "管理端 / 09 系统管理 / 操作日志与审计"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-083,REQ-101]
+    actions: "含导出审计"
+  - id: FEAT-M-SYS-014
+    title: "定时任务"
+    menu: "管理端 / 09 系统管理 / 定时任务"
+    priority: P1
+    phase: "二期"
+    requirements: [REQ-102]
+    actions: "含油价联动任务运行"
+  - id: FEAT-M-SYS-015
+    title: "系统监控"
+    menu: "管理端 / 09 系统管理 / 系统监控"
+    priority: P1
+    phase: "二期"
+    requirements: [REQ-005,REQ-103]
+    actions: "含接口调用日志与失败重试"
+  - id: FEAT-M-SYS-016
+    title: "数据备份与容灾"
+    menu: "管理端 / 09 系统管理 / 数据备份与容灾"
+    priority: P1
+    phase: "二期"
+    requirements: [REQ-105]
+    actions: ""
+  - id: FEAT-C-INFO-001
+    title: "企业资料"
+    menu: "承运商端 / 01 我的资料 / 企业资料"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-011]
+    actions: "企业信息/资质维护"
+  - id: FEAT-C-INFO-002
+    title: "我的合同"
+    menu: "承运商端 / 01 我的资料 / 我的合同"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-012,REQ-015]
+    actions: "查看与我有关在运输合同与价格"
+  - id: FEAT-C-INFO-003
+    title: "司机管理"
+    menu: "承运商端 / 01 我的资料 / 司机管理"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-042]
+    actions: "司机档案自维护"
+  - id: FEAT-C-INFO-004
+    title: "车辆管理"
+    menu: "承运商端 / 01 我的资料 / 车辆管理"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-042]
+    actions: "车辆档案自维护"
+  - id: FEAT-C-INFO-005
+    title: "我的考核"
+    menu: "承运商端 / 01 我的资料 / 我的考核"
+    priority: P0
+    phase: "二期"
+    requirements: [REQ-061,REQ-080]
+    actions: "只读月度结果/下钻"
+  - id: FEAT-C-TRN-001
+    title: "订单管理"
+    menu: "承运商端 / 02 运输管理 / 订单管理"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-020]
+    actions: "查看指派给本单位订单"
+  - id: FEAT-C-TRN-002
+    title: "配载管理"
+    menu: "承运商端 / 02 运输管理 / 配载管理"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-039]
+    actions: "承运商自主排车配载（甲方不配载）"
+  - id: FEAT-C-TRN-003
+    title: "运单管理"
+    menu: "承运商端 / 02 运输管理 / 运单管理"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-037,REQ-038,REQ-043,REQ-044,REQ-045,REQ-097]
+    actions: "指派司机车辆; 节点进度; 回单查看; 承运商Web/小程序端载体"
+  - id: FEAT-C-TRN-004
+    title: "在途管理"
+    menu: "承运商端 / 02 运输管理 / 在途管理"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-047]
+    actions: "地图看本单位在途车(只读)"
+  - id: FEAT-C-EXC-001
+    title: "收入事件管理"
+    menu: "承运商端 / 03 异常管理 / 收入事件管理"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-057,REQ-058]
+    actions: "收入侧异常上报/查看"
+  - id: FEAT-C-EXC-002
+    title: "成本事件管理"
+    menu: "承运商端 / 03 异常管理 / 成本事件管理"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-057,REQ-058]
+    actions: "成本侧异常上报/查看"
+  - id: FEAT-C-AR-001
+    title: "收入账单"
+    menu: "承运商端 / 04 应收管理 / 收入账单"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-066]
+    actions: "应收运费账单(镜像)"
+  - id: FEAT-C-AR-002
+    title: "收入对账单"
+    menu: "承运商端 / 04 应收管理 / 收入对账单"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-069,REQ-070]
+    actions: "在线对账确认(唯一写动作)/提异议"
+  - id: FEAT-C-AR-003
+    title: "发票管理"
+    menu: "承运商端 / 04 应收管理 / 发票管理"
+    priority: P1
+    phase: "二期"
+    requirements: [REQ-072]
+    actions: "开票信息"
+  - id: FEAT-C-AP-001
+    title: "成本账单"
+    menu: "承运商端 / 05 应付管理 / 成本账单"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-064]
+    actions: "向司机端结算的成本视图(不进甲方账)"
+  - id: FEAT-C-AP-002
+    title: "成本对账单"
+    menu: "承运商端 / 05 应付管理 / 成本对账单"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-067]
+    actions: "对账明细"
+  - id: FEAT-C-AP-003
+    title: "支付管理"
+    menu: "承运商端 / 05 应付管理 / 支付管理"
+    priority: P1
+    phase: "二期"
+    requirements: [REQ-075]
+    actions: "支付记录(司机侧)"
+  - id: FEAT-D-001
+    title: "微信注册/实名认证"
+    menu: "司机端 / 01 注册 / 微信注册/实名认证"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-096]
+    actions: "四证认证"
+  - id: FEAT-D-002
+    title: "我的资料/我的车辆"
+    menu: "司机端 / 02 我的 / 我的资料/我的车辆"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-096]
+    actions: "证件效期; 车辆"
+  - id: FEAT-D-003
+    title: "运单执行"
+    menu: "司机端 / 03 运单 / 运单执行"
+    priority: P0
+    phase: "一期"
+    requirements: [REQ-043,REQ-044,REQ-045,REQ-053]
+    actions: "装车打卡/卸车打卡; 拍照铅封; 电子签收; 异常上报; 无费用区块"
+  - id: FEAT-EXT-001
+    title: "中标价同步"
+    menu: "外部对接 / 01 招采（占位） / 中标价同步"
+    priority: P0
+    phase: "二期（接口就绪后）"
+    requirements: [REQ-091]
+    actions: "后置期手工导入"
+  - id: FEAT-EXT-002
+    title: "计划推送/锁价/回传/核销"
+    menu: "外部对接 / 02 ERP（占位） / 计划推送/锁价/回传/核销"
+    priority: P0
+    phase: "二期（接口就绪后）"
+    requirements: [REQ-084,REQ-092,REQ-093,REQ-094]
+    actions: "后置期手工建单/导出"
+  - id: FEAT-EXT-003
+    title: "到货预约排队"
+    menu: "外部对接 / 03 小禾（占位） / 到货预约排队"
+    priority: P1
+    phase: "二期（接口就绪后）"
+    requirements: [REQ-095]
+    actions: "后置期绕过"
+  - id: FEAT-EXT-004
+    title: "地图服务与轨迹"
+    menu: "外部对接 / 04 地图/轨迹（占位） / 地图服务与轨迹"
+    priority: P0
+    phase: "二期（接口就绪后）"
+    requirements: [REQ-085,REQ-089]
+    actions: "一期用司机定位"
+  - id: FEAT-EXT-005
+    title: "电子签章等"
+    menu: "外部对接 / 05 其他（占位） / 电子签章等"
+    priority: P2
+    phase: "不做"
+    requirements: [REQ-086,REQ-087,REQ-088,REQ-090]
+    actions: ""
+  - id: FEAT-X-001
+    title: "智能排线策略与执行"
+    menu: "留痕 / 剔除项 / 智能排线策略与执行"
+    priority: P2
+    phase: "不做"
+    requirements: [REQ-033,REQ-034,REQ-035]
+    actions: "甲方不配载; 清单降P2"
+  - id: FEAT-X-002
+    title: "客户询价与在线报价"
+    menu: "留痕 / 剔除项 / 客户询价与在线报价"
+    priority: P1
+    phase: "不做"
+    requirements: [REQ-028]
+    actions: "三方概念; 甲方无询价"
+  - id: FEAT-X-003
+    title: "异常处理知识库"
+    menu: "留痕 / 剔除项 / 异常处理知识库"
+    priority: P2
+    phase: "不做"
+    requirements: [REQ-062]
+    actions: "P2不做"
+  - id: FEAT-X-004
+    title: "费用分摊"
+    menu: "留痕 / 剔除项 / 费用分摊"
+    priority: P2
+    phase: "不做"
+    requirements: [REQ-065]
+    actions: "P2不做"
+  - id: FEAT-X-005
+    title: "自定义报表取数"
+    menu: "留痕 / 剔除项 / 自定义报表取数"
+    priority: P2
+    phase: "不做"
+    requirements: [REQ-082]
+    actions: "P2不做"
+  - id: FEAT-X-006
+    title: "功能开关灰度"
+    menu: "留痕 / 剔除项 / 功能开关灰度"
+    priority: P2
+    phase: "不做"
+    requirements: [REQ-104]
+    actions: "P2不做"
+  - id: FEAT-X-007
+    title: "管理端移动审批与待办"
+    menu: "留痕 / 本期未确认 / 管理端移动审批与待办"
+    priority: P1
+    phase: "二期（菜单未梳理）"
+    requirements: [REQ-098,REQ-099]
+    actions: "按菜单基线注记：管理端移动审批后续单独讨论"

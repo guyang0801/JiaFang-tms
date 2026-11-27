@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "tool": "form_validate_gate.mjs",
+  "generated_at": "2026-11-26T16:29:30.374Z",
+  "pass": true,
+  "url": "http://127.0.0.1:5175/system/tenant/list",
+  "submit": "button:has-text(\"确 定\")",
+  "pre_steps": 10,
+  "forbid": [
+    "admin-api"
+  ],
+  "error_selector": ".el-form-item__error",
+  "min_errors": 5,
+  "checks": [
+    {
+      "name": "页面标题",
+      "ok": true,
+      "detail": "document.title=\"宝奇平台 - 租户列表\" 需包含「宝奇平台」"
+    },
+    {
+      "name": "空提交不发请求",
+      "ok": true,
+      "detail": "窗口期内未命中 [\"admin-api\"]（共 0 个请求）"
+    },
+    {
+      "name": "校验提示 ≥5 条",
+      "ok": true,
+      "detail": "命中选择器「.el-form-item__error」：请输入租户编码 / 请输入租户名称 / 请输入联系人 / 请输入联系手机 / 请输入管理员账号"
+    },
+    {
+      "name": "pageerror=0",
+      "ok": true,
+      "detail": "无 pageerror"
+    }
+  ],
+  "error_texts": [
+    "请输入租户编码",
+    "请输入租户名称",
+    "请输入联系人",
+    "请输入联系手机",
+    "请输入管理员账号"
+  ],
+  "requests_after_submit": [],
+  "pageerrors": []
+}

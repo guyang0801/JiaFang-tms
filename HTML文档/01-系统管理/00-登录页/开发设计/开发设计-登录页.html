@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>开发设计-登录页 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>开发设计 · 00 登录页（MOD-009 首切片）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>v1.0</td><td>2026-11-26</td><td>首版：登录页三字段 + 滑块，契约对齐与实现要点</td><td>已冻结</td></tr>
+<tr><td>v1.1</td><td>2026-11-26</td><td>CHG-009-01：忘记密码改短信自助重置（接口/视图/令牌增补）</td><td>已冻结</td></tr>
+<tr><td>v1.2</td><td>2026-11-26</td><td>CHG-009-02：登录标识由「租户名称」改判「租户编码」（DEC-008）。字段 <code>tenantName</code>→<code>tenantCode</code>，接口 <code>get-id-by-name</code>→<code>get-id-by-code</code>，后端 <code>TenantDO.code</code> 新增；重置视图同步改编码</td><td>待冻结</td></tr>
+</tbody></table>
+<blockquote>S4 产出（v1.2 为 CHG-009-02 返工版）。前序：S3 原型已由需求方确认「可以，冻结吧。」（2026-11-26 13:29）；编码版原型由需求方确认「两个都确认了」（2026-11-26 16:19）；UI 正本 <code>tms-frontend/DESIGN.md</code> V1.7 已登记满屏 58/42 分栏、「宝奇平台」显示名与 DEC-008 三字段口径。 本设计只覆盖登录页，不扩展端口选择、业务场景、注册、第三方登录。 <strong>v1.2 差异边界</strong>：只改「登录标识」一处语义（名称→编码），版式、组件、交互、滑块、记住我均不变；契约 <code>prototype_approval</code> 已按编码版原型登记（tag <code>prototype-approved-20261126-1619</code>）。</blockquote>
+<h3>1. 契约对齐</h3>
+<ul>
+<li>契约路径：<code>tms-frontend/src/views/Login/contract-login.yaml</code></li>
+<li>页面/路由：<code>tms-frontend/src/views/Login/index.vue</code>，正式路由 <code>/login</code>（<code>src/router/modules/remaining.ts</code>）</li>
+<li>数据令牌：<code>tenantCode</code> / <code>username</code> / <code>password</code> / <code>captchaVerification</code> / <code>rememberMe</code>；重置视图 <code>resetTenantCode</code> / <code>mobile</code> / <code>smsCode</code> / <code>newPassword</code> / <code>confirmPassword</code></li>
+<li>交互闸门：<code>tenantResolve</code>（租户定位）、<code>loginSubmit</code>（提交）、<code>rememberMe</code>（记住登录信息）、<code>resetEntry</code> / <code>sendSmsCode</code> / <code>resetSubmit</code>（重置视图）</li>
+<li>接口：</li>
+<li><code>GET /system/tenant/get-id-by-code?code=&lt;分公司编码，如 JH-TJ-001&gt;</code> → tenantId（DEC-008）</li>
+<li><code>POST /system/auth/login</code> → accessToken / refreshToken</li>
+<li><code>POST /system/auth/send-sms-code</code>（scene=23） / <code>POST /system/auth/reset-password</code>（CHG-009-01，芋道原生匿名接口）</li>
+<li>主从联动键：无（登录页无列表/抽屉）</li>
+<li>导出任务接口：不适用</li>
+</ul>
+<h3>2. UI 一致性承诺</h3>
+<table><thead><tr><th>项</th><th>落点</th><th>黄金件/依据</th><th>承诺</th></tr></thead><tbody>
+<tr><td>页面骨架</td><td>满屏左右分栏，无外层悬浮卡片</td><td>DESIGN.md V1.6</td><td>左 58% 品牌区、右 42% 表单区，贴视口边缘</td></tr>
+<tr><td>品牌区</td><td>深色底 + 细网格 + 径向过渡</td><td><code>--shell-sidebar-bg</code> / <code>--shell-submenu-bg</code> / <code>--grad-brand</code></td><td>不照搬外部样张，不出现块状大光晕；平台名「宝奇平台」</td></tr>
+<tr><td>表单区</td><td>居中限宽 340px</td><td>DESIGN.md V1.6</td><td>账号登录标题 + 三字段（分公司编码/账号/密码） + 滑块 + 记住/忘记 + 主按钮 + 承运商脚注</td></tr>
+<tr><td>组件</td><td><code>TnForm</code> / <code>TnInput</code> / <code>TnCheckbox</code> / <code>TnButton</code></td><td><code>registry/*.yaml</code></td><td>只用已登记 Tn 组件，不直接使用未登记 EP 组件</td></tr>
+<tr><td>主题令牌</td><td>颜色/字号/圆角/阴影</td><td><code>public/prototype-kit/tokens.css</code></td><td>不新造视觉值；不写裸 hex</td></tr>
+<tr><td>品牌标识</td><td>只在左栏出现一次</td><td>DESIGN.md V1.6</td><td>右栏不重复放 logo</td></tr>
+</tbody></table>
+<h3>3. 按钮与状态</h3>
+<table><thead><tr><th>按钮</th><th>权限码</th><th>触发状态</th><th>接口</th><th>结果状态</th></tr></thead><tbody>
+<tr><td>登录</td><td>无需权限码（匿名入口）</td><td>校验通过且滑块已完成</td><td><code>getTenantIdByCode</code> → <code>login</code></td><td>成功跳转 / 失败提示 / 锁定提示</td></tr>
+<tr><td>忘记密码?</td><td>无</td><td>点击</td><td><code>getTenantIdByCode</code> → <code>sendSmsCode(scene=23)</code> → <code>resetPassword</code>（CHG-009-01）</td><td>切到重置视图；发码成功进入倒计时；重置成功回登录并提示</td></tr>
+<tr><td>滑块验证</td><td>无</td><td>拖动 ≥85%</td><td>无（芋道真实滑块组件 <code>Verify</code>）</td><td><code>captchaVerification</code> 置值，登录按钮可提交</td></tr>
+</tbody></table>
+<p>状态机：</p>
+<pre><code>idle --输入/校验--&gt; validating --通过--&gt; tenant-resolving --找到租户--&gt; authenticating
+authenticating --成功--&gt; success（setToken + push）
+authenticating --账号密码错--&gt; error（BAD_CREDENTIALS）
+authenticating --5 次错误--&gt; locked（30 分钟）
+tenant-resolving --分公司编码不存在--&gt; error（编码未找到）
+validating --滑块未完成--&gt; captcha-error</code></pre>
+<h3>4. 前端设计</h3>
+<h4>4.1 数据流</h4>
+<ol>
+<li>用户提交 → <code>formRef.validate()</code> 校验三个必填项（分公司编码/账号/密码；滑块由 Verify 弹层单独把关）。</li>
+<li>编码非空 → <code>LoginApi.getTenantIdByCode(form.tenantCode)</code> 获取 tenantId；<code>authUtil.setTenantId(String(tenantId))</code>。</li>
+<li><code>LoginApi.login({ username, password, captchaVerification, rememberMe })</code> 获取 token（tenant-id 走请求头，不放进 body）。</li>
+<li><code>rememberMe === true</code> → <code>authUtil.setLoginForm({ tenantCode, username })</code>；否则 <code>authUtil.removeLoginForm()</code>。</li>
+<li><code>authUtil.setToken(token)</code> → <code>push(&#x27;/&#x27;)</code>（S5 接 redirect 参数时改为 <code>push(redirect || &#x27;/&#x27;)</code>，只接受站内绝对路径）。</li>
+<li>异常统一映射：分公司编码未找到、验证码未通过、账号锁定、凭据错误、兜底提示。</li>
+</ol>
+<h4>4.2 S5 实现要点</h4>
+<ul>
+<li>删除 <code>VITE_MOCK</code> 分支与 <code>src/mock/login.ts</code> 的页面级路由登记；保留 mock 基础设施供其他页使用。</li>
+<li>滑块替换：原型用原生指针事件模拟；S5 改用芋道真实滑块组件。若真实组件未在 <code>registry/</code> 登记，先补组件合同/注册，再进页面，禁止在页面里直接塞未登记组件。</li>
+<li>忘记密码（CHG-009-01 已变更）：改为短信自助重置，复用芋道原生 <code>send-sms-code</code>(scene=23)/<code>reset-password</code>；重置视图与登录视图同页切换（<code>v-show</code>，URL <code>/login?reset=1</code>），令牌/gate 全部登记进 <code>contract-login.yaml</code>。短信渠道未配置前，页面如实提示失败原因入口，不伪造发送成功。</li>
+<li>登录成功跳转：默认 <code>/</code>；接入 redirect 查询参数时做站内白名单校验，防开放重定向。</li>
+<li>记住登录信息：只缓存 <code>tenantCode</code> / <code>username</code>，不缓存密码。</li>
+<li>登录标识（v1.2）：只认分公司编码 <code>tenantCode</code>，不再走 <code>getTenantIdByName</code>；页面层不留名称登录兜底分支，避免「名称能登、编码不能登」两套口径并存。</li>
+</ul>
+<h3>5. 后端设计</h3>
+<ul>
+<li>DO/表：沿用 <code>system_users</code>、<code>system_tenant</code>、<code>system_login_log</code>；<code>system_tenant</code> 增列 <code>code</code>（分公司编码，全局唯一索引，建后不可改、删除不回收），由租户管理菜单维护，登录页只读。</li>
+<li>接口新增：<code>TenantController.get-id-by-code</code>（<code>@GetMapping(&quot;/get-id-by-code&quot;)</code> + <code>@PermitAll</code> + <code>@TenantIgnore</code>），按 <code>code</code> 查 <code>TenantDO</code> 返回 tenantId；编码不存在返回 <code>data=null</code>，由前端提示。</li>
+<li>VO/DTO：沿用芋道 <code>AuthLoginReqVO</code> / <code>AuthLoginRespVO</code>；不新增字段（tenant-id 走请求头）。</li>
+<li>事务边界：登录 token 创建与登录日志写入按芋道既有事务；前端不拆事务。</li>
+<li>幂等策略：登录天然非幂等；重复提交由按钮 loading 防抖，后端按账号锁定策略兜底。</li>
+<li>错误码：<code>BAD_CREDENTIALS</code>、租户不存在、验证码错误、账号锁定；前端按错误码/消息映射人话提示。</li>
+<li>缺口登记：</li>
+</ul>
+<ol>
+<li>REQ-100「5 次错误锁 30 分钟、异地登录提醒」需在 S5 联调时确认芋道配置已开启，不能只靠前端文案。</li>
+<li>真实滑块组件的能力边界（过期、失败重试）需在 S5 验证。</li>
+<li>忘记密码已按 CHG-009-01 改为短信自助（接口通、调试渠道可发码）；待甲方短信渠道采购后在后台配置渠道与 <code>admin-reset-password</code> 模板即可正式启用。</li>
+<li>历史遗留 <code>src/views/Login/Login.vue</code> 与 <code>components/LoginForm.vue</code>（含 <code>tenantName</code>、第三方图标、萌新必读）仅由 <code>/sso</code>、<code>/social-login</code> 兜底路径引用；本期不改其登录标识，第三方登录开启前需按 DEC-008 一并收口，否则「名称登录」通道仍在。</li>
+</ol>
+<h3>6. 测试要点</h3>
+<table><thead><tr><th>用例号</th><th>覆盖点</th><th>判定标准</th></tr></thead><tbody>
+<tr><td>LOGIN-01</td><td>三字段正确登录</td><td>进入首页，token 写入，租户上下文正确</td></tr>
+<tr><td>LOGIN-02</td><td>分公司编码不存在</td><td>停留登录页，提示「分公司编码未找到」</td></tr>
+<tr><td>LOGIN-03</td><td>账号或密码错误</td><td>停留登录页，提示凭据错误，不泄露账号是否存在</td></tr>
+<tr><td>LOGIN-04</td><td>滑块未完成</td><td>表单校验拦截，不发登录请求</td></tr>
+<tr><td>LOGIN-05</td><td>记住登录信息</td><td>刷新后回填分公司编码与账号，不回填密码</td></tr>
+<tr><td>LOGIN-06</td><td>连续 5 次错误</td><td>账号锁定 30 分钟，提示锁定</td></tr>
+<tr><td>LOGIN-07</td><td>隐藏项</td><td>页面不出现注册、第三方登录、萌新必读</td></tr>
+<tr><td>LOGIN-08</td><td>窄屏</td><td>≤900px 上下堆叠，表单可完整操作</td></tr>
+</tbody></table>
+<h3>7. 开发自检</h3>
+<ul>
+<li>[ ] 字段、令牌、gates 与 <code>contract-login.yaml</code> 一致</li>
+<li>[ ] 登录标识只认 <code>tenantCode</code>：页面内无 <code>getTenantIdByName</code> / <code>tenantName</code> 残留</li>
+<li>[ ] 只用已登记 Tn 组件与 <code>--tn-*</code> 令牌，无裸 hex</li>
+<li>[ ] 登录接口权限为匿名入口，未误加权限码</li>
+<li>[ ] 必填校验前后端一致</li>
+<li>[ ] 真实滑块替换后重跑 <code>prototype_gate</code></li>
+<li>[ ] mock 已毕业移除，<code>VITE_MOCK</code> 不再影响登录页</li>
+<li>[ ] REQ-100 锁定/异地提醒已在联调中验证</li>
+<li>[ ] 缺口已登记，无静默假实现</li>
+</ul>
+<h3>8. 版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-26</td><td>首版；基于 S3 冻结原型与 V1.6 UI 正本</td><td>已冻结（用户原话：冻结；2026-11-26 13:31）</td></tr>
+<tr><td>V1.1</td><td>2026-11-26</td><td>CHG-009-01：忘记密码改短信自助重置（接口/视图/令牌增补）</td><td>已冻结</td></tr>
+<tr><td>V1.2</td><td>2026-11-26</td><td>CHG-009-02：登录标识改分公司编码（DEC-008），字段/接口/测试用例/自检同步</td><td>待冻结（编码版 S3 原型已确认，用户原话「两个都确认了」；2026-11-26 16:19）</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

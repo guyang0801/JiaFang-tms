@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "tool": "form_validate_gate.mjs",
+  "generated_at": "2026-11-27T01:36:25.116Z",
+  "pass": true,
+  "url": "http://localhost:5175/system/area",
+  "submit": ".el-dialog button:has-text('确 定')",
+  "pre_steps": 10,
+  "forbid": [
+    "/admin-api/"
+  ],
+  "error_selector": ".el-form-item__error",
+  "min_errors": 1,
+  "checks": [
+    {
+      "name": "页面标题",
+      "ok": true,
+      "detail": "document.title=\"宝奇平台 - 地区管理\" 需包含「宝奇平台」"
+    },
+    {
+      "name": "空提交不发请求",
+      "ok": true,
+      "detail": "窗口期内未命中 [\"/admin-api/\"]（共 0 个请求）"
+    },
+    {
+      "name": "校验提示 ≥1 条",
+      "ok": true,
+      "detail": "命中选择器「.el-form-item__error」：IP 地址不能为空"
+    },
+    {
+      "name": "pageerror=0",
+      "ok": true,
+      "detail": "无 pageerror"
+    }
+  ],
+  "error_texts": [
+    "IP 地址不能为空"
+  ],
+  "requests_after_submit": [],
+  "pageerrors": []
+}

@@ -1,0 +1,2592 @@
+{
+  "schema_version": 2,
+  "result": "PASS",
+  "tool": "ui_smoke_gate.mjs",
+  "generated_at": "2026-11-26T06:14:35.204Z",
+  "plan": "c:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\login-smoke-plan.json",
+  "plan_sha256": "5a59fbb8d82f9baa17c19ab1879e520faa29ebcc56b6be417a411ffa27f556ed",
+  "target_url": "http://127.0.0.1:5173",
+  "storage_state": false,
+  "started_at": "2026-11-26T06:14:35.204Z",
+  "tool_version": 2,
+  "steps": 8,
+  "whitelistCount": 2,
+  "attempts": [
+    {
+      "n": 1,
+      "ok": true,
+      "failure": null,
+      "pageerrors": [
+        "[console.error] [菜单路由] 未找到菜单「资产上报」的视图组件（path: my-user-report，component: eam/asset/user-report/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产申请」的视图组件（path: my-apply，component: eam/asset/employee-apply/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「物品申请」的视图组件（path: my-goods-apply，component: eam/stock/goods/use/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「报修申请」的视图组件（path: my-repair，component: eam/asset/employee-repair/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「交接申请」的视图组件（path: my-handover，component: eam/asset/employee-handover/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「报失申请」的视图组件（path: my-loss，component: eam/asset/employee-loss/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「全员盘点」的视图组件（path: inventory-employee，component: eam/inventory/employee/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「归属组织台账」的视图组件（path: asset-organization-belong，component: eam/asset/organization/belong/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「使用组织台账」的视图组件（path: asset-organization-use，component: eam/asset/organization/use/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「员工查询台账」的视图组件（path: employee，component: eam/employee/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「固资面板」的视图组件（path: asset-dashboard，component: eam/report/asset_dashboard/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产复制」的视图组件（path: asset-copy，component: eam/asset/copy/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产地图」的视图组件（path: asset-map，component: eam/asset/map/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产入库」的视图组件（path: asset-storage，component: eam/asset/storage/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产派发」的视图组件（path: asset-collection，component: eam/asset/collection/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产退还」的视图组件（path: asset-collection-return，component: eam/asset/collection-return/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产借用」的视图组件（path: asset-borrow，component: eam/asset/borrow/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产归还」的视图组件（path: asset-borrow-return，component: eam/asset/borrow-return/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产调拨」的视图组件（path: asset-allocation，component: eam/asset/allocation/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产转移」的视图组件（path: asset-transfer，component: eam/asset/transfer/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产处置」的视图组件（path: asset-handle，component: eam/asset/handle/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产报废」的视图组件（path: asset-scrap，component: eam/asset/scrap/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「员工上报」的视图组件（path: asset-user-report，component: eam/asset/user-report/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「盘点计划」的视图组件（path: inventory-plan，component: eam/inventory/plan/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「盘点任务」的视图组件（path: inventory，component: eam/inventory/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「台账按仓库」的视图组件（path: goods-stock，component: eam/stock/goods/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「物品入库」的视图组件（path: stock-goods-in，component: eam/stock/goods/in/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「物品出库」的视图组件（path: stock-goods-out，component: eam/stock/goods/out/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「物品调整」的视图组件（path: stock-goods-adjust，component: eam/stock/goods/adjust/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「物品调拨」的视图组件（path: stock-goods-transfer，component: eam/stock/goods/transfer/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「物品领用」的视图组件（path: stock-goods-use，component: eam/stock/goods/use/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「所有库存查询」的视图组件（path: goods-stock-summary，component: eam/stock/goods/summary/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「安全库存告警」的视图组件（path: goods-stock-warn，component: eam/stock/goods/warn/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「盘点任务」的视图组件（path: stock-inventory-task，component: eam/stock/inventory/task/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「盘点计划」的视图组件（path: stock-inventory-plan，component: eam/stock/inventory/plan/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「物品档案」的视图组件（path: goods-profile，component: eam/stock/profile/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「软件登记」的视图组件（path: asset-software，component: eam/software/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「软件分发」的视图组件（path: asset-software-distribute，component: eam/software/distribute/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「软件变更」的视图组件（path: asset-software-change，component: eam/software/change/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「软件维保」的视图组件（path: asset-software-maintenance，component: eam/software/maintenance/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「采购申请」的视图组件（path: purchase-apply，component: eam/purchase/apply/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「验收情况」的视图组件（path: purchase-check，component: eam/purchase/check/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「折旧操作」的视图组件（path: asset-depreciation-oper，component: eam/depreciation/operation/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「折旧方案」的视图组件（path: asset-depreciation，component: eam/depreciation/plan/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「维保更新」的视图组件（path: asset-maintenance-update，component: eam/asset/maintenance-update/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「故障登记」的视图组件（path: failure-registration，component: eam/asset/failure-registration/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「设备报修」的视图组件（path: asset-repair，component: eam/asset/repair/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产领用」的视图组件（path: asset-employee-apply，component: eam/asset/employee-apply/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产报修」的视图组件（path: asset-employee-repair，component: eam/asset/employee-repair/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产报失」的视图组件（path: asset-employee-loss，component: eam/asset/employee-loss/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产交接」的视图组件（path: asset-employee-handover，component: eam/asset/employee-handover/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「维保到期预警」的视图组件（path: asset-maintenance-alarm，component: eam/asset/maintenance-alarm/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产借用预警」的视图组件（path: asset-borrow-alarm，component: eam/asset/borrow-alarm/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产序列异常」的视图组件（path: asset-alarm，component: eam/asset/alarm/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产厂商」的视图组件（path: manufacturer，component: eam/stock/manufacturer/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产品牌」的视图组件（path: brand，component: eam/stock/brand/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「维保厂商」的视图组件（path: maintainer，component: eam/stock/maintainer/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「供应厂商」的视图组件（path: supplier，component: eam/stock/supplier/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「仓库库位」的视图组件（path: warehouse，component: eam/stock/warehouse/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「库位管理」的视图组件（path: warehouse-position，component: eam/stock/warehouse/position/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「存放位置」的视图组件（path: asset-position，component: eam/asset/position/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「存放区域」的视图组件（path: asset-region，component: eam/asset/region/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产分类」的视图组件（path: category，component: eam/category/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「财务分类」的视图组件（path: asset-finance-category，component: eam/asset/finance-category/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产标签」的视图组件（path: asset-label，component: eam/label/setting/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产操作」的视图组件（path: asset-operate，component: eam/asset/operate/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「数据权限」的视图组件（path: asset-data-permission，component: eam/asset/permission/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「服务器设备」的视图组件（path: server，component: eam/asset/equipment/server/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「网络设备」的视图组件（path: network，component: eam/asset/equipment/network/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「存储设备」的视图组件（path: storage，component: eam/asset/equipment/storage/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「安全设备」的视图组件（path: security，component: eam/asset/equipment/security/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「特种设备管理」的视图组件（path: special，component: eam/asset/equipment/special/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「大型器械设备」的视图组件（path: large，component: eam/asset/equipment/large/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「机房基础设施」的视图组件（path: room-infrastructure，component: eam/asset/equipment/room-infrastructure/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「库存领用」的视图组件（path: asset-stock-collection，component: eam/asset/stock-collection/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产复制记录」的视图组件（path: asset-copy-record，component: eam/asset/copy-record/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产操作锁」的视图组件（path: asset-oper-lock，component: eam/asset/oper-lock/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产数据变更」的视图组件（path: asset-data-change，component: eam/asset/data-change/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产维保更新记录」的视图组件（path: asset-maintenance-record，component: eam/asset/maintenance-record/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产运行情况」的视图组件（path: asset-running-situation，component: eam/asset/running-situation/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产办理明细」的视图组件（path: asset-item，component: eam/asset/item/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「设备组织台账」的视图组件（path: equipment-organization，component: eam/asset/equipment/organization/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「问题工单」的视图组件（path: work-order，component: eam/workorder/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「工单消息」的视图组件（path: work-order-msg，component: eam/workorder/message/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「员工资产工作台」的视图组件（path: employee-dashboard，component: eam/report/employee_dashboard/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「反馈信息」的视图组件（path: feedback，component: eam/feedback/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「库存出库」的视图组件（path: asset-stock-deliver，component: eam/asset/stock-deliver/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「库存查询」的视图组件（path: asset-stock-book，component: eam/asset/stock/book/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「库存操作记录」的视图组件（path: goods-stock-usage，component: eam/stock/goods/usage/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「负库存清单」的视图组件（path: goods-stock-abnormal，component: eam/stock/goods/abnormal/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「库存导入资产」的视图组件（path: stock-import，component: eam/stock/import/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「库存物品明细」的视图组件（path: stock-goods-detail，component: eam/stock/goods/detail/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「库存物品单」的视图组件（path: asset-stock-goods，component: eam/stock/goods/record/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「库存资产入库」的视图组件（path: asset-stock-in，component: eam/asset/stock/in/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「备件入库单」的视图组件（path: part-goods-in，component: eam/stock/part/in/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「备件出库单」的视图组件（path: part-goods-out，component: eam/stock/part/out/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「耗材入库单」的视图组件（path: consumables-goods-in，component: eam/stock/consumables/in/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「耗材出库单」的视图组件（path: consumables-goods-out，component: eam/stock/consumables/out/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「备件台账」的视图组件（path: part-goods-stock，component: eam/stock/part/stock/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「耗材台账」的视图组件（path: consumables-goods-stock，component: eam/stock/consumables/stock/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「备件调整单」的视图组件（path: part-goods-adjust，component: eam/stock/part/adjust/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「耗材调整单」的视图组件（path: consumables-goods-adjust，component: eam/stock/consumables/adjust/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「备件分类」的视图组件（path: device-sp-type，component: eam/sparepart/device/type/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「备件调拨单」的视图组件（path: part-goods-transfer，component: eam/stock/part/transfer/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「备件清单」的视图组件（path: device-sp，component: eam/sparepart/device/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「耗材调拨单」的视图组件（path: consumables-goods-transfer，component: eam/stock/consumables/transfer/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「备件物品领用」的视图组件（path: part-goods-use，component: eam/stock/part/use/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「耗材物品领用」的视图组件（path: consumables-goods-use，component: eam/stock/consumables/use/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「备件关联」的视图组件（path: device-associate，component: eam/device-associate/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「备件总览」的视图组件（path: part-goods-stock-summary，component: eam/stock/part/summary/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「耗材总览」的视图组件（path: consumables-goods-stock-summary，component: eam/stock/consumables/summary/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「采购清单」的视图组件（path: purchase-order，component: eam/purchase/order/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「采购资产导入」的视图组件（path: purchase-import，component: eam/purchase/import/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「维修工单」的视图组件（path: repair-order，component: eam/repair/order/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「维修验收」的视图组件（path: repair-order-acceptance，component: eam/repair/order-acceptance/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「维修执行单」的视图组件（path: repair-order-act，component: eam/repair/order-act/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「维修班组」的视图组件（path: repair-group，component: eam/repair/group/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「维修故障分类」的视图组件（path: repair-category，component: eam/repair/category/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「维修故障模板」的视图组件（path: repair-category-tpl，component: eam/repair/category-tpl/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「维修紧急程度」的视图组件（path: repair-urgency，component: eam/repair/urgency/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「维修分单规则」的视图组件（path: repair-rule，component: eam/repair/rule/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「维修规则明细」的视图组件（path: repair-rule-item，component: eam/repair/rule-item/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「维修流转过程」的视图组件（path: repair-order-process，component: eam/repair/order-process/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「维修备件记录」的视图组件（path: repair-part，component: eam/repair/part/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「巡检任务」的视图组件（path: inspection-task，component: eam/inspection/task/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「保养任务」的视图组件（path: maintain-task，component: eam/maintenance/task/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「巡检计划」的视图组件（path: inspection-plan，component: eam/inspection/plan/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「巡检班组」的视图组件（path: inspection-group，component: eam/inspection/group/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「保养计划」的视图组件（path: maintain-plan，component: eam/maintenance/plan/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「保养项目」的视图组件（path: maintain-project，component: eam/maintenance/project/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「保养班组」的视图组件（path: maintain-group，component: eam/maintenance/group/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「巡检检查项」的视图组件（path: check-item，component: eam/inspection/check-item/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「巡检路线」的视图组件（path: inspection-route，component: eam/inspection/route/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「巡检位置」的视图组件（path: inspection-point-pos，component: eam/inspection/point-pos/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「巡检点」的视图组件（path: inspection-point，component: eam/inspection/point/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「巡检异常单」的视图组件（path: inspection-task-abnormal，component: eam/inspection/task-abnormal/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「巡检处理方式」的视图组件（path: inspection-process-action，component: eam/inspection/process-action/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「巡检日历」的视图组件（path: inspection-task-calendar，component: eam/inspection/task/calendar/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「巡检点操作记录」的视图组件（path: inspection-point-operation，component: eam/inspection/point-operation/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「检查模板」的视图组件（path: check-group，component: eam/inspection/check-group/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「检查模板项目关联」的视图组件（path: check-group-item，component: eam/inspection/check-group-item/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「计划周期」的视图组件（path: plan-cycle，component: eam/plan/cycle/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「周期日志」的视图组件（path: plan-cycle-log，component: eam/plan/cycle/log/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「计划执行日志」的视图组件（path: plan-execute-log，component: eam/plan/execute/log/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「不巡检记录」的视图组件（path: inspection-none-point，component: eam/inspection/none-point/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「巡检点记录」的视图组件（path: inspection-task-point-record，component: eam/inspection/task/point-record/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「盘点反馈」的视图组件（path: inventory-feedback，component: eam/inventory/feedback/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「盘点反馈消息」的视图组件（path: inventory-feedback-msg，component: eam/inventory/feedback-msg/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「折旧历史」的视图组件（path: asset-depreciation-history，component: eam/depreciation/history/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「残值策略」的视图组件（path: residual-strategy，component: eam/depreciation/residual-strategy/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产处置类型」的视图组件（path: asset-handle-type，component: eam/asset/handle-type/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产分类扩展」的视图组件（path: asset-category-ext，component: eam/asset/category-ext/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「机柜信息」的视图组件（path: asset-rack-info，component: eam/rack/info/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「机柜层级」的视图组件（path: asset-rack，component: eam/rack/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产状态」的视图组件（path: asset-status，component: eam/asset/status/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「风险等级」的视图组件（path: risk-level，component: eam/asset/risk-level/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产状态规则」的视图组件（path: asset-status-rule，component: eam/asset/status-rule/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「物品目录」的视图组件（path: goods-catalog，component: eam/stock/catalog/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「区域」的视图组件（path: area，component: eam/area/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产分类资料」的视图组件（path: asset-category，component: eam/asset/category/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「RFID 采集记录」的视图组件（path: rfid-rcd，component: eam/rfid/rcd/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「RFID 发卡批次」的视图组件（path: rfid-release，component: eam/rfid/release/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「RFID 发卡标签」的视图组件（path: rfid-label，component: eam/rfid/label/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「标签纸张类型」的视图组件（path: asset-label-paper，component: eam/label/paper/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「标签字段」的视图组件（path: asset-label-col，component: eam/label/column/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「标签模板」的视图组件（path: asset-label-tpl，component: eam/label/template/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产扫码场景」的视图组件（path: asset-scan-scene，component: eam/asset-scan-scene/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「编码分段」的视图组件（path: code-part，component: eam/code/part/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产编码规则」的视图组件（path: code-rule，component: eam/code/rule/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「编码规则管理」的视图组件（path: code-rule-manage，component: eam/code/rule/manage/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「维修保养巡检看板」的视图组件（path: mro-dashboard，component: eam/report/mro_dashboard/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产操作记录报表」的视图组件（path: asset-operation-report，component: eam/report/asset_operation/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「巡检点次数报表」的视图组件（path: inspection-point-report，component: eam/report/inspection_point/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「维修班组工单报表」的视图组件（path: repair-group-report，component: eam/report/repair_group/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「保养方案任务报表」的视图组件（path: maintain-item-report，component: eam/report/maintain_item/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产自定义属性」的视图组件（path: asset-custom-field，component: eam/asset/custom-field/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产范围」的视图组件（path: asset-data-range，component: eam/asset/data-range/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「文档模板」的视图组件（path: document-template，component: eam/document/template/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产字段配置」的视图组件（path: asset-attribute，component: eam/asset/attribute/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「页面字段配置」的视图组件（path: asset-attribute-item，component: eam/asset/attribute-item/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「关联项」的视图组件（path: related-item，component: eam/related/items/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「单据关联」的视图组件（path: bill-relation，component: eam/bill/relation/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产审批配置」的视图组件（path: approve-configure，component: eam/asset/approval/configure/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产归属统计表」的视图组件（path: asset-company-status-report，component: eam/report/asset_company_status/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产部门统计表」的视图组件（path: asset-organization-status-report，component: eam/report/asset_organization_status/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产分类状态表」的视图组件（path: asset-category-status-report，component: eam/report/asset_category_status/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产已清理清单」的视图组件（path: asset-cleaned，component: eam/asset/cleaned/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产待清理表」的视图组件（path: asset-wait-clean，component: eam/asset/wait-clean/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产月新增对帐表」的视图组件（path: asset-book，component: eam/asset/book/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产离职待处理表」的视图组件（path: asset-leaving-employee，component: eam/asset/leaving-employee/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产未关联档案表」的视图组件（path: asset-unlinked-goods，component: eam/asset/unlinked-goods/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产分类表」的视图组件（path: asset-category-report，component: eam/report/asset_category/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资产分类报表」的视图组件（path: asset-category-tree-report，component: eam/report/asset_category_tree/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「模型管理」的视图组件（path: model，component: ai2/model/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「应用」的视图组件（path: app，component: ai2/app/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「聊天限流」的视图组件（path: rate-limit，component: ai2/app/rateLimit/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「知识库」的视图组件（path: knowledge，component: ai2/knowledge/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「工作流列表」的视图组件（path: index，component: ai2/workflow/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「连接规则」的视图组件（path: connection-rule，component: ai2/workflow/connection-rule/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「节点定义」的视图组件（path: node-definition，component: ai2/workflow/node-definition/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「数据源」的视图组件（path: data-source，component: ai2/data-source/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「工具执行」的视图组件（path: execution，component: ai2/execution/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「项目分组」的视图组件（path: project/list/group，component: pms/pm/project/list/components/group/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「CMS 首页」的视图组件（path: home，component: cms/home/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「工作台」的视图组件（path: workspace，component: 未配置，按 path 匹配），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「文章管理」的视图组件（path: article，component: cms/content/article/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「文章审核」的视图组件（path: article-audit，component: cms/content/article/audit/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「栏目管理」的视图组件（path: channel，component: cms/content/channel/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「区块管理」的视图组件（path: block-item，component: cms/content/block/item/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「标签管理」的视图组件（path: tag，component: cms/content/tag/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「专题管理」的视图组件（path: topic，component: cms/content/topic/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「表单管理」的视图组件（path: form，component: cms/interaction/form/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「表单审核」的视图组件（path: form-audit，component: cms/interaction/form/audit/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「资源库」的视图组件（path: attachment，component: cms/content/attachment/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「链接管理」的视图组件（path: link，component: cms/content/link/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「生成管理」的视图组件（path: statictask，component: cms/content/statictask/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「留言管理」的视图组件（path: message-board，component: cms/interaction/message-board/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「评论管理」的视图组件（path: comment，component: cms/interaction/comment/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「投票管理」的视图组件（path: vote，component: cms/interaction/vote/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「调查问卷」的视图组件（path: survey，component: cms/interaction/survey/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「投票记录」的视图组件（path: vote-record，component: cms/interaction/vote/record/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「采集管理」的视图组件（path: collection，component: cms/content/collection/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「问卷记录」的视图组件（path: survey-record，component: cms/interaction/survey/record/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「系统通知」的视图组件（path: notification，component: cms/interaction/notification/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「私信管理」的视图组件（path: conversation，component: cms/interaction/conversation/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「依申请公开」的视图组件（path: disclosure，component: cms/government/disclosure/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「领导信箱」的视图组件（path: mailbox，component: cms/government/mailbox/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「信箱统计」的视图组件（path: mailbox/statistics，component: cms/government/mailbox/statistics/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「在线访谈」的视图组件（path: interview，component: cms/government/interview/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「普查任务」的视图组件（path: census，component: cms/government/census/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「问题清单」的视图组件（path: census/issue，component: cms/government/census/issue/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「访问分析」的视图组件（path: visit，component: cms/statistics/visit/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「访客分析」的视图组件（path: visitor，component: cms/statistics/visitor/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「文章统计」的视图组件（path: article，component: cms/statistics/article/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「绩效统计」的视图组件（path: performance，component: cms/statistics/performance/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「主题」的视图组件（path: theme，component: cms/design/theme/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「模板」的视图组件（path: template，component: cms/design/template/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「诊断」的视图组件（path: composition-health，component: cms/design/health/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「组件库」的视图组件（path: shape，component: cms/design/shape/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「页面」的视图组件（path: page，component: cms/design/page/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「上传文件」的视图组件（path: upload-file，component: cms/file/upload/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「备份管理」的视图组件（path: backup，component: cms/file/backup/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「HTML文件」的视图组件（path: html，component: cms/file/html/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「全局设置」的视图组件（path: global，component: cms/config/global/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「站点设置」的视图组件（path: site，component: cms/config/site/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「模型设置」的视图组件（path: model，component: cms/config/model/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「安全词库」的视图组件（path: word，component: cms/config/word/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件",
+        "[console.error] [菜单路由] 未找到菜单「字典管理」的视图组件（path: dict，component: cms/config/dict/index），请在 src/views 下创建对应的 .vue 或 .tsx 文件"
+      ],
+      "bad": [],
+      "requests": [
+        "GET /login",
+        "GET /@vite/client",
+        "GET /prototype-kit/tokens.css",
+        "GET /logo.gif",
+        "GET /src/main.ts",
+        "GET /@id/__x00__virtual:element-plus-style",
+        "GET /__uno.css",
+        "GET /src/plugins/svgIcon/index.ts",
+        "GET /src/plugins/vueI18n/index.ts",
+        "GET /src/store/index.ts",
+        "GET /src/components/index.ts",
+        "GET /src/plugins/elementPlus/index.ts",
+        "GET /src/styles/index.scss",
+        "GET /src/router/index.ts",
+        "GET /src/directives/index.ts",
+        "GET /node_modules/.vite/deps/vue.js",
+        "GET /src/App.vue",
+        "GET /src/permission.ts",
+        "GET /src/plugins/tongji/index.ts",
+        "GET /src/utils/Logger.ts",
+        "GET /node_modules/.vite/deps/vue-dompurify-html.js",
+        "GET /node_modules/.vite/deps/vue3-print-nb.js",
+        "GET /node_modules/.pnpm/vite@8.2.1_@types+node@24.1_ab7261a6390276616417b281eefa9a65/node_modules/vite/dist/client/env.mjs",
+        "GET /@id/__x00__virtual:svg-icons-register",
+        "GET /node_modules/.vite/deps/@iconify_vue.js",
+        "GET /@id/__x00__virtual:offline-icons",
+        "GET /node_modules/.pnpm/@iconify+json@2.2.470/node_modules/@iconify/json/json/ep.json",
+        "GET /node_modules/.pnpm/@iconify+json@2.2.470/node_modules/@iconify/json/json/fa.json",
+        "GET /node_modules/.pnpm/@iconify+json@2.2.470/node_modules/@iconify/json/json/fa-solid.json",
+        "GET /node_modules/.vite/deps/pinia.js",
+        "GET /node_modules/.vite/deps/pinia-plugin-persistedstate.js",
+        "GET /node_modules/.vite/deps/element-plus.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_loading_style_css.js",
+        "GET /node_modules/.vite/deps/vue-i18n.js",
+        "GET /src/store/modules/locale.ts",
+        "GET /src/config/locale.ts",
+        "GET /src/components/Icon/index.ts",
+        "GET /src/components/Permission/index.ts",
+        "GET /node_modules/.vite/deps/vue-router.js",
+        "GET /src/router/modules/remaining.ts",
+        "GET /src/router/bootstrapTarget.ts",
+        "GET /src/utils/social.ts",
+        "GET /src/directives/permission/hasRole.ts",
+        "GET /src/directives/permission/hasPermi.ts",
+        "GET /src/components/ConfigGlobal/src/ConfigGlobal.vue",
+        "GET /src/utils/is.ts",
+        "GET /src/store/modules/app.ts",
+        "GET /src/hooks/web/useDesign.ts",
+        "GET /src/hooks/web/useCache.ts",
+        "GET /src/components/RouterSearch/index.vue",
+        "GET /@id/__x00__plugin-vue:export-helper",
+        "GET /node_modules/.vite/deps/runtime-dom.esm-bundler-C03XxZpC.js",
+        "GET /node_modules/.vite/deps/vue.runtime.esm-bundler-CeR-xc_h.js",
+        "GET /src/config/axios/service.ts",
+        "GET /src/utils/auth.ts",
+        "GET /src/hooks/web/useTitle.ts",
+        "GET /src/hooks/web/useNProgress.ts",
+        "GET /src/hooks/web/usePageLoading.ts",
+        "GET /src/store/modules/dict.ts",
+        "GET /src/store/modules/user.ts",
+        "GET /src/store/modules/permission.ts",
+        "GET /src/utils/routeTitle.ts",
+        "GET /node_modules/.vite/deps/dist-B8LXwpC5.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_base_style_css.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-loading.css",
+        "GET /node_modules/.vite/deps/es-qewzezpy.js",
+        "GET /node_modules/.vite/deps/scrollbar-CB4ZVYq4.js",
+        "GET /node_modules/.vite/deps/upload-CYBp8OCT.js",
+        "GET /src/components/Permission/src/Permission.vue",
+        "GET /src/components/Icon/src/Icon.vue",
+        "GET /src/components/Icon/src/IconSelect.vue",
+        "GET /src/components/Icon/src/registry.ts",
+        "GET /src/locales/zh-CN.ts",
+        "GET /src/locales/en.ts",
+        "GET /node_modules/.vite/deps/element-plus_es_locale_lang_zh-cn.js",
+        "GET /node_modules/.vite/deps/element-plus_es_locale_lang_en.js",
+        "GET /node_modules/.vite/deps/web-storage-cache.js",
+        "GET /src/styles/global.module.scss",
+        "GET /src/hooks/web/useI18n.ts",
+        "GET /node_modules/.vite/deps/element-plus_es_components_config-provider_style_css.js",
+        "GET /node_modules/.vite/deps/@vueuse_core.js",
+        "GET /src/utils/index.ts",
+        "GET /src/utils/layout.ts",
+        "GET /src/utils/color.ts",
+        "GET /node_modules/.vite/deps/element-plus_es_components_message_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_dialog_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_select_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_option_style_css.js",
+        "GET /src/utils/routeParams.ts",
+        "GET /node_modules/.vite/deps/nprogress.js",
+        "GET /node_modules/.pnpm/nprogress@0.2.0/node_modules/nprogress/nprogress.css",
+        "GET /node_modules/.vite/deps/axios.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_message-box_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_notification_style_css.js",
+        "GET /node_modules/.vite/deps/qs.js",
+        "GET /src/config/axios/config.ts",
+        "GET /src/config/axios/errorCode.ts",
+        "GET /src/config/axios/requestCancellation.ts",
+        "GET /src/utils/encrypt.ts",
+        "GET /src/api/system/dict/dict.data.ts",
+        "GET /src/utils/routerHelper.ts",
+        "GET /src/api/login/index.ts",
+        "GET /src/store/modules/tagsView.ts",
+        "GET /node_modules/.vite/deps/lodash-es.js",
+        "GET /node_modules/.vite/deps/rolldown-runtime-DpEnGzO4.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/base.css",
+        "GET /node_modules/.vite/deps/element-plus_es_components_icon_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_popover_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_pagination_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_tabs_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_tab-pane_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_scrollbar_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_divider_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_input_style_css.js",
+        "GET /src/components/Icon/src/data.ts",
+        "GET /src/hooks/web/useConfigGlobal.ts",
+        "GET /node_modules/.vite/deps/error-Dlu_i0DK.js",
+        "GET /node_modules/.vite/deps/isNil-BnNFrCWH.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-config-provider.css",
+        "GET /node_modules/.vite/deps/isPlainObject-c8ssBMrT.js",
+        "GET /node_modules/.vite/deps/set-oWnY4j8u.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_badge_style_css.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-message.css",
+        "GET /node_modules/.vite/deps/element-plus_es_components_progress_style_css.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-notification.css",
+        "GET /node_modules/.vite/deps/css-BO_i3XIk.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_tag_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_option-group_style_css.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-select.css",
+        "GET /node_modules/.vite/deps/css-DbYDm_MC.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-dialog.css",
+        "GET /node_modules/.vite/deps/element-plus_es_components_button_style_css.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-message-box.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-option.css",
+        "GET /src/config/axios/index.ts",
+        "GET /node_modules/.vite/deps/crypto-js.js",
+        "GET /node_modules/.vite/deps/jsencrypt.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-tab-pane.css",
+        "GET /node_modules/.vite/deps/_baseAssignValue-B11w35Io.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-popover.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-scrollbar.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-pagination.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-divider.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-tabs.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-popper.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-badge.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-overlay.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-option-group.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-progress.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-tag.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-input.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-button.css",
+        "GET /node_modules/.vite/deps/union-CwqFE-Sa.js",
+        "GET /node_modules/.vite/deps/merge-DVECaywP.js",
+        "GET /node_modules/.vite/deps/@element-plus_icons-vue.js",
+        "GET /node_modules/.vite/deps/dayjs.js",
+        "GET /hm.js",
+        "GET /hm.gif",
+        "GET /src/views/Login/index.vue",
+        "GET /src/components/TnButton/index.ts",
+        "GET /src/components/TnCheckbox/index.ts",
+        "GET /src/components/TnForm/index.ts",
+        "GET /src/components/TnInput/index.ts",
+        "GET /src/components/Verifition/src/Verify.vue",
+        "GET /src/components/TnButton/src/TnButton.vue",
+        "GET /src/components/TnCheckbox/src/TnCheckbox.vue",
+        "GET /src/components/TnForm/src/TnForm.vue",
+        "GET /src/components/TnInput/src/TnInput.vue",
+        "GET /src/components/Verifition/src/Verify/index.ts",
+        "GET /node_modules/.vite/deps/element-plus_es_components_checkbox_style_css.js",
+        "GET /src/components/Verifition/src/Verify/VerifySlide.vue",
+        "GET /src/components/Verifition/src/Verify/VerifyPoints.vue",
+        "GET /src/components/Verifition/src/Verify/VerifyPictureWord.vue",
+        "GET /node_modules/.vite/deps/element-plus_es_components_form_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_form-item_style_css.js",
+        "GET /src/components/TnHelpTip/index.ts",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-checkbox.css",
+        "GET /src/components/Verifition/src/utils/ase.ts",
+        "GET /src/components/Verifition/src/utils/util.ts",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-form.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-form-item.css",
+        "GET /src/components/TnHelpTip/src/TnHelpTip.vue",
+        "GET /admin-api/system/tenant/get-id-by-name",
+        "POST /admin-api/system/auth/login",
+        "GET /admin-api/system/dict-data/simple-list",
+        "GET /admin-api/system/auth/get-permission-info",
+        "GET /src/layout/Layout.vue",
+        "GET /src/views/Home/Index.vue",
+        "GET /src/components/Highlight/src/Highlight.vue",
+        "GET /src/components/Echart/src/Echart.vue",
+        "GET /node_modules/.vite/deps/element-plus_es_components_link_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_card_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_skeleton_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_row_style_css.js",
+        "GET /src/components/CountTo/src/CountTo.vue",
+        "GET /node_modules/.vite/deps/element-plus_es_components_col_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_avatar_style_css.js",
+        "GET /src/views/Home/echarts-data.ts",
+        "GET /src/assets/imgs/avatar.gif",
+        "GET /node_modules/.vite/deps/element-plus_es_components_skeleton-item_style_css.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-skeleton.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-row.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-col.css",
+        "GET /src/components/Backtop/index.ts",
+        "GET /src/layout/components/Setting/index.ts",
+        "GET /src/layout/components/useRenderLayout.tsx",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-avatar.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-card.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-link.css",
+        "GET /src/plugins/echarts/index.ts",
+        "GET /node_modules/.vite/deps/echarts_lib_component_markPoint.js",
+        "GET /node_modules/.vite/deps/echarts_lib_component_markLine.js",
+        "GET /node_modules/.vite/deps/echarts_lib_component_markArea.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-skeleton-item.css",
+        "GET /src/components/Backtop/src/Backtop.vue",
+        "GET /src/layout/components/Setting/src/Setting.vue",
+        "GET /src/layout/components/Setting/src/useSetting.ts",
+        "GET /src/layout/components/Menu/index.ts",
+        "GET /src/layout/components/TabMenu/index.ts",
+        "GET /src/layout/components/TagsView/index.ts",
+        "GET /src/layout/components/Logo/index.ts",
+        "GET /src/layout/components/AppView.vue",
+        "GET /src/layout/components/ToolHeader.vue",
+        "GET /node_modules/.vite/deps/echarts_core.js",
+        "GET /node_modules/.vite/deps/echarts_charts.js",
+        "GET /node_modules/.vite/deps/echarts_components.js",
+        "GET /node_modules/.vite/deps/echarts_renderers.js",
+        "GET /node_modules/.vite/deps/extension-BLmhnL3M.js",
+        "GET /node_modules/.vite/deps/installMarkPoint-2hmX2ieQ.js",
+        "GET /node_modules/.vite/deps/installMarkLine-DbwQByJY.js",
+        "GET /node_modules/.vite/deps/installMarkArea-CLlbCzgx.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_backtop_style_css.js",
+        "GET /src/layout/components/Menu/src/Menu.vue",
+        "GET /node_modules/.vite/deps/element-plus_es_components_drawer_style_css.js",
+        "GET /src/layout/components/ThemeSwitch/index.ts",
+        "GET /src/layout/components/Setting/src/components/ColorRadioPicker.vue",
+        "GET /src/layout/components/Setting/src/components/InterfaceDisplay.vue",
+        "GET /src/layout/components/Setting/src/components/LayoutRadioPicker.vue",
+        "GET /src/layout/components/TabMenu/src/TabMenu.vue",
+        "GET /src/layout/components/TagsView/src/TagsView.vue",
+        "GET /src/layout/components/Logo/src/Logo.vue",
+        "GET /src/layout/components/Footer/index.ts",
+        "GET /node_modules/.vite/deps/graphic-CC2I13um.js",
+        "GET /node_modules/.vite/deps/util-B3UsS4Zc.js",
+        "GET /node_modules/.vite/deps/api-DVR8Mysf.js",
+        "GET /node_modules/.vite/deps/parseGeoJson-D7zxLAVZ.js",
+        "GET /node_modules/.vite/deps/Axis-Bg45Fpty.js",
+        "GET /node_modules/.vite/deps/install-DXt-1ugr.js",
+        "GET /node_modules/.vite/deps/install-BMED0CFL.js",
+        "GET /node_modules/.vite/deps/install-Ce11kZgS.js",
+        "GET /node_modules/.vite/deps/AxisModel-DmnVBM0U.js",
+        "GET /node_modules/.vite/deps/customGraphicKeyframeAnimation-sas1m6AR.js",
+        "GET /node_modules/.vite/deps/install-vngqYxn_.js",
+        "GET /node_modules/.vite/deps/installCanvasRenderer-BlO-XY2w.js",
+        "GET /node_modules/.vite/deps/installSVGRenderer-CAbxQcBt.js",
+        "GET /node_modules/.vite/deps/MarkerView-9XayvGoA.js",
+        "GET /node_modules/.vite/deps/SymbolDraw-BfnmFp1l.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-backtop.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-drawer.css",
+        "GET /node_modules/.vite/deps/CoordinateSystem-Cq3QSlSw.js",
+        "GET /src/layout/components/ThemeSwitch/src/ThemeSwitch.vue",
+        "GET /node_modules/.vite/deps/element-plus_es_components_switch_style_css.js",
+        "GET /src/hooks/web/useWatermark.ts",
+        "GET /node_modules/.vite/deps/LineDraw-KgMskoQi.js",
+        "GET /src/layout/components/Footer/src/Footer.vue",
+        "GET /src/assets/imgs/logo.png",
+        "GET /src/layout/components/Message/index.ts",
+        "GET /src/layout/components/Collapse/index.ts",
+        "GET /src/layout/components/UserInfo/index.ts",
+        "GET /src/layout/components/Screenfull/index.ts",
+        "GET /src/layout/components/Breadcrumb/index.ts",
+        "GET /src/layout/components/SizeDropdown/index.ts",
+        "GET /src/layout/components/LocaleDropdown/index.ts",
+        "GET /src/layout/components/TenantVisit/index.vue",
+        "GET /src/views/fms/components/account-set/FmsAccountSetSwitch.vue",
+        "GET /src/utils/permission.ts",
+        "GET /node_modules/.vite/deps/axisNiceTicks-ymXQKXC7.js",
+        "GET /node_modules/.vite/deps/createSeriesData-CQ_klgi2.js",
+        "GET /src/layout/components/TagsView/src/helper.ts",
+        "GET /src/layout/components/ContextMenu/index.ts",
+        "GET /src/hooks/web/useTagsView.ts",
+        "GET /src/layout/components/Screenfull/src/Screenfull.vue",
+        "GET /node_modules/.vite/deps/labelLayoutHelper-2czW0KZd.js",
+        "GET /src/layout/components/Breadcrumb/src/Breadcrumb.vue",
+        "GET /src/layout/components/TabMenu/src/helper.ts",
+        "GET /src/layout/components/Menu/src/menuRoute.ts",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-switch.css",
+        "GET /node_modules/.vite/deps/element-plus_es_components_menu_style_css.js",
+        "GET /src/layout/components/Menu/src/components/useRenderMenuItem.tsx",
+        "GET /src/layout/components/Menu/src/helper.ts",
+        "GET /src/layout/components/UserInfo/src/UserInfo.vue",
+        "GET /src/layout/components/Collapse/src/Collapse.vue",
+        "GET /src/layout/components/Message/src/Message.vue",
+        "GET /src/layout/components/SizeDropdown/src/SizeDropdown.vue",
+        "GET /src/layout/components/LocaleDropdown/src/LocaleDropdown.vue",
+        "GET /src/api/system/tenant/index.ts",
+        "GET /src/hooks/web/useMessage.ts",
+        "GET /src/api/fms/config/account-user/index.ts",
+        "GET /src/views/fms/store/fms.ts",
+        "GET /src/views/fms/components/account-set/FmsAccountSetGuide.vue",
+        "GET /src/layout/components/ContextMenu/src/ContextMenu.vue",
+        "GET /node_modules/.vite/deps/labelGuideHelper-CekRsvZC.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_tooltip_style_css.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-menu.css",
+        "GET /src/utils/tree.ts",
+        "GET /node_modules/.vite/deps/element-plus_es_components_sub-menu_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_menu-item_style_css.js",
+        "GET /src/layout/components/Menu/src/components/useRenderMenuTitle.tsx",
+        "GET /node_modules/.vite/deps/element-plus_es_components_dropdown_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_dropdown-menu_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_dropdown-item_style_css.js",
+        "GET /src/layout/components/UserInfo/src/components/LockDialog.vue",
+        "GET /src/layout/components/UserInfo/src/components/LockPage.vue",
+        "GET /src/store/modules/lock.ts",
+        "GET /src/utils/formatTime.ts",
+        "GET /src/api/system/notify/message/index.ts",
+        "GET /src/hooks/web/useLocale.ts",
+        "GET /src/api/fms/closing/period/index.ts",
+        "GET /src/api/fms/config/account-set/index.ts",
+        "GET /src/components/Dialog/src/Dialog.vue",
+        "GET /node_modules/.vite/deps/element-plus_es_components_result_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_breadcrumb_style_css.js",
+        "GET /node_modules/.vite/deps/element-plus_es_components_breadcrumb-item_style_css.js",
+        "GET /src/layout/components/Breadcrumb/src/helper.ts",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-tooltip.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-menu-item.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-sub-menu.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-dropdown-item.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-dropdown-menu.css",
+        "GET /node_modules/.vite/deps/element-plus_es_components_button-group_style_css.js",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-dropdown.css",
+        "GET /src/hooks/web/useValidator.ts",
+        "GET /src/hooks/web/useNow.ts",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-result.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-breadcrumb.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-breadcrumb-item.css",
+        "GET /node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-button-group.css",
+        "GET /src/utils/dateUtil.ts",
+        "GET /20260517/blob_1778998103688.png",
+        "GET /admin-api/system/tenant/simple-list",
+        "GET /admin-api/system/notify-message/get-unread-count",
+        "GET /fa6-solid.json",
+        "GET /foundation.json",
+        "GET /ep.json",
+        "GET /simple-icons.json",
+        "GET /tabler.json",
+        "GET /zmdi.json",
+        "GET /mdi.json",
+        "GET /ion.json",
+        "GET /icon-park-outline.json",
+        "GET /material-symbols.json",
+        "GET /devicon.json",
+        "GET /ant-design.json"
+      ],
+      "requestEvidence": [
+        {
+          "method": "GET",
+          "path": "/login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/prototype-kit/tokens.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/logo.gif",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/main.ts?t=1795673048873",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/@vite/client",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/@id/__x00__virtual:element-plus-style",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/plugins/svgIcon/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/store/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/plugins/elementPlus/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/__uno.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/plugins/vueI18n/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/styles/index.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/router/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/directives/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/App.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/vue.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/plugins/tongji/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/Logger.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/permission.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/vite@8.2.1_@types+node@24.1_ab7261a6390276616417b281eefa9a65/node_modules/vite/dist/client/env.mjs",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/vue3-print-nb.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/vue-dompurify-html.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/@id/__x00__virtual:offline-icons",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/@iconify_vue.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/@id/__x00__virtual:svg-icons-register",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/@iconify+json@2.2.470/node_modules/@iconify/json/json/ep.json?import",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/@iconify+json@2.2.470/node_modules/@iconify/json/json/fa.json?import",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/pinia-plugin-persistedstate.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/pinia.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_loading_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Permission/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Icon/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/store/modules/locale.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/config/locale.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/vue-i18n.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/router/bootstrapTarget.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useCache.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/@id/__x00__plugin-vue:export-helper",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useDesign.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/social.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/App.vue?vue&type=style&index=0&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/is.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/routeTitle.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/directives/permission/hasRole.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/directives/permission/hasPermi.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/auth.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useTitle.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/ConfigGlobal/src/ConfigGlobal.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/store/modules/app.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/RouterSearch/index.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/usePageLoading.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useNProgress.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/config/axios/service.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/store/modules/dict.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/router/modules/remaining.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/store/modules/user.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/store/modules/permission.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/vue.runtime.esm-bundler-CeR-xc_h.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_base_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-loading.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/vue-router.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/runtime-dom.esm-bundler-C03XxZpC.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/dist-B8LXwpC5.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/@iconify+json@2.2.470/node_modules/@iconify/json/json/fa-solid.json?import",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Permission/src/Permission.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Icon/src/Icon.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/styles/global.module.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Icon/src/registry.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_locale_lang_en.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_locale_lang_zh-cn.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Icon/src/IconSelect.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/upload-CYBp8OCT.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useI18n.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/web-storage-cache.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_config-provider_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/scrollbar-CB4ZVYq4.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/locales/zh-CN.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/locales/en.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_message_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/layout.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/RouterSearch/index.vue?vue&type=style&index=0&scoped=5edff920&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/color.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_notification_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_select_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_dialog_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/nprogress@0.2.0/node_modules/nprogress/nprogress.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/nprogress.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_message-box_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/routeParams.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/config/axios/errorCode.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/config/axios/config.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_option_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/system/dict/dict.data.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/config/axios/requestCancellation.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/encrypt.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/login/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/store/modules/tagsView.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/qs.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/axios.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/routerHelper.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/@vueuse_core.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/rolldown-runtime-DpEnGzO4.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_tab-pane_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/isNil-BnNFrCWH.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-config-provider.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/base.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_popover_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_scrollbar_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_pagination_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Icon/src/Icon.vue?vue&type=style&index=0&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_icon_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_divider_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_tabs_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/css-BO_i3XIk.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useConfigGlobal.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_badge_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/css-DbYDm_MC.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_option-group_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/error-Dlu_i0DK.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_progress_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/set-oWnY4j8u.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_tag_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-message.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Icon/src/IconSelect.vue?vue&type=style&index=0&scoped=101352c5&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_input_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-select.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Icon/src/data.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-option.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-dialog.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-notification.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_button_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-message-box.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/isPlainObject-c8ssBMrT.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/config/axios/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/lodash-es.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/crypto-js.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/jsencrypt.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-tab-pane.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-scrollbar.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-popover.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-pagination.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-divider.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-popper.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-tabs.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-badge.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/_baseAssignValue-B11w35Io.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-progress.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-option-group.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-overlay.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-tag.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-input.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-button.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/merge-DVECaywP.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/union-CwqFE-Sa.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/es-qewzezpy.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/dayjs.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/@element-plus_icons-vue.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/hm.js?a1ff8825baa73c3a78eb96aa40325abc",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/hm.gif?hca=3B4C6F8DAB74535E&cc=1&ck=1&cl=24-bit&ds=1280x720&vl=720&et=0&ja=0&ln=zh-cn&lo=0&rnd=96593589&si=a1ff8825baa73c3a78eb96aa40325abc&v=1.3.2&lv=1&sn=14663&r=0&ww=1280&u=http%3A%2F%2F127.0.0.1%3A5173%2Flogin&tt=%E8%8A%8B%E9%81%93%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/Login/index.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnButton/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnCheckbox/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnForm/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnInput/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/Login/index.vue?vue&type=style&index=0&scoped=374a0b31&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Verifition/src/Verify.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnCheckbox/src/TnCheckbox.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnButton/src/TnButton.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Verifition/src/Verify/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnInput/src/TnInput.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnForm/src/TnForm.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Verifition/src/Verify.vue?vue&type=style&index=0&lang.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_checkbox_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnCheckbox/src/TnCheckbox.vue?vue&type=style&index=0&scoped=388be1dc&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnButton/src/TnButton.vue?vue&type=style&index=0&scoped=fb36363c&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Verifition/src/Verify/VerifySlide.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnInput/src/TnInput.vue?vue&type=style&index=0&scoped=52778d33&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_form_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_form-item_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Verifition/src/Verify/VerifyPictureWord.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Verifition/src/Verify/VerifyPoints.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnHelpTip/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnForm/src/TnForm.vue?vue&type=style&index=0&scoped=fecb8102&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-checkbox.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Verifition/src/utils/ase.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Verifition/src/utils/util.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-form.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-form-item.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnHelpTip/src/TnHelpTip.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/TnHelpTip/src/TnHelpTip.vue?vue&type=style&index=0&scoped=9b21e7b6&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/hm.gif?hca=3B4C6F8DAB74535E&cc=1&ck=1&cl=24-bit&ds=1280x720&vl=720&et=0&ja=0&ln=zh-cn&lo=0&rnd=1004667184&si=a1ff8825baa73c3a78eb96aa40325abc&su=http%3A%2F%2F127.0.0.1%3A5173%2Flogin&v=1.3.2&lv=1&api=4_0&sn=14663&r=0&ww=1280&u=http%3A%2F%2F127.0.0.1%3A5173%2Flogin&tt=%E8%8A%8B%E9%81%93%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin-api/system/tenant/get-id-by-name?name=%E8%8A%8B%E9%81%93%E6%BA%90%E7%A0%81",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/admin-api/system/auth/login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin-api/system/dict-data/simple-list",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin-api/system/auth/get-permission-info",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/Layout.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/Home/Index.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_skeleton_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_row_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_col_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/Layout.vue?vue&type=script&lang.tsx",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/CountTo/src/CountTo.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Highlight/src/Highlight.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_avatar_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/assets/imgs/avatar.gif?import",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/Layout.vue?vue&type=style&index=0&scoped=cff1d096&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/Home/echarts-data.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_card_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_link_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Echart/src/Echart.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_skeleton-item_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Backtop/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-skeleton.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Setting/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-col.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-row.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Highlight/src/Highlight.vue?vue&type=script&lang.tsx",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-avatar.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/useRenderLayout.tsx",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-card.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-link.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/plugins/echarts/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/echarts_lib_component_markPoint.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/echarts_lib_component_markLine.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/echarts_lib_component_markArea.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-skeleton-item.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Backtop/src/Backtop.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Setting/src/useSetting.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Setting/src/Setting.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TabMenu/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TagsView/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Logo/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/ToolHeader.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/AppView.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/echarts_core.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/echarts_charts.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/echarts_components.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/echarts_renderers.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/installMarkPoint-2hmX2ieQ.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_backtop_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/src/Menu.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_drawer_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Setting/src/components/ColorRadioPicker.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/installMarkArea-CLlbCzgx.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Setting/src/components/LayoutRadioPicker.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/ThemeSwitch/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Setting/src/components/InterfaceDisplay.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/installMarkLine-DbwQByJY.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TabMenu/src/TabMenu.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/ToolHeader.vue?vue&type=style&index=0&scoped=c45b27d3&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Footer/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Logo/src/Logo.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/ToolHeader.vue?vue&type=script&lang.tsx",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/api-DVR8Mysf.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TagsView/src/TagsView.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/util-B3UsS4Zc.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/parseGeoJson-D7zxLAVZ.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/Axis-Bg45Fpty.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/graphic-CC2I13um.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/extension-BLmhnL3M.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/install-Ce11kZgS.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/install-BMED0CFL.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-backtop.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Setting/src/components/LayoutRadioPicker.vue?vue&type=style&index=0&scoped=a9589d16&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/installCanvasRenderer-BlO-XY2w.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/MarkerView-9XayvGoA.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/SymbolDraw-BfnmFp1l.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Screenfull/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/ThemeSwitch/src/ThemeSwitch.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/AxisModel-DmnVBM0U.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useWatermark.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/installSVGRenderer-CAbxQcBt.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Breadcrumb/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/src/Menu.vue?vue&type=style&index=0&scoped=c3357e93&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Setting/src/components/ColorRadioPicker.vue?vue&type=style&index=0&scoped=f1d700a8&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/src/Menu.vue?vue&type=style&index=1&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-drawer.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TabMenu/src/TabMenu.vue?vue&type=script&lang.tsx",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TabMenu/src/TabMenu.vue?vue&type=style&index=0&scoped=e7b1b211&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_switch_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/src/Menu.vue?vue&type=script&lang.tsx",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/CoordinateSystem-Cq3QSlSw.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/UserInfo/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Collapse/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Message/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/LineDraw-KgMskoQi.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Footer/src/Footer.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/assets/imgs/logo.png?import",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/SizeDropdown/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/LocaleDropdown/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TenantVisit/index.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/permission.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/fms/components/account-set/FmsAccountSetSwitch.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/ContextMenu/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TagsView/src/helper.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useTagsView.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TagsView/src/TagsView.vue?vue&type=style&index=0&scoped=e96e521b&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/createSeriesData-CQ_klgi2.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/customGraphicKeyframeAnimation-sas1m6AR.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/install-DXt-1ugr.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/axisNiceTicks-ymXQKXC7.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/install-vngqYxn_.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Screenfull/src/Screenfull.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/labelLayoutHelper-2czW0KZd.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/src/menuRoute.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-switch.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Breadcrumb/src/Breadcrumb.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_menu_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/TabMenu/src/helper.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/src/helper.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/src/components/useRenderMenuItem.tsx",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Collapse/src/Collapse.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/UserInfo/src/UserInfo.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/SizeDropdown/src/SizeDropdown.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/system/tenant/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Message/src/Message.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useMessage.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/LocaleDropdown/src/LocaleDropdown.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/fms/config/account-user/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/fms/store/fms.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/views/fms/components/account-set/FmsAccountSetGuide.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Screenfull/src/Screenfull.vue?vue&type=style&index=0&scoped=00fb095c&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/ContextMenu/src/ContextMenu.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/labelGuideHelper-CekRsvZC.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Breadcrumb/src/Breadcrumb.vue?vue&type=script&lang.tsx",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_tooltip_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Breadcrumb/src/Breadcrumb.vue?vue&type=style&index=0&scoped=905e27d9&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_menu-item_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_sub-menu_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_dropdown-item_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-menu.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_dropdown-menu_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_dropdown_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/tree.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Collapse/src/Collapse.vue?vue&type=style&index=0&scoped=f6fa75b3&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Menu/src/components/useRenderMenuTitle.tsx",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/store/modules/lock.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/UserInfo/src/components/LockDialog.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/UserInfo/src/UserInfo.vue?vue&type=style&index=0&scoped=c0b6bbba&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/UserInfo/src/components/LockPage.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/SizeDropdown/src/SizeDropdown.vue?vue&type=style&index=0&scoped=56ae0eab&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Message/src/Message.vue?vue&type=style&index=0&scoped=59fbfa3a&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/system/notify/message/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useLocale.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/formatTime.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/LocaleDropdown/src/LocaleDropdown.vue?vue&type=style&index=0&scoped=89201b53&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/fms/closing/period/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/fms/config/account-set/index.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_result_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Dialog/src/Dialog.vue",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_breadcrumb_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_breadcrumb-item_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/Breadcrumb/src/helper.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-tooltip.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-menu-item.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-sub-menu.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-dropdown-item.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-dropdown-menu.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.vite/deps/element-plus_es_components_button-group_style_css.js?v=be5412f3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useValidator.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-dropdown.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/UserInfo/src/components/LockDialog.vue?vue&type=style&index=0&scoped=b7345022&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/hooks/web/useNow.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/layout/components/UserInfo/src/components/LockPage.vue?vue&type=style&index=0&scoped=73781e62&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-result.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/components/Dialog/src/Dialog.vue?vue&type=style&index=0&lang.scss",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-breadcrumb.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-breadcrumb-item.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/node_modules/.pnpm/element-plus@2.14.4_vue@3.5.41_typescript@6.0.3_/node_modules/element-plus/theme-chalk/el-button-group.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/utils/dateUtil.ts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/assets/imgs/logo.png",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/hm.gif?hca=3B4C6F8DAB74535E&cc=1&ck=1&cl=24-bit&ds=1280x720&vl=720&et=0&ja=0&ln=zh-cn&lo=0&rnd=1954539361&si=a1ff8825baa73c3a78eb96aa40325abc&su=http%3A%2F%2F127.0.0.1%3A5173%2Flogin&v=1.3.2&lv=1&api=4_0&sn=14663&r=0&ww=1280&u=http%3A%2F%2F127.0.0.1%3A5173%2Findex&tt=%E8%8A%8B%E9%81%93%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin-api/system/notify-message/get-unread-count",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin-api/system/tenant/simple-list",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/src/assets/imgs/avatar.gif",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/foundation.json?icons=page-edit",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/mdi.json?icons=format-size",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/zmdi.json?icons=fullscreen",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/tabler.json?icons=ai",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/ep.json?icons=scan",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/devicon.json?icons=antdesign",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/ant-design.json?icons=mobile",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/ion.json?icons=home-outline%2Clanguage-sharp",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/simple-icons.json?icons=civicrm%2Cerpnext%2Cspringboot",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/fa6-solid.json?icons=brush",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/icon-park-outline.json?icons=mall-bag",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/material-symbols.json?icons=cloud-outline",
+          "status": 200
+        }
+      ],
+      "durationMs": 13708
+    }
+  ],
+  "name": "登录页-真实登录毕业"
+}

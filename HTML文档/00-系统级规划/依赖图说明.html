@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>依赖图说明 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>模块依赖分析（P7 / G6）</h2>
+<blockquote>版本记录表：<code>版本 | 日期 | 更新内容 | 状态</code></blockquote>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>2026-11-25</td><td>基于 17 模块依赖图生成拓扑分析、并行候选与结构关键链</td><td>草稿（待 G6 确认）</td></tr>
+</tbody></table>
+<blockquote>机器真相源：<code>dependency-graph.yaml</code> + <code>analysis-report.json</code>。本文是其可读视图。</blockquote>
+<h3>1. 依赖总览</h3>
+<p>17 个模块（管理端 9 + 承运商端 6 + 司机端 1 + 外部对接 1），DAG 校验通过、无环。</p>
+<ul>
+<li><strong>结构关键链</strong>（拓扑最长链）：MOD-009 系统管理 → MOD-002 基础资料 → MOD-003 设置中心 → MOD-004 运力资源 → MOD-005 运输管理 → MOD-006 异常管理 → MOD-007 成本与结算 → MOD-008/013/014/017 等。</li>
+<li><strong>注意</strong>：这是<strong>结构关键链，不是工期关键路径</strong>。本项目无工期估算（<code>has_effort: false</code>），<code>schedule_critical_path: null</code>。</li>
+<li><strong>阻塞模块</strong>（前置未完成时不能启动）：MOD-002/003/004/005/006/007/009。</li>
+</ul>
+<h3>2. 拓扑序（建议开发顺序）</h3>
+<pre><code>MOD-009 系统管理（底座，无依赖）
+  → MOD-002 基础资料
+  → MOD-003 设置中心（油价爬虫+联动）
+  → MOD-004 运力资源（合同价/个体司机议价）
+  → MOD-005 运输管理（订单→指派→配载→运单主链）
+  → MOD-006 异常管理
+  → MOD-007 成本与结算（账单/对账/锁账）
+  → MOD-001 工作台 / MOD-008 报表分析 / MOD-010~015 承运商端 / MOD-016 司机端
+  → MOD-017 外部对接（接口后置，随时可占位）</code></pre>
+<h3>3. 并行分层</h3>
+<table><thead><tr><th>深度</th><th>可并行模块</th><th>说明</th></tr></thead><tbody>
+<tr><td>0</td><td>MOD-009 系统管理</td><td>底座，最先做</td></tr>
+<tr><td>1</td><td>MOD-002 基础资料、MOD-015 承运商端报表管理（占位）</td><td>报表本期不建，仅占位</td></tr>
+<tr><td>2</td><td>MOD-003 设置中心</td><td>依赖基础资料（项目）</td></tr>
+<tr><td>3</td><td>MOD-004 运力资源</td><td>依赖设置中心（油价/价版）</td></tr>
+<tr><td>4</td><td>MOD-005 运输管理、MOD-010 承运商端我的资料</td><td>两条线可并行</td></tr>
+<tr><td>5</td><td>MOD-006 异常管理、MOD-011 承运商端运输管理、MOD-016 司机端</td><td>三条线可并行</td></tr>
+<tr><td>6</td><td>MOD-007 成本与结算、MOD-012 承运商端异常管理</td><td>可并行</td></tr>
+<tr><td>7</td><td>MOD-001 工作台、MOD-008 报表分析、MOD-013/014 承运商端应收应付、MOD-017 外部对接</td><td>最后一批并行</td></tr>
+</tbody></table>
+<h3>4. 模块三维状态</h3>
+<blockquote>三个维度独立，不混成一个状态。</blockquote>
+<table><thead><tr><th>维度</th><th>本项目的含义</th></tr></thead><tbody>
+<tr><td>依赖状态 <code>ready/blocked</code></td><td>仅 MOD-009 系统管理为 <code>ready</code>（无前置）；其余按前置完成解锁</td></tr>
+<tr><td>开发能力 <code>real_integration/mockable/contract_pending</code></td><td>全部标 <code>contract_pending</code>（契约尚未到字段级 S3/S4 细化）；油价爬虫为 <code>mockable</code>（官网页面结构不稳定）</td></tr>
+<tr><td>调度属性 <code>parallel_candidate/serial_only</code></td><td>MOD-003/004/009 为 <code>serial_only</code>（价版与运力强依赖），其余多为 <code>parallel_candidate</code></td></tr>
+</tbody></table>
+<p>不因为某模块 <code>blocked</code> 就停工——按上面的并行分层，前置完成后即可启动。</p>
+<h3>5. 跨模块交互风险点</h3>
+<table><thead><tr><th>风险</th><th>涉及模块</th><th>缓解</th></tr></thead><tbody>
+<tr><td>价格版本 vs 一车一议价双轨</td><td>MOD-003/004/005/007</td><td>运单存版本 ID 或议价记录，账单按其取价不取实时价</td></tr>
+<tr><td>异常闭环闸门</td><td>MOD-006 → MOD-007</td><td>未闭环成本条目不得进入可结算状态</td></tr>
+<tr><td>三端同源</td><td>MOD-005/011/013/014/016</td><td>不另建业务表；司机端零金额接口</td></tr>
+<tr><td>外部接口后置</td><td>MOD-017 及 ERP/招采</td><td>适配层 + 手工兜底；油价爬虫例外（MOD-003 一期）</td></tr>
+<tr><td>租户强隔离</td><td>全部</td><td>中间件注入 tenant_id，ignore 表为零，跨租户查询禁止手写</td></tr>
+</tbody></table>
+<h3>6. 并行与排期说明</h3>
+<ul>
+<li>真实并行排期需要工期估算与资源/容量输入，本项目<strong>两者都缺</strong>，因此不输出具体排期，只给依赖顺序与并行候选。</li>
+<li>开发路线图（P8）将按上述拓扑顺序分批，并标注「资源无关排期假设」。</li>
+</ul>
+<h3>7. 依赖确认结论</h3>
+<p>DAG 无环、无职责重叠、数据归属清晰。三个维度状态如实登记在 <code>analysis-report.json</code>。请确认依赖关系；确认后进入 P8 开发计划。</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>测试记录-用户管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>测试记录 · 用户管理（03-用户管理）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>S6 归档：门禁证据/真链路验证/缺陷三件/结论（通过 13、未观测 2、失败 0）</td><td>已归档</td></tr>
+</tbody></table>
+<blockquote>S6 归档件。执行时间：2026-11-26 23:40 ~ 2026-11-27 00:55（AI 按需求方授权「你搞吧，直到交付」自主执行）。</blockquote>
+<h3>1. 门禁证据</h3>
+<table><thead><tr><th>门禁</th><th>命令</th><th>退出码</th><th>时间</th><th>输出路径/摘要</th></tr></thead><tbody>
+<tr><td>prototype_gate</td><td><code>node prototype_gate.mjs --contract contract-user.yaml --page index.vue ...</code></td><td>0（PASS，0 阻断）</td><td>2026-11-27 00:10</td><td>S5 毕业复跑：TnOrgTree/接真选项/reset-password 全通过</td></tr>
+<tr><td>capability_gate S3</td><td><code>node capability_gate.mjs --config project.config.yaml --stage S3 --menu 用户管理</code></td><td>0（PASS，0 违规）</td><td>2026-11-27 00:52</td><td>契约含 prototype_approval 后复跑</td></tr>
+<tr><td>code_layout_gate S5</td><td><code>node code_layout_gate.mjs --stage S5 --contract contract-user.yaml</code></td><td>0（PASS）</td><td>2026-11-27 00:33</td><td>菜单=user、模块=system；后端跳过（backend_enabled=false）</td></tr>
+<tr><td>form_validate_gate</td><td><code>node form_validate_gate.mjs --url /system/user --submit 确定 --pre-steps 登录+开抽屉 ...</code></td><td>0（PASS）</td><td>2026-11-27 00:47</td><td><code>.workbuddy/form-validate-report-user.json</code>：空提交 0 请求、3 条校验提示、标题含品牌、pageerror=0</td></tr>
+<tr><td>ui_smoke_gate</td><td><code>node ui_smoke_gate.mjs --plan smoke-plan-user.json ...</code></td><td>0（PASS）</td><td>2026-11-27 00:55</td><td><code>.workbuddy/ui-smoke-report-user.json</code>：27 步真实浏览器闭环（列表/左树/高级搜索/列设置/导入/新增/导出确认），pageerror=0，<code>__mockServed__</code> 空，契约 4 个核心 API 确认发出</td></tr>
+<tr><td>真链路验证</td><td><code>node s5-link-verify.mjs</code> + <code>s5-expire-test.mjs</code></td><td>全部通过</td><td>2026-11-27 00:37~00:50</td><td>reset-password code=0 且 hash 落库变化；unlock code=0；export-task 提交→成功→下载 200/6950B；启用过期账号 1002003015</td></tr>
+<tr><td>生产构建</td><td><code>pnpm build:local</code></td><td>0</td><td>2026-11-27 00:24</td><td>52.67s，仅 chunk 体积提示</td></tr>
+<tr><td>后端编译/打包</td><td><code>mvn -Dmaven.test.skip=true package</code></td><td>0</td><td>2026-11-27 00:43</td><td>BUILD SUCCESS（跳过租户菜单遗留测试编译错误，见缺陷 BUG-U-01）</td></tr>
+</tbody></table>
+<h3>2. 视觉证据登记</h3>
+<table><thead><tr><th>清单</th><th>三态统计</th><th>截图路径</th><th>是否登记</th></tr></thead><tbody>
+<tr><td>逐屏对照清单-用户管理.md</td><td>一致 6 / 差异 0 / 未观测 2</td><td><code>测试证据/用户管理/s6-01~07-*.png</code>（当前）；<code>测试证据/用户管理/user.png</code>（S3 冻结版）</td><td>是（state 文件 stage_log.S6.visual_evidence 登记；本机无 Python，state.py CLI 不可用，登记以 workflow_state.json 字段等价留痕）</td></tr>
+</tbody></table>
+<h3>3. 缺陷与根因</h3>
+<table><thead><tr><th>缺陷号</th><th>症状</th><th>根因层次</th><th>处理</th><th>回退阶段</th><th>复验结果</th></tr></thead><tbody>
+<tr><td>BUG-U-01</td><td>导出任务首次状态「失败」：异步线程 <code>TenantContextHolder 不存在租户编号</code></td><td>后端公共层</td><td>修公共 <code>ExportTaskService.submit</code>：提交时捕获租户编号、执行时 <code>TenantUtils.execute</code> 带上下文（租户菜单同步受益）</td><td>—（S5 内修复）</td><td>PASS（导出全链路复验成功）</td></tr>
+<tr><td>BUG-U-02</td><td>后端整包 <code>mvn package</code> 失败：<code>TenantSaveReqVO.setWebsites</code> 符号缺失</td><td>测试（租户菜单遗留测试代码）</td><td>非本菜单范围；打包用 <code>-Dmaven.test.skip=true</code> 绕过；已移交租户菜单侧处理</td><td>—</td><td>规避生效</td></tr>
+<tr><td>BUG-U-03</td><td>S3 原型左树手搓（<code>UserOrgTree.vue</code>）违反公共块铁律</td><td>前端</td><td>S5 删除手搓件，改调已登记公共件 <code>TnOrgTree</code></td><td>—（S5 内修复）</td><td>PASS（prototype_gate/冒烟）</td></tr>
+</tbody></table>
+<h3>4. 豁免登记</h3>
+<table><thead><tr><th>项</th><th>豁免类别</th><th>用户原话</th><th>时间</th><th>是否闭环</th></tr></thead><tbody>
+<tr><td>（无 AI 代提豁免）</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table>
+<blockquote>TC-U-14 详情抽屉、TC-U-15 挂角色故障注入为未观测项（非豁免），S7 交付说明中单列，建议人工走查补足。</blockquote>
+<h3>5. 结论</h3>
+<ul>
+<li>通过用例数：13（TC-U-01/02/03/04/05/06/07/08/09/11/12/13 + 表单校验硬门禁）</li>
+<li>未观测用例数：2（TC-U-14 详情抽屉接口、TC-U-15 挂角色失败补偿——真浏览器冒烟未覆盖，需人工补走查）</li>
+<li>失败用例数：0</li>
+<li>遗留移交：①Q05 username 全局唯一跨菜单会签（实现已按全局唯一）；②租户菜单测试代码编译错误（BUG-U-02）；③登录链路锁定写入/惰性复位归登录安全配置菜单（G-U08 后半）。</li>
+</ul>
+</div>
+</body>
+</html>

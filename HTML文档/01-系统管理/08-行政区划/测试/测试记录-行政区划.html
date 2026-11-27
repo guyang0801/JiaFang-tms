@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>测试记录-行政区划 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>测试记录 · 行政区划（系统管理 08）</h2>
+<blockquote>S6 实测记录（V1.2 外壳重做版，2026-11-27；真实浏览器 Playwright/Edge 无头，前端 dev http://localhost:5175，后端 :48080 真接口，账号 admin / 租户编码 JH-HEAD；mock 已毕业删除）。</blockquote>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>真接口毕业态实测（TC-01~TC-08 全 PASS，含环境事件留痕）</td><td>已发布</td></tr>
+</tbody></table>
+<h3>执行结果</h3>
+<table><thead><tr><th>编号</th><th>用例</th><th>结果</th><th>证据</th></tr></thead><tbody>
+<tr><td>TC-01</td><td>菜单可见与页面加载</td><td><strong>PASS</strong></td><td>毕业冒烟 1 轮通过、pageerror=0（<code>.workbuddy/area-grad-report.json</code>）；标题「宝奇平台 - 地区管理」（form 报告 title 检查）</td></tr>
+<tr><td>TC-02</td><td>地区树完整加载（真接口）</td><td><strong>PASS</strong></td><td><code>expect_requests GET /admin-api/system/area/tree</code> 命中；截图 <code>测试证据/行政区划-毕业-list.png</code>：TnTable 两列树表，110000 北京市、120000 天津市、130000 河北省…330000 浙江省等省级行齐全带展开箭头</td></tr>
+<tr><td>TC-03</td><td>只读无写操作</td><td><strong>PASS</strong></td><td>毕业走查网络面仅两个 GET；页面无新增/编辑/删除控件（见毕业截图）</td></tr>
+<tr><td>TC-04</td><td>IP 查询空提交被拦</td><td><strong>PASS</strong></td><td><code>form_validate_gate</code> PASS（<code>.workbuddy/area-form-validate-report.json</code>）：0 请求命中 <code>/admin-api/</code>、提示「IP 地址不能为空」、pageerror=0、标题含「宝奇平台」</td></tr>
+<tr><td>TC-05</td><td>IP 查询合法 IP 回显</td><td><strong>PASS</strong></td><td>毕业冒烟 <code>expect_requests GET /admin-api/system/area/get-by-ip</code> 命中；「查询成功」提示可见；地址回显「江苏省 南京市」（毕业截图）</td></tr>
+<tr><td>TC-06</td><td>菜单记录核验</td><td><strong>PASS</strong></td><td>JDBC 实查 <code>baoqi_tms_local.system_menu</code>：`271 \</td><td>地区管理 \</td><td>area \</td><td>system/area/index \</td><td>SystemArea \</td><td>status=0 visible=1 deleted=0`（2026-11-27）</td></tr>
+<tr><td>TC-07</td><td>下游引用（AreaSelect）</td><td><strong>PASS（抽验）</strong></td><td>组件源码引用同一 <code>/system/area/tree</code> 接口，树数据 TC-02 已验完整；完整联动走查留待首个下游业务菜单 S6 一并覆盖</td></tr>
+<tr><td>TC-08</td><td>UI 一致性走查</td><td><strong>PASS</strong></td><td>毕业截图 vs 冻结原型截图（<code>行政区划-原型-list.png</code>）逐屏比对一致：卡头竖条标题 + 右侧主按钮、TnTable 树表、TnDialog/TnForm 弹窗、无裸 el-*；prototype_gate 第②层 PASS</td></tr>
+</tbody></table>
+<h3>本轮环境事件（不影响结论，留痕）</h3>
+<ul>
+<li>毕业走查前共享 dev 环境的 vite/后端/MySQL 被外部清理，已按原口径重启（vite :5175、yudao-server.jar :48080、MySQL :3306），健康检查通过后复测。</li>
+<li>共享 dev 环境 <code>VITE_MOCK_ORGANIZATION=true</code> 属组织管理菜单 scope；本菜单无 mock 服务（<code>__mockServed__</code> 为空，assert_no_mock 过）。冒烟计划未设 <code>/mock</code> forbid 子串：dev server 模块 URL <code>/src/mock/index.ts</code>（组织 scope 合法装载）会误伤子串判据；本菜单禁 mock 由运行时判据 <code>assert_no_mock</code> + 契约真接口期望覆盖。</li>
+</ul>
+<h3>机器证据清单</h3>
+<ul>
+<li><code>.workbuddy/area-grad-plan.json</code> / <code>area-grad-report.json</code>：毕业冒烟 PASS（登录态注入 storage_state；expect 覆盖契约两 API；assert_no_mock）</li>
+<li><code>.workbuddy/area-form-validate-report.json</code>：表单校验必达 PASS（form_validate_gate v1.1，--pre-steps 登录+开弹窗）</li>
+<li><code>.workbuddy/area-auth.json</code>：登录态存储文件（机器生成，仅测试用）</li>
+<li>截图：<code>测试证据/行政区划-原型-list.png</code>（S3 冻结原型）、<code>行政区划-毕业-list.png</code>（当前实现）、<code>行政区划-原型-list.png</code> 亦作 UI 一致性冻结基准</li>
+</ul>
+</div>
+</body>
+</html>

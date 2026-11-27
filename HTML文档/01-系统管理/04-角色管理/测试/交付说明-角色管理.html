@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>交付说明-角色管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>交付说明 · 角色管理（系统管理 04）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>S7 交付：S0~S6 全阶段产出归档，上线前必做/已知问题/回归入口登记</td><td>已交付</td></tr>
+</tbody></table>
+<h3>1. 交付范围</h3>
+<p>角色管理菜单端到端交付：PRD（V0.5）→ 原型（S3 验收「可以了」）→ 开发设计（V1.1 冻结）→ 实现（前端页面五抽屉 + 后端 9 文件）→ 测试（真浏览器 + 真实后端 E2E + 12 行逐屏对照）。</p>
+<ul>
+<li>页面：<code>tms-frontend/src/views/system/role/</code>（路由 <code>/system/role</code>）</li>
+<li>契约：<code>tms-frontend/src/views/system/role/contract-role.yaml</code>（12 令牌）</li>
+<li>API：<code>tms-frontend/src/api/system/role/index.ts</code></li>
+<li>后端：<code>tms-backend/yudao-module-system/.../permission/</code>（RoleController 7 端点：原生 CRUD + user-page/assign-users/remove-user/remove-users + export-task 三接口；PermissionService 批量绑定/解绑；RoleExportTaskService 薄适配）</li>
+</ul>
+<h3>2. 上线前必做</h3>
+<ol>
+<li><strong>权限码初始化</strong>：确认 <code>system:role:*</code> 与 <code>system:permission:assign-role-menu</code> / <code>assign-role-data-scope</code> 权限码已挂到管理角色（原生菜单权限已含 system:role:*；成员写操作用 <code>system:role:update</code>，读端点 <code>system:role:query</code>——口径见开发设计 V1.1 §4）。</li>
+<li><strong>存量角色 <code>tenant_id</code> 核查</strong>：RoleDO 已是 TenantBaseDO，联调时实核存量行 tenant_id 是否回填（见开发设计 V1.2 核查项），有空值行按岗位 gap-post-tenant-migrate 同口径补迁移。</li>
+<li><strong>菜单挂载</strong>：确认「角色管理」菜单与按钮权限在租户套餐中已授权（Q-R03 预置角色依赖租户菜单创建联动，见缺口 1）。</li>
+</ol>
+<h3>3. 已知问题与缺口（均不阻断交付）</h3>
+<table><thead><tr><th>gap_id</th><th>内容</th><th>归属</th><th>验收条件</th></tr></thead><tbody>
+<tr><td>gap-role-preset-readonly</td><td>「集团驻场只读」预置角色无人负责创建（芋道原生建租户只联动 TENANT_ADMIN）</td><td>待租户菜单 owner 裁决：①租户 create 联动补建（变更流）②初始化脚本</td><td>裁决落地后 AT-13 可判通过</td></tr>
+<tr><td>gap-role-export-task</td><td>角色导出毕业以真实公共 <code>ExportTaskService</code> 可用为准</td><td>本菜单薄适配器已交付（RoleExportTaskService），联调环境起后端即可验</td><td>异步导出任务闭环（AT-12）</td></tr>
+<tr><td>gap-role-user-post-filter</td><td>用户菜单条件白名单无 postId（选择器岗位筛选）</td><td>用户菜单扩 UserQueryConditionVO 白名单 + UserService 岗位过滤</td><td>选择器岗位筛选命中（其余条件已可用）</td></tr>
+</tbody></table>
+<ul>
+<li>环境注记：验收时 MySQL/Redis/后端已可用（48080 实测）；若部署环境数据库未就绪，成员抽屉回退空态、mock 仅在 <code>VITE_MOCK=true</code> 开发开关下生效（生产不装载）。</li>
+<li>并发口径：assign-users 逐用户「读旧-并集-重设」与芋道原生同险，注明接受、不加锁（开发设计 V1.1 §4）。</li>
+</ul>
+<h3>4. 回归入口</h3>
+<table><thead><tr><th>入口</th><th>方式</th></tr></thead><tbody>
+<tr><td>功能回归</td><td>登录（JH-HEAD/admin）→ <code>/system/role</code>：列表查询（关键字+高级搜索）/新增（code 只读）/编辑（code 锁定）/启停/删除/批量删除/功能权限树（隐藏菜单不进树）/数据权限五档/详情四页签/成员批量配置/选择器组合搜索</td></tr>
+<tr><td>表单校验</td><td><code>node scripts/ui/form_validate_gate.mjs --url http://localhost:81/system/role --submit &quot;button:has-text(&#x27;确 定&#x27;)&quot; --min-errors 1 ...</code>（报告 <code>.workbuddy/form-validate-role.json</code>，pre-steps 登录后开抽屉空提交）</td></tr>
+<tr><td>E2E 接口</td><td><code>.workbuddy/role-e2e-s6.py</code>（create→assign→幂等→remove→内置保护→delete 全链路）</td></tr>
+<tr><td>文档规范</td><td><code>build_nav_map.py --full</code> → <code>doc_layout_gate.mjs --reader</code>（report 归档）</td></tr>
+<tr><td>逐屏对照</td><td><code>测试/逐屏对照清单-角色管理.md</code>（12 行，证据 <code>测试证据/角色管理/01~10.png</code>）</td></tr>
+</tbody></table>
+<h3>5. 门禁退出码台账（全 0）</h3>
+<p>prototype_gate（role，0 阻断）/ capability_gate S3、S4（0 违规）/ ui_assets_gate PASS / code_layout_gate S5、S7 PASS / form_validate_gate PASS / vue-tsc 角色相关 0 错误 / mvn compile BUILD SUCCESS / doc_layout_gate --reader PASS（见 §6 报告）。</p>
+<h3>6. 报告归档</h3>
+<ul>
+<li>文档布局报告：<code>.workbuddy/doc-layout-role-s7.json</code>（--reader）</li>
+<li>表单校验报告：<code>.workbuddy/form-validate-role.json</code></li>
+</ul>
+</div>
+</body>
+</html>

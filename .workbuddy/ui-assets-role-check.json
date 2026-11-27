@@ -1,0 +1,41 @@
+{
+  "version": "1.1.0",
+  "config": "project.config.yaml",
+  "profile": {
+    "name": "tn",
+    "version": "1.0.0",
+    "source": "file",
+    "file": "c:\\Users\\guyan\\.codebuddy\\skills\\e2e-dev-workflow\\profiles\\tn\\profile.yaml"
+  },
+  "frontend_root": "C:\\工作文件\\15-天枢甲方TMS2026\\tms-frontend",
+  "components": [
+    "TnButton",
+    "TnStatusTag",
+    "TnHelpTip",
+    "TnTable",
+    "TnSelect",
+    "TnDatePicker",
+    "TnPagination",
+    "TnForm",
+    "TnInput",
+    "TnSearch",
+    "TnQueryDrawer",
+    "TnTableToolbar",
+    "TnColumnSetting",
+    "TnDrawer",
+    "TnCheckbox",
+    "TnInputNumber",
+    "TnTreeSelect",
+    "TnDialog",
+    "TnFormSection",
+    "TnDetailDrawer",
+    "TnImportDrawer",
+    "TnPermissionTree",
+    "TnDropdown",
+    "TnOrgTree",
+    "TnUserPicker",
+    "useConfirm"
+  ],
+  "violations": [],
+  "status": "PASS"
+}

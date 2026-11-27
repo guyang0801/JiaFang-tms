@@ -1,0 +1,97 @@
+{
+  "name": "行政区划-原型走查（mock 态）",
+  "pageerror_whitelist": [
+    "ResizeObserver loop",
+    "[菜单路由]"
+  ],
+  "steps": [
+    {
+      "action": "goto",
+      "path": "/login"
+    },
+    {
+      "action": "fill",
+      "selector": "input[placeholder='请输入分公司编码']",
+      "value": "JH-HEAD"
+    },
+    {
+      "action": "fill",
+      "selector": "input[placeholder='请输入账号']",
+      "value": "admin"
+    },
+    {
+      "action": "fill",
+      "selector": "input[placeholder='请输入密码']",
+      "value": "admin123"
+    },
+    {
+      "action": "click",
+      "selector": "button:has-text('登录')"
+    },
+    {
+      "action": "wait",
+      "ms": 12000
+    },
+    {
+      "action": "assert_url",
+      "contains": "/index"
+    },
+    {
+      "action": "goto",
+      "path": "/system/area"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert_visible",
+      "selector": "button:has-text('IP 查询')"
+    },
+    {
+      "action": "assert_visible",
+      "selector": "text=全部地区"
+    },
+    {
+      "action": "click",
+      "selector": "button:has-text('IP 查询')"
+    },
+    {
+      "action": "assert_visible",
+      "selector": ".el-dialog"
+    },
+    {
+      "action": "click",
+      "selector": ".el-dialog button:has-text('确 定')"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert_visible",
+      "selector": ".el-form-item__error"
+    },
+    {
+      "action": "fill",
+      "selector": ".el-dialog input[placeholder='请输入 IP 地址']",
+      "value": "114.114.114.114"
+    },
+    {
+      "action": "click",
+      "selector": ".el-dialog button:has-text('确 定')"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert_visible",
+      "selector": ".el-message--success"
+    },
+    {
+      "action": "screenshot",
+      "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/行政区划-原型-list.png"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "TC017_quota_lower": {
+    "http": 200,
+    "biz_code": 1002015008,
+    "msg": "账号额度不可低于当前已有账号数（当前 1 个），请先移除多余账号"
+  },
+  "TC018_package_change": {
+    "http": 200,
+    "biz_code": 0,
+    "msg": ""
+  },
+  "TC019_invalid_status": {
+    "http": 200,
+    "biz_code": 1002015009,
+    "msg": "租户状态值不合法"
+  },
+  "TC007_toggle": {
+    "http": 200,
+    "biz_code": 0,
+    "msg": ""
+  },
+  "DT03_failure_excel": {
+    "http": 200,
+    "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8",
+    "bytes": 3716
+  }
+}

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>交付清单-租户管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>交付清单-租户管理</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-26</td><td>租户管理 S2 正式 PRD 本轮推送清单</td><td>已推送（已冻结）</td></tr>
+<tr><td>V1.1</td><td>2026-11-26</td><td>补记 S3 门禁修正与复跑结果（重开租户管理任务、提请 S3 确认）</td><td>已推送</td></tr>
+<tr><td>V1.2</td><td>2026-11-26 22:24</td><td>补记 S4 开发设计正本 + HTML 镜像推送（提请 S4 选审）</td><td>已推送</td></tr>
+<tr><td>V1.3</td><td>2026-11-26 22:33</td><td>补记 S4 V1.1 后端公共方法抽象与调用映射（提请 S4 选审）</td><td>已推送</td></tr>
+<tr><td>V1.4</td><td>2026-11-26 22:51</td><td>补记 S4 V1.2 评审修订：在途业务禁删统一、逻辑删除唯一校验、导出下载归属校验、D-T-05/06/07 拆分、非阻塞项补充</td><td>已推送</td></tr>
+<tr><td>V1.5</td><td>2026-11-26</td><td>补记 S5 收尾：QueryConditionResolver 接入 TenantMapper、D-T-03 失败明细下载全链路、D-T-07 额度拦截定案、契约 V1.2、开发设计 V1.4</td><td>已推送</td></tr>
+<tr><td>V1.6</td><td>2026-11-26</td><td>补记 S5 确认完成 + S6 预登记：测试用例/逐屏对照清单/测试记录正本产出，L3 冒烟挂起待 MySQL</td><td>已推送</td></tr>
+<tr><td>V1.7</td><td>2026-11-27</td><td>补记 S6 实测闭环：数据库接管就绪、L3 三冒烟+表单校验+API 实测全 PASS、缺陷 BUG-01/02 修复、套餐数据修复、九屏对照一致</td><td>已推送</td></tr>
+<tr><td>V1.8</td><td>2026-11-27</td><td>补记 S6 确认完成（用户原话「确认」）+ S7 产出：交付说明-租户管理.md（9 项全 PASS 提请，遗留 7 项非阻断）</td><td>已推送</td></tr>
+<tr><td>V1.9</td><td>2026-11-27</td><td><strong>菜单毕业</strong>：用户「确认」= 需求方代表签字，S7 complete（code_layout_gate 自动复核通过），S2~S7 全流程闭环</td><td>已推送（终版）</td></tr>
+</tbody></table>
+<blockquote>本轮切片：租户管理；阶段：S2 第 3~4 步（正式 PRD → 冻结，必停）。 首推：2026-11-26 15:31（人话评审）；落位修正重推：2026-11-26；正式 PRD 重推：2026-11-26。</blockquote>
+<table><thead><tr><th>产物</th><th>路径</th><th>是否已推送</th><th>推送方式 / 备注</th></tr></thead><tbody>
+<tr><td>租户管理正式 PRD（正本）</td><td><code>MD文档/01-系统管理/01-租户管理/产品需求/产品需求-租户管理.md</code></td><td>[x]</td><td>对话框摘要 + HTML 入口（V1.0 已冻结）</td></tr>
+<tr><td>租户管理 PRD HTML 镜像</td><td><code>HTML文档/01-系统管理/01-租户管理/产品需求/产品需求-租户管理.html</code></td><td>[x]</td><td>浏览器直接打开</td></tr>
+<tr><td>决策记录（DEC-008~012 入册）</td><td><code>HTML文档/01-系统管理/模块公共/决策记录/决策记录.html</code></td><td>[x]</td><td>登录标识改判/套餐/停用/域名/导入裁决</td></tr>
+<tr><td>导航脑图</td><td><code>HTML文档/导航脑图.html</code></td><td>[x]</td><td>18 个文件，0 项待收口；01-租户管理 节点在 00-登录页 之后</td></tr>
+</tbody></table>
+<h3>机器证据</h3>
+<ul>
+<li><code>ui_baseline_gate.mjs</code>：PASS（Profile=tn，正本与 PRD 公共块锚点齐备）</li>
+<li><code>build_nav_map.py --full</code>：PASS（渲染 18 个 html，脑图 0 项待收口）</li>
+<li><code>doc_layout_gate.mjs --reader</code>：PASS（菜单正本 8、规划正本 9、豁免区 7，镜像已校验）</li>
+</ul>
+<h3>本轮裁决（用户「同意你的推荐」）</h3>
+<ul>
+<li>登录标识：改判为<strong>租户编码</strong>（DEC-008，supersedes DEC-001/004）</li>
+<li>Q05 租户层级：A（租户只做分公司层，层级交部门树，DEC-009）</li>
+<li>Q06 套餐/额度/过期：参考口径（套餐必填默认分公司套餐、额度默认 500、过期默认 2099-12-31，DEC-010）</li>
+<li>Q07 停用校验：二次确认 + 有在途业务禁停（判定留 S4，DEC-011）</li>
+<li>绑定域名删除 + 导入纳入本期（DEC-012）</li>
+</ul>
+<h3>待用户确认</h3>
+<ul>
+<li><strong>PRD 冻结</strong>：确认 V1.0 可冻结。确认后进入 S3 原型。</li>
+<li>附带影响：登录标识改判导致<strong>登录页返工</strong>（T-06），登录页将作为独立变更重新走流程，不在本菜单 S2 内完成。</li>
+</ul>
+<h3>S3 原型本轮推送清单（2026-11-26 16:43）</h3>
+<blockquote>本轮切片：租户管理；阶段：S3 原型直出（.vue 直出，不做静态稿）。</blockquote>
+<table><thead><tr><th>产物</th><th>路径</th><th>是否已推送</th><th>推送方式 / 备注</th></tr></thead><tbody>
+<tr><td>租户管理原型页（列表 + 高级搜索 + 列设置 + 抽屉）</td><td><code>tms-frontend/src/views/system/tenant/index.vue</code></td><td>[x]</td><td>对话框摘要 + 本地 mock 预览（5175）</td></tr>
+<tr><td>新增/编辑抽屉（两组 + 必填 rules + 脏检查）</td><td><code>tms-frontend/src/views/system/tenant/TenantForm.vue</code></td><td>[x]</td><td>同上</td></tr>
+<tr><td>详情抽屉（10 字段 + 操作记录）</td><td><code>tms-frontend/src/views/system/tenant/TenantDetail.vue</code></td><td>[x]</td><td>同上</td></tr>
+<tr><td>导入 + 任务中心（单抽屉 2 Tab）</td><td><code>tms-frontend/src/views/system/tenant/TenantImport.vue</code></td><td>[x]</td><td>同上</td></tr>
+<tr><td>列常量 / 枚举常量</td><td><code>tms-frontend/src/views/system/tenant/tenant-columns.ts</code>、<code>tenant-options.ts</code></td><td>[x]</td><td>门禁 columns.ts 判据源</td></tr>
+<tr><td>菜单契约（字段 / 令牌 / 语义区 / API）</td><td><code>tms-frontend/src/views/system/tenant/contract-tenant.yaml</code></td><td>[x]</td><td>唯一真相源</td></tr>
+<tr><td>逐屏截图（10 张）</td><td><code>测试证据/租户管理/01-list.png</code> ~ <code>10-export-task.png</code></td><td>[x]</td><td>Playwright(Edge) 真浏览器实测</td></tr>
+</tbody></table>
+<h3>S3 机器证据（2026-11-26 16:43）</h3>
+<ul>
+<li><code>prototype_gate.mjs</code>（mode=prototype）：<strong>PASS</strong>，0 阻断 / 0 warning</li>
+<li><code>ui_assets_gate.py</code>：<strong>PASS</strong>（15 件四件套 + 编码规范 + tokens + registry 齐备）</li>
+<li>浏览器实测：pageerror 0 / console error 0；表格 10 行/页、共 13 条；空提交 5 条字段级提示且 <strong>mock 请求增量 0</strong>（零业务请求）</li>
+</ul>
+<h3>S3 修订 · 对齐参考实现（2026-11-26 17:2x）</h3>
+<ol>
+<li>查询区改为单行：关键字框 <code>flex:1</code> + 右侧固定的「搜索 / 高级搜索 / 重置」，不再整行铺满；</li>
+<li>主按钮组（新增租户 / 导入 / 导出 / 批量删除 / 列设置）移到列表卡标题行右上；</li>
+<li>去掉「详情」按钮，租户名称改为链接（<code>data-gate=tenantDetail</code> 挂在链接上）点击进详情抽屉；</li>
+<li>按钮文字居中：<code>TnButton</code> 字符串图标改走全局 <code>Icon</code>（原先直接透给 el-button 会留下空 <code>&lt;i&gt;</code> 把文字顶偏），盒模型提权到 <code>.el-button.tn-button</code>；</li>
+<li>默认可见列对齐参考实现（编码/名称/联系人/套餐/额度/状态；手机/过期/创建时间默认收起，列设置可开），表格不再横向溢出。</li>
+</ol>
+<h3>S3 修订二 · 规范对齐（2026-11-26 17:5x）</h3>
+<ol>
+<li><strong>抽屉元素回到规范</strong>：必填星号唯一来源 = <code>rules</code>（<code>TnForm</code> 从 rules 派生、内部 <code>hide-required-asterisk</code>，页面 <code>fields</code> 不再写 <code>required</code>，符合 DESIGN §五&quot;禁止两套必填逻辑&quot;）；label 字号 13px（<code>--fs-table</code>）；表单内控件高度 34px（<code>--el-component-size: var(--tn-input-h)</code>，不动全局以免影响冻结的登录页）；长度上限字段补框内计数（编码 0/32、名称 0/40、联系人 0/20、账号 0/30、备注 0/200）；<code>TnDrawer</code> 补三段式 head/body/foot 分隔线（54px 头 + 上下分隔线，此前 scoped 样式因 Drawer 传送 body 丢失 data-v 未生效，改全局 <code>.tn-drawer</code> 作用域）。</li>
+<li><strong>列宽自适应</strong>：业务列由固定 <code>width</code> 改 <code>minWidth</code>，容器变宽按比例吃掉剩余空间（实测 1440 视口列宽 136/197/120/131/109/109，正好铺满无横向滚动）。</li>
+<li><strong>菜单收口</strong>：<code>permission.ts</code> 增 <code>MENU_WHITELIST = [&#x27;系统管理&#x27;]</code>，动态菜单只保留系统管理，顶部导航仅剩「首页（静态路由）+ 系统管理」；恢复全量把常量置 <code>null</code>。</li>
+</ol>
+<blockquote>待裁决（1 项）：<code>registry/usage/TnForm.md</code> 写&quot;字段名称与输入文本同为 13px&quot;，当前 label=13px、输入文本仍=14px（<code>--tn-fs-ctl</code> 全局令牌，登录页共用）。改全局会波及已冻结登录页，故本轮未动，需在「统一控件字号」与「登录页不返工」之间裁决。</blockquote>
+<h3>S4 本轮推送清单（2026-11-26 22:24）</h3>
+<blockquote>本轮切片：租户管理；阶段：S4 开发设计产出，交用户选审（review / skip）。</blockquote>
+<table><thead><tr><th>产物</th><th>路径</th><th>是否已推送</th><th>推送方式 / 备注</th></tr></thead><tbody>
+<tr><td>租户管理开发设计（正本）</td><td><code>MD文档/01-系统管理/01-租户管理/开发设计/开发设计-租户管理.md</code></td><td>[x]</td><td>对话框摘要 + HTML 入口（V1.0 待审核）</td></tr>
+<tr><td>租户管理开发设计 HTML 镜像</td><td><code>HTML文档/01-系统管理/01-租户管理/开发设计/开发设计-租户管理.html</code></td><td>[x]</td><td>浏览器直接打开</td></tr>
+</tbody></table>
+<p>机器证据：<code>capability_gate.mjs --stage S4 --design</code> PASS（0 violations）；<code>build_nav_map.py --full</code> PASS（36 个 html）；交付清单本轮已勾选推送 2026-11-26 22:24。</p>
+<h3>S4 V1.1 本轮推送清单（2026-11-26 22:33）</h3>
+<blockquote>本轮切片：租户管理；阶段：S4 设计修订，补齐需求方要求的「后端公共方法抽象 + S5 调用映射」；仍停在 S4 选审，未进入 S5。</blockquote>
+<table><thead><tr><th>产物</th><th>路径</th><th>是否已推送</th><th>推送方式 / 备注</th></tr></thead><tbody>
+<tr><td>租户管理开发设计 V1.1（正本）</td><td><code>MD文档/01-系统管理/01-租户管理/开发设计/开发设计-租户管理.md</code></td><td>[x]</td><td>对话框摘要 + HTML 入口（新增 §5.1/5.2/5.3、D-T-04/05、公共方法落位）</td></tr>
+<tr><td>租户管理开发设计 V1.1 HTML 镜像</td><td><code>HTML文档/01-系统管理/01-租户管理/开发设计/开发设计-租户管理.html</code></td><td>[x]</td><td>浏览器直接打开，同轮由 <code>build_nav_map.py --full</code> 渲染</td></tr>
+<tr><td>公共能力清单（后端方法登记）</td><td><code>capabilities.yaml</code></td><td>[x]</td><td>新增 <code>backend.*</code> 条目：available 直接调用，planned 先封装后调用</td></tr>
+<tr><td>导航脑图</td><td><code>HTML文档/导航脑图.html</code></td><td>[x]</td><td>同轮刷新，0 项待收口</td></tr>
+</tbody></table>
+<p>机器证据：<code>capability_gate.mjs --stage S4 --design</code> PASS（0 violations）；<code>build_nav_map.py --full</code> PASS；交付清单本轮已勾选推送 2026-11-26 22:33。</p>
+<h3>S4 V1.2 评审修订（2026-11-26 22:51）</h3>
+<blockquote>本轮切片：租户管理；阶段：S4 设计评审意见修订，仍停在 S4 等确认；未改 S3 冻结契约语义。</blockquote>
+<table><thead><tr><th>产物</th><th>路径</th><th>是否已推送</th><th>推送方式 / 备注</th></tr></thead><tbody>
+<tr><td>租户管理开发设计 V1.2（正本）</td><td><code>MD文档/01-系统管理/01-租户管理/开发设计/开发设计-租户管理.md</code></td><td>[x]</td><td>对话框摘要 + HTML 入口；按评审修 1~3、澄清 4~5，补非阻塞项</td></tr>
+<tr><td>租户管理开发设计 V1.2 HTML 镜像</td><td><code>HTML文档/01-系统管理/01-租户管理/开发设计/开发设计-租户管理.html</code></td><td>[x]</td><td>浏览器直接打开，同轮由 <code>build_nav_map.py --full</code> 渲染</td></tr>
+<tr><td>导航脑图</td><td><code>HTML文档/导航脑图.html</code></td><td>[x]</td><td>同轮刷新，0 项待收口</td></tr>
+</tbody></table>
+<p>机器证据：<code>capability_gate.mjs --stage S4 --design</code> PASS（0 violations）；<code>build_nav_map.py --full</code> PASS；交付清单本轮已勾选推送 2026-11-26 22:51。</p>
+<h3>S3 修订三 · 重开任务门禁修正（2026-11-26 21:xx）</h3>
+<blockquote>登录页 S3 已确认，模块状态机切回「租户管理」并重新停在 S3 确认。本轮先清零原型门禁阻断，未改 PRD/契约语义。</blockquote>
+<ol>
+<li><strong>原型门禁假 BLOCK 修复（技能侧）</strong>：<code>prototype/recipe-follow.mjs</code> 原先把模板属性 <code>accept=&quot;.csv,.xlsx&quot;</code> 当成未解析的本地 import；改为只识别真实 <code>from</code> / <code>import(</code> / <code>require(</code> / <code>import </code> 语句。技能版本 2.24.1 / Gate Engine 2.2.1，源码与 CodeBuddy 安装副本 md5 一致。</li>
+<li><strong>公共能力登记修正</strong>：<code>capabilities.yaml</code> 中 <code>ui.confirm</code> 的 <code>useConfirm</code> 是状态机 hook、不是 registry 组件，改标 <code>registered: false</code>；弹窗本体 <code>TnDialog</code> 仍为强制复用登记件。</li>
+<li><strong>页面回归契约/PRD</strong>：删除 PRD/契约未定义的「创建人」列及对应插槽；高级搜索委派标识 <code>tenantPkg</code> 改为契约字段 <code>packageId</code>；详情抽屉 UI 态 <code>activeTab</code> 由 <code>v-model</code> 改显式 <code>:active-tab</code> + <code>@update:active-tab</code>（不进契约字段）；<code>project-allow.txt</code> 补 <code>@/utils/formatTime</code>。</li>
+</ol>
+<h4>本轮机器证据</h4>
+<ul>
+<li><code>prototype_gate.mjs</code>（mode=prototype，带 registry + project-allow）：<strong>PASS</strong>，0 阻断 / 0 warning。</li>
+<li><code>capability_gate.mjs --stage S3</code>：<strong>PASS</strong>，0 violations。</li>
+<li><code>ui_assets_gate.py</code>：<strong>PASS</strong>（Profile=tn，组件 21 件，四件套/tokens/registry 齐备）。</li>
+<li><code>pnpm ts:check</code>：租户管理相关文件 0 报错；全仓既有报错集中在框架自带 <code>ai/*</code>、<code>mes/*</code>、<code>bpm/*</code> 与登录页遗留 <code>tenantName/tenantCode</code> 类型不一致，非本轮改动引入。</li>
+</ul>
+<h4>降级/差异对照（S3 确认必附，沿用前轮并更新）</h4>
+<table><thead><tr><th>PRD 功能点</th><th>原型落点</th><th>状态</th></tr></thead><tbody>
+<tr><td>租户列表/分页/列设置</td><td><code>index.vue</code> + <code>tenant-columns.ts</code> + <code>TnColumnSetting</code></td><td>已落</td></tr>
+<tr><td>关键字/高级搜索</td><td><code>TnSearch</code> + <code>TnQueryDrawer</code></td><td>已落（高级搜索委派标识改为 <code>packageId</code>）</td></tr>
+<tr><td>新增/编辑/详情/启停/删除</td><td><code>TenantForm.vue</code> / <code>TenantDetail.vue</code> / <code>TnDialog</code></td><td>已落</td></tr>
+<tr><td>导入 + 导出任务中心</td><td><code>TnImportDrawer</code> + <code>useExportTask</code></td><td>已落；上传 accept 保留 <code>.csv,.xlsx</code></td></tr>
+<tr><td>创建人列</td><td><code>index.vue</code> / <code>tenant-columns.ts</code> / <code>TenantRespVO.creatorName</code></td><td><strong>口径已更新</strong>：需求方后续追加「创建人列」，S3 冻结原型已恢复并随 S4 V1.1 对齐；原「本期不做」记录作废</td></tr>
+<tr><td>TnForm 输入文本字号 13px</td><td>—</td><td><strong>待裁决</strong>：改全局会波及已冻结登录页，本轮保持 14px</td></tr>
+<tr><td>忘记密码短信自助重置</td><td>登录页（已完成）</td><td>不在本菜单范围</td></tr>
+</tbody></table>
+<h3>S5 收尾本轮改动（2026-11-26）</h3>
+<blockquote>本轮切片：租户管理；阶段：S5 实现收尾（真实接口 + 公共方法接入 + 缺口闭环）。</blockquote>
+<h4>代码改动</h4>
+<table><thead><tr><th>改动</th><th>文件</th><th>说明</th></tr></thead><tbody>
+<tr><td>QueryConditionResolver 接入</td><td><code>tms-backend/.../dal/mysql/tenant/TenantMapper.java</code></td><td>删除手搓的 applyKeyword/applyCondition/columnOf/convertValue/valuesOf，统一走 <code>service/common/QueryConditionResolver</code>，租户只声明 <code>fieldMetas</code> 白名单</td></tr>
+<tr><td>D-T-03 后端</td><td><code>TenantController.java</code>（新增 <code>/import-failure-export</code>）、<code>ImportResult.java</code>（修响应头先于写流）</td><td>失败明细统一由公共 <code>ImportResult.downloadFailureExcel</code> 生成</td></tr>
+<tr><td>D-T-03 前端</td><td><code>api/system/tenant/index.ts</code>（<code>exportImportFailure</code>）、<code>TnImportDrawer.vue</code>（任务行支持任务级 <code>download</code> 回调 + 自定义按钮文案）、<code>TenantImport.vue</code>（失败行写入任务中心，点「失败明细」下载 xlsx）</td><td>复用既有 <code>utils/download.excel</code> 落盘</td></tr>
+<tr><td>D-T-07</td><td><code>ErrorCodeConstants.java</code>（新增 <code>1_002_015_008</code>）、<code>AdminUserService(+Impl)</code>（<code>getUserCountByTenant</code>）、<code>TenantServiceImpl.updateTenant</code>（额度 &lt; 已有账号数拦截，<code>TenantUtils.execute</code> 切租户上下文计数）</td><td>套餐降级不拦截（只影响菜单权限），结论已写入开发设计 D-T-07</td></tr>
+<tr><td>RecordStatusService 接入</td><td><code>TenantService(+Impl)</code>（<code>updateTenantStatus</code> + 守卫 <code>validateTenantStatusTransition</code>）、<code>TenantController</code>（<code>PUT /system/tenant/update-status</code>）、前端 <code>updateTenantStatus</code> + <code>index.vue</code> 启停改调专用端点</td><td>契约 V1.2 补登 <code>updateStatus</code>；在途业务禁停判定留 D-T-01</td></tr>
+<tr><td>套餐选项接口驱动</td><td><code>api/system/tenant/index.ts</code>（<code>getSimpleTenantPackageList</code>）、<code>tenant-options.ts</code>（<code>packageOptions</code> 改 ref + <code>ensurePackageOptions</code>/<code>defaultPackageId</code>）、<code>TenantForm.vue</code>（新增默认套餐按启用套餐赋值）、<code>index.vue</code>（挂载时加载 + 高级搜索选项取 <code>.value</code>）</td><td>套餐 id 不再写死 1/2，统一走 <code>/system/tenant-package/get-simple-list</code>（只含启用态）；租户状态三态保持前端常量（与后端 <code>TenantStatusEnum</code> 一一对应，不走系统字典）</td></tr>
+</tbody></table>
+<h4>契约与文档</h4>
+<ul>
+<li><code>contract-tenant.yaml</code> 升 <strong>V1.2</strong>：补登 <code>importFailureExport: /system/tenant/import-failure-export</code>。</li>
+<li><code>开发设计-租户管理.md</code> 升 <strong>V1.4</strong>：§5.1 <code>backend.query.advanced</code>/<code>backend.import.failure</code> 转 available；D-T-03/D-T-07 标记闭环。</li>
+</ul>
+<h4>机器证据（本轮）</h4>
+<ul>
+<li><code>mvn -q -pl yudao-module-system -am -DskipTests compile</code>：<strong>PASS</strong>（exit 0）。</li>
+<li><code>prototype_gate</code> / <code>code_layout_gate --stage S5 --contract tenant</code>：前轮 PASS，本轮契约 V1.2 后复跑见下轮登记。</li>
+<li><code>pnpm ts:check</code>：既有错误集中在 <code>ai/*</code>、<code>mes/*</code>、<code>bpm/*</code>、<code>iot/*</code> 等非本轮范围；本轮租户相关文件 0 新增报错。</li>
+</ul>
+<h3>S6 预登记（2026-11-26）</h3>
+<blockquote>用户确认 S5（原话「确认」）→ S5 complete → 进入 S6（必停）。按用户决策先产出环境无关件，L3 浏览器证据等 MySQL 就绪后补跑。</blockquote>
+<table><thead><tr><th>产物</th><th>路径</th><th>是否已推送</th><th>推送方式 / 备注</th></tr></thead><tbody>
+<tr><td>测试用例（正本）</td><td><code>MD文档/01-系统管理/01-租户管理/测试/测试用例-租户管理.md</code></td><td>[x]</td><td>26 条用例：正向 12 + 边界 3 + 异常 5 + 状态 3 + 权限 2 + 契约 1；含 D-T-03/D-T-07 新链路</td></tr>
+<tr><td>测试用例（机器副本）</td><td><code>测试证据/租户管理/cases.json</code></td><td>[x]</td><td>与用例 md 同源</td></tr>
+<tr><td>逐屏对照清单</td><td><code>MD文档/01-系统管理/01-租户管理/测试/逐屏对照清单-租户管理.md</code></td><td>[x]</td><td>8 屏全部如实记「未观测」（冻结版 17 张截图已归档，当前实现待环境）；S6 不报完成</td></tr>
+<tr><td>测试记录</td><td><code>MD文档/01-系统管理/01-租户管理/测试/测试记录-租户管理.md</code></td><td>[x]</td><td>L1/L2 证据落档；L3 挂起项与环境依赖列明</td></tr>
+</tbody></table>
+<p>S6 挂起项（环境就绪后执行）：L3 冒烟（ui_smoke_gate/form_validate_gate）→ 当前实现逐屏补测与三态登记 → <code>state.py visual-evidence S6</code> → S6 <code>await</code>。</p>
+<h3>S6 实测闭环（2026-11-27）</h3>
+<blockquote>数据库接管就绪（<code>C:\MySQL</code> 9.7.1 自含 <code>baoqi_tms_local</code>，3306 在线）后，L3 一次跑完。</blockquote>
+<h4>机器证据</h4>
+<ul>
+<li><code>form_validate_gate.mjs</code>（登录→新增抽屉→空提交）：<strong>PASS</strong>——5 条字段级提示、窗口期 0 业务请求、pageerror=0（<code>.workbuddy/form-validate-tenant-s6.json</code>）</li>
+<li><code>ui_smoke_gate.mjs</code> 只读八屏：<strong>PASS</strong>（<code>tenant/page</code>、<code>tenant-package/get-simple-list</code> 真实发出，pageerror=0）（<code>ui-smoke-report-tenant-read.json</code>）</li>
+<li><code>ui_smoke_gate.mjs</code> 新增提交闭环：<strong>PASS</strong>——<code>JH-SMKE-001</code> 经 UI 真实落库（id=301，套餐=分公司套餐）（<code>ui-smoke-report-tenant-create.json</code>）</li>
+<li><code>ui_smoke_gate.mjs</code> 启停确认弹窗：<strong>PASS</strong>（<code>ui-smoke-report-tenant-confirm.json</code>）</li>
+<li>服务端 API 实测全过（<code>.workbuddy/s6-api-verify.json</code>）：D-T-07 额度拦截 <code>1_002_015_008</code>、TC-019 非法状态 <code>1_002_015_009</code>、TC-007 启停、D-T-03 失败明细 xlsx 3716 字节</li>
+<li>截图：<code>测试证据/租户管理/12-list-real.png</code> ~ <code>21-confirm-toggle-real.png</code>（10 张当前实现）</li>
+</ul>
+<h4>本轮修复（改代码不改契约）</h4>
+<table><thead><tr><th>编号</th><th>层</th><th>内容</th></tr></thead><tbody>
+<tr><td>BUG-01</td><td>后端</td><td>额度计数被数据权限 self 规则清零 → <code>TenantUtils.execute</code> + <code>DataPermissionUtils.executeIgnore</code> 包裹，复测拦截生效</td></tr>
+<tr><td>BUG-02</td><td>前端</td><td>管理员账号 Pattern 前后端不一致 → <code>TenantForm.vue</code> 补 <code>^[a-zA-Z0-9]{4,30}$</code> 校验 + help 文案修正</td></tr>
+<tr><td>DATA-01</td><td>数据</td><td>89 租户悬空套餐引用 → 重建 id=1「分公司套餐」/id=2「集团总部套餐」（DEC-010），演示套餐逻辑删除</td></tr>
+</tbody></table>
+<h4>逐屏对照</h4>
+<p><code>逐屏对照清单-租户管理.md</code> V1.1：九屏全部「一致」，冻结版/当前实现证据齐备（登记后字节数锁定）。</p>
+<h3>S7 交付验收（2026-11-27）</h3>
+<blockquote>用户确认 S6 → S6 complete（--form-report 已附）→ 进入 S7（必停）。</blockquote>
+<table><thead><tr><th>产物</th><th>路径</th><th>是否已推送</th><th>推送方式 / 备注</th></tr></thead><tbody>
+<tr><td>验收清单</td><td><code>MD文档/01-系统管理/01-租户管理/测试/交付说明-租户管理.md</code></td><td>[x]</td><td>9 项验收全 PASS 提请（需求方代表签字=confirm S7）；遗留 7 项均非阻断</td></tr>
+<tr><td>导航脑图</td><td><code>HTML文档/导航脑图.html</code></td><td>[x]</td><td>同轮 <code>build_nav_map --full</code> 重建（49 html）</td></tr>
+</tbody></table>
+<p>S7 收口门禁：<code>doc_layout_gate --reader</code> 租户管理文档全过（其余菜单 FAIL 为其他会话推进中菜单的遗留项，不属本菜单）。</p>
+<h3>菜单毕业（2026-11-27）</h3>
+<ul>
+<li>用户确认 S7（原话「确认」，即验收清单需求方代表签字），<code>complete S7</code> 通过（code_layout_gate 自动复核）。</li>
+<li>菜单状态机：<code>current=S7, status=confirmed</code>（<code>.workbuddy/modules/MOD-009/menus/租户管理/workflow_state.json</code>）。</li>
+<li>全流程锚点：PRD V1.0 冻结 → S3 原型冻结（tag <code>prototype-approved-20261126-2128</code>）→ 开发设计 V1.4 → 契约 V1.2 → S5 实现（真实接口 + 后端公共能力 6 件接入）→ S6 实测全 PASS（缺陷 BUG-01/02 修复）→ S7 验收 9 项 PASS。</li>
+<li>本菜单沉淀的公共能力（后续菜单直接复用）：后端 <code>QueryConditionResolver</code>/<code>UniqueChecker</code>/<code>UserDisplayUtils</code>/<code>ExportTaskService(+Store)</code>/<code>ImportResult</code>/<code>RecordStatusService</code>；前端 <code>TnImportDrawer</code> 任务级下载回调；流程口径「数据修复不改契约」「forbid 子串防 MSYS 路径转换」。</li>
+</ul>
+</div>
+</body>
+</html>

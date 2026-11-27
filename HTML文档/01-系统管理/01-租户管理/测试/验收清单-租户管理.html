@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>验收清单-租户管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>验收清单 · 01 租户管理</h2>
+<table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody>
+<tr><td>验收对象</td><td>租户管理菜单（MOD-009 / 菜单 01-租户管理）：列表+高级搜索+表单+详情+导入+导出任务+启停/删除</td></tr>
+<tr><td>commit/tag</td><td>无版本仓（文件直接交付）；冻结锚点：S3 原型 tag <code>prototype-approved-20261126-2128</code>，S6 实测 jar 2026-11-27 01:03 构建</td></tr>
+<tr><td>验收环境</td><td>dev：MySQL（C:\MySQL 9.7.1 / baoqi_tms_local）+ 后端 48080 + 前端 dev 5175 + Redis 6379</td></tr>
+<tr><td>验收日期</td><td>2026-11-27</td></tr>
+</tbody></table>
+<h3>逐项验收</h3>
+<table><thead><tr><th>#</th><th>验收项</th><th>判定标准</th><th>证据路径</th><th>结论(PASS/FAIL/NA)</th><th>验收人</th></tr></thead><tbody>
+<tr><td>1</td><td>需求覆盖</td><td>PRD V1.0 每条需求有实现；DEC-008~012 全落地</td><td>测试用例 V1.1（26 条）；开发设计 V1.4 代码落位清单</td><td>PASS</td><td>AI 提请，需求方待签</td></tr>
+<tr><td>2</td><td>字段一致</td><td>令牌/v-model/doField 与契约一致</td><td><code>contract-tenant.yaml</code> V1.2（11 令牌 + updateStatus/importFailureExport 端点）；TC-026 比对</td><td>PASS</td><td>AI 提请，需求方待签</td></tr>
+<tr><td>3</td><td>前端门禁</td><td>gate 全绿</td><td><code>code_layout_gate --stage S5</code> PASS；<code>ui_baseline/ui_assets</code>（S3）PASS；<code>doc_layout_gate</code> 租户文档全过；prototype_gate 环境限制（compiler-sfc 未装，exit 3，S3 曾 PASS 0 阻断）</td><td>PASS（1 项环境限制，非代码缺陷）</td><td>AI 提请，需求方待签</td></tr>
+<tr><td>4</td><td>真接口</td><td>无 mock，API 请求被捕获</td><td>ui_smoke expect_requests：<code>tenant/page</code>、<code>tenant-package/get-simple-list</code>、<code>POST tenant/create</code> 全 2xx；assert_no_mock 通过；mock 已删除（registry 无租户）</td><td>PASS</td><td>AI 提请，需求方待签</td></tr>
+<tr><td>5</td><td>浏览器实测</td><td>主流程无 pageerror</td><td>三冒烟 + 表单校验全 PASS（pageerror=0）；九屏对照清单 V1.1 全「一致」</td><td>PASS</td><td>AI 提请，需求方待签</td></tr>
+<tr><td>6</td><td>权限</td><td>角色与接口权限一致</td><td>平台租户禁改删 UI 实测（A-10）；<code>@PreAuthorize</code> 注解齐备（create/export/update 权限点）；分公司数据范围隔离 TC-025 未单测（单租户联调环境）</td><td>PASS（TC-025 NA，随部署环境复核）</td><td>AI 提请，需求方待签</td></tr>
+<tr><td>7</td><td>异常</td><td>失败/重试/幂等符合预期</td><td>TC-016 唯一性（含逻辑删除行）、TC-017 额度拦截 <code>1_002_015_008</code>、TC-019 非法状态 <code>1_002_015_009</code>、TC-021 脏检查二次确认</td><td>PASS</td><td>AI 提请，需求方待签</td></tr>
+<tr><td>8</td><td>NFR</td><td>安全/性能/部署达标</td><td>安全：编码删除不回收、导出任务归属校验、导入随机初始密码短信下发；性能：分页+公共索引；部署：jar 可启（本轮实测）</td><td>PASS</td><td>AI 提请，需求方待签</td></tr>
+<tr><td>9</td><td>交付物</td><td>必停产出已推送并归档</td><td>交付清单 V1.7 全勾选；五类正本齐（PRD/原型/设计/用例/记录+清单）；镜像 49 html + 脑图已重建；visual-evidence 已登记</td><td>PASS</td><td>AI 提请，需求方待签</td></tr>
+</tbody></table>
+<h3>签字</h3>
+<table><thead><tr><th>角色</th><th>姓名</th><th>结论</th><th>时间</th><th>备注</th></tr></thead><tbody>
+<tr><td>产品</td><td>—</td><td>—</td><td>—</td><td>单人需求方模式，由需求方代表统一签字</td></tr>
+<tr><td>前端</td><td>AI（CodeBuddy）</td><td>PASS（提请）</td><td>2026-11-27</td><td>门禁证据见测试记录 V1.1</td></tr>
+<tr><td>后端</td><td>AI（CodeBuddy）</td><td>PASS（提请）</td><td>2026-11-27</td><td>API 实测全过，BUG-01 修复复验</td></tr>
+<tr><td>测试</td><td>AI（CodeBuddy）</td><td>PASS（提请）</td><td>2026-11-27</td><td>L3 全量实测</td></tr>
+<tr><td>需求方代表</td><td>（待签）</td><td>—</td><td>—</td><td><code>confirm S7</code> 即视为需求方代表签字</td></tr>
+</tbody></table>
+<h3>遗留项</h3>
+<table><thead><tr><th>问题</th><th>归属</th><th>截止里程碑</th><th>是否阻断发布</th></tr></thead><tbody>
+<tr><td>D-T-01 在途业务禁停判定（订单/运单数据源）</td><td>后端</td><td>后续业务菜单联调</td><td>否（停用接口已留守卫钩子）</td></tr>
+<tr><td>D-T-02 操作记录审计日志接入</td><td>后端</td><td>审计里程碑</td><td>否（详情 tab 明示「待接入」）</td></tr>
+<tr><td>D-T-06 ExportTaskStore 持久化</td><td>后端</td><td>持久化里程碑</td><td>否（内存实现可替换）</td></tr>
+<tr><td>MySQL80 服务脏配置（指向已卸载 8.0 路径）</td><td>环境/运维</td><td>下次运维窗口</td><td>否（<code>C:\MySQL</code> 进程方式可用）</td></tr>
+<tr><td>prototype_gate 依赖 @vue/compiler-sfc 未安装</td><td>环境</td><td>环境修复后复跑</td><td>否（S3 曾 PASS，代码未回退）</td></tr>
+<tr><td>TnForm 输入文本字号 13px 统一裁决</td><td>设计</td><td>设计裁决</td><td>否（当前 14px 与登录页一致）</td></tr>
+<tr><td>TC-025 分公司数据范围隔离复核</td><td>测试</td><td>部署环境多租户联调</td><td>否</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>产品需求-用户管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>用户管理 · 产品需求（PRD）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V0.9</td><td>2026-11-26</td><td>依据 S2 沟通裁决 DEC-013/014/015 与芋道原生代码核对待稿</td><td>草稿（待冻结）</td></tr>
+<tr><td>V1.0</td><td>2026-11-26</td><td>需求方确认「冻结」，正式生效</td><td>已冻结</td></tr>
+<tr><td>V1.1</td><td>2026-11-26</td><td>S3 原型评审 4 条修订：①新增导出（走任务中心）②列表左侧加组织架构树过滤 ③重置密码改为一键重置为全局初始密码（去掉手动输密码）④列表新增「操作人」列</td><td>已冻结</td></tr>
+</tbody></table>
+<blockquote>落盘名：<code>产品需求-用户管理.md</code>（菜单级正本）。菜单身份：<code>03-用户管理</code>。 事实源：客户 <code>PRD-30-系统管理</code> §5.2/§7/§11、<code>FEAT-M-SYS-003</code>、<code>REQ-002/008/100</code>、模块决策 DEC-003/005/008/009/011/013/014/015，<code>tms-frontend/DESIGN.md</code>、<code>capabilities.yaml</code>、芋道原生 <code>system/user</code> 代码实测。</blockquote>
+<table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody>
+<tr><td>需求编号</td><td>MOD-009 / 菜单 03-用户管理（FEAT-M-SYS-003）</td></tr>
+<tr><td>版本</td><td>V1.1（已冻结）</td></tr>
+<tr><td>来源</td><td>PRD-30 §5.2/§7/§11；REQ-002/008/100；DEC-013/014/015/016；2026-11-26 用户对初始密码口径的改判及 S3 原型评审 4 条修订</td></tr>
+<tr><td>提出人</td><td>物流部管理员 / 集团管理层</td></tr>
+<tr><td>冻结状态</td><td>已冻结（V1.1 修订后需求方确认「通过」，重新冻结）</td></tr>
+</tbody></table>
+<h3>1. 背景与目标</h3>
+<p>佳禾/禾丰集团下辖 300+ 分公司，一个分公司＝一个租户（DEC-008/009）。用户管理是分公司内员工账号的唯一生命周期入口：开号、改资料、启停、到期回收、重置密码、挂角色。芋道原生 <code>system/user</code> 已提供用户表、CRUD、导入、启停、分配角色与数据权限接口，本项目在其上做最小必要改造。</p>
+<ul>
+<li>登录标识沿用 DEC-008：「租户编码 + 账号 + 密码」；账号在租户内唯一、建后不可改。</li>
+<li>承运商外部账号不是租户，归独立「承运商账号管理」菜单（DEC-003/013），本菜单只管内部员工账号。</li>
+<li>数据范围不在本菜单配置：本菜单只挂角色，五级范围在角色管理配（DEC-014）。</li>
+</ul>
+<h3>2. 目标与非目标</h3>
+<p><strong>目标</strong></p>
+<ul>
+<li>账号列表（关键字+高级搜索、列设置、分页、批量操作条、左侧组织架构树过滤）。</li>
+<li>新增/编辑账号抽屉（基本信息、归属与授权两组）。</li>
+<li>批量开号（导入抽屉），至少 100 个号一次导入。</li>
+<li>启停、到期自动回收、重置密码、逻辑删除。</li>
+<li>角色挂接（调用原生分配接口）、组织归属（复用组织管理节点）。</li>
+<li>导出：走任务中心异步（<code>useExportTask</code>），禁前端同步导出（V1.1 需求方确认放开）。</li>
+</ul>
+<p><strong>非目标</strong></p>
+<ul>
+<li>不做承运商外部账号开号与关联承运商维护（归承运商账号管理）。</li>
+<li>不在本菜单配置片区/项目/五级数据范围（归角色管理）。</li>
+<li>不做租户开户、组织树维护、登录页 UI、忘记密码流程、运力资料。</li>
+<li><strong>不做逐账号初始密码生成与通知下发</strong>：沿用芋道全局配置初始密码，用户首次登录后自行改密（DEC-015 改判）。</li>
+<li>不在本菜单做登录安全策略开关；5 次锁定/异地提醒作为登录安全配置实现（DEC-015）。</li>
+<li>不在本菜单维护组织架构（左侧树为过滤视图，节点增删改归组织管理菜单）。</li>
+</ul>
+<h3>3. 角色与权限</h3>
+<table><thead><tr><th>角色</th><th>可见范围</th><th>可操作</th><th>禁止操作</th></tr></thead><tbody>
+<tr><td>集团管理员（平台租户）</td><td>跨租户只读查看账号列表与详情</td><td>只读</td><td>增删改启停其他租户账号</td></tr>
+<tr><td>分公司管理员</td><td>本租户账号</td><td>新增、编辑、启停、删除、导入、导出、重置密码、分配角色（自定义角色）</td><td>配置数据范围；维护承运商账号</td></tr>
+<tr><td>物流部管理员</td><td>本租户账号</td><td>同分公司管理员</td><td>同分公司管理员</td></tr>
+<tr><td>普通员工</td><td>不可见本菜单</td><td>仅个人中心改密</td><td>不能操作他人账号</td></tr>
+</tbody></table>
+<blockquote>安全：芋道原生禁止停用/删除 <code>SUPER_ADMIN</code> 与 <code>TENANT_ADMIN</code>。按 DEC-013 与用户「其他无异议」，分公司管理员用<strong>自定义角色</strong>承担，不占用 <code>TENANT_ADMIN</code>；仅超级管理员保留原生保护。</blockquote>
+<h3>4. 范围与切片</h3>
+<table><thead><tr><th>页面/能力</th><th>形态</th><th>本期</th><th>说明</th></tr></thead><tbody>
+<tr><td>组织架构树过滤</td><td>列表左侧树面板（原型态局部组件 <code>UserOrgTree</code>）</td><td>是</td><td>点节点过滤账号列表；节点维护归组织管理菜单；S5 评估沉淀公共 <code>TnTreePanel</code> 并登记</td></tr>
+<tr><td>账号列表</td><td>平铺表格，无统计卡</td><td>是</td><td>列：账号、姓名、手机号、所属组织、角色、状态、到期日、锁定状态、岗位、操作人（默认隐藏）</td></tr>
+<tr><td>查询</td><td>顶部关键字 + 高级搜索抽屉</td><td>是</td><td>扩原生查询条件：姓名、到期日</td></tr>
+<tr><td>新增/编辑</td><td>右侧抽屉，两组表单</td><td>是</td><td>基本信息 / 归属与授权</td></tr>
+<tr><td>批量开号</td><td><code>TnImportDrawer</code> 导入抽屉</td><td>是</td><td>模板列：账号/姓名/手机号/所属组织/岗位/到期日；逐行校验</td></tr>
+<tr><td>启停与删除</td><td>行内按钮 + 二次确认</td><td>是</td><td>停用即时踢下线；删除为逻辑删除</td></tr>
+<tr><td>到期回收</td><td>系统任务</td><td>是</td><td>到期自动置停用，续用需管理员重开</td></tr>
+<tr><td>重置密码</td><td>行内按钮 + 二次确认</td><td>是</td><td>一键重置为全局初始密码（不需手动输入新密码），不发通知；用户首登自行改密（V1.1）</td></tr>
+<tr><td>分配角色</td><td>抽屉内拼装调用原生接口</td><td>是</td><td>角色数据来自角色管理，不在本菜单建角色</td></tr>
+<tr><td>详情</td><td>只读抽屉</td><td>是</td><td>上部账号信息 + 下部操作记录 tab</td></tr>
+<tr><td>导出</td><td>卡头按钮 → 任务中心异步</td><td>是</td><td>调用 <code>useExportTask</code>（<code>io.export</code>），任务在导入抽屉任务页签展示；禁前端同步导出（V1.1）</td></tr>
+</tbody></table>
+<h3>5. 业务流程</h3>
+<p><strong>主流程（开号）</strong>：管理员打开账号列表 → 点新增 → 填基本信息与归属/授权 → 保存 → 系统按原生逻辑使用全局配置初始密码创建账号 → 保存后调用原生分配角色接口挂角色 → 账号状态为启用 → 用户用「租户编码+账号+初始密码」登录 → 自行在个人中心改密。</p>
+<p><strong>批量开号</strong>：下载模板 → 填写账号/姓名/手机号/所属组织/岗位/到期日 → 上传 → 逐行校验 → 仅导入通过行 → 失败行给原因清单 → 账号状态启用、初始密码沿用全局配置、不发通知。</p>
+<p><strong>启停/到期</strong>：管理员停用（二次确认）→ 服务端置停用并删除 token → 立即无法登录。系统到期扫描 → 到期账号置停用 → 续用需管理员重开。</p>
+<p><strong>异常流程</strong></p>
+<ul>
+<li>账号/手机号/邮箱重复：字段级提示并聚焦；租户内唯一。</li>
+<li>保存时未选角色：允许保存但提示&quot;该账号暂无功能权限&quot;，不阻断建档。</li>
+<li>5 次失败登录：按登录安全配置锁定 30 分钟，列表锁定状态可见，管理员可解锁。</li>
+<li>异地登录：按登录安全配置提醒，不在本菜单展示开关。</li>
+<li>删除：逻辑删除、账号不回收、历史审计署名保留。</li>
+<li>跨租户访问：按 <code>tenant_id</code> 隔离，查询返回空，不泄露其他分公司账号。</li>
+</ul>
+<p><strong>状态流转</strong>：新建→启用；启用⇄停用；到期→停用；删除→逻辑删除态（不可见、不回收）。</p>
+<h3>6. 页面清单</h3>
+<table><thead><tr><th>页面名</th><th>路由</th><th>形态</th><th>冻结依据</th></tr></thead><tbody>
+<tr><td>用户列表</td><td><code>/system/user</code></td><td>list</td><td>芋道原生路由 + 项目公共块封装</td></tr>
+<tr><td>新增/编辑账号抽屉</td><td><code>/system/user</code> 内抽屉</td><td>drawer</td><td>DESIGN.md §五/§六</td></tr>
+<tr><td>导入抽屉</td><td><code>/system/user</code> 内抽屉</td><td>drawer</td><td>DESIGN.md §六</td></tr>
+<tr><td>账号详情</td><td><code>/system/user</code> 内抽屉</td><td>detail-drawer</td><td>DESIGN.md §六/§七</td></tr>
+<tr><td>分配角色</td><td><code>/system/user</code> 内抽屉/弹窗</td><td>form</td><td>调用 <code>system:permission:assign-user-role</code></td></tr>
+</tbody></table>
+<h3>7. 字段字典</h3>
+<table><thead><tr><th>中文标签</th><th>key</th><th>doField</th><th>类型</th><th>必填</th><th>出现位置</th><th>默认值（新增/编辑/查询）</th><th>作用</th></tr></thead><tbody>
+<tr><td>账号</td><td>username</td><td><code>username</code></td><td>text</td><td>是</td><td>inList/inForm/inSearch</td><td>新增必填；编辑不可改；查询模糊</td><td>与租户编码组合成登录标识，租户内唯一</td></tr>
+<tr><td>姓名</td><td>nickname</td><td><code>nickname</code></td><td>text</td><td>是</td><td>inList/inForm/inSearch</td><td>新增必填；编辑可改；查询模糊</td><td>界面显示与审计署名</td></tr>
+<tr><td>手机号</td><td>mobile</td><td><code>mobile</code></td><td>text</td><td>是</td><td>inList/inForm/inSearch</td><td>新增必填；编辑可改；查询模糊</td><td>短信登录/验证与身份联系，不承担开号通知</td></tr>
+<tr><td>邮箱</td><td>email</td><td><code>email</code></td><td>text</td><td>否</td><td>inForm</td><td>空</td><td>可选联系渠道</td></tr>
+<tr><td>所属组织</td><td>deptId</td><td><code>dept_id</code></td><td>dict/select</td><td>否</td><td>inList/inForm/inSearch</td><td>空；查询按组织及子部门</td><td>复用组织管理节点，决定组织归属</td></tr>
+<tr><td>岗位</td><td>postIds</td><td><code>system_user_post.post_id</code></td><td>multi-select</td><td>否</td><td>inForm</td><td>空</td><td>沿用原生岗位关系</td></tr>
+<tr><td>角色</td><td>roleIds</td><td><code>system_user_role.role_id</code></td><td>multi-select</td><td>否</td><td>inForm/inList</td><td>空</td><td>RBAC 功能权限叠加；保存后调用原生分配接口</td></tr>
+<tr><td>状态</td><td>status</td><td><code>status</code></td><td>dict</td><td>是</td><td>inList/inForm/inSearch</td><td>新增=启用；编辑可改；查询可筛</td><td>启停、离职停用、到期回收</td></tr>
+<tr><td>到期日</td><td>expireTime</td><td><code>expire_time</code>（新增）</td><td>date</td><td>否</td><td>inList/inForm/inSearch</td><td>默认 2099-12-31；编辑可改；查询可筛</td><td>到期自动回收，控制临时账号有效期</td></tr>
+<tr><td>账号类型</td><td>accountType</td><td><code>account_type</code>（新增）</td><td>dict</td><td>—</td><td>inList（只读）</td><td>内部账号</td><td>区分内部/承运商账号；本菜单只显示内部</td></tr>
+<tr><td>锁定状态</td><td>lockStatus</td><td><code>lock_status</code>（新增）</td><td>dict</td><td>—</td><td>inList（只读）</td><td>正常</td><td>展示 5 次失败锁定后的状态，管理员可解锁</td></tr>
+<tr><td>密码</td><td>password</td><td><code>password</code></td><td>password</td><td>是（新增）</td><td>不展示</td><td>沿用 <code>USER_INIT_PASSWORD_KEY</code>；重置时一键重置为全局初始密码，不需手动输入</td><td>首次登录凭据；明文不进列表/详情/导出</td></tr>
+<tr><td>创建时间</td><td>createTime</td><td><code>create_time</code></td><td>datetime</td><td>—</td><td>inList/inSearch</td><td>系统生成；查询区间</td><td>排序与审计</td></tr>
+<tr><td>操作人</td><td>creator</td><td><code>creator</code></td><td>text</td><td>—</td><td>inList（默认隐藏）</td><td>系统署名，不参与高级搜索</td><td>该账号最后操作的经办人署名；原生 <code>creator</code>/<code>updater</code> 字段，S4 后端 <code>UserRespVO</code> 补返回</td></tr>
+</tbody></table>
+<blockquote>初始密码不逐账号生成、不通知下发；用户首次登录后自行在个人中心改密（DEC-015）。 字段 key 与 <code>contract-user.yaml</code>（S3 生成）保持一致；<code>doField</code> 中标注&quot;新增&quot;的字段需在 S4 设计迁移。</blockquote>
+<h3>8. 公共块口径</h3>
+<blockquote>口径锚点来自 <code>tms-frontend/DESIGN.md</code> §六；实现以 <code>capabilities.yaml</code> 登记为准。清单内能力一律调用已登记实现，页面禁手搓。</blockquote>
+<table><thead><tr><th>公共块</th><th>口径 + 正本锚点</th><th>调用组件/方法</th><th>差异/裁决来源</th></tr></thead><tbody>
+<tr><td>关键字搜索</td><td>见 DESIGN.md §三/§六，顶部单框查询</td><td><code>TnSearch</code>（<code>query.keyword</code>）</td><td>项目公共块铁律</td></tr>
+<tr><td>高级搜索</td><td>见 DESIGN.md §三/§六，<code>TnSearch</code> 发 advanced + 抽屉本体，一字段一行</td><td><code>TnQueryDrawer</code>（<code>query.advanced</code>）</td><td>项目公共块铁律；扩姓名/到期日条件</td></tr>
+<tr><td>列设置</td><td>见 DESIGN.md §四/§六，选择列与操作列恒冻结，业务列显隐排序</td><td><code>TnColumnSetting</code>（<code>table.columns</code>）</td><td>项目公共块铁律</td></tr>
+<tr><td>批量操作条</td><td>见 DESIGN.md §四/§六，批量动作+工具入口，危险动作最右</td><td><code>TnTableToolbar</code>（<code>table.toolbar</code>）</td><td>需求方 2026-11-26 公共块铁律</td></tr>
+<tr><td>分页</td><td>见 DESIGN.md §四/§六，六段 layout，默认 10 条</td><td><code>TnPagination</code>（<code>table.pagination</code>）</td><td>component-registry.json</td></tr>
+<tr><td>表单抽屉</td><td>见 DESIGN.md §五/§六，新增/编辑走右侧抽屉</td><td><code>TnDrawer</code>（<code>form.drawer</code>）</td><td>项目公共块铁律</td></tr>
+<tr><td>表单抽屉分组</td><td>见 DESIGN.md §五/§六，按「基本信息」「归属与授权」分组</td><td><code>TnFormSection</code>（<code>form.drawer-group</code>）</td><td>项目公共块铁律</td></tr>
+<tr><td>详情抽屉</td><td>见 DESIGN.md §六/§七，上部主要信息 + 下部操作记录 tab</td><td><code>TnDetailDrawer</code>（<code>ui.detail-drawer</code>）</td><td>DESIGN.md §七固定结构</td></tr>
+<tr><td>导入</td><td>见 DESIGN.md §六，六段结构固定、逐行校验</td><td><code>TnImportDrawer</code>（<code>io.import</code>）</td><td>REQ-008 批量开号；不通知</td></tr>
+<tr><td>导出</td><td>见 DESIGN.md §六，导出一律走任务中心异步（V1.1 需求方确认放开）</td><td><code>useExportTask</code>（<code>io.export</code>）+ <code>TnImportDrawer</code> 任务页签</td><td>DEC-016；禁前端同步导出；S4 后端补 <code>/system/user/export-task</code> 系列接口</td></tr>
+<tr><td>脏检查</td><td>见 DESIGN.md §六，编辑态按契约字段比对，未保存离开拦截</td><td><code>useDirtyCheck</code>（<code>ui.dirty-check</code>）</td><td>需求方裁决</td></tr>
+<tr><td>二次确认</td><td>见 DESIGN.md §六，不可逆操作三段确认</td><td><code>TnDialog</code> + <code>useConfirm</code>（<code>ui.confirm</code>）</td><td>平台 07-UI §11.4</td></tr>
+</tbody></table>
+<h3>9. 验收口径</h3>
+<ul>
+<li><strong>租户隔离</strong>：A、B 两个分公司账号互不可见；跨租户按账号/手机号查询返回空；接口层按 <code>tenant_id</code> 强制拦截。</li>
+<li><strong>REQ-002</strong>：同一公司两个子账号按片区登录后，列表与搜索数据不重叠；片区/项目权限只在角色管理配置，本菜单无片区字段。</li>
+<li><strong>REQ-008（改判）</strong>：新建账号可用全局配置初始密码成功登录并自行改密；批量开 100 个号不报错；停用后立即无法登录；不验证短信通知。</li>
+<li><strong>REQ-100</strong>：连续 5 次错误锁定 30 分钟；异地登录提醒；配置不在本菜单，S4 给出登录安全配置落点。</li>
+<li><strong>角色与权限</strong>：保存后角色分配生效，菜单/按钮差异正确；越权访问被拦并写审计。</li>
+<li><strong>到期回收</strong>：到期账号自动停用且无法登录，续用需管理员重开。</li>
+<li><strong>删除</strong>：逻辑删除后列表不可见、账号不回收、历史审计署名保留。</li>
+<li><strong>表单校验</strong>：不填任何必填字段直接提交，不得发出业务请求，须出现字段级错误提示（S6 门禁判据）。</li>
+<li><strong>UI</strong>：页面所有公共块均调用 §8 登记实现，无手搓搜索抽屉/列设置/分页/确认弹窗。</li>
+</ul>
+<h3>10. 开放问题与裁决</h3>
+<table><thead><tr><th>项</th><th>结论</th><th>裁决人/日期</th><th>落点</th></tr></thead><tbody>
+<tr><td>Q01 承运商账号边界</td><td>用户管理只管内部账号，承运商归独立菜单</td><td>用户 2026-11-26</td><td>DEC-013</td></tr>
+<tr><td>Q02 片区/项目授权落点</td><td>只挂角色，数据范围在角色管理</td><td>用户 2026-11-26</td><td>DEC-014</td></tr>
+<tr><td>Q03 通知与安全策略</td><td>初始密码沿用原生、用户首登自行改密；安全策略走登录配置；二次验证默认不启用</td><td>用户 2026-11-26（改判）</td><td>DEC-015</td></tr>
+<tr><td>Q04 S3 原型评审 4 条修订</td><td>导出放开走任务中心；左侧加组织树过滤；重置密码一键重置初始密码；列表加操作人列</td><td>用户 2026-11-26</td><td>DEC-016</td></tr>
+<tr><td>Q05 username 唯一性口径（跨菜单）</td><td>与租户管理 V1.2「adminUsername 全局唯一」冲突（TENANT_ADMIN 会出现在本菜单列表）。<strong>建议：登录账号全局唯一，本菜单先按全局唯一实现校验</strong>；需租户菜单 owner + 需求方会签后落最终口径</td><td>待裁决（S5 前落定）</td><td>DEC-017 / G-U09</td></tr>
+<tr><td>T-USR-01 管理员保护</td><td>分公司管理员用自定义角色，不占 <code>TENANT_ADMIN</code>；超级管理员保留保护</td><td>用户「其他无异议」2026-11-26</td><td>决策记录 §2</td></tr>
+<tr><td>T-USR-02 删除形态</td><td>逻辑删除、账号不回收，改造原生删除逻辑</td><td>用户「其他无异议」</td><td>决策记录 §2，S4 设计</td></tr>
+<tr><td>T-USR-03 到期日</td><td>新增账号字段 + 到期扫描/回收任务</td><td>用户「其他无异议」</td><td>决策记录 §2，S4 设计</td></tr>
+<tr><td>T-USR-04 账号类型/锁定状态</td><td>新增字段；5 次锁定与异地提醒在登录链路实现</td><td>用户「其他无异议」</td><td>决策记录 §2，S4 设计</td></tr>
+<tr><td>T-USR-06 角色分配入口</td><td>抽屉保存后调用原生分配接口拼装</td><td>用户「其他无异议」</td><td>决策记录 §2，S3 定稿</td></tr>
+<tr><td>T-USR-07 查询字段</td><td>扩 <code>UserPageReqVO</code>/Mapper 的 nickname/expireTime 条件</td><td>用户「其他无异议」</td><td>决策记录 §2，S4 设计</td></tr>
+<tr><td>T-USR-09 岗位字段</td><td>保留原生 <code>postIds</code></td><td>用户「其他无异议」</td><td>决策记录 §2，S3 补入</td></tr>
+</tbody></table>
+<blockquote>未裁决项不得进入冻结；上表均已裁决或已登记实现落点。</blockquote>
+<h3>11. 变更记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>变更内容</th><th>影响字段/页面</th><th>是否重新冻结</th></tr></thead><tbody>
+<tr><td>V0.9</td><td>2026-11-26</td><td>首稿：按 DEC-013/014/015 与芋道代码实测成稿</td><td>全菜单</td><td>待冻结</td></tr>
+<tr><td>V1.0</td><td>2026-11-26</td><td>需求方确认「冻结」</td><td>无</td><td>否（本版即冻结版）</td></tr>
+<tr><td>V1.1</td><td>2026-11-26</td><td>S3 原型评审修订（DEC-016）：①导出放开走任务中心 ②左侧组织架构树过滤 ③重置密码改一键重置初始密码 ④列表加「操作人」列（默认隐藏，S4 后端补返回）</td><td>契约 gates+creator 字段；index.vue 工具条/布局/行内按钮</td><td>是（用户确认「通过」，重新冻结）</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

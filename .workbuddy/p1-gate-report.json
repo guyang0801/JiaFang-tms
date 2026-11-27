@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "tool": "planning_gate.mjs",
+  "sub": "check",
+  "generated_at": "2026-11-25T14:32:26.780Z",
+  "blocking": [],
+  "warnings": [],
+  "checks": [
+    {
+      "ok": true,
+      "code": "STAGE-FILE",
+      "msg": "产出物存在且非空：requirements.md"
+    },
+    {
+      "ok": true,
+      "code": "STATE-CONF",
+      "msg": "P1 已有用户确认记录"
+    }
+  ]
+}

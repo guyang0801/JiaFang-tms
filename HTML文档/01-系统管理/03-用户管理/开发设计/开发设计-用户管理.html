@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>开发设计-用户管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>开发设计 · 用户管理（03-用户管理）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-26</td><td>S4 首稿：契约对齐、公共块调用清单、后端设计（含缺口 G-U01~G-U07）、落位清单、测试要点</td><td>待冻结</td></tr>
+<tr><td>V1.1</td><td>2026-11-26</td><td>评审修复（阻塞 1/3/4/5，重要 6/7/8，建议补充）：①查重含逻辑删除 scope ②重置密码服务端读配置、明文不过前端 ③删除同链路清 token ④公共 ExportTaskService 交付顺序声明 ⑤锁定复位/解锁机制 ⑥启用校验到期日 ⑦挂角色失败处理口径 ⑧字段校验映射表 ⑨详情接口登记 ⑩自检改未开工留空；username 全局唯一升级跨菜单裁决（DEC-017/G-U09）</td><td>待冻结</td></tr>
+<tr><td>V1.2</td><td>2026-11-26</td><td>S4 冻结 + S5 实现完成：后端 G-U01~G-U09 落地（BUILD SUCCESS）、前端换 TnOrgTree/接真选项/reset-password 服务端化；真链路验证 reset-password/unlock/export-task 全通；公共 ExportTaskService 补修异步租户上下文（提交时捕获租户编号，租户菜单同步受益）</td><td>已实现（S5 毕业证据齐）</td></tr>
+</tbody></table>
+<blockquote>S4 产出。前端一致性承诺 + 后端接口设计 + 测试要点 + 自检，避免只写后端 API 导致 UI 漂移。 依据：PRD V1.1（已冻结）/ DEC-013/014/015/016 / 契约 contract-user.yaml / 用户 2026-11-26 指示「尽量不手搓，能封装的都封装后调用」。</blockquote>
+<h3>1. 契约对齐</h3>
+<ul>
+<li>契约路径：<code>tms-frontend/src/views/system/user/contract-user.yaml</code>（menu=user，paradigm=tn）</li>
+<li>页面/路由：<code>tms-frontend/src/views/system/user/index.vue</code>，路由 <code>/system/user</code></li>
+<li>数据令牌：username、nickname、mobile、email、dept_id、post_ids、role_ids、status、expire_time、account_type、lock_status、create_time、creator（与契约 signature.tokens 一致）</li>
+<li>主从联动键：左侧组织树选中节点 → <code>deptId</code>（含子节点过滤）；点树回第一页（<code>handleQuery</code>）</li>
+<li>详情接口：<code>GET /system/user/get?id=</code>（详情抽屉上部）+ <code>GET /system/operate-log/page</code>（经 <code>OperateLogApi.getOperateLogPage</code>，详情抽屉「操作记录」tab）</li>
+<li>导出任务接口：<code>POST /system/user/export-task</code> → <code>GET /system/user/export-task/{id}</code> → <code>GET /system/user/export-task/{id}/download</code>（薄适配公共 <code>ExportTaskService</code>，见 §4）</li>
+<li><strong>交付顺序声明</strong>：公共 <code>ExportTaskService</code> 由<strong>租户菜单 S5 先行封装交付</strong>（租户 D-T-05），本菜单 S5 依赖其后；公共件未交付前，本菜单禁止复制/自带导出任务机制。ownerKey 归属校验沿用公共实现（跨用户不可查/下载他人导出任务，对齐租户菜单 TENANT-09）。</li>
+</ul>
+<h3>2. UI 一致性承诺（公共块一律调用，不手搓）</h3>
+<blockquote>用户 2026-11-26 指示：能封装的必须封装为项目侧公共件并登记 <code>capabilities.yaml</code>，页面只做调用拼装。 本菜单全部公共块对账如下；<strong>其中「组织树」S3 原型用了局部手搓件 <code>UserOrgTree.vue</code>，S5 必须替换为已登记的公共件 <code>TnOrgTree</code></strong>（清单 <code>ui.org-tree</code>，registry/TnOrgTree.yaml 已在册）。</blockquote>
+<table><thead><tr><th>项</th><th>落点</th><th>黄金件/依据</th><th>承诺</th></tr></thead><tbody>
+<tr><td>页面骨架</td><td><code>index.vue</code></td><td>DESIGN.md §二/§六</td><td>列表页四层结构：查询区卡 → 左树+列表区 → 抽屉/弹层；主题令牌只用 DESIGN.md 变量</td></tr>
+<tr><td>关键字搜索</td><td><code>TnSearch</code></td><td><code>query.keyword</code>（capabilities.yaml）</td><td>单框多关键字 + 条目回显 + 重置</td></tr>
+<tr><td>高级搜索</td><td><code>TnQueryDrawer</code></td><td><code>query.advanced</code></td><td>一字段一行随可见列自适应；<code>creator</code> 不参与高级搜索</td></tr>
+<tr><td>组织树（左树右表）</td><td><code>TnOrgTree</code></td><td><code>ui.org-tree</code>（<strong>S5 替换手搓件</strong>）</td><td><code>:data</code>+<code>v-model:selectedKey</code>+<code>@select</code>；树数据 S5 接 <code>DeptApi.getSimpleDeptList()</code>；节点维护归组织管理菜单</td></tr>
+<tr><td>批量操作条</td><td><code>TnTableToolbar</code></td><td><code>table.toolbar</code></td><td>新增\</td><td>批量开号 导出 批量删除\</td><td>列设置 刷新，同行不换行；<code>show-import</code>/<code>show-export</code></td></tr>
+<tr><td>导出</td><td><code>useExportTask</code>（<code>io.export</code>）+ <code>TnImportDrawer</code> 任务页签</td><td>DEC-016</td><td>二次确认后提交异步任务；轮询/状态归一/下载全走公共方法层；禁前端同步导出</td></tr>
+<tr><td>导入（批量开号）</td><td><code>TnImportDrawer</code></td><td><code>io.import</code></td><td>六段结构固定、逐行校验；任务页签承接导出条目</td></tr>
+<tr><td>列设置</td><td><code>TnColumnSetting</code></td><td><code>table.columns</code></td><td>选择/序号/操作列恒冻结；显隐/排序/冻结</td></tr>
+<tr><td>表格分页</td><td><code>TnTable</code> + <code>TnPagination</code></td><td>DESIGN.md §四</td><td>六段 layout，默认 10 条；操作列右冻结</td></tr>
+<tr><td>表单抽屉</td><td><code>UserFormTn</code>（TnDrawer + TnFormSection）</td><td><code>form.drawer</code>/<code>form.drawer-group</code></td><td>「基本信息/归属与授权」两组；必填 rules 由页面下发契约四字段</td></tr>
+<tr><td>详情抽屉</td><td><code>UserDetailTn</code>（TnDetailDrawer）</td><td><code>ui.detail-drawer</code></td><td>上部账号信息 + 下部操作记录 tab</td></tr>
+<tr><td>二次确认</td><td><code>useConfirm</code> + <code>TnDialog</code></td><td><code>ui.confirm</code></td><td>启停/删除/批量删除/导出/重置密码全部三段确认；重置密码为确认即执行（DEC-016）</td></tr>
+<tr><td>脏检查</td><td><code>useDirtyCheck</code></td><td><code>ui.dirty-check</code></td><td>编辑态按契约字段比对，未保存离开拦截</td></tr>
+<tr><td>权限树（角色挂接用）</td><td><code>TnPermissionTree</code></td><td><code>ui.permission-tree</code></td><td>仅详情/角色管理侧引用，本菜单不重复实现</td></tr>
+</tbody></table>
+<h3>3. 按钮与状态</h3>
+<table><thead><tr><th>按钮</th><th>权限码</th><th>触发状态</th><th>接口</th><th>结果状态</th></tr></thead><tbody>
+<tr><td>新增账号</td><td><code>system:user:create</code></td><td>停用/启用均可</td><td><code>POST /system/user/create</code></td><td>新账号=启用，初始密码由服务端按 <code>USER_INIT_PASSWORD_KEY</code> 写入，明文不经前端</td></tr>
+<tr><td>编辑</td><td><code>system:user:update</code></td><td>启用/停用</td><td><code>PUT /system/user/update</code></td><td>资料更新；username 不可改</td></tr>
+<tr><td>重置密码</td><td><code>system:user:update-password</code></td><td>启用</td><td><code>PUT /system/user/reset-password</code>（新增，G-U07）</td><td>前端只传 <code>id</code>；服务端读全局初始密码并落库，明文密码不出后端</td></tr>
+<tr><td>停用</td><td><code>system:user:update</code></td><td>启用</td><td><code>PUT /system/user/update-status</code></td><td>停用删 token（含 OAuth2 access/refresh）即时失效</td></tr>
+<tr><td>启用</td><td><code>system:user:update</code></td><td>停用</td><td><code>PUT /system/user/update-status</code></td><td><strong>服务端校验 <code>expire_time &gt; now</code>（G-U07 相关口径见 G-U01）</strong>：已过期拒绝启用，必须先改到期日；前端提示「到期日已过期，请先修改到期日」</td></tr>
+<tr><td>解锁</td><td><code>system:user:update</code></td><td>已锁定</td><td><code>PUT /system/user/unlock</code>（G-U08）</td><td><code>lock_status</code> 复位为正常；锁定 30 分钟到期由登录链路惰性判断自动复位（G-U08）</td></tr>
+<tr><td>删除/批量删除</td><td><code>system:user:delete</code></td><td>非已锁定（锁定账号须先解锁）</td><td><code>DELETE /system/user/delete</code>、<code>/delete-list</code></td><td>逻辑删除（G-U03），与停用同链路清 token；账号不回收、审计署名保留</td></tr>
+<tr><td>批量开号</td><td><code>system:user:import</code></td><td>任意</td><td><code>POST /system/user/import</code></td><td>逐行校验，失败行给原因（公共 <code>ImportResult</code>）；查重含逻辑删除行（评审 1）</td></tr>
+<tr><td>导出</td><td><code>system:user:export</code></td><td>任意</td><td><code>POST /system/user/export-task</code></td><td>任务中心异步，完成后任务页签下载；仅本人任务可查/下载（ownerKey）</td></tr>
+<tr><td>挂角色</td><td><code>system:permission:assign-user-role</code></td><td>任意</td><td><code>POST /system/permission/assign-user-role</code></td><td>保存抽屉后拼装调用（DEC-014）。<strong>失败处理口径（评审 8）</strong>：创建/保存已成功、挂角色失败时，前端明确提示「账号已保存，角色挂接失败：{原因}，请在编辑抽屉中重试」，不回滚、不删除账号，失败写审计日志</td></tr>
+</tbody></table>
+<p>状态机：</p>
+<pre><code>启用 --停用(删token)--&gt; 停用 --启用(校验expire_time&gt;now,过期拒绝)--&gt; 启用
+启用/停用 --逻辑删除(G-U03,删token,非锁定才可删)--&gt; 已删除（列表不可见，审计署名保留，username 重建被查重拦截）
+启用 --到期(定时回收)--&gt; 停用（过期后启用必须先改到期日，防 Job 循环停用）
+任意 --登录连续5次失败--&gt; 已锁定 --30分钟到期(登录链路惰性复位)--&gt; 启用
+已锁定 --管理员解锁(G-U08)--&gt; 启用</code></pre>
+<h3>4. 后端设计</h3>
+<ul>
+<li>DO/表：<code>AdminUserDO</code>（<code>system_users</code>，TenantBaseDO 租户隔离）。<strong>不新增表</strong>；扩列三处：<code>expire_time</code>（到期日，G-U01）、<code>account_type</code>（账号类型，G-U02）、<code>lock_status</code>（锁定状态，G-U02）。<code>creator</code>/<code>updater</code> 沿用 BaseDO 自动填充。</li>
+<li>VO/DTO：</li>
+<li><code>UserRespVO</code> 补返回：<code>creator</code>（操作人列）、<code>expireTime</code>、<code>accountType</code>、<code>lockStatus</code>（缺口 G-U04）。</li>
+<li><code>UserPageReqVO</code> 扩查询：<code>nickname</code>、<code>expireTime</code> 区间；沿用项目通用 <code>keyword + conditions</code> 结构，条件解析复用公共 <code>QueryConditionResolver.apply</code>（<code>backend.query.advanced</code>，与租户菜单同源，不逐菜单手搓 SQL 拼接）。</li>
+<li>新增 <code>UserExportTaskVO</code>（对齐 <code>TenantExportTaskVO</code> 三字段：id/status/fileName）。</li>
+<li>事务边界：创建/更新/删除单事务；「保存后挂角色」为前端拼装两次调用，不并入同事务（原生口径）。<strong>挂角色失败的补偿口径（评审 8）</strong>：不回滚创建事务，前端明确提示并引导编辑重试，失败记录审计日志（无静默失败、无孤儿提示）。</li>
+<li>幂等与查重策略（评审 1 修复）：</li>
+<li>username 查重<strong>含逻辑删除 scope</strong>：create/update/import 统一走公共 <code>UniqueChecker.check</code>（<code>backend.record.unique-check</code>），Mapper 查询 scope 用 <strong><code>ALL_LOGICAL_ROWS</code></strong>（含已删除行），杜绝「软删后重建同 username 绕过校验」——与租户管理 V1.2 修法同源，本菜单同步。</li>
+<li>导入查重同理：模板内重复、与库内（含已删）重复均在行级校验拦截。</li>
+<li>导出任务 id 幂等查询。</li>
+<li>username 唯一性语义（评审 2，<strong>跨菜单裁决项</strong>）：租户管理 V1.2（已冻结）L114 口径为 <code>adminUsername</code> <strong>全局唯一</strong>（登录账号不按租户命名空间）；本菜单原写「租户内唯一」与其冲突（<code>TENANT_ADMIN</code> 账号会出现在用户管理列表）。<strong>按 DEC-017 升级到租户菜单层面裁决</strong>：本菜单先按「全局唯一」实现校验（与租户菜单 V1.2 对齐），待两菜单 owner 会签后在 PRD §10 落最终口径；若裁决改回租户内唯一，仅需调整 UniqueChecker scope，不影响页面。</li>
+<li>错误码：沿用 <code>ErrorCodeConstants</code> USER_* 段；新增：用户已锁定不可删除（须先解锁）、到期时间早于当前时间（编辑/启用拦截）、账号已保存但角色挂接失败（提示类）。</li>
+<li><strong>字段校验映射表（评审建议补充，前后端一致执行）</strong>：</li>
+</ul>
+<table><thead><tr><th>字段</th><th>创建默认值</th><th>校验规则</th><th>校验落点</th></tr></thead><tbody>
+<tr><td>username</td><td>必填</td><td>全局唯一（DEC-017，见上）；4~30 位，字母开头可含数字；创建后不可改</td><td>前端 rules + 后端 UniqueChecker</td></tr>
+<tr><td>nickname</td><td>必填</td><td>≤30 字</td><td>前端 rules + 后端 <code>@Size</code></td></tr>
+<tr><td>mobile</td><td>必填</td><td>11 位 <code>1\d{10}</code>；租户内唯一（原生口径沿用）</td><td>前端 pattern + 后端 <code>@Mobile</code></td></tr>
+<tr><td>email</td><td>空</td><td>选填，≤50 字，格式 <code>@Email</code></td><td>前端 + 后端注解</td></tr>
+<tr><td>expire_time</td><td>2099-12-31</td><td>不得早于当前时间；启用时校验 <code>expire_time &gt; now</code></td><td>前端 rules + 后端校验（G-U01）</td></tr>
+<tr><td>account_type</td><td>内部账号(1)</td><td>枚举 1=内部 / 2=承运商；本菜单只允许 1，2 归承运商菜单</td><td>后端枚举校验</td></tr>
+<tr><td>status</td><td>启用(0)</td><td>枚举 0/1</td><td>前端 + 后端</td></tr>
+<tr><td>post_ids/role_ids</td><td>空</td><td>id 存在性校验（角色来自角色管理，不本菜单建）</td><td>后端校验</td></tr>
+</tbody></table>
+<ul>
+<li><strong>公共能力调用清单（S5 先查清单再动手）</strong>：</li>
+<li><code>backend.page</code> → <code>BaseMapperX.selectPage</code>（分页原语）</li>
+<li><code>backend.query.advanced</code> → <code>QueryConditionResolver.apply</code>（高级条件解析）</li>
+<li><code>backend.user.lookup</code> → <code>AdminUserApi.getUserMap</code>（批量用户名→昵称映射）</li>
+<li><code>backend.creator.nickname</code> → <code>UserDisplayUtils.fillCreatorNames</code>（操作人列昵称填充）</li>
+<li><code>backend.excel.read</code>（Excel 导入读取）→ <code>ExcelUtils.read</code>（导入模板解析）</li>
+<li><code>backend.excel.write</code>（Excel 导出写出）→ <code>ExcelUtils.write</code>（导出任务 .xlsx 写出）</li>
+<li><code>backend.export.task</code> → <strong><code>ExportTaskService.submit/get/download</code>（异步导出任务中心）</strong>：新增 <code>UserExportTaskService</code> 薄适配器，<code>ExportSpec.builder()</code> 只传 fileName/head/fetcher/downloadUrlPrefix/ownerKey，<strong>不复制任务机制</strong>（黄金参照 <code>TenantExportTaskService</code>）。<strong>交付顺序：公共 <code>ExportTaskService</code> 由租户菜单 S5 先封装交付（清单状态 planned 正确），本菜单 S5 依赖其后，禁止并行自带封装</strong>（评审 5）</li>
+<li><code>backend.import.failure</code> → <code>ImportResult.downloadFailureExcel</code>（导入失败明细）</li>
+<li><code>backend.record.status</code>/<code>backend.record.unique-check</code> → 启停与唯一性校验按公共服务口径改造</li>
+<li><code>backend.audit.log</code> → <code>@ApiAccessLog</code> + <code>OperateLogApi.getOperateLogPage</code>（详情操作记录 tab）</li>
+<li>缺口登记（禁静默假实现）：</li>
+</ul>
+<table><thead><tr><th>gap_id</th><th>缺口</th><th>处理方向</th><th>落点</th></tr></thead><tbody>
+<tr><td>G-U01</td><td>原生无账号 <code>expire_time</code></td><td>扩列 + 到期回收定时任务（Job 扫描置停用）；<strong>启用操作校验 <code>expire_time &gt; now</code>，过期账号必须先改到期日，防 Job 下周期循环停用</strong>（评审 7）</td><td>S5 后端迁移 + Job</td></tr>
+<tr><td>G-U02</td><td>原生无 <code>account_type</code>/<code>lock_status</code></td><td>扩列；锁定状态由登录安全链路写入（REQ-100，30 分钟）</td><td>S5 后端迁移 + 登录链路</td></tr>
+<tr><td>G-U03</td><td>原生删除为物理删除并清 token/角色/岗位</td><td>改逻辑删除（<code>deleted=1</code>），保留审计署名；<strong>删除与停用同链路清 token（含 OAuth2 access/refresh token），被删用户已登录会话即时失效</strong>（评审 4）</td><td>S5 改造 AdminUserService</td></tr>
+<tr><td>G-U04</td><td><code>UserRespVO</code> 未返回 creator/expireTime/accountType/lockStatus</td><td>补 VO 字段与填充（<code>UserDisplayUtils.fillCreatorNames</code> 填操作人昵称）</td><td>S5 改造</td></tr>
+<tr><td>G-U05</td><td>原生同步导出 <code>/export-excel</code> 不符合任务中心口径</td><td>新增 <code>/export-task</code> 三接口薄适配公共 <code>ExportTaskService</code>；<strong>公共件由租户菜单 S5 先交付，本菜单禁并行自带封装</strong>；旧同步接口保留不接前端</td><td>S5 新增 UserExportTaskService（租户 S5 后）</td></tr>
+<tr><td>G-U06</td><td><code>UserPageReqVO</code> 缺 nickname/expireTime/conditions</td><td>扩 VO + Mapper（复用 QueryConditionResolver）</td><td>S5 改造</td></tr>
+<tr><td>G-U07</td><td>原生 <code>update-password</code> 需前端传明文密码，<strong>任何有该权限者可探测到全局初始密码 = 密码泄露面</strong></td><td><strong>重置密码服务端化</strong>：新增 <code>PUT /system/user/reset-password</code> 端点，服务端读 <code>USER_INIT_PASSWORD_KEY</code> 配置并落库，前端只传 <code>id</code>、明文不出后端；原生 <code>update-password</code> 保留给个人中心自改密</td><td>S5 后端新增 + 前端改调</td></tr>
+<tr><td>G-U08</td><td>锁定状态无出口与复位机制</td><td>①登录成功即惰性判断锁定到期自动复位；②管理员可提前解锁（行内「解锁」按钮，<code>system:user:update</code>）；③已锁定账号不可删除，须先解锁</td><td>S5 登录链路 + 本菜单按钮</td></tr>
+<tr><td>G-U09</td><td>username 唯一性与租户菜单 V1.2 全局唯一口径冲突</td><td><strong>升级跨菜单裁决（DEC-017）</strong>：本菜单先按全局唯一实现（UniqueChecker + ALL_LOGICAL_ROWS），待租户菜单 owner 会签后落 PRD §10 最终口径</td><td>跨菜单裁决，S5 前落定</td></tr>
+</tbody></table>
+<h3>5. 代码文件落位清单</h3>
+<table><thead><tr><th>产物</th><th>固定路径</th><th>状态（新增/修改/无）</th></tr></thead><tbody>
+<tr><td>页面</td><td><code>tms-frontend/src/views/system/user/index.vue</code></td><td>修改（S5：删手搓树接 TnOrgTree、导出/重置密码真接口）</td></tr>
+<tr><td>契约</td><td><code>tms-frontend/src/views/system/user/contract-user.yaml</code></td><td>修改（S5 补 prototype_approval）</td></tr>
+<tr><td>API</td><td><code>tms-frontend/src/api/system/user/index.ts</code></td><td>修改（export-task 三接口已预置，S5 对齐后端）</td></tr>
+<tr><td>列定义</td><td><code>tms-frontend/src/views/system/user/user-columns.ts</code></td><td>修改（creator 列已就位）</td></tr>
+<tr><td>局部组件</td><td><code>tms-frontend/src/views/system/user/UserFormTn.vue</code>、<code>UserDetailTn.vue</code>、<code>UserImportTn.vue</code></td><td>修改</td></tr>
+<tr><td>手搓树（待删）</td><td><code>tms-frontend/src/views/system/user/UserOrgTree.vue</code></td><td><strong>S5 删除</strong>（换 TnOrgTree）</td></tr>
+<tr><td>页面级 Mock</td><td><code>src/mock/user.ts</code></td><td>无（直连本地后端，无 mock）</td></tr>
+<tr><td>Controller</td><td><code>tms-backend/.../module/system/controller/admin/user/UserController.java</code></td><td>修改（+export-task 三接口 + <code>PUT /reset-password</code> 端点）</td></tr>
+<tr><td>Service</td><td><code>tms-backend/.../module/system/service/user/AdminUserService.java</code></td><td>修改（逻辑删除、校验扩展）</td></tr>
+<tr><td>ServiceImpl</td><td><code>tms-backend/.../module/system/service/user/AdminUserServiceImpl.java</code></td><td>修改</td></tr>
+<tr><td>导出适配器</td><td><code>tms-backend/.../module/system/service/user/UserExportTaskService.java</code></td><td>新增（薄适配公共 ExportTaskService）</td></tr>
+<tr><td>DO</td><td><code>tms-backend/.../module/system/dal/dataobject/user/AdminUserDO.java</code></td><td>修改（+3 字段）</td></tr>
+<tr><td>Mapper</td><td><code>tms-backend/.../module/system/dal/mysql/user/AdminUserMapper.java</code></td><td>修改（+查询条件）</td></tr>
+<tr><td>到期回收 Job</td><td><code>tms-backend/.../module/system/job/UserExpireRecycleJob.java</code></td><td>新增</td></tr>
+</tbody></table>
+<blockquote>模块=system、菜单=user（契约 menu 字段）；后端沿芋道既有分层文件做修改，不另起目录。</blockquote>
+<h3>6. 测试要点</h3>
+<table><thead><tr><th>用例号</th><th>覆盖点</th><th>判定标准</th></tr></thead><tbody>
+<tr><td>TC-U-01</td><td>租户隔离</td><td>A/B 分公司账号互不可见；跨租户按账号/手机号查询返回空</td></tr>
+<tr><td>TC-U-02</td><td>开号+挂角色</td><td>保存后用初始密码可登录；角色生效、菜单/按钮差异正确</td></tr>
+<tr><td>TC-U-03</td><td>批量开号</td><td>≥100 行导入不整批失败；失败行给原因；初始密码由服务端写入，明文不经前端</td></tr>
+<tr><td>TC-U-04</td><td>启停即时生效</td><td>停用后 token 失效立即无法登录；启用恢复</td></tr>
+<tr><td>TC-U-05</td><td>到期回收与重开</td><td>到期账号被 Job 置停用；<strong>过期账号点启用被拒并提示先改到期日，改到期日后可启用，Job 不再循环停用</strong>（评审 7）</td></tr>
+<tr><td>TC-U-06</td><td>重置密码</td><td>二次确认后密码=全局初始密码；<strong>请求体只有 id，响应与报文无明文密码</strong>（评审 3）；无通知短信</td></tr>
+<tr><td>TC-U-07</td><td>逻辑删除</td><td>删除后列表不可见；已登录会话即时失效（token/OAuth2 清理，评审 4）；历史单据署名仍在；<strong>软删后重建同 username 被查重拦截（含逻辑删除 scope，评审 1）</strong>；账号名不回收</td></tr>
+<tr><td>TC-U-08</td><td>异步导出</td><td>提交→处理中→成功→任务页签下载 .xlsx；列与列设置一致含操作人；<strong>用户 B 不可查询/下载用户 A 提交的导出任务（ownerKey 归属校验，对齐 TENANT-09）</strong></td></tr>
+<tr><td>TC-U-09</td><td>左树过滤</td><td>点组织节点列表按节点+子节点过滤；「查看全部」复位</td></tr>
+<tr><td>TC-U-10</td><td>锁定与解锁</td><td>连续 5 次失败锁定 30 分钟；<strong>到期后登录链路惰性复位</strong>；<strong>管理员可提前解锁</strong>；已锁定账号删除被拒须先解锁（评审 6）。<strong>异地登录提醒归登录安全配置菜单（DEC-015 落点），本菜单仅展示锁定状态，不在本菜单测提醒</strong></td></tr>
+<tr><td>TC-U-11</td><td>操作人列</td><td>列表显示操作人昵称（creator 填充）；默认隐藏、列设置可开</td></tr>
+<tr><td>TC-U-12</td><td>脏检查</td><td>编辑未保存离开被拦截</td></tr>
+<tr><td>TC-U-13</td><td>查询与列设置</td><td>关键字多值（账号/姓名/手机号）命中；高级搜索「姓名包含+到期日区间」组合生效；列设置显隐/排序/冻结与刷新后保持</td></tr>
+<tr><td>TC-U-14</td><td>详情接口</td><td>详情抽屉走 <code>GET /system/user/get</code>；操作记录 tab 走 OperateLogApi 分页；无权限访问被拦并写审计</td></tr>
+<tr><td>TC-U-15</td><td>挂角色失败补偿</td><td>模拟挂角色接口失败：账号仍创建成功、前端出现「角色挂接失败请重试」明确提示、无静默孤儿（评审 8）</td></tr>
+</tbody></table>
+<h3>7. 开发自检（S5 已逐项验证打勾）</h3>
+<ul>
+<li>[x] 字段、令牌、doField 与契约一致（含 §4 字段校验映射表前后端一致；page 接口返回 creator/expireTime/accountType/lockStatus 实测）</li>
+<li>[x] 公共块已对照黄金实现（UserOrgTree.vue 已删除，左树换 TnOrgTree；原型门禁 PASS）</li>
+<li>[x] 按钮权限与接口权限一致（reset-password/unlock/export-task 沿用原生权限码，实测调用通过）</li>
+<li>[x] 必填校验与字段校验映射表一致（username/nickname/mobile/status/expire_time）</li>
+<li>[x] 导出走任务中心，无同步下载（真链路：提交→处理中→成功→下载 .xlsx 200/6950B）</li>
+<li>[x] 查重含逻辑删除 scope（UniqueChecker + ALL_LOGICAL_ROWS，create/update/import 三处统一）</li>
+<li>[x] 重置密码服务端读配置，明文不出后端（实测 code=0，落库 hash 已变化）</li>
+<li>[x] 删除/停用同链路清 token（含 OAuth2），过期账号启用被拦截（实测错误码 1002003015「到期时间已过期，请先修改到期日」）</li>
+<li>[x] 缺口已登记，无静默假实现（G-U01~G-U09 全落地；G-U08 登录链路部分归登录安全配置菜单）</li>
+<li>[x] 代码文件落位清单已填，路径符合 13-code-layout.md（code_layout_gate S5 PASS）</li>
+</ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>开发设计-岗位管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>开发设计 · 岗位管理（系统管理 05）</h2>
+<blockquote>S4 产出 · V1.2。前端一致性承诺 + 后端接口设计 + 封装审计（本菜单重点：<strong>能封装的都封装，页面只做调用拼装，不手搓</strong>）+ 测试要点 + 自检。 上游：<code>产品需求/产品需求-岗位管理.md</code> V1.2（已冻结）；契约 <code>contract-post.yaml</code>（S3 已随原型冻结，本阶段不改契约）。 V1.1：按跨菜单协同评审意见修订 4 个阻塞项（高级搜索后端链路、导出三口径统一、操作人填充去 Controller 抄样、TenantBaseDO 存量迁移缺口）并澄清 5 条建议项。 V1.2：按二轮复审修订——删「照抄样板」残留（A）、公共件状态以仓库代码为准并定死四参签名（B）、AT-09 判定同构（C）、补 PostExportTaskService 落位行（D）。</blockquote>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>首版：S3 签收后依用户指令「尽量不手搓，能封装的都封装再调用」产出；含封装审计表与 commonStatus 新封装决策</td><td>已冻结</td></tr>
+<tr><td>V1.1</td><td>2026-11-27</td><td>按跨菜单协同评审修订：①高级搜索 conditions 进 VO+复用 QueryConditionResolver，能力表补 backend.query.advanced；②导出统一对接公共 ExportTaskService 薄适配，验收口径写死；③操作人填充去 Controller 私有方法，直接调静态封装，时序声明；④登记 gap-post-tenant-migrate 存量迁移；⑤澄清 mock 行/启停接口/编码重建口径/Controller 路径实核</td><td>已冻结</td></tr>
+<tr><td>V1.2</td><td>2026-11-27</td><td>按二轮复审修订：A 删除 L40「照抄样板」残留措辞消除自相矛盾；B 公共件交付状态改为以仓库代码为唯一事实源（证据：两公共类现存 + TenantController 已调四参方法），签名定死四参，租户/用户文档 planned 状态留待其 owner 同步；C AT-09 判定与验收口径同构；D 落位清单补 PostExportTaskService.java 薄适配器行</td><td>已冻结</td></tr>
+<tr><td>V1.3</td><td>2026-11-27</td><td>S5 实现后落位对账：①<code>QueryConditionResolver</code> 落点从 ServiceImpl 改记为 <code>PostMapper.selectPage</code>（对齐租户/用户既有模式，ServiceImpl 无改动）；②补登 S5 实际新增的 <code>PostQueryConditionVO</code>/<code>PostExportTaskVO</code> 两行；③契约补登导出任务三端点（V1.1）与 prototype_approval 登记；④<code>PostExportTaskService</code> 为真实现（公共 ExportTaskService 已交付），mock 仅前端联调兜底</td><td>已冻结</td></tr>
+</tbody></table>
+<h3>1. 契约对齐</h3>
+<ul>
+<li>契约路径：<code>tms-frontend/src/views/system/post/contract-post.yaml</code></li>
+<li>页面/路由：<code>/system/post</code>（菜单 <code>post</code>，paradigm <code>tn</code>）</li>
+<li>数据令牌：<code>name, code, sort, status, remark, createTime, creatorName</code>（7 项，与契约一致，S5 不得增删）</li>
+<li>主从联动键：无（单列表页，无主从结构）</li>
+<li>导出任务接口：走公共 <code>useExportTask</code> → 异步任务三接口（创建任务 / 任务查询 / 结果下载，S5 由 mock 提供，后端缺口见 §4）；<code>/export-excel</code> 保留不接 UI（DEC-POST-004 禁同步下载）</li>
+</ul>
+<h3>2. UI 一致性承诺 + 封装审计</h3>
+<p>用户指令（2026-11-27 原话）：「重点考虑下尽量不要手搓，能封装的，都要封装，然后调用」。逐块审计结论如下：</p>
+<table><thead><tr><th>公共块</th><th>落点</th><th>调用/封装决策</th><th>依据</th></tr></thead><tbody>
+<tr><td>页面骨架</td><td><code>index.vue</code></td><td>调用 Tn* 登记件拼装（四层结构）</td><td>S3 已实现，无手搓</td></tr>
+<tr><td>关键字搜索行</td><td><code>index.vue</code></td><td>调用 <code>TnSearch</code></td><td>registry stable</td></tr>
+<tr><td>高级搜索抽屉</td><td><code>index.vue</code></td><td>调用 <code>TnQueryDrawer</code>（字段随可见列自适应）</td><td>registry stable，capability <code>query.advanced</code></td></tr>
+<tr><td>卡头按钮区</td><td><code>index.vue</code></td><td>调用 <code>TnTableToolbar</code>（新增渐变主按钮 / 导入导出白底 / 列设置刷新）</td><td>registry stable，capability <code>table.toolbar</code></td></tr>
+<tr><td>表格+斑马纹+操作列</td><td><code>index.vue</code></td><td>调用 <code>TnTable</code> + <code>post-columns.ts</code> 列定义</td><td>registry stable</td></tr>
+<tr><td>状态标签</td><td>列表/详情</td><td>调用 <code>TnStatusTag</code></td><td>registry stable</td></tr>
+<tr><td>列设置</td><td><code>index.vue</code></td><td>调用 <code>TnColumnSetting</code>（锁定列不参与配置）</td><td>registry stable，capability <code>table.columns</code></td></tr>
+<tr><td>分页</td><td><code>index.vue</code></td><td>调用 <code>TnPagination</code></td><td>registry stable</td></tr>
+<tr><td>新增/编辑抽屉</td><td><code>PostForm.vue</code></td><td>调用 <code>TnDrawer</code>+<code>TnFormSection</code>+<code>TnForm</code>+<code>TnInput</code>/<code>TnInputNumber</code>/<code>TnSelect</code>，脏检查走 <code>useDirtyCheck.guard</code></td><td>registry stable</td></tr>
+<tr><td>详情抽屉</td><td><code>PostDetail.vue</code></td><td>调用 <code>TnDetailDrawer</code>（名称列超链打开，底部仅关闭）</td><td>registry stable，capability <code>ui.detail-drawer</code></td></tr>
+<tr><td>导入/任务中心</td><td><code>PostImport.vue</code></td><td>调用 <code>TnImportDrawer</code>（页面只注入列定义/校验规则/文案）</td><td>registry stable，capability <code>io.import</code></td></tr>
+<tr><td>二次确认</td><td><code>index.vue</code>/<code>PostForm.vue</code></td><td>调用 <code>useConfirm</code> + <code>TnDialog</code></td><td>registry stable，capability <code>ui.confirm</code></td></tr>
+<tr><td>名称列详情超链接</td><td><code>index.vue</code> 名称列 slot</td><td><strong>复用</strong> <code>TnButton variant=&quot;text&quot;</code> + <code>TnTable</code> 具名插槽；不新建组件（一行模板，新组件收益低）；S5 在 <code>registry/usage/TnTable.md</code> 补「名称列详情超链」标准示例，供其他菜单复制</td><td>登记件已有，属拼装非手搓</td></tr>
+<tr><td>启用/停用状态选项</td><td><code>post-options.ts</code></td><td><strong>新封装</strong>（清单里确实没有）：<code>src/constants/commonStatus.ts</code> 导出 <code>commonStatusOptions</code> / <code>commonStatusMetaOf</code>，登记 <code>registry/commonStatus.yaml</code> + <code>component-registry.json</code>（能力 id <code>common-status-options</code>），岗位页改调用</td><td>现 AI 模块各页手搓启用/禁用映射，系统管理租户/用户/角色等菜单同样需要，一处封装多菜单复用</td></tr>
+</tbody></table>
+<p>封装纪律承诺：</p>
+<ul>
+<li>S5 页面层 **禁止出现裸 <code>el-*</code> 组件**、硬编码 hex/字号/圆角（prototype_gate 与 code_layout_gate 对账）。</li>
+<li>新封装 <code>commonStatus.ts</code> 走四件套：本体 + registry 条目 + AST 白名单 + 示例（随 S5 落地并跑门禁验证）。</li>
+<li>后端「操作人」填充 <strong>直接调用静态封装 <code>UserDisplayUtils.fillCreatorNames(...)</code></strong>（<code>yudao-module-system/service/common/</code>），Controller 不留私有样板方法、不另写解析逻辑（与 §4 操作人填充条款同一口径）。</li>
+</ul>
+<h3>3. 按钮与状态</h3>
+<table><thead><tr><th>按钮</th><th>权限码</th><th>触发状态</th><th>接口</th><th>结果状态</th></tr></thead><tbody>
+<tr><td>新增岗位</td><td><code>system:post:create</code></td><td>表单抽屉（新建）</td><td>POST <code>/system/post/create</code></td><td>列表刷新 + Toast 成功</td></tr>
+<tr><td>编辑</td><td><code>system:post:update</code></td><td>表单抽屉（回显）</td><td>PUT <code>/system/post/update</code></td><td>列表刷新 + Toast 成功</td></tr>
+<tr><td>启用/停用</td><td><code>system:post:update</code></td><td>二次确认（useConfirm）</td><td>PUT <code>/system/post/update</code>（全量提交，<strong>设计阶段定死</strong>；原生岗位无 <code>update-status</code> 端点，不留给 S5 再定）</td><td>状态标签翻转</td></tr>
+<tr><td>删除</td><td><code>system:post:delete</code></td><td>二次确认</td><td>DELETE <code>/system/post/delete?id=</code></td><td>行移除</td></tr>
+<tr><td>批量删除</td><td><code>system:post:delete</code></td><td>二次确认</td><td>DELETE <code>/system/post/delete-list</code></td><td>选中行移除</td></tr>
+<tr><td>导入岗位</td><td><code>system:post:create</code></td><td><code>TnImportDrawer</code></td><td>导入模板下载 + 分批导入（mock/缺口登记）</td><td>任务中心五态</td></tr>
+<tr><td>导出</td><td><code>system:post:export</code></td><td><code>useExportTask</code> 异步任务</td><td>任务三接口（见 §4 缺口）</td><td>任务中心下载</td></tr>
+<tr><td>详情</td><td><code>system:post:query</code></td><td>名称超链打开 <code>TnDetailDrawer</code></td><td>GET <code>/system/post/get?id=</code></td><td>详情抽屉展示含操作人</td></tr>
+</tbody></table>
+<p>状态机：</p>
+<pre><code>启用(0/1 CommonStatusEnum) --停用确认(PUT /update 全量提交)--&gt; 停用 --启用确认--&gt; 启用
+任意行 --删除确认--&gt; 移除（被用户岗位引用时后端报错，前端 Toast 原文；软删后同编码允许重建，见 §4 编码口径）</code></pre>
+<h3>4. 后端设计</h3>
+<ul>
+<li>DO/表：<code>PostDO</code>（<code>system_post</code>）<strong>改继承 <code>TenantBaseDO</code></strong>（现继承 <code>BaseDO</code>，DEC-POST-003 租户隔离）。SQL 已有 <code>tenant_id</code> 列，改基类后增删改查经 <code>TenantLineInterceptor</code> 自动带租户条件，<strong>不手写任何租户 SQL</strong>；名称/编码唯一性校验（<code>validatePostOnCreateOrUpdate</code>）同走拦截器，天然按租户隔离。<code>UserPostDO</code>（用户-岗位关联）不改，随用户侧隔离。</li>
+<li><strong>存量数据迁移缺口（gap-post-tenant-migrate，评审阻塞项 4）</strong>：改基类后 <code>TenantLineInterceptor</code> 会给所有查询追加 <code>tenant_id</code> 条件——存量岗位若 <code>tenant_id</code> 为空/0，将从所有租户视图消失（含岗位下拉、用户挂岗位选择）。迁移要点：①存量归属口径需用户拍板（统一归平台租户 1 / 按创建人回填租户）；②迁移脚本 <code>UPDATE system_post SET tenant_id=&lt;归属&gt; WHERE tenant_id IS NULL OR tenant_id=0</code>（幂等、可重跑）；③迁移未执行前 AT-10 不得判通过。S5 只实现代码，迁移脚本与归属拍板单列。</li>
+<li>VO/DTO：<code>PostRespVO</code> 增加 <code>creatorName</code>（展示层字段，<code>@Schema</code> 注明）；<code>PostPageReqVO</code> 增加 <code>keyword</code>（岗位名称/编码模糊）<strong>与 <code>conditions</code>（<code>List&lt;QueryCondition&gt;</code> 通用结构，与租户/用户菜单同口径，评审阻塞项 1）</strong>。<code>PostSaveReqVO</code>、<code>PostSimpleRespVO</code> 不动。</li>
+<li>高级搜索链路（评审阻塞项 1）：<code>PostServiceImpl.getPostPage</code> 构建查询时调既有封装 <strong><code>QueryConditionResolver.apply(query, keyword, conditions, fieldMetas)</code></strong>（<code>service/common/</code> 已落地），<code>fieldMetas</code> 覆盖 name/code/status/createTime 与高级搜索同源字段；不自行解析 conditions。</li>
+<li>操作人填充（评审阻塞项 3）：<code>PostController</code> 的 <code>page</code> / <code>get</code> / <code>export-excel</code> 三处<strong>直接调用静态封装 <code>UserDisplayUtils.fillCreatorNames(list, PostRespVO::getCreator, PostRespVO::setCreatorName, adminUserApi.getUserMap(userIds))</code></strong>，用户 ID 批量收集内联完成；<strong>禁止把该逻辑复制进 Controller 私有方法</strong>（对齐租户菜单 §5.1 对 <code>backend.creator.nickname</code> 的禁项）。system/seed 归「系统」，空值归「-」，其余原样。</li>
+<li>跨菜单公共件交付状态（评审遗留 B，以仓库代码为准）：<code>UserDisplayUtils</code>、<code>QueryConditionResolver</code> 的<strong>存在性与实态以仓库代码为唯一事实源</strong>，证据：①<code>service/common/UserDisplayUtils.java</code> 与 <code>QueryConditionResolver.java</code> 均现存；②<code>TenantController.java</code> 已实际调用 <code>UserDisplayUtils.fillCreatorNames(list, getter, setter, userMap)</code> 四参方法。<strong>公共方法签名以仓库代码四参签名（list / creatorGetter / creatorNameSetter / userMap）为准</strong>，租户文档登记的三参口径作废。已知不一致：租户管理 V1.2 与用户 V1.1 文档仍将两件标为 planned（S5 先抽取），落后于仓库实态——该两份文档状态由其 owner 更新同步，<strong>不在本菜单代改</strong>；岗位 S5 排期按「公共件已就绪、直接复用」执行，不受影响。</li>
+<li>跨菜单时序声明：<code>UserDisplayUtils</code>、<code>QueryConditionResolver</code> 已在仓库落地（证据见上条），岗位为纯复用，<strong>无等待时序依赖</strong>；<code>ExportTaskService</code>（<code>backend.export.task</code>）为租户 S5 待交付件，岗位 mock 兜底口径见 §4 缺口登记。</li>
+<li>Mapper/Service：<code>PostMapper.selectPage</code> 改为接收 <code>PostPageReqVO</code> 并交给 <code>QueryConditionResolver</code> 处理 keyword+conditions（<code>backend.page</code> 分页原语不变）；<code>PostServiceImpl</code> 仅透传，无新增事务编排。</li>
+<li>事务边界：沿用原生（单表写操作）。</li>
+<li>幂等策略：沿用原生（create 幂等由前端一次提交 + 后端唯一校验保证）。</li>
+<li>错误码：沿用原生 <code>POST_NOT_EXISTS</code>、名称/编码重复错误码；被用户引用删除报错原文透出。</li>
+<li>编码删后可重建口径（评审建议项，有意为之写明）：岗位软删后 <code>validatePostOnCreateOrUpdate</code> 仅查 <code>deleted=0</code>，<strong>同编码允许删后重建</strong>；与租户/用户菜单「编码不可恢复」口径不同，系岗位作为低敏感基础档案的有意设计，后人不得当 bug 修。</li>
+<li>缺口登记（gap-post-export-task，评审阻塞项 2 口径统一）：岗位导出<strong>对接租户/用户菜单统一的三口径——公共 <code>ExportTaskService</code>（<code>backend.export.task</code>）</strong>，不走岗位专属第三种口径：租户菜单 S5 封装真实后端，用户菜单薄适配，岗位同为薄适配。<code>gap-post-export-task</code> 仅指「岗位侧薄适配层 + 公共服务的岗位模板」待补；前端 mock 三接口口径与公共 <code>ExportTaskService</code> 一致，<strong>仅作联调兜底而非既定方案</strong>，S5 毕业验收条件写死：<strong>导出功能毕业以真实后端公共 <code>ExportTaskService</code> 可用为准，届时若未交付则按「mock 过渡」口径在验收件标注，不判「已交付」</strong>。补齐时须满足租户 V1.2 已定 <code>ExportSpec</code> 带 <code>ownerKey</code> 的任务归属/权限域校验口径，不得按旧口径实现。<code>/export-excel</code> 保留不接 UI（DEC-POST-004）。导入后端接口同样并入公共导入能力专项（同 gap 跟踪）。</li>
+</ul>
+<p>后端公共能力落点（全部调用已封装实现，不手搓）：</p>
+<table><thead><tr><th>能力 id</th><th>能力名</th><th>落点</th></tr></thead><tbody>
+<tr><td><code>backend.page</code></td><td>后端分页原语</td><td><code>PostMapper</code> 继承框架 <code>BaseMapperX</code>，<code>selectPage</code> 走 <code>PageResult</code>/MyBatis Plus 分页原语，不手写 count/limit</td></tr>
+<tr><td><code>backend.query.advanced</code></td><td>后端高级搜索条件解析</td><td><code>PostServiceImpl.getPostPage</code> 调 <code>QueryConditionResolver.apply(query, keyword, conditions, fieldMetas)</code>（复用 <code>service/common/</code> 已落地封装），conditions 通用结构进 <code>PostPageReqVO</code></td></tr>
+<tr><td><code>backend.user.lookup</code></td><td>用户批量查询映射</td><td><code>PostController</code> 调 <code>adminUserApi.getUserMap(userIds)</code> 批量取用户，禁止逐行查库</td></tr>
+<tr><td><code>backend.creator.nickname</code></td><td>创建人昵称填充</td><td>直接调静态 <code>UserDisplayUtils.fillCreatorNames(...)</code>，<strong>不复制进 Controller 私有方法</strong>（租户菜单 §5.1 禁项对齐）</td></tr>
+<tr><td><code>backend.excel.read</code></td><td>Excel 导入读取</td><td>岗位导入后端接口并入公共导入能力专项（gap-post-export-task 跟踪）；补齐时统一用 <code>ExcelUtils.read</code>，不在岗位侧手写解析</td></tr>
+<tr><td><code>backend.excel.write</code></td><td>Excel 导出写出</td><td>现有 <code>/export-excel</code> 已用 <code>ExcelUtils.write</code>（原生保留，不接 UI）；公共 <code>ExportTaskService</code> 补齐时复用同一写出原语</td></tr>
+<tr><td><code>backend.audit.log</code></td><td>审计与操作日志</td><td>沿用 <code>BaseDO/TenantBaseDO</code> creator/createTime + 框架操作日志（<code>@LogRecord</code>/OperateLog）自动记录，岗位不新增手写日志</td></tr>
+<tr><td><code>backend.export.task</code></td><td>异步导出任务中心</td><td>岗位为<strong>薄适配公共 <code>ExportTaskService</code></strong>（与用户菜单同口径，非 mock 专属方案）；gap-post-export-task 跟踪岗位侧适配与模板</td></tr>
+</tbody></table>
+<h3>5. 代码文件落位清单</h3>
+<blockquote>相对各自仓根；S5 按表落地，<code>complete S5</code> 用 <code>code_layout_gate.mjs</code> 对账。</blockquote>
+<table><thead><tr><th>产物</th><th>固定路径</th><th>状态</th></tr></thead><tbody>
+<tr><td>页面</td><td><code>tms-frontend/src/views/system/post/index.vue</code></td><td>修改（状态选项改调 commonStatus）</td></tr>
+<tr><td>表单抽屉</td><td><code>tms-frontend/src/views/system/post/PostForm.vue</code></td><td>修改（同上）</td></tr>
+<tr><td>详情抽屉</td><td><code>tms-frontend/src/views/system/post/PostDetail.vue</code></td><td>修改（同上；展示操作人）</td></tr>
+<tr><td>导入抽屉</td><td><code>tms-frontend/src/views/system/post/PostImport.vue</code></td><td>无</td></tr>
+<tr><td>列定义</td><td><code>tms-frontend/src/views/system/post/post-columns.ts</code></td><td>无</td></tr>
+<tr><td>选项</td><td><code>tms-frontend/src/views/system/post/post-options.ts</code></td><td>修改（改薄：仅岗位特有项，状态项转调 commonStatus）</td></tr>
+<tr><td>契约</td><td><code>tms-frontend/src/views/system/post/contract-post.yaml</code></td><td>修改（S5 V1.1：补登导出任务三端点 apis + prototype_approval 登记，字段与语义区不变）</td></tr>
+<tr><td>API</td><td><code>tms-frontend/src/api/system/post/index.ts</code></td><td>修改（按需对齐 keyword 实参）</td></tr>
+<tr><td>页面级 Mock</td><td><code>tms-frontend/src/mock/post.ts</code></td><td>保留（S3 已存在；<strong>S5 新增导出/导入 mock 接口口径对齐公共 <code>ExportTaskService</code>，毕业后随真实接口接入删除</strong>）</td></tr>
+<tr><td><strong>新封装本体</strong></td><td><code>tms-frontend/src/constants/commonStatus.ts</code></td><td>新增</td></tr>
+<tr><td>封装 registry</td><td><code>tms-frontend/registry/commonStatus.yaml</code></td><td>新增</td></tr>
+<tr><td>封装登记</td><td><code>tms-frontend/public/prototype-kit/component-registry.json</code></td><td>修改（components 追加，版本号递增）</td></tr>
+<tr><td>用法示例</td><td><code>tms-frontend/registry/usage/TnTable.md</code></td><td>修改（名称列详情超链标准示例）</td></tr>
+<tr><td>Controller</td><td><code>tms-backend/yudao-module-system/.../controller/admin/dept/PostController.java</code></td><td>修改（三处直接调 <code>UserDisplayUtils</code> 填操作人 + keyword/conditions 透传；<strong>路径已实核：本仓原生岗位 Controller 确在 <code>controller/admin/dept/</code>，非部分版本的 <code>controller/admin/post/</code></strong>）</td></tr>
+<tr><td>VO</td><td><code>tms-backend/.../controller/admin/dept/vo/post/PostRespVO.java</code></td><td>修改（+creatorName）</td></tr>
+<tr><td>VO</td><td><code>tms-backend/.../controller/admin/dept/vo/post/PostPageReqVO.java</code></td><td>修改（+keyword、+conditions 通用结构）</td></tr>
+<tr><td>VO</td><td><code>tms-backend/.../controller/admin/dept/vo/post/PostQueryConditionVO.java</code></td><td>新增（高级搜索条件 VO，与租户 <code>TenantQueryConditionVO</code> 同构）</td></tr>
+<tr><td>VO</td><td><code>tms-backend/.../controller/admin/dept/vo/post/PostExportTaskVO.java</code></td><td>新增（导出任务 VO，与用户 <code>UserExportTaskVO</code> 同构）</td></tr>
+<tr><td>Service</td><td><code>tms-backend/.../service/dept/PostService.java</code></td><td>无</td></tr>
+<tr><td>导出薄适配器</td><td><code>tms-backend/.../service/dept/PostExportTaskService.java</code></td><td>新增（岗位侧薄适配公共 <code>ExportTaskService</code>，与用户菜单 <code>UserExportTaskService</code> 同构；公共件已交付，S5 真实现非 mock）</td></tr>
+<tr><td>ServiceImpl</td><td><code>tms-backend/.../service/dept/PostServiceImpl.java</code></td><td>无（<code>QueryConditionResolver</code> 落点与租户样板一致，放在 <code>PostMapper.selectPage</code> 而非 ServiceImpl——S5 实际落位对齐租户/用户菜单既有模式）</td></tr>
+<tr><td>DO</td><td><code>tms-backend/.../dal/dataobject/dept/PostDO.java</code></td><td>修改（BaseDO → TenantBaseDO）</td></tr>
+<tr><td>Mapper</td><td><code>tms-backend/.../dal/mysql/dept/PostMapper.java</code></td><td>修改（keyword/conditions 交给 <code>QueryConditionResolver</code>）</td></tr>
+<tr><td>公共封装（复用不改）</td><td><code>tms-backend/.../service/common/UserDisplayUtils.java</code>、<code>ExportTaskService.java</code>、<code>QueryConditionResolver.java</code></td><td>无</td></tr>
+</tbody></table>
+<h3>6. 测试要点</h3>
+<table><thead><tr><th>用例号</th><th>覆盖点</th><th>判定标准</th></tr></thead><tbody>
+<tr><td>AT-01</td><td>列表令牌</td><td>7 令牌齐全含操作人，与契约逐一对应</td></tr>
+<tr><td>AT-02</td><td>关键字搜索</td><td>keyword 命中名称或编码，结果正确</td></tr>
+<tr><td>AT-03</td><td>高级搜索</td><td>TnQueryDrawer 字段随可见列自适应，条件标签可移除；<strong>判定含后端命中验证：conditions 经 <code>QueryConditionResolver</code> 解析后查询结果正确</strong></td></tr>
+<tr><td>AT-04</td><td>新增/编辑</td><td>必填红星由 rules 派生；脏检查未保存离开被拦</td></tr>
+<tr><td>AT-05</td><td>启停</td><td>二次确认后状态翻转，权限码 <code>system:post:update</code></td></tr>
+<tr><td>AT-06</td><td>删除/批量删除</td><td>引用中岗位删除报错原文透出</td></tr>
+<tr><td>AT-07</td><td>详情超链</td><td>点击岗位名称打开详情抽屉，含操作人</td></tr>
+<tr><td>AT-08</td><td>导入</td><td>TnImportDrawer 六段流程 + 任务中心五态</td></tr>
+<tr><td>AT-09</td><td>导出</td><td>异步任务走公共 <code>ExportTaskService</code> 口径，无同步下载；真实后端可用前按 §4 验收口径标注「mock 过渡」，毕业以真实后端可用为准</td></tr>
+<tr><td>AT-10</td><td>租户隔离</td><td>后端：A 租户不可见 B 租户岗位（TenantBaseDO 改造 + <strong>gap-post-tenant-migrate 存量迁移执行后</strong>集成验证）</td></tr>
+<tr><td>AT-11</td><td>操作人回显</td><td>后端 creator→昵称；system/seed→「系统」；空→「-」；实现为直接调 <code>UserDisplayUtils</code> 静态方法，Controller 无私有样板</td></tr>
+<tr><td>AT-12</td><td>封装纪律</td><td>页面 0 裸 <code>el-*</code>；commonStatus 四件套齐且被岗位页实际调用</td></tr>
+<tr><td>AT-13</td><td>编码删后重建</td><td>软删岗位后同 code 可重建成功；文档口径为有意设计</td></tr>
+</tbody></table>
+<h3>7. 开发自检</h3>
+<ul>
+<li>[ ] 字段、令牌、doField 与契约一致（7 令牌不增删）</li>
+<li>[ ] 公共块全部对照封装审计表：调用登记件，新封装走四件套</li>
+<li>[ ] 页面无裸 <code>el-*</code>、无硬编码令牌字面量</li>
+<li>[ ] 按钮权限与接口权限一致（system:post:* 五码）</li>
+<li>[ ] 必填校验前后端一致（name/code/status 必填）</li>
+<li>[ ] 导出走任务中心，无同步下载；导出缺口已登记 gap-post-export-task</li>
+<li>[ ] 缺口已登记，无静默假实现（导出/导入并入公共 <code>ExportTaskService</code> 口径；验收条件写死「毕业以真实后端可用为准」）</li>
+<li>[ ] 代码文件落位清单已填，路径符合 13-code-layout.md（<code>code_layout_gate.mjs</code> 可对账；Controller 路径已实核 <code>controller/admin/dept/</code>）</li>
+<li>[ ] 后端 <code>PostDO</code> 继承 <code>TenantBaseDO</code>，租户隔离零手写 SQL；存量迁移缺口 gap-post-tenant-migrate 已登记，AT-10 以迁移执行为前提</li>
+<li>[ ] 操作人填充直接调 <code>UserDisplayUtils</code> 静态方法，Controller 无私有样板（租户菜单禁项对齐）</li>
+<li>[ ] 高级搜索 conditions 通用结构进 VO，复用 <code>QueryConditionResolver</code>，不自行解析</li>
+<li>[ ] 公共件状态以仓库代码为准（<code>UserDisplayUtils</code>/<code>QueryConditionResolver</code> 已就绪四参签名；<code>ExportTaskService</code> 为租户 S5 待交付件，mock 兜底口径已写死）</li>
+</ul>
+</div>
+</body>
+</html>

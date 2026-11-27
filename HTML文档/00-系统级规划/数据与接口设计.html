@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>数据与接口设计 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>数据模型与接口总体设计（P5 / G5）</h2>
+<blockquote>版本记录表：<code>版本 | 日期 | 更新内容 | 状态</code></blockquote>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>2026-11-25</td><td>基于 P3 概要设计 / P4 技术架构建立数据模型与接口总体基线</td><td>草稿（待 G5 确认）</td></tr>
+</tbody></table>
+<blockquote>真相源：接口基线 ID 以 <code>registries/apis.yaml</code> 为准；字段级与具体请求/响应在模块 S3/S4 的 <code>contract*.yaml</code> 细化。本阶段只定总体基线，不一次性完成每个接口实现细节。</blockquote>
+<h3>1. 核心业务实体</h3>
+<table><thead><tr><th>实体</th><th>说明</th><th>归属模块</th></tr></thead><tbody>
+<tr><td>租户 Tenant</td><td>分公司＝租户；集团为平台租户</td><td>MOD-001</td></tr>
+<tr><td>组织 Dept</td><td>芋道部门树，业务组＝部门节点</td><td>MOD-001</td></tr>
+<tr><td>用户 User / 角色 Role</td><td>RBAC 三级菜单按钮 + 五级数据权限</td><td>MOD-001</td></tr>
+<tr><td>项目 Project</td><td>5 级树，末级挂订单/价格/作业要求</td><td>MOD-002</td></tr>
+<tr><td>仓库 Warehouse / 收货单位 Consignee / 货物 Goods / 线路 Route</td><td>业务档案</td><td>MOD-002</td></tr>
+<tr><td>作业要求 WorkRule</td><td>租户默认 + 项目覆盖</td><td>MOD-002</td></tr>
+<tr><td>油价版本 OilPriceVersion</td><td>发改委官网爬虫抓取、按生效日版本化</td><td>MOD-003</td></tr>
+<tr><td>油价联动系数 OilFactor</td><td>项目×承运主体涨降幅→系数</td><td>MOD-003</td></tr>
+<tr><td>承运商 Carrier</td><td>外部账号，签运输合同</td><td>MOD-004</td></tr>
+<tr><td>个体司机 IndepDriver</td><td>独立承运主体，不签合同、一车一议价</td><td>MOD-004</td></tr>
+<tr><td>司机 Driver / 车辆 Vehicle</td><td>承运主体下属执行资源</td><td>MOD-004</td></tr>
+<tr><td>运输合同 Contract</td><td>台账+合同价（中标价），油价联动生成新价版</td><td>MOD-004</td></tr>
+<tr><td>订单 Order</td><td>上游发货计划、幂等去重</td><td>MOD-005</td></tr>
+<tr><td>运单 Waybill</td><td>承运主体配载后生成，12 态，存价格版本/议价</td><td>MOD-005</td></tr>
+<tr><td>异常事件 Exception</td><td>类型/规则/派单/定责/闭环闸门</td><td>MOD-006</td></tr>
+<tr><td>成本条目 CostItem</td><td>报价规则生成 + 异常事件生成，账单金额由其汇总</td><td>MOD-007</td></tr>
+<tr><td>成本账单 CostBill</td><td>账期账单，附价格版本引用</td><td>MOD-007</td></tr>
+<tr><td>对账单 Reconcile</td><td>承运商在线对账确认（唯一写动作）</td><td>MOD-007</td></tr>
+<tr><td>支付提报 PayRequest / 核销记录 Settlement</td><td>ERP 后置，手工兜底记录</td><td>MOD-007</td></tr>
+<tr><td>导出任务 ExportTask</td><td><code>infra_task</code> 异步任务</td><td>平台统一</td></tr>
+</tbody></table>
+<h3>2. 实体关系</h3>
+<pre><code>Tenant ─1:N─ Dept ─1:N─ User ─N:M─ Role
+Tenant ─1:N─ Project(5级树) ─1:N─ Order
+Project ─1:N─ Route / WorkRule / OilFactor
+OilPriceVersion ─1:N─ OilFactor命中 ─1:N─ Contract新价版
+Carrier ─1:N─ Contract ─1:N─ ContractPriceVersion
+IndepDriver ─1:N─ Waybill（一车一议价，无合同）
+Order ─1:N─ Waybill（拆/合单）
+Waybill ─1:N─ CostItem ─N:1─ CostBill
+Waybill ─1:N─ Exception ─0..1:N─ CostItem（异常增减项）
+CostBill ─1:1─ Reconcile ─0..1─ PayRequest ─0..1─ Settlement
+All ── tenant_id 强隔离 ──&gt; Tenant</code></pre>
+<p>关键约束：关联一律通过 ID + <code>tenant_id</code>，不跨租户引用；订单/运单/账单为业务单据主链，逻辑删除不物理删。</p>
+<h3>3. 数据字典</h3>
+<table><thead><tr><th>字典</th><th>取值</th><th>保护级别</th></tr></thead><tbody>
+<tr><td>运单状态</td><td>待分单→待配载→待派车→待到车→待装车→待发车→待到货→待卸货→待签收→待回单提交→待回单确认→已完成（12 态）</td><td><strong>核心只读，不可页面改</strong></td></tr>
+<tr><td>承运主体类型</td><td>承运商公司 / 个体司机</td><td>核心只读</td></tr>
+<tr><td>取价方式</td><td>合同价版本 / 一车一议价</td><td>核心只读</td></tr>
+<tr><td>异常类型 / 等级</td><td>业务配置</td><td>运营可维护</td></tr>
+<tr><td>作业要求项</td><td>租户+项目配置</td><td>运营可维护</td></tr>
+<tr><td>对立面名称</td><td>无应收、无毛利、无温控、无作废态、无 13/14 态</td><td>禁止出现</td></tr>
+</tbody></table>
+<h3>4. 关键字段</h3>
+<table><thead><tr><th>实体</th><th>关键字段</th><th>约束</th></tr></thead><tbody>
+<tr><td>所有业务表</td><td><code>tenant_id</code></td><td>非空，中间件强注入，ignore 表为零</td></tr>
+<tr><td>订单</td><td><code>external_no</code>（上游单号）</td><td>租户内幂等键，唯一索引(tenant_id, external_no)</td></tr>
+<tr><td>运单</td><td><code>state</code>, <code>price_version_id</code> / <code>negotiated_price</code>, <code>snapshot_*</code></td><td>状态唯一来源；快照不可改</td></tr>
+<tr><td>合同价版本</td><td><code>version_no</code>, <code>effective_from/to</code>, <code>source_oil_version_id</code></td><td>按生效期生效，不追溯已出账单</td></tr>
+<tr><td>油价版本</td><td><code>source=CRAWLER_GOV</code>, <code>crawl_time</code>, <code>effective_date</code></td><td>官网爬虫来源留痕</td></tr>
+<tr><td>成本条目</td><td><code>source=QUOTE/RULE 或 EXCEPTION</code>, <code>amount</code></td><td>账单金额由条目汇总，禁止直接改账单总额</td></tr>
+<tr><td>金额字段</td><td><code>decimal(18,4)</code></td><td>禁用 double，过程不舍结果舍</td></tr>
+<tr><td>审计字段</td><td><code>creator/create_time/updater/update_time/deleted</code></td><td>底座自动填充</td></tr>
+</tbody></table>
+<h3>5. 主键与关联关系</h3>
+<ul>
+<li>主键：雪花 ID（芋道底座策略），业务编码租户内唯一（租户编码全局唯一）。</li>
+<li>外键：不强制数据库外键，应用层保证引用完整；跨模块用 ID 引用。</li>
+<li>编码：业务单据编码由 <code>单据编号规则</code> 统一生成，100 条并发不重复、不跳号；编码不复用。</li>
+</ul>
+<h3>6. 数据约束</h3>
+<ol>
+<li><strong>租户强隔离</strong>：所有业务查询自动带 <code>tenant_id</code>；禁止手写跨租户查询；集团汇总走专用接口单独鉴权。</li>
+<li><strong>12 态唯一</strong>：状态枚举集中定义，禁止新增/作废/13/14 态；每次流转写轨迹。</li>
+<li><strong>价源双轨</strong>：承运商按合同价版本、个体司机按一车一议价；运单存版本 ID 或议价记录，账单按其取价不取实时价。</li>
+<li><strong>异常闸门</strong>：异常未闭环的成本条目不得进入可结算状态。</li>
+<li><strong>快照不可变</strong>：运单/账单锁定后价格/货量快照落库，不回查主数据实时值。</li>
+<li><strong>不物理删</strong>：业务单据逻辑删除；编码不复用。</li>
+</ol>
+<h3>7. 数据生命周期</h3>
+<table><thead><tr><th>阶段</th><th>规则</th></tr></thead><tbody>
+<tr><td>创建</td><td>底座填审计字段；订单按上游单号幂等</td></tr>
+<tr><td>修改</td><td>关键操作写 <code>operatelog</code>；价格/成本变更留前后值与依据</td></tr>
+<tr><td>锁定</td><td>运单锁定、账单锁账后禁止改价改单</td></tr>
+<tr><td>归档</td><td>账单关闭后按财务年度归档；业务单据保留不删</td></tr>
+<tr><td>备份</td><td>MySQL 每日全备 + binlog，月度恢复演练</td></tr>
+</tbody></table>
+<h3>8. 数据权限</h3>
+<ul>
+<li>菜单/按钮：RBAC 三级，前后端双校验。</li>
+<li>数据：芋道五级；分公司边界靠租户，不在角色里选；多角色取最宽。</li>
+<li>承运商：外部账号挂租户内，接口强制按本承运商过滤。</li>
+<li>司机端：小程序只可见分配给自己的运单，零费用字段（接口不返回金额）。</li>
+<li>集团：平台租户不装业务数据，切租户看明细靠上下文切换，汇总走专用接口。</li>
+</ul>
+<h3>9. 数据迁移考虑</h3>
+<ul>
+<li>greenfield 新建 <code>jiafang_tms</code> 库，无历史业务数据迁移。</li>
+<li>从底座复用：租户/组织/用户/角色/字典/菜单/任务/文件表结构直接沿用，不迁移、不改造核心。</li>
+<li>主数据（项目/仓库/收货单位/货物/承运商等）如客户有 Excel 存量，通过 EasyExcel 导入 + 失败行回写，走任务中心异步。</li>
+<li>库名 <code>jiafang_tms</code> 与禾丰命名一致性待确认；若改名只改配置，不改表结构。</li>
+</ul>
+<h3>10. 模块间接口</h3>
+<table><thead><tr><th>接口基线</th><th>提供方 → 消费方</th><th>用途</th></tr></thead><tbody>
+<tr><td>API-MOD-001-001</td><td>MOD-009 → 全部</td><td>租户上下文与权限校验</td></tr>
+<tr><td>API-MOD-002-001</td><td>MOD-002 → MOD-005/PRC/CAP</td><td>项目/线路/货物/作业要求查询</td></tr>
+<tr><td>API-MOD-003-001</td><td>MOD-003 → MOD-004</td><td>油价版本与联动系数 → 新价版</td></tr>
+<tr><td>API-MOD-004-001</td><td>MOD-004 → MOD-005</td><td>运力与价格快照（合同价/议价）</td></tr>
+<tr><td>API-MOD-005-001</td><td>MOD-005 → MOD-009/DRV/EXC/RPT</td><td>运单状态与执行数据</td></tr>
+<tr><td>API-MOD-009-001</td><td>MOD-009 → MOD-005/SET</td><td>配载、司机指派、在线对账</td></tr>
+<tr><td>API-MOD-006-001</td><td>MOD-006 → MOD-007</td><td>异常闭环闸门</td></tr>
+<tr><td>API-MOD-007-001</td><td>MOD-007 → MOD-011</td><td>核销回传（接口后置，手工兜底）</td></tr>
+</tbody></table>
+<p>模块间调用走 Service 接口或事件，不直写对方表；跨模块一致性用事件+补偿，不用分布式事务。</p>
+<h3>11. 前后端接口</h3>
+<ul>
+<li>前缀：管理端/承运商端 <code>/admin-api</code>，司机端 <code>/app-api</code>，对外开放预留 <code>/open-api</code>。</li>
+<li>统一响应 <code>{ code, data, msg }</code>；分页 <code>pageNum/pageSize</code> + <code>total/list</code>，默认 10 上限 100。</li>
+<li>时间 <code>yyyy-MM-dd HH:mm:ss</code>，时区 <code>Asia/Shanghai</code>。</li>
+<li>金额 <code>BigDecimal</code> 序列化字符串或定长小数，禁 double。</li>
+<li>前端不自造状态词，12 态从字典接口只读获取。</li>
+</ul>
+<h3>12. 外部系统接口</h3>
+<table><thead><tr><th>外部</th><th>本期策略</th><th>接口基线</th><th>兜底</th></tr></thead><tbody>
+<tr><td>发改委官网</td><td><strong>一期开发</strong>：定时任务 + 爬虫抓取</td><td>API-MOD-003-002（爬虫抓取）</td><td>抓取失败告警+人工录入</td></tr>
+<tr><td>招采中标价</td><td>接口后置</td><td>API-MOD-011-001（预留）</td><td>Excel 导入</td></tr>
+<tr><td>ERP 发货计划/锁价/回传/核销</td><td>接口后置</td><td>API-MOD-011-002~006（预留）</td><td>手工建单/导出</td></tr>
+<tr><td>小禾到货预约</td><td>二期</td><td>API-MOD-011-006（预留）</td><td>线下登记</td></tr>
+<tr><td>地图/轨迹</td><td>二期</td><td>API-MOD-011-007（预留）</td><td>司机端定位</td></tr>
+</tbody></table>
+<p>外部统一适配层；超时/重试集中配置；失败不阻断主流程。</p>
+<h3>13. 请求与响应规范</h3>
+<ul>
+<li>REST + JSON；GET 查询、POST 建单、PUT 更新、DELETE 逻辑删。</li>
+<li>错误码分段：系统（1xxxx）、业务（2xxxx）、外部依赖（3xxxx）；前端按 code 提示。</li>
+<li>字段兼容：加字段不删字段；管理端/承运商端 <code>/admin-api</code> 不做 URL 版本号。</li>
+</ul>
+<h3>14. 错误码规范</h3>
+<table><thead><tr><th>段</th><th>含义</th><th>示例</th></tr></thead><tbody>
+<tr><td>1xxxx</td><td>系统级（参数/权限/租户/服务）</td><td>10001 参数错误，10003 无权限，10005 租户隔离拦截</td></tr>
+<tr><td>2xxxx</td><td>业务规则（状态/价格/异常闸门）</td><td>20001 状态非法流转，20002 无适用价格版本禁止派单，20003 异常未闭环禁止锁账</td></tr>
+<tr><td>3xxxx</td><td>外部依赖（爬虫/接口超时/降级）</td><td>30001 油价抓取失败，30002 ERP 超时</td></tr>
+</tbody></table>
+<h3>15. 认证与授权</h3>
+<ul>
+<li>管理端/承运商端：芋道 Security + token，三件套登录。</li>
+<li>司机端：小程序独立登录态，四证实名认证。</li>
+<li>每个按 id 取详情接口后端校验归属租户与权限；承运商接口按本承运商强制过滤。</li>
+<li>核心字典接口按类型保护，12 态不可页面改。</li>
+</ul>
+<h3>16. 接口版本策略</h3>
+<ul>
+<li><code>/admin-api</code>、<code>/app-api</code>：加字段不删字段，靠字段兼容，不做 URL 版本号。</li>
+<li><code>/open-api</code>（二期对外开放）：单独约定版本。</li>
+<li>破坏性变更走架构评审 + 新版本路径，不直接改已有接口。</li>
+</ul>
+<h3>17. 幂等性与重试策略</h3>
+<ul>
+<li>建单按 <code>external_no</code>（上游单号）幂等，重复请求返回首次结果。</li>
+<li>外部回传、支付类接口必须幂等。</li>
+<li>定时任务（油价爬虫、联动任务）幂等可重跑，失败告警。</li>
+<li>重试次数与超时集中配置；爬虫失败重试后仍失败则告警 + 人工录入兜底。</li>
+</ul>
+<h3>18. 基线说明</h3>
+<p>本阶段形成总体基线（实体、关系、字典、约束、权限、接口基线 ID、错误码、幂等），不要求一次性完成每个接口字段级细节；模块接口在 S3/S4 的 <code>contract*.yaml</code> 继续细化。<code>registries/apis.yaml</code> 登记接口基线 ID 与归属，<code>trace</code> 字段允许显式 <code>N/A</code>（如纯内部计算无 TC），但须写理由。</p>
+</div>
+</body>
+</html>

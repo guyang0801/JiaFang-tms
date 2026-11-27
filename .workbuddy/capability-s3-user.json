@@ -1,0 +1,10 @@
+{
+  "gate": "capability_gate",
+  "version": "1.0.0",
+  "status": "PASS",
+  "stage": "S3",
+  "config": "c:\\工作文件\\15-天枢甲方TMS2026\\project.config.yaml",
+  "registry": "c:\\工作文件\\15-天枢甲方TMS2026\\capabilities.yaml",
+  "menu": "用户管理",
+  "violations": []
+}

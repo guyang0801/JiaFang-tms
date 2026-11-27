@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>交付说明-岗位管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>交付说明 · 岗位管理</h2>
+<blockquote>S7 交付说明。本文件回答三件事：上线前必做什么、已知问题是什么、回归从哪进。</blockquote>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>首版：S7 交付说明（上线检查单/已知问题/回归入口）</td><td>已冻结</td></tr>
+</tbody></table>
+<h3>1. 交付物索引</h3>
+<table><thead><tr><th>交付物</th><th>位置</th><th>验证方式</th></tr></thead><tbody>
+<tr><td>原型（.vue 真页面 + 契约 + mock）</td><td><code>tms-frontend/src/views/system/post/</code> + <code>src/api/system/post/</code> + <code>src/mock/post.ts</code></td><td>prototype_gate PASS（0 阻断）</td></tr>
+<tr><td>前端新封装 commonStatus 四件套</td><td><code>src/constants/commonStatus.ts</code> + <code>registry/</code> + 示例</td><td>四件套齐，岗位页实际调用</td></tr>
+<tr><td>后端岗位改造（租户隔离/操作人/高级搜索/导出任务）</td><td><code>tms-backend/yudao-module-system/.../dept/</code>（Post* 六件）+ <code>PostExportTaskService</code></td><td>mvn compile 通过 + 真实后端 API 联调全通</td></tr>
+<tr><td>全局 axios 序列化修复（BUG-001）</td><td><code>tms-frontend/src/config/axios/service.ts</code></td><td>curl 判定 + 冒烟复验</td></tr>
+<tr><td>文档正本（PRD/设计/用例/记录/逐屏/清单）</td><td><code>MD文档/01-系统管理/05-岗位管理/</code>（HTML 镜像 + 导航脑图同步）</td><td>doc_layout_gate --reader PASS</td></tr>
+<tr><td>测试证据</td><td><code>测试/截图/</code>（6 张）+ <code>ui-smoke-report</code> + <code>form-validate-report</code> + <code>doc-layout-report</code></td><td>机器 JSON 归档</td></tr>
+</tbody></table>
+<h3>2. 上线前必做</h3>
+<ol>
+<li><strong>存量迁移（gap-post-tenant-migrate）</strong>：<code>UPDATE system_post SET tenant_id=&lt;归属租户&gt; WHERE tenant_id IS NULL OR tenant_id=0</code>（幂等）。当前库种子数据 tenant_id=1 无空值，判据已满足；生产库执行前需归属拍板（平台租户 or 创建人回填）。</li>
+<li><strong>菜单与权限</strong>：确认菜单管理已挂 <code>/system/post</code> 路由与 <code>system:post:*</code> 五权限码（当前 admin 超管已可见；普通角色按角色管理分配）。</li>
+<li><strong>生产构建禁 mock</strong>：按 MOCK-09/10/11 口径，<code>VITE_MOCK</code> 关闭后 post 菜单请求全部透传真实后端（登录 mock 已毕业删除，本菜单 mock 仅页面级联调用）。</li>
+<li><strong>SQL 确认</strong>：<code>system_post.tenant_id</code> 列存在于目标库（本库已确认）。</li>
+</ol>
+<h3>3. 已知问题</h3>
+<table><thead><tr><th>#</th><th>问题</th><th>状态</th><th>归属</th></tr></thead><tbody>
+<tr><td>1</td><td>BUG-001（axios 点号下标序列化）已修复，但<strong>租户/用户菜单的后端 conditions 绑定需按新口径复验</strong>（同受影响）</td><td>待各菜单会话复验</td><td>租户/用户 owner</td></tr>
+<tr><td>2</td><td>逐屏清单 D1：空提交仅 2 条提示（状态默认「启用」）系合法默认值，非缺陷</td><td>无需处理</td><td>—</td></tr>
+<tr><td>3</td><td>运行后端为本轮拉起的 dev 实例（<code>server-s6-restart.log</code>），生产部署按标准打包流程</td><td>正常</td><td>运维</td></tr>
+</tbody></table>
+<h3>4. 回归入口</h3>
+<ul>
+<li>冒烟 plan：<code>MD文档/01-系统管理/05-岗位管理/测试/ui-smoke-plan-岗位管理.json</code></li>
+</ul>
+<p>执行：<code>node ui_smoke_gate.mjs --plan &lt;plan&gt; --base-url http://127.0.0.1:5175 --pw-path &lt;playwright-core&gt;</code></p>
+<ul>
+<li>表单门禁：<code>node form_validate_gate.mjs --url .../system/post --pre-steps &lt;登录+开抽屉&gt; --submit &quot;button:has-text(&#x27;确 定&#x27;)&quot; --min-errors 2 --expect-title 宝奇平台</code></li>
+<li>用例集：<code>测试用例-岗位管理.md</code>（TC-001~012）+ <code>cases.json</code></li>
+<li>后端回归要点：分页含 creatorName、keyword/conditions 绑定、导出任务三接口、租户隔离（TenantBaseDO）</li>
+</ul>
+</div>
+</body>
+</html>

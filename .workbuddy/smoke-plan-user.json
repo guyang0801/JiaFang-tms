@@ -1,0 +1,193 @@
+{
+  "name": "用户管理-S6冒烟",
+  "pageerror_whitelist": [
+    "ResizeObserver loop"
+  ],
+  "expect_requests": [
+    "/admin-api/system/user/page",
+    "/admin-api/system/dept/simple-list",
+    "/admin-api/system/post/simple-list",
+    "/admin-api/system/role/simple-list"
+  ],
+  "forbid_requests": [],
+  "assert_no_mock": true,
+  "steps": [
+    {
+      "action": "goto",
+      "path": "/login"
+    },
+    {
+      "action": "fill",
+      "selector": "input[placeholder='请输入分公司编码']",
+      "value": "JH-HEAD"
+    },
+    {
+      "action": "fill",
+      "selector": "input[placeholder='请输入账号']",
+      "value": "admin"
+    },
+    {
+      "action": "fill",
+      "selector": "input[placeholder='请输入密码']",
+      "value": "admin123"
+    },
+    {
+      "action": "click",
+      "selector": "button.login-submit-btn"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "goto",
+      "path": "/system/user"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert_text",
+      "selector": "body",
+      "contains": "新增账号"
+    },
+    {
+      "action": "assert_text",
+      "selector": "body",
+      "contains": "组织架构"
+    },
+    {
+      "action": "screenshot",
+      "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/用户管理/s6-01-list.png"
+    },
+    {
+      "action": "click",
+      "selector": "button:has-text('高级搜索')"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert_visible",
+      "selector": ".el-drawer:visible"
+    },
+    {
+      "action": "screenshot",
+      "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/用户管理/s6-02-advanced.png"
+    },
+    {
+      "action": "click",
+      "selector": ".el-drawer:visible .el-drawer__close-btn"
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "click",
+      "selector": "button:has-text('列设置')"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "screenshot",
+      "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/用户管理/s6-03-columns.png"
+    },
+    {
+      "action": "click",
+      "selector": ".el-drawer:visible button:has-text('取消')"
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "click",
+      "selector": "button:has-text('批量开号')"
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "assert_visible",
+      "selector": ".el-drawer:visible"
+    },
+    {
+      "action": "screenshot",
+      "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/用户管理/s6-04-import.png"
+    },
+    {
+      "action": "click",
+      "selector": ".el-drawer:visible button:has-text('取 消')"
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "click",
+      "selector": "button:has-text('新增账号')"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert_visible",
+      "selector": ".el-drawer:visible"
+    },
+    {
+      "action": "screenshot",
+      "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/用户管理/s6-05-form.png"
+    },
+    {
+      "action": "click",
+      "selector": ".el-drawer:visible button:has-text('取 消')"
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "click",
+      "selector": "button:has-text('导出')"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert_visible",
+      "selector": ".el-dialog"
+    },
+    {
+      "action": "screenshot",
+      "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/用户管理/s6-06-export-confirm.png"
+    },
+    {
+      "action": "click",
+      "selector": ".el-dialog button:has-text('取 消')"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "click",
+      "selector": "text=天津分公司 >> nth=0"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "screenshot",
+      "path": "c:/工作文件/15-天枢甲方TMS2026/测试证据/用户管理/s6-07-tree-filter.png"
+    }
+  ]
+}

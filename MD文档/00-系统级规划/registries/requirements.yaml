@@ -1,0 +1,663 @@
+# 需求 Registry（机器真相源）
+# 来源：客户原始 TMS系统功能清单_V3.0_融合版.xlsx（9 sheet / 105 项）
+# 生成方式：从 xlsx 机械提取；用户裁决与待请示冲突以 note/status 标记
+schema_version: 1
+system_baseline: SYS-1.0.0
+requirements:
+  - id: REQ-001
+    title: "多租户与分子公司独立运营"
+    priority: P0
+    roles: ["物流部管理员"]
+    source: "客户原始清单 V3.0/M0-01"
+    acceptance: "3 个分公司同时下单互不可见；集团账号可汇总查看全部；某公司修改配置不影响其他公司。"
+  - id: REQ-002
+    title: "子账号与业务组/片区分权"
+    priority: P0
+    roles: ["物流部管理员", "分公司对接人"]
+    source: "客户原始清单 V3.0/M0-02"
+    acceptance: "同一公司两个子账号按片区登录，列表、导出、搜索数据均不重叠；跨片区单号搜索无结果。"
+  - id: REQ-003
+    title: "业务字典与扩展字段配置"
+    priority: P0
+    roles: ["物流部管理员"]
+    source: "客户原始清单 V3.0/M0-03"
+    acceptance: "新增字典值后订单页立即可选；扩展字段可配中文名称、是否必填，且随订单导出。"
+  - id: REQ-004
+    title: "统一消息中心"
+    priority: P0
+    roles: ["物流部管理员"]
+    source: "客户原始清单 V3.0/M0-04"
+    acceptance: "预警事件发生后企微群 10 秒内收到消息；消息含单号与超限值；发送记录可查可重发。"
+  - id: REQ-005
+    title: "接口日志与失败重试"
+    priority: P1
+    roles: ["系统管理员"]
+    source: "客户原始清单 V3.0/M0-05"
+    acceptance: "人为断开接口后产生失败日志；恢复后一键补推成功；日志保留≥180 天。"
+  - id: REQ-006
+    title: "单据编号规则"
+    priority: P1
+    roles: ["系统管理员"]
+    source: "客户原始清单 V3.0/M0-06"
+    acceptance: "并发创建 100 条单号不重复、不跳号；修改规则后仅对新单生效。"
+  - id: REQ-007
+    title: "组织架构维护"
+    priority: P0
+    roles: ["物流部管理员"]
+    source: "客户原始清单 V3.0/M1-01"
+    acceptance: "分公司层级建立正确；组织停用后其下账号不可登录；调整上级后数据归属同步变化。"
+  - id: REQ-008
+    title: "账号管理与批量开号"
+    priority: P0
+    roles: ["物流部管理员"]
+    source: "客户原始清单 V3.0/M1-02"
+    acceptance: "新建账号能收到通知短信并成功登录；批量开 100 个号不报错；停用后立即无法登录。"
+  - id: REQ-009
+    title: "角色与功能权限"
+    priority: P0
+    roles: ["物流部管理员"]
+    source: "客户原始清单 V3.0/M1-03"
+    acceptance: "不同角色登录后菜单与按钮差异正确；越权接口被拦截并写审计日志。"
+  - id: REQ-010
+    title: "数据权限隔离"
+    priority: P0
+    roles: ["物流部管理员"]
+    source: "客户原始清单 V3.0/M1-04"
+    acceptance: "用 A 公司账号查列表、搜单号、导出 Excel、调接口，均无法获得 B 公司数据。"
+  - id: REQ-011
+    title: "承运商与外部账号管理"
+    priority: P0
+    roles: ["物流部管理员", "承运商"]
+    source: "客户原始清单 V3.0/M1-05"
+    acceptance: "承运商 A 登录只能看到自己的派车单与账单；访问他人单号返回无权限。"
+  - id: REQ-012
+    title: "合同台账（托运/承运两类）"
+    priority: P0
+    roles: ["物流部商务", "财务结算"]
+    source: "客户原始清单 V3.0/M2-01"
+    acceptance: "两类合同分表管理；到期自动置为失效；合同与线路、客户、承运商可关联查询。"
+  - id: REQ-013
+    title: "合同生效失效与续签提醒"
+    priority: P1
+    roles: ["物流部商务"]
+    source: "客户原始清单 V3.0/M2-02"
+    acceptance: "合同到期前 30 天产生提醒；失效合同下单时提示无有效合同并阻断。"
+  - id: REQ-014
+    title: "客户结算参考价（无应收语义）"
+    priority: P0
+    roles: ["物流部商务", "财务结算"]
+    source: "客户原始清单 V3.0/M2-03"
+    acceptance: "同线路不同生效期参考价正确；下单时可带出并锁定快照；不产生应收账、不做应收对账。"
+    note: "用户裁决：甲方无应收是铁律；菜单保留但改为客户结算参考价，不产生应收账（2026-11-25）"
+  - id: REQ-015
+    title: "承运商合同价（应付单价）"
+    priority: P0
+    roles: ["物流部商务"]
+    source: "客户原始清单 V3.0/M2-04"
+    acceptance: "应付金额 100% 由合同价算出，不依赖人工填数；同一派车单改价留痕。"
+  - id: REQ-016
+    title: "报价母版库"
+    priority: P0
+    roles: ["物流部商务"]
+    source: "客户原始清单 V3.0/M2-05"
+    acceptance: "选模板后只需填 3-5 个参数即可生成新价；母版修改不影响已生效价格。"
+  - id: REQ-017
+    title: "线路与里程基础数据"
+    priority: P0
+    roles: ["物流部调度"]
+    source: "客户原始清单 V3.0/M2-06"
+    acceptance: "线路里程与地图测距偏差≤5%；下单选线路后自动带出里程与参考时效。"
+  - id: REQ-018
+    title: "油价联动与运价调整"
+    priority: P1
+    roles: ["物流部商务"]
+    source: "客户原始清单 V3.0/M2-07"
+    acceptance: "录入新油价后系统给出调价幅度与影响金额；调价需审批后生效并留版本。"
+  - id: REQ-019
+    title: "报价试算（无毛利）"
+    priority: P1
+    roles: ["物流部商务"]
+    source: "客户原始清单 V3.0/M2-08"
+    acceptance: "试算结果与实际账单一致性 100%；可导出对比表；不测算毛利、不展示毛利字段。"
+    note: "用户裁决：不做毛利；保留报价试算，去掉毛利测算与毛利字段（2026-11-25）"
+  - id: REQ-020
+    title: "运输订单创建"
+    priority: P0
+    roles: ["分公司业务员", "物流部"]
+    source: "客户原始清单 V3.0/M3-01"
+    acceptance: "一张多货物明细订单可正常保存；必填校验完整；保存后状态为“新建”。"
+    note: "用户裁决 b：订单创建去掉温控要求字段，其余字段不变（2026-11-25）"
+
+  - id: REQ-021
+    title: "订单批量导入与上游单号关联"
+    priority: P0
+    roles: ["分公司业务员"]
+    source: "客户原始清单 V3.0/M3-02"
+    acceptance: "导入 500 行 3 分钟内完成并给出成功/失败明细；重复上游单号不生成重复订单。"
+  - id: REQ-022
+    title: "货物明细与包装信息"
+    priority: P0
+    roles: ["分公司业务员"]
+    source: "客户原始清单 V3.0/M3-03"
+    acceptance: "多行货物自动汇总总重量/总体积；修改明细后汇总同步更新。"
+  - id: REQ-023
+    title: "收发货地址与时间窗"
+    priority: P0
+    roles: ["分公司业务员"]
+    source: "客户原始清单 V3.0/M3-04"
+    acceptance: "选择站点后自动带出地址与联系人；时间窗倒挂时禁止保存。"
+  - id: REQ-024
+    title: "温控与货值等特殊属性"
+    priority: P1
+    roles: ["分公司业务员"]
+    source: "客户原始清单 V3.0/M3-05"
+    acceptance: "设定温控范围后，超温自动触发异常；未设温控的订单不参与温度监控。"
+    status: descoped
+    note: "用户裁决 b：温控全部不做（含硬件接入、人工填报字段）；货值/货品类型并入货物明细 REQ-022（2026-11-25）"
+  - id: REQ-025
+    title: "订单审核与撤销审核"
+    priority: P0
+    roles: ["分公司对接人"]
+    source: "客户原始清单 V3.0/M3-06"
+    acceptance: "未审核订单无法派车；撤销审核后状态与可编辑性正确恢复。"
+  - id: REQ-026
+    title: "订单变更、关闭与收货日期修正"
+    priority: P0
+    roles: ["分公司业务员"]
+    source: "客户原始清单 V3.0/M3-07"
+    acceptance: "变更后已生成的派车单同步提示冲突；关闭订单需填原因并进入审计日志。"
+  - id: REQ-027
+    title: "订单转运单（拆单/合单）"
+    priority: P0
+    roles: ["物流部调度"]
+    source: "客户原始清单 V3.0/M3-08"
+    acceptance: "拆单后各运单货量之和等于原订单；合单后可追溯每张原始订单。"
+  - id: REQ-028
+    title: "客户询价与在线报价"
+    priority: P1
+    roles: ["物流部商务"]
+    source: "客户原始清单 V3.0/M3-09"
+    acceptance: "询价单状态流转完整（待报价/已报价/已转单）；报价有效期控制。"
+  - id: REQ-029
+    title: "订单全程状态跟踪"
+    priority: P0
+    roles: ["全部角色"]
+    source: "客户原始清单 V3.0/M3-10"
+    acceptance: "任一单号可在一个页面看到全链路节点时间；状态与实际操作一致，不出现跳跃。"
+  - id: REQ-030
+    title: "配送计划编制"
+    priority: P1
+    roles: ["物流部调度"]
+    source: "客户原始清单 V3.0/M4-01"
+    acceptance: "计划页可看到当日待运量与已排量；超载时给出阻断提示。"
+  - id: REQ-031
+    title: "干线计划"
+    priority: P1
+    roles: ["物流部调度"]
+    source: "客户原始清单 V3.0/M4-02"
+    acceptance: "周期计划可一次生成未来 7 天派车单；班期变更同步提示。"
+  - id: REQ-032
+    title: "派车单管理"
+    priority: P0
+    roles: ["物流部调度"]
+    source: "客户原始清单 V3.0/M4-03"
+    acceptance: "派车单可关联多张运单；删除派车单后运单回到待调度池。"
+  - id: REQ-033
+    title: "排线算法包接口契约"
+    priority: P1
+    roles: ["开发团队"]
+    source: "客户原始清单 V3.0/M4-04"
+    acceptance: "用 Mock 算法跑通端到端；替换算法包不改平台代码；接口有版本号与超时降级。"
+  - id: REQ-034
+    title: "智能排线-策略与参数配置"
+    priority: P2
+    roles: ["物流部调度", "算法工程师"]
+    source: "客户原始清单 V3.0/M4-05"
+    acceptance: "同一批订单切换两套策略，结果差异符合预期；参数改动留版本可回滚。"
+  - id: REQ-035
+    title: "智能排线-运力池与执行排线"
+    priority: P2
+    roles: ["物流部调度"]
+    source: "客户原始清单 V3.0/M4-06"
+    acceptance: "40 单饲料订单可排出 ≤8 车且总里程最优；排线耗时≤60 秒；结果可人工微调后发布。"
+  - id: REQ-036
+    title: "固定线路与预设线路"
+    priority: P0
+    roles: ["物流部调度"]
+    source: "客户原始清单 V3.0/M4-07"
+    acceptance: "套用固定线路后地址、里程、单价自动带出；线路变更不影响历史单。"
+  - id: REQ-037
+    title: "承运商接单确认（按用户裁决调整）"
+    priority: P0
+    roles: ["物流部调度", "承运商"]
+    source: "客户原始清单 V3.0/M4-08"
+    acceptance: "禾丰指派即生效，不设待接单池/超时回池；原清单“待接单池与自动追加”口径已按用户 2026-11-25 裁决移除"
+    note: "用户裁决 Q2"
+  - id: REQ-038
+    title: "承运商接单与排车（不可拒单）"
+    priority: P0
+    roles: ["物流部调度", "承运商"]
+    source: "客户原始清单 V3.0/M4-09"
+    acceptance: "承运商不得拒单或退回；禾丰指派后由承运商自主排车、派司机；原清单“拒单（填原因）”口径已按用户 2026-11-25 裁决移除"
+    note: "用户裁决 Q2"
+  - id: REQ-039
+    title: "司机与车辆指派"
+    priority: P0
+    roles: ["承运商调度", "物流部调度"]
+    source: "客户原始清单 V3.0/M4-10"
+    acceptance: "证件过期司机不可指派；车辆载重不足时提示；换车记录可追溯。"
+  - id: REQ-040
+    title: "批量调度与改派"
+    priority: P1
+    roles: ["物流部调度"]
+    source: "客户原始清单 V3.0/M4-11"
+    acceptance: "批量 50 单派单 1 分钟内完成；撤销调度后单据状态与运力占用同步释放。"
+  - id: REQ-041
+    title: "调度看板与未调度预警"
+    priority: P0
+    roles: ["物流部调度"]
+    source: "客户原始清单 V3.0/M4-12"
+    acceptance: "早 8 点未调度单据自动预警；看板数字与实际待调度量一致。"
+  - id: REQ-042
+    title: "运力资源池"
+    priority: P0
+    roles: ["物流部调度", "承运商"]
+    source: "客户原始清单 V3.0/M4-13"
+    acceptance: "新增车辆后可立即被派单选中；证件到期前 30 天提醒。"
+  - id: REQ-043
+    title: "司机小程序接单与节点打卡"
+    priority: P0
+    roles: ["司机"]
+    source: "客户原始清单 V3.0/M5-01"
+    acceptance: "7 个节点打卡完整；定位偏移>500 米时标记异常；打卡时间不可手工修改。"
+  - id: REQ-044
+    title: "提货作业与拍照/铅封"
+    priority: P0
+    roles: ["司机", "承运商"]
+    source: "客户原始清单 V3.0/M5-02"
+    acceptance: "必传项未传时无法发车；照片带水印（时间/地点/单号）且不可替换。"
+  - id: REQ-045
+    title: "送货签收与电子回单"
+    priority: P0
+    roles: ["司机", "收货方"]
+    source: "客户原始清单 V3.0/M5-03"
+    acceptance: "签收后回单状态实时变“已回单”；数量差异自动生成异常；回单可下载 PDF。"
+    note: "用户裁决 b：签收去掉收货温度字段，实收数量/破损拒收/电子回单保留（2026-11-25）"
+
+  - id: REQ-046
+    title: "纸面回单回收与核销"
+    priority: P1
+    roles: ["分公司内勤"]
+    source: "客户原始清单 V3.0/M5-04"
+    acceptance: "可筛出“未回单”清单并计算逾期天数；上传后状态变“已回收”。"
+  - id: REQ-047
+    title: "在途轨迹采集与回放"
+    priority: P0
+    roles: ["物流部调度"]
+    source: "客户原始清单 V3.0/M5-05"
+    acceptance: "轨迹点数与里程合理；中断≥30 分钟自动标红；回放可看到每个打卡点。"
+  - id: REQ-048
+    title: "地图监控与电子围栏"
+    priority: P0
+    roles: ["物流部调度"]
+    source: "客户原始清单 V3.0/M5-06"
+    acceptance: "地图 30 秒刷新；围栏外签收 100% 生成异常；车辆数统计与实际一致。"
+    note: "用户裁决 b：地图监控去掉超温车辆展示，在途车辆/异常车辆/围栏判定保留（2026-11-25）"
+
+  - id: REQ-049
+    title: "温控数据采集与曲线"
+    priority: P1
+    roles: ["物流部调度", "质量"]
+    source: "客户原始清单 V3.0/M5-07"
+    acceptance: "超温段在地图上可定位；上传间隔不达标计入承运商考核。"
+    status: descoped
+    note: "用户裁决 b：温控全部不做，不做第三方采集与温度曲线（2026-11-25）"
+  - id: REQ-050
+    title: "时效监控（迟到/等待/超时）"
+    priority: P0
+    roles: ["物流部调度"]
+    source: "客户原始清单 V3.0/M5-08"
+    acceptance: "迟到阈值可配；异常生成时间与实际差值一致；可按承运商统计迟到率。"
+  - id: REQ-051
+    title: "实际里程、吨公里与满载率"
+    priority: P1
+    roles: ["物流部调度", "财务"]
+    source: "客户原始清单 V3.0/M5-09"
+    acceptance: "实际里程与地图测距偏差≤8%；满载率算法公式在页面可见。"
+  - id: REQ-052
+    title: "作业要求按客户/货主配置"
+    priority: P0
+    roles: ["物流部管理员", "质量"]
+    source: "客户原始清单 V3.0/M5-10"
+    acceptance: "不同客户下单后司机端必传项不同；新增要求无需发版。"
+  - id: REQ-053
+    title: "弱网离线与补传"
+    priority: P1
+    roles: ["司机"]
+    source: "客户原始清单 V3.0/M5-11"
+    acceptance: "飞行模式打卡后恢复网络 3 分钟内自动补传；时间戳为实际作业时间。"
+  - id: REQ-054
+    title: "异常类型配置"
+    priority: P0
+    roles: ["物流部管理员"]
+    source: "客户原始清单 V3.0/M6-01"
+    acceptance: "新增类型后上报页立即可选；级别影响预警渠道（严重必发短信）。"
+    note: "用户裁决 b：异常类型配置去掉温度归类，作业/单据/时效归类保留（2026-11-25）"
+
+  - id: REQ-055
+    title: "自动监控规则"
+    priority: P1
+    roles: ["物流部管理员"]
+    source: "客户原始清单 V3.0/M6-02"
+    acceptance: "超温 2℃与 5℃触发不同等级；策略可预览命中单据再启用。"
+    note: "用户裁决 b：自动监控规则去掉温度监控类型及 2℃/5℃ 阈值示例，时效/异常/停留保留（2026-11-25）"
+
+  - id: REQ-056
+    title: "异常自动生成与分级预警"
+    priority: P1
+    roles: ["系统", "物流部调度"]
+    source: "客户原始清单 V3.0/M6-03"
+    acceptance: "超温、迟到、围栏外签收三类自动生成率 100%；同类事件 1 小时内合并为一条。"
+    note: "用户裁决 b：异常自动生成去掉超温类，迟到/围栏外签收保留（2026-11-25）"
+
+  - id: REQ-057
+    title: "异常人工上报"
+    priority: P0
+    roles: ["司机", "承运商", "分公司"]
+    source: "客户原始清单 V3.0/M6-04"
+    acceptance: "无派车单也可报异常；上报后调度端 1 分钟内可见。"
+  - id: REQ-058
+    title: "异常派单与限时处理"
+    priority: P0
+    roles: ["物流部调度", "承运商"]
+    source: "客户原始清单 V3.0/M6-05"
+    acceptance: "超时未处理自动升级到上级；处理过程有完整时间轴。"
+  - id: REQ-059
+    title: "责任认定与赔付"
+    priority: P1
+    roles: ["物流部调度", "财务"]
+    source: "客户原始清单 V3.0/M6-06"
+    acceptance: "认定后金额自动出现在账单“调整费用”；无认定不可扣款。"
+    note: "用户裁决 b：责任认定赔付依据去掉温度，照片/轨迹保留（2026-11-25）"
+
+  - id: REQ-060
+    title: "异常闭环与结算联动"
+    priority: P0
+    roles: ["财务结算", "物流部调度"]
+    source: "客户原始清单 V3.0/M6-07"
+    acceptance: "有未关闭异常的派车单无法生成账单；拦截原因可查。"
+  - id: REQ-061
+    title: "承运商考核评分"
+    priority: P1
+    roles: ["物流部管理员"]
+    source: "客户原始清单 V3.0/M6-08"
+    acceptance: "评分公式可配置且页面可见；排名与明细可下钻到单。"
+  - id: REQ-062
+    title: "异常处理模板与知识库"
+    priority: P2
+    roles: ["物流部调度"]
+    source: "客户原始清单 V3.0/M6-09"
+    acceptance: "模板可维护；套用后处理记录含模板编号。"
+  - id: REQ-063
+    title: "计费项与计费规则配置"
+    priority: P0
+    roles: ["财务结算", "物流部商务"]
+    source: "客户原始清单 V3.0/M7-01"
+    acceptance: "新增计费项无需发版；表达式可试算验证；规则变更留版本。"
+  - id: REQ-064
+    title: "计费引擎与运单试算"
+    priority: P0
+    roles: ["财务结算"]
+    source: "客户原始清单 V3.0/M7-02"
+    acceptance: "1000 单批量计费 5 分钟内完成；与手工核算抽样一致率 100%。"
+  - id: REQ-065
+    title: "费用分摊规则"
+    priority: P2
+    roles: ["财务结算"]
+    source: "客户原始清单 V3.0/M7-03"
+    acceptance: "分摊后各单金额之和等于总额（误差≤0.01）；分摊规则可切换。"
+  - id: REQ-066
+    title: "运单级费用明细"
+    priority: P0
+    roles: ["财务结算", "承运商"]
+    source: "客户原始清单 V3.0/M7-04"
+    acceptance: "点开金额可看到取价规则与参数；调整费用需填原因。"
+  - id: REQ-067
+    title: "应付账单生成"
+    priority: P0
+    roles: ["财务结算"]
+    source: "客户原始清单 V3.0/M7-05"
+    acceptance: "账单金额=明细合计；重复生成不重复计入；账期交叉时提示。"
+  - id: REQ-068
+    title: "应收账单生成（已裁决不做）"
+    priority: P1
+    roles: ["财务结算"]
+    source: "客户原始清单 V3.0/M7-06"
+    acceptance: "本需求裁决不做：TMS 不出应收账单、不做应收对账；ERP 对账数据支撑由 REQ-094 承担。"
+    status: descoped
+    note: "用户裁决：甲方无应收是铁律，不做应收；保留条目以维持客户原始清单 105 项基线完整，标记 descoped（2026-11-25）"
+  - id: REQ-069
+    title: "在线对账平台（承运商端）"
+    priority: P0
+    roles: ["承运商", "财务结算"]
+    source: "客户原始清单 V3.0/M7-07"
+    acceptance: "外部承运商凭链接+验证码可登录；确认后回写 TMS 状态；异议必填原因。"
+  - id: REQ-070
+    title: "对账差异与调整费用"
+    priority: P0
+    roles: ["财务结算", "承运商"]
+    source: "客户原始清单 V3.0/M7-08"
+    acceptance: "调整前后金额差异可追溯；审批通过才计入最终账单。"
+  - id: REQ-071
+    title: "账单确认与出账"
+    priority: P0
+    roles: ["财务结算"]
+    source: "客户原始清单 V3.0/M7-09"
+    acceptance: "出账后账单不可编辑；ERP 回传凭证号；失败可重推。"
+  - id: REQ-072
+    title: "税额与开票信息"
+    priority: P1
+    roles: ["财务结算"]
+    source: "客户原始清单 V3.0/M7-10"
+    acceptance: "税额=含税金额/(1+税率)*税率；税率可按承运商配置。"
+  - id: REQ-073
+    title: "锁账与反锁账"
+    priority: P1
+    roles: ["财务结算"]
+    source: "客户原始清单 V3.0/M7-11"
+    acceptance: "锁账后修改价格被阻断并提示；反锁有审批记录。"
+  - id: REQ-074
+    title: "账单导出与电子留档"
+    priority: P0
+    roles: ["财务结算", "承运商"]
+    source: "客户原始清单 V3.0/M7-12"
+    acceptance: "导出文件与页面数据一致；历史版本可查（≥3 年）。"
+  - id: REQ-075
+    title: "预付、核销与押金"
+    priority: P1
+    roles: ["财务结算"]
+    source: "客户原始清单 V3.0/M7-13"
+    acceptance: "预付余额与核销明细可对平；余额不足时派单提示。"
+  - id: REQ-076
+    title: "中标价与执行价对比"
+    priority: P0
+    roles: ["财务结算"]
+    source: "客户原始清单 V3.0/M7-14"
+    acceptance: "每张账单可导出中标价 vs 执行价对比表；差异超阈值自动标红并附原因；调整前后版本可追溯。"
+  - id: REQ-077
+    title: "我的桌面（待办卡片+地图）"
+    priority: P0
+    roles: ["全部角色"]
+    source: "客户原始清单 V3.0/M8-01"
+    acceptance: "卡片数字与列表筛选结果一致；刷新频率可配；点击卡片下钻到对应列表。"
+    note: "用户裁决 b：桌面地图去掉温度饼图，待办卡片与地图保留（2026-11-25）"
+
+  - id: REQ-078
+    title: "运输执行看板"
+    priority: P0
+    roles: ["物流部管理员"]
+    source: "客户原始清单 V3.0/M8-02"
+    acceptance: "数据 T+0 更新（≤5 分钟延迟）；可按公司/承运商筛选。"
+  - id: REQ-079
+    title: "成本与费用分析（无毛利）"
+    priority: P1
+    roles: ["物流部管理员", "财务"]
+    source: "客户原始清单 V3.0/M8-03"
+    acceptance: "口径与账单一致；按单吨成本与费用构成分析；不含毛利率；可导出透视表。"
+    note: "用户裁决：不做毛利；保留成本分析，去掉毛利率（2026-11-25）"
+  - id: REQ-080
+    title: "承运商绩效报表"
+    priority: P1
+    roles: ["物流部管理员"]
+    source: "客户原始清单 V3.0/M8-04"
+    acceptance: "报表可下钻到单；支持导出给承运商。"
+  - id: REQ-081
+    title: "自动报表与订阅推送"
+    priority: P1
+    roles: ["物流部管理员"]
+    source: "客户原始清单 V3.0/M8-05"
+    acceptance: "定时任务准时执行；失败有告警；收件人可自助订阅。"
+  - id: REQ-082
+    title: "自定义报表取数"
+    priority: P2
+    roles: ["物流部管理员"]
+    source: "客户原始清单 V3.0/M8-06"
+    acceptance: "常用 10 张报表可零代码配置；权限沿用数据权限。"
+  - id: REQ-083
+    title: "数据导出与操作审计"
+    priority: P0
+    roles: ["全部角色"]
+    source: "客户原始清单 V3.0/M8-07"
+    acceptance: "导出内容与筛选一致；敏感字段（手机号）按权限脱敏。"
+  - id: REQ-084
+    title: "集团 ERP（SAP/金蝶）对接"
+    priority: P0
+    roles: ["开发团队", "财务"]
+    source: "客户原始清单 V3.0/M9-01"
+    acceptance: "四类接口成功率≥99%；失败自动重试并告警；字段映射文档齐全。"
+  - id: REQ-085
+    title: "中交兴路/北斗轨迹对接"
+    priority: P1
+    roles: ["开发团队"]
+    source: "客户原始清单 V3.0/M9-02"
+    acceptance: "轨迹补齐后里程计算连续；接口异常不影响主流程（降级为仅小程序轨迹）。"
+  - id: REQ-086
+    title: "车辆管理平台对接"
+    priority: P2
+    roles: ["开发团队"]
+    source: "客户原始清单 V3.0/M9-03"
+    acceptance: "车辆档案每日同步；过期车辆自动置为不可派单。"
+  - id: REQ-087
+    title: "充电桩平台对接"
+    priority: P2
+    roles: ["开发团队"]
+    source: "客户原始清单 V3.0/M9-04"
+    acceptance: "充电记录可关联到车次；缺失时排线按默认电价估算。"
+  - id: REQ-088
+    title: "维修平台对接"
+    priority: P2
+    roles: ["开发团队"]
+    source: "客户原始清单 V3.0/M9-05"
+    acceptance: "维修中的车辆在运力池置灰不可选。"
+  - id: REQ-089
+    title: "地图与路径规划服务"
+    priority: P0
+    roles: ["开发团队"]
+    source: "客户原始清单 V3.0/M9-07"
+    acceptance: "常用地址解析成功率≥98%；测距接口 P95≤500ms。"
+  - id: REQ-090
+    title: "电子签章与回单存证"
+    priority: P2
+    roles: ["开发团队", "财务"]
+    source: "客户原始清单 V3.0/M9-08"
+    acceptance: "签章文件可验签；存证哈希可查。"
+  - id: REQ-091
+    title: "招采系统对接（中标价格同步）"
+    priority: P0
+    roles: ["开发团队", "物流部商务"]
+    source: "客户原始清单 V3.0/M9-09"
+    acceptance: "中标价自动入库并生成承运商合同价；改标/废标同步更新；无中标价线路下单时明确提示走特批。"
+  - id: REQ-092
+    title: "ERP 发货计划与订单推送"
+    priority: P0
+    roles: ["开发团队", "分公司对接人"]
+    source: "客户原始清单 V3.0/M9-10"
+    acceptance: "ERP 计划 5 分钟内生成订单且字段完整；重复推送幂等去重；失败可在接口日志中补推。"
+  - id: REQ-093
+    title: "ERP 中标价锁定与执行价回传"
+    priority: P0
+    roles: ["开发团队", "财务结算"]
+    source: "客户原始清单 V3.0/M9-11"
+    acceptance: "运单价格快照与中标价一致且不可改；执行数据回传成功率≥99%；差异明细 ERP 可见。"
+  - id: REQ-094
+    title: "ERP 对账与付款核销协同"
+    priority: P0
+    roles: ["财务结算", "开发团队"]
+    source: "客户原始清单 V3.0/M9-12"
+    acceptance: "对账数据与 TMS 账单一致；付款核销状态回传后账单自动关闭；差异可逐单追溯。"
+  - id: REQ-095
+    title: "小禾到货小程序对接（预约卸货排队）"
+    priority: P1
+    roles: ["开发团队", "司机"]
+    source: "客户原始清单 V3.0/M9-13"
+    acceptance: "预约推送成功率≥99%；排队状态 5 分钟内回写；等待时长可计入装卸等待异常与费用。"
+  - id: REQ-096
+    title: "司机小程序"
+    priority: P0
+    roles: ["司机"]
+    source: "客户原始清单 V3.0/M10-01"
+    acceptance: "安卓/iOS 主流程可用；首页 3 秒内加载；弱网可操作核心节点。"
+  - id: REQ-097
+    title: "承运商 Web 端/小程序"
+    priority: P0
+    roles: ["承运商"]
+    source: "客户原始清单 V3.0/M10-02"
+    acceptance: "承运商全流程可自助完成，无需线下电话；操作留痕。"
+  - id: REQ-098
+    title: "管理端移动审批"
+    priority: P1
+    roles: ["物流部管理员", "分公司对接人"]
+    source: "客户原始清单 V3.0/M10-03"
+    acceptance: "审批与 PC 端状态同步；支持企微工作台进入。"
+  - id: REQ-099
+    title: "移动端消息与待办"
+    priority: P1
+    roles: ["全部角色"]
+    source: "客户原始清单 V3.0/M10-04"
+    acceptance: "待办数与 PC 一致；点击直达处理页。"
+  - id: REQ-100
+    title: "用户登录与安全策略"
+    priority: P0
+    roles: ["系统管理员"]
+    source: "客户原始清单 V3.0/M11-01"
+    acceptance: "连续 5 次错误锁定 30 分钟；异地登录提醒。"
+  - id: REQ-101
+    title: "操作日志与审计"
+    priority: P0
+    roles: ["系统管理员"]
+    source: "客户原始清单 V3.0/M11-02"
+    acceptance: "关键操作 100% 留痕；日志不可删除，保留≥3 年。"
+  - id: REQ-102
+    title: "定时任务与数据归档"
+    priority: P1
+    roles: ["系统管理员"]
+    source: "客户原始清单 V3.0/M11-03"
+    acceptance: "归档后历史查询仍可用（走归档库）；任务失败 5 分钟内告警。"
+  - id: REQ-103
+    title: "系统监控与告警"
+    priority: P1
+    roles: ["系统管理员"]
+    source: "客户原始清单 V3.0/M11-04"
+    acceptance: "核心接口成功率低于 99% 触发告警；告警可发企微群。"
+  - id: REQ-104
+    title: "功能开关与灰度发布"
+    priority: P2
+    roles: ["系统管理员"]
+    source: "客户原始清单 V3.0/M11-05"
+    acceptance: "开关切换 1 分钟内生效；灰度范围可配。"
+  - id: REQ-105
+    title: "数据备份与容灾"
+    priority: P1
+    roles: ["系统管理员"]
+    source: "客户原始清单 V3.0/M11-06"
+    acceptance: "演练恢复成功；备份文件可校验。"

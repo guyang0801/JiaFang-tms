@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>逐屏对照清单-角色管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>逐屏对照清单 · 04 角色管理</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>S6 逐屏对照登记：真浏览器（vite dev :81 + 真实后端 :48080）逐屏打开，10 屏截图 + E2E 接口链路 + 表单校验门禁</td><td>已登记</td></tr>
+</tbody></table>
+<blockquote>对照对象：当前实现 <code>tms-frontend/src/views/system/role/index.vue</code>（+五抽屉组件）+ 契约 <code>contract-role.yaml</code>（12 令牌，S3 已验收）。 对照基准：<code>产品需求/产品需求-角色管理.md</code> V0.5（S2 冻结 + S3 验收「可以了」）+ <code>设计/开发设计-角色管理.md</code> V1.1（S4 已冻结）。 截图目录：<code>测试证据/角色管理/</code>。 冻结版与当前实现对照口径：S3 原型与 S5 实现同源（.vue 直出、原型即实现），差异仅为两轮评审修订与 S5 后端对接改动，均为预期变更（见差异登记）；无静默换版。</blockquote>
+<h3>一、逐屏结论</h3>
+<table><thead><tr><th>序号</th><th>屏名</th><th>结论</th><th>说明</th><th>截图/证据</th></tr></thead><tbody>
+<tr><td>1</td><td>角色列表页（真实数据）</td><td>一致</td><td>12 列与契约一致，<strong>操作人列有值</strong>（芋道源码/admin/-，updaterName</td><td></td><td>creatorName 归一）；共 15 条真实角色；内置角色直显「成员」不渲染编辑/启停/删除；分页六段齐；查询区关键字+高级搜索+重置。</td><td>测试证据/角色管理/01-角色列表页-真实数据与操作人列.png</td></tr>
+<tr><td>2</td><td>「更多」收纳菜单</td><td>一致</td><td>自定义角色操作 &gt;4：编辑/功能权限/数据权限直显，成员/启停/删除收纳进「更多」；<strong>删除项红字</strong>。</td><td>测试证据/角色管理/02-更多菜单-删除红字.png</td></tr>
+<tr><td>3</td><td>新增角色抽屉·空提交校验</td><td>一致</td><td>不填直接点「确 定」，出现校验提示「请输入角色名称」（sort/status 有默认值），窗口期内 0 个 /admin-api 请求，pageerror=0；code 只读（系统生成）。</td><td>测试证据/角色管理/03-新增抽屉-空提交校验拦截.png + <code>.workbuddy/form-validate-role.json</code>（GATE PASS）</td></tr>
+<tr><td>4</td><td>功能权限抽屉（三级树）</td><td>一致</td><td>TnPermissionTree 真实菜单树，工具行全选/展开；<strong>隐藏菜单不进树</strong>（visibleMenusOf 过滤）。</td><td>测试证据/角色管理/04-功能权限抽屉-真实菜单树.png</td></tr>
+<tr><td>5</td><td>数据权限抽屉</td><td>一致</td><td>角色简报 + 数据范围五档下拉（TnSelect）+ 指定部门树（TnPermissionTree）。</td><td>测试证据/角色管理/05-数据权限抽屉.png</td></tr>
+<tr><td>6</td><td>详情抽屉·功能权限页签</td><td>一致</td><td>上方基本信息 + 下方四页签、默认功能权限；只读树（readonly 隐藏工具行）。</td><td>测试证据/角色管理/06-详情抽屉-功能权限页签.png</td></tr>
+<tr><td>7</td><td>详情抽屉·操作日志页签</td><td>差异（预期变更）</td><td>S3 冻结版为含操作人的演示时间线；S5 按租户菜单 D-T-02「禁假数据时间线」纪律改为「<strong>待接入</strong>」占位（动作/操作人/时间/变更说明四要素口径保留，S5 审计接口联调后呈现真实记录）。改代码不改契约。</td><td>测试证据/角色管理/07-详情抽屉-操作日志待接入占位.png</td></tr>
+<tr><td>8</td><td>成员抽屉（真实数据）</td><td>一致</td><td>已挂成员 4 人（真实账号 jhgz003/肖雪 等，部门/状态齐）；<strong>首列勾选框</strong>、<strong>「批量移除」按钮</strong>（未勾选置灰）；行内移除红字；搜索区 TnSearch（showAdvanced=false）；批量添加说明为组合搜索口径。</td><td>测试证据/角色管理/08-成员抽屉-真实成员勾选列批量移除.png</td></tr>
+<tr><td>9</td><td>用户选择器（组合搜索）</td><td>一致</td><td>TnUserPicker 960px 抽屉：左侧部门树 + 关键字框（支持账号、姓名模糊搜索）+ 高级搜索按钮 + 已选计数条 + 表头全选/清空。</td><td>测试证据/角色管理/09-用户选择器-组合搜索.png</td></tr>
+<tr><td>10</td><td>选择器高级搜索抽屉</td><td>一致</td><td>TnQueryDrawer 操作符模式一字段一行：姓名/手机号（文本）、岗位/状态（枚举），条件可清空。</td><td>测试证据/角色管理/10-选择器高级搜索抽屉.png</td></tr>
+<tr><td>11</td><td>成员批量配置 E2E（真实后端）</td><td>一致</td><td>create → assign-users[1,2] → user-page(roleId 过滤,成员明细含部门) → 重复添加幂等 → remove-users → remove-user → 内置角色保护（1002002003 双向）→ delete，全链路通过；操作人填充 creatorName/updaterName 生效。</td><td><code>测试/测试记录-角色管理.md</code> §2</td></tr>
+<tr><td>12</td><td>选择器高级条件链路</td><td>一致（含已登记缺口）</td><td><code>conditions[0].field=nickname</code> 索引式绑定经 <code>/system/role/user-page</code> 透传后端解析成功；<strong>岗位筛选 postId 未在用户菜单条件白名单</strong>（gap-role-user-post-filter），前端透传后端暂忽略。</td><td><code>测试/测试记录-角色管理.md</code> §2.7</td></tr>
+</tbody></table>
+<h3>二、差异登记</h3>
+<table><thead><tr><th>屏</th><th>差异</th><th>类别与依据</th></tr></thead><tbody>
+<tr><td>详情抽屉·操作日志页签</td><td>演示时间线 → 「待接入」占位</td><td>预期变更：对齐租户菜单 D-T-02「禁假数据时间线」纪律（开发设计 V1.1 §4 评审阻塞项 5 修订）；审计接口联调后替换。</td></tr>
+</tbody></table>
+<h3>三、未观测</h3>
+<p>无（10 屏均在真实浏览器逐屏打开并截图；写链路经 E2E 接口实测）。</p>
+<h3>四、证据引用</h3>
+<ul>
+<li><code>测试证据/角色管理/01~10-*.png</code>（逐屏截图，1440×900，真实后端数据）</li>
+<li><code>.workbuddy/form-validate-role.json</code>（表单校验门禁 PASS：空提交 0 请求 + 校验提示 + pageerror=0）</li>
+<li><code>测试/测试记录-角色管理.md</code>（E2E 接口链路 + 门禁记录）</li>
+</ul>
+</div>
+</body>
+</html>

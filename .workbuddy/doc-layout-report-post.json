@@ -1,0 +1,36 @@
+{
+  "gate": "doc_layout_gate",
+  "version": "1.2.0",
+  "doc_root": ".",
+  "md_zone": "MD文档",
+  "exempt_roots": [
+    ".workbuddy/drafts",
+    "禾丰客户需求",
+    "MD文档/00-系统级规划",
+    "HTML文档",
+    "tms-frontend",
+    "tms-backend",
+    "_frameworks"
+  ],
+  "checked": {
+    "type_dirs": 32,
+    "canonical_md": 22,
+    "planning_md": 9,
+    "scanned_files": 41,
+    "reader_check": true
+  },
+  "violations": [
+    {
+      "rule": "DL7",
+      "path": "01-系统管理/03-用户管理/产品需求/产品需求-用户管理.md",
+      "message": "HTML 阅览镜像滞后于 md，当前展示为上一版（重跑 build_nav_map.py --full）"
+    },
+    {
+      "rule": "DL7",
+      "path": "01-系统管理/03-用户管理/测试/交付清单-用户管理.md",
+      "message": "HTML 阅览镜像滞后于 md，当前展示为上一版（重跑 build_nav_map.py --full）"
+    }
+  ],
+  "warnings": [],
+  "status": "FAIL"
+}

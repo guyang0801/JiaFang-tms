@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "tool": "planning_gate.mjs",
+  "sub": "impact",
+  "generated_at": "2026-11-26T08:00:14.950Z",
+  "blocking": [],
+  "warnings": [],
+  "checks": [
+    {
+      "ok": true,
+      "code": "IMPACT-DONE",
+      "msg": "影响分析完成：受影响模块 17 个"
+    }
+  ]
+}

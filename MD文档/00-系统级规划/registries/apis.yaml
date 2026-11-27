@@ -1,0 +1,133 @@
+# 接口基线 Registry（机器真相源）
+# 字段级与具体请求响应以模块 S3/S4 的 contract*.yaml 为准；此处登记接口基线 ID 与归属
+schema_version: 1
+system_baseline: SYS-1.0.0
+apis:
+  - id: API-MOD-001-001
+    module: MOD-001
+    name: 租户上下文与权限校验
+    method: GET
+    path: /admin-api/system/tenant-context
+    version: v1
+    idempotent: true
+    trace: N/A            # 平台内部上下文接口，由 S6 通用权限用例覆盖
+  - id: API-MOD-002-001
+    module: MOD-002
+    name: 项目/线路/货物/作业要求查询
+    method: GET
+    path: /admin-api/mdm/base-data
+    version: v1
+    idempotent: true
+    trace: N/A            # 主数据查询，字段级契约在 S3 contract 细化
+  - id: API-MOD-003-001
+    module: MOD-003
+    name: 油价联动生成新价版
+    method: POST
+    path: /admin-api/prc/oil-link/generate
+    version: v1
+    idempotent: true
+    trace: N/A            # 定时任务内部调用，S6 以油价联动用例覆盖
+  - id: API-MOD-004-001
+    module: MOD-004
+    name: 运力与价格快照（合同价/议价）
+    method: GET
+    path: /admin-api/cap/resource-snapshot
+    version: v1
+    idempotent: true
+    trace: N/A            # 内部快照查询，随运单生成用例覆盖
+  - id: API-MOD-005-001
+    module: MOD-005
+    name: 运单状态与执行数据同步
+    method: POST
+    path: /admin-api/trn/waybill/sync
+    version: v1
+    idempotent: true
+    trace: N/A            # 模块间事件同步，S6 以运单主链用例覆盖
+  - id: API-MOD-009-001
+    module: MOD-009
+    name: 配载/司机指派/在线对账
+    method: POST
+    path: /admin-api/car/operations
+    version: v1
+    idempotent: true
+    trace: N/A            # 承运商端写动作，S6 以对账用例覆盖
+  - id: API-MOD-006-001
+    module: MOD-006
+    name: 异常闭环闸门状态查询
+    method: GET
+    path: /admin-api/exc/closure-check
+    version: v1
+    idempotent: true
+    trace: N/A            # 内部闸门查询，随异常到结算用例覆盖
+  - id: API-MOD-007-001
+    module: MOD-007
+    name: 核销回传适配（后置）
+    method: POST
+    path: /admin-api/set/settlement/adapter
+    version: v1
+    idempotent: true
+    trace: N/A            # ERP 接口后置，本期手工兜底
+  - id: API-MOD-003-002
+    module: MOD-003
+    name: 发改委官网油价爬虫抓取（一期开发）
+    method: GET
+    path: /admin-api/ext/gov-oil-crawl
+    version: v1
+    idempotent: true
+    trace: N/A            # 定时任务爬虫，S6 以油价抓取用例覆盖
+  - id: API-MOD-011-001
+    module: MOD-011
+    name: 招采中标价同步（预留）
+    method: POST
+    path: /open-api/bid-price
+    version: v1
+    idempotent: true
+    trace: N/A            # 接口后置，本期 Excel 导入兜底
+  - id: API-MOD-011-002
+    module: MOD-011
+    name: ERP 发货计划推送（预留）
+    method: POST
+    path: /open-api/erp/plan
+    version: v1
+    idempotent: true
+    trace: N/A            # 接口后置，本期手工建单兜底
+  - id: API-MOD-011-003
+    module: MOD-011
+    name: ERP 价格锁定回传（预留）
+    method: POST
+    path: /open-api/erp/price-lock
+    version: v1
+    idempotent: true
+    trace: N/A            # 接口后置
+  - id: API-MOD-011-004
+    module: MOD-011
+    name: ERP 执行价回传（预留）
+    method: POST
+    path: /open-api/erp/price-feedback
+    version: v1
+    idempotent: true
+    trace: N/A            # 接口后置
+  - id: API-MOD-011-005
+    module: MOD-011
+    name: ERP 对账与付款核销协同（预留）
+    method: POST
+    path: /open-api/erp/settlement
+    version: v1
+    idempotent: true
+    trace: N/A            # 接口后置
+  - id: API-MOD-011-006
+    module: MOD-011
+    name: 小禾到货预约（二期）
+    method: POST
+    path: /open-api/xiaohe/appointment
+    version: v1
+    idempotent: true
+    trace: N/A            # 二期，本期线下登记兜底
+  - id: API-MOD-011-007
+    module: MOD-011
+    name: 地图与轨迹服务（二期）
+    method: GET
+    path: /open-api/map/track
+    version: v1
+    idempotent: true
+    trace: N/A            # 二期，本期司机端定位

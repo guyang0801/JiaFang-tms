@@ -1,0 +1,22 @@
+{
+  "menu": "post",
+  "generatedAt": "2026-11-27",
+  "strategy": "正向主流程+边界+异常+权限+状态+契约一致性逐层覆盖；L3 真实浏览器（Playwright + Edge）走真实登录闭环",
+  "cases": [
+    { "id": "TC-001", "layer": "L3", "type": "functional", "title": "列表加载含操作人列", "steps": ["login(JH-HEAD/admin)", "goto /system/post", "assert table"], "expect": "page 200 + 7 rows", "evidence": "截图/01-主列表.png", "result": "pass" },
+    { "id": "TC-002", "layer": "L3", "type": "functional", "title": "新增岗位真实落库", "steps": ["click 新增岗位", "fill name/code/status", "click 确定"], "expect": "POST /admin-api/system/post/create 200 + 列表刷新", "evidence": "截图/04-列表含新增岗位.png", "result": "pass" },
+    { "id": "TC-003", "layer": "L3", "type": "functional", "title": "名称超链打开详情", "steps": ["click .post-name-link"], "expect": "详情抽屉可见含操作人", "evidence": "截图/05-详情抽屉.png", "result": "pass" },
+    { "id": "TC-004", "layer": "L2", "type": "api", "title": "删除岗位", "steps": ["DELETE /admin-api/system/post/delete?id=303", "keyword 复查"], "expect": "code 0 true + total 0", "result": "pass" },
+    { "id": "TC-005", "layer": "L2", "type": "api", "title": "导出任务三接口闭环", "steps": ["POST export-task", "GET export-task/{id}", "GET download"], "expect": "处理中→成功→200 xlsx 4037B", "result": "pass" },
+    { "id": "TC-006", "layer": "L2", "type": "boundary", "title": "keyword 无命中空列表", "steps": ["GET page?keyword=SMOKE001"], "expect": "total 0", "result": "pass" },
+    { "id": "TC-007", "layer": "L3", "type": "validation", "title": "空提交被前端校验拦下", "steps": ["open drawer", "click 确定 empty"], "expect": ">=2 .el-form-item__error + 0 admin-api request + title 命中 + pageerror 0", "evidence": ".workbuddy/form-validate-report-岗位管理.json", "result": "pass" },
+    { "id": "TC-008", "layer": "L3", "type": "security", "title": "未登录访问重定向登录墙", "steps": ["goto /system/post 未登录"], "expect": "redirect /login?redirect=...", "evidence": "截图/probe.png", "result": "pass" },
+    { "id": "TC-009", "layer": "L3", "type": "state", "title": "脏检查二次确认", "steps": ["fill form", "close drawer"], "expect": "「放弃未保存的修改？」弹窗", "result": "pass" },
+    { "id": "TC-010", "layer": "L1", "type": "contract", "title": "契约对账", "steps": ["prototype_gate"], "expect": "exit 0 / 7 tokens / 10 gates", "result": "pass" },
+    { "id": "TC-011", "layer": "L2", "type": "api", "title": "keyword 多列命中", "steps": ["GET page?keyword=调度"], "expect": "total 1 调度员", "result": "pass" },
+    { "id": "TC-012", "layer": "L2", "type": "api", "title": "高级搜索 conditions 绑定判定", "steps": ["GET page?conditions[0].field=status&op=eq&value=1", "value=0"], "expect": "eq1→total 0；eq0→total 7", "result": "pass" }
+  ],
+  "bugs": [
+    { "id": "BUG-001", "rootCause": "frontend axios paramsSerializer allowDots 点号下标与 Spring List 绑定不兼容", "fix": "service.ts 序列化数字下标段转 bracket", "retest": "TC-012 pass", "stage": "S5" }
+  ]
+}

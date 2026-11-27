@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>交付清单-登录页 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>交付清单 · 00 登录页（返工：登录标识改租户编码）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-26</td><td>返工交付清单首版（PRD/契约/前端/后端/S6 前端证据）</td><td>已推送</td></tr>
+<tr><td>V1.1</td><td>2026-11-26</td><td>后端重建部署 + 编码数据写入 + 端到端登录验证通过，闭环阻断项</td><td>已推送</td></tr>
+</tbody></table>
+<blockquote>本轮切片：登录页（返工）；阶段：S2 PRD 冻结 → S3 契约/原型返工 → S5 后端部署 → S6 端到端验证；推送时间：2026-11-26 16:20。 变更：CHG-009-02，登录标识由「租户名称」改判为「租户编码」（DEC-008，supersedes DEC-001/004）。</blockquote>
+<table><thead><tr><th>产物</th><th>路径</th><th>是否已推送</th><th>推送方式 / 备注</th></tr></thead><tbody>
+<tr><td>登录页正式 PRD（V2.0）</td><td><code>MD文档/01-系统管理/00-登录页/产品需求/产品需求-登录页.md</code></td><td>[x]</td><td>已冻结（用户 2026-11-26「确认」）</td></tr>
+<tr><td>登录页 PRD HTML 镜像</td><td><code>HTML文档/01-系统管理/00-登录页/产品需求/产品需求-登录页.html</code></td><td>[x]</td><td>浏览器直接打开</td></tr>
+<tr><td>UI 正本 DESIGN.md（V1.7）</td><td><code>tms-frontend/DESIGN.md</code></td><td>[x]</td><td>登录页三字段口径改分公司编码</td></tr>
+<tr><td>契约 contract-login.yaml</td><td><code>tms-frontend/src/views/Login/contract-login.yaml</code></td><td>[x]</td><td>tenantCode / get-id-by-code；原型审批 pending</td></tr>
+<tr><td>原型页面 index.vue</td><td><code>tms-frontend/src/views/Login/index.vue</code></td><td>[x]</td><td>字段/文案/接口改分公司编码</td></tr>
+<tr><td>前端 api</td><td><code>tms-frontend/src/api/login/index.ts</code></td><td>[x]</td><td>新增 getTenantIdByCode</td></tr>
+<tr><td>记住登录缓存</td><td><code>tms-frontend/src/utils/auth.ts</code></td><td>[x]</td><td>tenantName → tenantCode</td></tr>
+<tr><td>逐屏对照清单</td><td><code>MD文档/01-系统管理/00-登录页/测试/逐屏对照清单-登录页.md</code></td><td>[x]</td><td>4 屏一致 + 端到端；visual-evidence 已登记</td></tr>
+<tr><td>截图证据</td><td><code>测试证据/登录页/01-登录主视图.png</code>、<code>02-忘记密码重置视图.png</code>、<code>03-编码登录结果.png</code></td><td>[x]</td><td>1440×900，真实浏览器</td></tr>
+<tr><td>表单校验报告</td><td><code>.workbuddy/form-validate-report.json</code></td><td>[x]</td><td>form_validate_gate PASS</td></tr>
+<tr><td>后端租户查询</td><td><code>TenantDO/TenantMapper/TenantService(Impl)/TenantController</code></td><td>[x]</td><td>新增 code / get-id-by-code</td></tr>
+<tr><td>SQL 迁移</td><td><code>tms-backend/sql/mysql/tms-upgrade/2026-11-26-tenant-code.sql</code></td><td>[x]</td><td>已在 baoqi_tms_local 执行</td></tr>
+<tr><td>后端重建部署</td><td><code>tms-backend/yudao-server/target/yudao-server.jar</code></td><td>[x]</td><td>全量构建成功，已重启 48080（旧包备份 .jar.bak）</td></tr>
+<tr><td>租户编码数据</td><td><code>system_tenant.code</code></td><td>[x]</td><td>id=1→JH-HEAD，id=121→JH-TJ-001</td></tr>
+<tr><td>变更影响报告</td><td><code>.workbuddy/change-impact-login-code.json</code></td><td>[x]</td><td>change-approve 已登记</td></tr>
+<tr><td>导航脑图</td><td><code>HTML文档/导航脑图.html</code></td><td>[x]</td><td>20 个文件，0 项待收口</td></tr>
+</tbody></table>
+<h3>机器证据（本轮实跑）</h3>
+<ul>
+<li>后端构建：<code>mvn -pl yudao-server -am package -DskipTests</code> <strong>BUILD SUCCESS</strong>（system 模块重编）。</li>
+<li>接口验证：<code>GET /admin-api/system/tenant/get-id-by-code?code=JH-HEAD</code> → data=1；<code>JH-TJ-001</code> → 121；无效编码 → null。</li>
+<li><code>form_validate_gate</code>：<strong>PASS</strong> — 空提交 0 个 /admin-api 请求、3 条校验提示、pageerror=0。</li>
+<li><strong>端到端登录</strong>：真实浏览器填 <code>JH-HEAD / admin / admin123</code> → 请求 <code>get-id-by-code?code=JH-HEAD</code> → <code>auth/login</code> 成功 → 跳转 <code>/index</code>；pageerror=0。</li>
+<li><code>prototype_gate</code>：PASS（0 阻断 / 0 warning）。</li>
+<li><code>doc_layout_gate --reader</code>：PASS。</li>
+</ul>
+<h3>结论</h3>
+<p>前端、契约、后端、数据库、端到端登录<strong>全部闭环</strong>。阻断项已清零。</p>
+<h3>待办</h3>
+<ul>
+<li>S3 原型审批：原型已按编码返工，需需求方重新确认后写入契约 <code>prototype_approval</code>（AI 不代填）。</li>
+</ul>
+</div>
+</body>
+</html>

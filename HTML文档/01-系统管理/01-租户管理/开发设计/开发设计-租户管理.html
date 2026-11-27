@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>开发设计-租户管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>开发设计 · 01 租户管理（MOD-009）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-26</td><td>S4 首版：对齐已冻结 PRD V1.0 与 S3 冻结原型，落接口映射/组件拆解/数据流/状态机/公共能力/代码落位/测试要点</td><td>待审核</td></tr>
+<tr><td>V1.1</td><td>2026-11-26 22:33</td><td>按需求方要求补「后端公共方法抽象 + S5 调用映射」：available 直接调用、planned 先封装后调用，登记方法名/调用点/禁止手搓口径</td><td>待审核</td></tr>
+<tr><td>V1.2</td><td>2026-11-26 22:51</td><td>按评审修订：在途业务禁停/禁删口径统一；websites 标记芋道兼容不进契约；编码/名称唯一校验含逻辑删除；导出任务下载加归属校验；D-T-05/06/07 拆分；补 adminUsername 全局唯一、平台租户常量、get-id-by-code @PermitAll、契约补登口径</td><td>待审核</td></tr>
+<tr><td>V1.3</td><td>2026-11-26 23:23</td><td>S5 联动：契约补登 import/export-task V1.1；真实导入链路落地；导出任务改走公共 ExportTaskService 并增加提交人归属校验；D-T-04/05 部分闭环</td><td>冻结</td></tr>
+<tr><td>V1.4</td><td>2026-11-26</td><td>S5 收尾：TenantMapper.selectPage 接入公共 QueryConditionResolver（手搓条件解析删除）；D-T-03 闭环（/import-failure-export + 任务中心失败明细下载，TnImportDrawer 支持任务级 download 回调）；D-T-07 定案并落地（额度下调 &lt; 已有账号数报 1_002_015_008，套餐降级不拦截）；启停改走专用 /update-status 端点接入公共 RecordStatusService（守卫 validateTenantStatusTransition，在途业务判定挂 D-T-01）；套餐选项改走 /system/tenant-package/get-simple-list（不写死自增 id，状态三态保持前端常量）；契约升 V1.2</td><td>冻结</td></tr>
+</tbody></table>
+<blockquote>S4 产出。前序：S2 PRD V1.0 已冻结；S3 原型经需求方「原型审核通过」确认并冻结，tag <code>prototype-approved-20261126-2128</code>（commit <code>4ed4926</code>）。 本设计只覆盖租户管理，不含租户内部部门/角色/用户（DEC-009）、套餐管理菜单（DEC-010）、绑定域名（DEC-012，已删）、切换租户视角（顶栏组件，非本菜单）。 状态机使用菜单独立 state：<code>.workbuddy/modules/MOD-009/menus/租户管理/workflow_state.json</code>（v2.26 多菜单并行隔离）。</blockquote>
+<h3>1. 契约对齐</h3>
+<ul>
+<li>契约路径：<code>tms-frontend/src/views/system/tenant/contract-tenant.yaml</code>（menu=tenant，V1.0 已冻结）</li>
+<li>页面/路由：<code>tms-frontend/src/views/system/tenant/index.vue</code>，正式路由 <code>/system/tenant</code></li>
+<li>数据令牌：<code>tenantCode</code> / <code>name</code> / <code>contactName</code> / <code>contactMobile</code> / <code>packageId</code> / <code>accountCount</code> / <code>expireTime</code> / <code>remark</code> / <code>status</code> / <code>createTime</code> / <code>adminUsername</code></li>
+<li>交互闸门：<code>tenantSearch</code> / <code>tenantAdvanced</code> / <code>tenantColumns</code> / <code>tenantCreate</code> / <code>tenantUpdate</code> / <code>tenantToggle</code> / <code>tenantDelete</code> / <code>tenantDetail</code> / <code>tenantImport</code> / <code>tenantExport</code></li>
+<li>接口（契约 <code>apis</code> 已登记 page/get/create/update/delete/delete-list；下表导出任务与登录定位为后端既有联调端点，S5 使用前按变更流程补登记，前端不得自行拼接口）：</li>
+</ul>
+<table><thead><tr><th>用途</th><th>method + path</th><th>说明</th></tr></thead><tbody>
+<tr><td>分页</td><td><code>GET /system/tenant/page</code></td><td>pageNo/pageSize + 关键字 + 高级条件；排序固定 <code>create_time DESC, id DESC</code></td></tr>
+<tr><td>详情</td><td><code>GET /system/tenant/get?id=</code></td><td>详情抽屉只读</td></tr>
+<tr><td>新增</td><td><code>POST /system/tenant/create</code></td><td>连带建 TENANT_ADMIN 角色 + 管理员账号 + 套餐授权</td></tr>
+<tr><td>编辑</td><td><code>PUT /system/tenant/update</code></td><td>编码建后只读，不随更新提交</td></tr>
+<tr><td>删除</td><td><code>DELETE /system/tenant/delete?id=</code></td><td>逻辑删除，编码不回收</td></tr>
+<tr><td>批量删除</td><td><code>DELETE /system/tenant/delete-list?ids=</code></td><td>逐条校验，跳过并汇总</td></tr>
+<tr><td>导出任务</td><td><code>POST /system/tenant/export-task</code> / <code>GET /system/tenant/export-task/{id}</code> / <code>GET /system/tenant/export-task/{id}/download</code></td><td>异步任务中心，禁前端同步导出</td></tr>
+<tr><td>登录定位</td><td><code>GET /system/tenant/get-id-by-code?code=</code></td><td>登录页未登录调用（DEC-008），需 <code>@PermitAll</code>；本菜单只读维护 code</td></tr>
+</tbody></table>
+<ul>
+<li>主从联动键：无（平铺列表，无主从栏）</li>
+<li>导出任务接口：见上；<code>GET /system/tenant/export-excel</code> 为芋道原生同步导出，S5 起前端不调用，仅保留后端兼容。</li>
+</ul>
+<h3>2. UI 一致性承诺</h3>
+<table><thead><tr><th>项</th><th>落点</th><th>黄金件/依据</th><th>承诺</th></tr></thead><tbody>
+<tr><td>页面骨架</td><td><code>section.tenant-card</code> 卡头 + 查询区 + 工具条 + <code>TnTable</code> + <code>TnPagination</code></td><td>DESIGN.md §三/§四、客户档案黄金件</td><td>平铺表格，无树、无统计卡；一屏一个渐变主按钮</td></tr>
+<tr><td>卡头四档</td><td>「共 N 个租户」+ 已选计数 + 新增/导入/导出/列设置</td><td>DESIGN.md §四、交付清单口径</td><td>批量动作未选中禁用，危险动作恒最右</td></tr>
+<tr><td>查询区</td><td><code>TnSearch</code> + <code>TnQueryDrawer</code></td><td>DESIGN.md §三/§六；<code>query.keyword</code>/<code>query.advanced</code></td><td>关键字多值逗号分隔真实过滤；高级搜索抽屉与可见列同源，红角标计数=已选条件数</td></tr>
+<tr><td>表格分页</td><td><code>TnTable</code> + <code>TnColumnSetting</code> + <code>TnPagination</code></td><td>DESIGN.md §四；<code>table.columns</code>/<code>table.toolbar</code>/<code>table.pagination</code></td><td>表头居中、业务列文本左对齐数字右对齐；分页六段 <code>total,sizes,prev,pager,next,jumper</code>；锁定列不参与配置；序号列默认居中</td></tr>
+<tr><td>抽屉/表单</td><td><code>TnDrawer</code> + <code>TnForm</code> + <code>TnFormSection</code> + <code>TnInput</code>/<code>TnSelect</code>/<code>TnDatePicker</code>/<code>TnInputNumber</code> + <code>useDirtyCheck</code></td><td>DESIGN.md §六；<code>form.drawer</code>/<code>form.drawer-group</code>/<code>ui.dirty-check</code></td><td>基本信息和租户配置两组；离开前按契约字段比对拦截；必填校验挂 <code>prop</code> 表单项，不用裸 div</td></tr>
+<tr><td>详情抽屉</td><td><code>TnDetailDrawer</code>（上部主信息：租户信息+租户配置；下部仅「操作记录」tab）</td><td><code>ui.detail-drawer</code>；<code>registry/TnDetailDrawer.yaml</code></td><td>页面层零裸 <code>el-*</code>；名称列为 <code>TnButton variant=&quot;text&quot;</code> 内联链接，禁原生 <code>&lt;a&gt;</code></td></tr>
+<tr><td>导入</td><td><code>TnImportDrawer</code> 两 Tab（导入租户/任务中心）</td><td><code>io.import</code>；DESIGN.md §六</td><td>8 列模板、按行校验失败行单独拒绝；枚举列按字典实时生成</td></tr>
+<tr><td>导出</td><td><code>useExportTask</code> + 任务中心</td><td><code>io.export</code></td><td>禁前端同步导出；提交返回任务号，轮询状态归一</td></tr>
+<tr><td>二次确认</td><td><code>useConfirm</code> 状态机 + 登记件 <code>TnDialog</code></td><td><code>ui.confirm</code>；<code>registry/useConfirm.yaml</code></td><td>启停/删除/批量删除统一走 hook，页面不自造六件套；停用/删除红钮写明后果</td></tr>
+<tr><td>主题令牌</td><td><code>public/prototype-kit/tokens.css</code> + <code>--tn-*</code></td><td>DESIGN.md §七</td><td>不新造视觉值、不写裸 hex</td></tr>
+</tbody></table>
+<h3>3. 按钮与状态</h3>
+<table><thead><tr><th>按钮</th><th>权限码</th><th>触发状态</th><th>接口</th><th>结果状态</th></tr></thead><tbody>
+<tr><td>新增</td><td><code>system:tenant:create</code></td><td>点击</td><td><code>POST /create</code></td><td>成功→列表刷新并定位新行；重复编码→聚焦编码框</td></tr>
+<tr><td>编辑</td><td><code>system:tenant:update</code></td><td>行内点击</td><td><code>PUT /update</code></td><td>成功→刷新；编码只读</td></tr>
+<tr><td>停用/启用</td><td><code>system:tenant:update</code></td><td>二次确认通过</td><td><code>PUT /update</code>（status）</td><td>停用前有在途业务→拦截「该租户存在在途业务，禁停用」；平台租户不显示</td></tr>
+<tr><td>删除</td><td><code>system:tenant:delete</code></td><td>二次确认通过</td><td><code>DELETE /delete</code></td><td>启用中禁删；有在途业务禁删；删除后列表移除、编码不回收；平台租户不显示</td></tr>
+<tr><td>批量删除</td><td><code>system:tenant:delete</code></td><td>勾选 + 二次确认</td><td><code>DELETE /delete-list</code></td><td>逐条校验，提示「成功 X 条、跳过 Y 条」</td></tr>
+<tr><td>导入</td><td><code>system:tenant:create</code></td><td>模板校验 + 上传</td><td>任务中心接口</td><td>导入租户为「待启用」；失败明细可下载</td></tr>
+<tr><td>导出</td><td><code>system:tenant:export</code></td><td>点击</td><td><code>POST /export-task</code></td><td>任务中心下载 .xlsx</td></tr>
+<tr><td>详情</td><td><code>system:tenant:query</code></td><td>点名称/详情</td><td><code>GET /get</code></td><td>只读抽屉</td></tr>
+</tbody></table>
+<p>状态机：</p>
+<pre><code>待启用 --启用--&gt; 启用
+启用 --停用（有在途业务则拦截）--&gt; 停用
+停用 --启用--&gt; 启用
+任意态 --删除（启用中禁删；有在途业务禁删）--&gt; 逻辑删除态（列表/登录/业务不可见）
+新建/导入 --&gt; 待启用</code></pre>
+<h3>4. 前端设计</h3>
+<h4>4.1 数据流</h4>
+<ol>
+<li>列表：进页→<code>getTenantPage({pageNo,pageSize,keyword,advanced})</code>→<code>TnTable</code> 渲染；排序由后端固定 <code>create_time DESC, id DESC</code>，前端不对当前页二次排序。</li>
+<li>查询：<code>TnSearch</code> 关键字 + <code>TnQueryDrawer</code> 高级条件合并成一个 page 请求；红角标=已选高级条件数。</li>
+<li>新增：抽屉表单→<code>formRef.validate()</code>（必填挂 <code>prop</code>）→<code>POST /create</code>→后端建租户/TENANT_ADMIN/管理员账号/套餐授权→刷新列表。</li>
+<li>编辑：<code>GET /get</code> 回填→<code>useDirtyCheck</code> 比对→<code>PUT /update</code>；编码建后只读，不进提交体。</li>
+<li>启停/删除：<code>useConfirm.askConfirm()</code>→<code>TnDialog</code>→<code>runConfirm()</code> 执行请求；失败弹窗保持打开供重试，请求层统一提示。</li>
+<li>详情：<code>GET /get</code>→<code>TnDetailDrawer</code>；上部租户信息+租户配置，下部仅操作记录（无审计时明确写「待接入」，禁拼假时间线）。</li>
+<li>导入/导出：<code>TnImportDrawer</code> + <code>useExportTask</code> 全部走任务中心，不写同步下载分支。</li>
+</ol>
+<h4>4.2 S5 实现要点</h4>
+<ul>
+<li>删除 <code>src/mock/tenant.ts</code> 与 <code>src/mock/registry.ts</code> 中本页登记；保留 mock 基础设施。</li>
+<li>前端 API 统一走 <code>src/api/system/tenant/index.ts</code>，由契约 <code>apis</code> 机械对齐，禁止页面内拼接口。</li>
+<li>创建人列显示 <code>creatorName</code>（后端把 user id/seed 解析成昵称），禁止直接透出 user id / seed。</li>
+<li>后端分页默认倒序已落 <code>TenantMapper</code>，前端不再本地排序。</li>
+<li>所有页面公共块只调 <code>capabilities.yaml</code> 登记实现；新增公共块先封装四件套再调用（铁律）。</li>
+</ul>
+<h3>5. 后端设计</h3>
+<ul>
+<li>DO/表：<code>system_tenant</code>（<code>@TableName</code>，主键 <code>id</code>；字段 <code>code</code>/<code>name</code>/<code>contactName</code>/<code>contactMobile</code>/<code>status</code>/<code>packageId</code>/<code>expireTime</code>/<code>accountCount</code>/<code>websites</code>（芋道兼容字段，仅保留在 DO/DB，不进 VO/契约/页面）/<code>creator</code>/<code>createTime</code> 等）。<code>code</code> 为登录标识（DEC-008），全局唯一，建后不可改、删除不回收。</li>
+<li>VO/DTO：<code>TenantPageReqVO</code>（分页+关键字+高级条件+创建人白名单）、<code>TenantRespVO</code>（含 <code>creator</code>/<code>creatorName</code>/账号额度）、<code>TenantSaveReqVO</code>（<code>@Valid</code>）、<code>TenantExportTaskVO</code>、<code>TenantQueryConditionVO</code>。</li>
+<li>接口：<code>TenantController</code> 按契约 <code>apis</code> 提供 page/get/create/update/delete/delete-list/export-task 系列与 <code>get-id-by-code</code>；所有写操作带权限码与审计。</li>
+<li>字段映射表：</li>
+</ul>
+<table><thead><tr><th>契约字段</th><th>doField</th><th>DO 字段</th><th>RespVO 字段</th><th>校验</th></tr></thead><tbody>
+<tr><td>tenantCode</td><td>code</td><td>code</td><td>code</td><td>必填、唯一、11~32 位分公司编号、建后只读</td></tr>
+<tr><td>name</td><td>name</td><td>name</td><td>name</td><td>必填、唯一</td></tr>
+<tr><td>contactName</td><td>contactName</td><td>contactName</td><td>contactName</td><td>必填</td></tr>
+<tr><td>contactMobile</td><td>contactMobile</td><td>contactMobile</td><td>contactMobile</td><td>必填、11 位手机号</td></tr>
+<tr><td>packageId</td><td>packageId</td><td>packageId</td><td>packageId</td><td>必填、两档套餐</td></tr>
+<tr><td>accountCount</td><td>accountCount</td><td>accountCount</td><td>accountCount</td><td>默认 500、上限校验</td></tr>
+<tr><td>expireTime</td><td>expireTime</td><td>expireTime</td><td>expireTime</td><td>默认 2099-12-31</td></tr>
+<tr><td>remark</td><td>remark</td><td>remark</td><td>remark</td><td>≤200 字</td></tr>
+<tr><td>status</td><td>status</td><td>status</td><td>status</td><td>系统管理，待启用/启用/停用</td></tr>
+<tr><td>createTime</td><td>createTime</td><td>createTime</td><td>createTime</td><td>系统生成，分页倒序</td></tr>
+<tr><td>adminUsername</td><td>—（生成 users）</td><td>—</td><td>—</td><td>建租户时必填；全局唯一（登录账号，不按租户命名空间）</td></tr>
+</tbody></table>
+<ul>
+<li>校验规则：必填与契约一致；前后端同一套；枚举/字典后端可校验。</li>
+<li>错误码：编码重复（聚焦编码框）、名称重复、手机格式、账号额度用尽、有在途业务禁停/禁删、启用中禁删、平台租户禁启停/删除。</li>
+<li>事务与幂等：创建租户 + 角色 + 管理员账号 + 套餐授权同一事务；批量删除逐条校验、跳过不删；导出走任务中心（任务号幂等）。</li>
+<li>审计字段：<code>creator</code>/<code>createTime</code>/<code>updater</code>/<code>updateTime</code> 沿用芋道既有口径；列表展示 <code>creatorName</code>。</li>
+</ul>
+<h4>5.1 后端公共能力调用清单（S5 必读）</h4>
+<p>纪律：先查 <code>capabilities.yaml</code> 的 <code>layer: backend</code> 条目。<code>status: available</code> 的方法直接调用，禁止另写等价实现；<code>status: planned</code> 的能力，S5 开工先按下列方法名封装到公共包，再由租户 Controller/Service 调用，禁止在每个菜单复制粘贴。租户专属业务规则——创建租户联动角色/管理员账号/套餐授权、平台租户禁改删、启用中禁删、套餐菜单重算、有在途业务判定——保留在 <code>TenantServiceImpl</code>，不塞进公共方法。</p>
+<table><thead><tr><th>能力 id</th><th>状态</th><th>S5 必须调用的方法</th><th>租户侧调用点</th><th>约束与禁止项</th></tr></thead><tbody>
+<tr><td><code>backend.page</code></td><td>available</td><td><code>BaseMapperX.selectPage(PageParam, Wrapper&lt;T&gt;)</code>、<code>PageParam.PAGE_SIZE_NONE</code>、<code>PageResult.empty()</code></td><td><code>TenantMapper.selectPage(TenantPageReqVO)</code> → <code>TenantService.getTenantPage</code></td><td><code>TenantMapper</code> 只做租户适配器；禁止把分页拼接再写一遍</td></tr>
+<tr><td><code>backend.query.advanced</code></td><td>available</td><td><code>QueryConditionResolver.applyKeyword/applyConditions(wrapper, keyword/conditions, fieldMetas)</code></td><td><code>TenantMapper.selectPage</code>（S5 已接入，私有 <code>applyKeyword/applyCondition/columnOf/convertValue/valuesOf</code> 已删除）</td><td>字段白名单由租户传 <code>fieldMetas</code>，公共方法不接非法列、不拼 SQL；禁止在 Mapper 内再复制条件解析</td></tr>
+<tr><td><code>backend.user.lookup</code></td><td>available</td><td><code>AdminUserApi.getUserMap(Collection&lt;Long&gt;)</code></td><td>列表创建人填充</td><td>一次批量查，禁止逐行查用户</td></tr>
+<tr><td><code>backend.creator.nickname</code></td><td>planned</td><td><code>UserDisplayUtils.fillCreatorNames(list, creatorGetter, creatorNameSetter)</code></td><td><code>TenantController.getTenantPage</code>；由现有私有 <code>fillCreatorNames/parseUserId</code> 抽出</td><td>保留空白→<code>-</code>、<code>system</code>/<code>seed</code>→<code>系统</code>、其余原样兜底；禁止把该逻辑写进每个 Controller</td></tr>
+<tr><td><code>backend.excel.read</code></td><td>available</td><td><code>ExcelUtils.read(MultipartFile, Class&lt;T&gt;)</code></td><td>租户导入行读取</td><td>只做读取，业务校验走导入结果对象</td></tr>
+<tr><td><code>backend.excel.write</code></td><td>available</td><td><code>ExcelUtils.write(HttpServletResponse, String, String, Class&lt;T&gt;, List&lt;T&gt;)</code></td><td>导入模板下载、同步导出兼容端点</td><td>异步导出任务内部写出统一由公共 <code>ExportTaskService</code> 负责，页面级不直接调 <code>FesodSheet</code></td></tr>
+<tr><td><code>backend.export.task</code></td><td>planned</td><td><code>ExportTaskService.submit/get/download(req, ExportSpec)</code>、<code>ExportTaskStore</code></td><td><code>TenantController</code> 的 <code>/export-task</code> 三端点；由 <code>TenantExportTaskService</code> 泛化而来</td><td><code>ExportSpec</code> 传 fileName/sheetName/head/fetcher/downloadUrlPrefix/权限前缀；submit/get/download 均需校验任务归属或权限域，下载端点禁猜 ID 拉他人文件；禁止把 <code>TenantPageReqVO</code>/<code>TenantRespVO</code>/<code>/system/tenant/</code> 写死在公共服务里；当前内存存储见 D-T-05</td></tr>
+<tr><td><code>backend.import.failure</code></td><td>available</td><td><code>ImportResult.downloadFailureExcel(response, failureRows)</code></td><td><code>TenantController</code> 的 <code>/import-failure-export</code> 端点；前端任务中心「失败明细」下载</td><td>失败行单独拒绝并生成明细；禁止只返回 <code>Map&lt;String,String&gt;</code> 后让前端猜格式</td></tr>
+<tr><td><code>backend.record.status</code></td><td>available</td><td><code>RecordStatusService.updateStatus(id, status, statusGuard, updater)</code></td><td><code>TenantController</code> 的 <code>PUT /system/tenant/update-status</code>；<code>statusGuard</code> = <code>TenantServiceImpl.validateTenantStatusTransition</code>（平台租户禁改 + 状态合法性；在途业务判定挂 D-T-01）</td><td>在途业务/平台租户规则留租户侧；公共方法只做状态变更与审计，禁止写死租户错误码</td></tr>
+<tr><td><code>backend.record.unique-check</code></td><td>planned</td><td><code>UniqueChecker.check(field, value, excludeId, errorCode, scope)</code></td><td><code>TenantServiceImpl.createTenant/updateTenant</code>，替换私有 <code>validTenantCodeDuplicate/validTenantNameDuplicate</code>；<code>validTenantWebsiteDuplicate</code> 随 DEC-012 删除，不迁入公共校验器</td><td>错误码由租户调用方传入；公共校验器禁止 import 租户专属 ErrorCodeConstants；租户 <code>code/name</code> 必须用 <code>ALL_LOGICAL_ROWS</code>（含 <code>deleted=1</code>），禁用仅默认 <code>deleted=0</code> 的 MyBatis-Plus 查询</td></tr>
+<tr><td><code>backend.audit.log</code></td><td>available</td><td><code>ApiAccessLog</code>、<code>OperateLogApi.getOperateLogPage(...)</code></td><td>所有写操作注解；详情「操作记录」tab 查询</td><td>无数据时显示「待接入」，禁止拼假时间线；已有 <code>@ApiAccessLog</code> 不重复造日志表</td></tr>
+</tbody></table>
+<h4>5.2 租户专属、禁止泛化的逻辑</h4>
+<ul>
+<li><code>TenantServiceImpl.createTenant/updateTenant</code>：租户 + TENANT_ADMIN 角色 + 管理员账号 + 套餐授权的同一事务联动。</li>
+<li><code>validateDeleteTenant</code>/<code>validateUpdateTenant</code>：平台租户判定收敛为项目侧常量（芋道租户常量/配置优先，禁用裸 <code>1L</code>）、启用中禁删、有在途业务禁删、编码删除不回收。</li>
+<li><code>updateTenantRoleMenu</code>：套餐变化时重算角色菜单权限。</li>
+<li><code>validateTenantStatusTransition</code>（S5 新增）：有在途业务禁停，数据来源见 D-T-01。</li>
+<li><code>TenantMapper</code> 的字段白名单：只向 <code>QueryConditionResolver.apply</code> 传 <code>fieldMetas</code>，不得由前端字段直接驱动 SQL 列。</li>
+<li><code>websites</code> 清理路径：<code>TenantSaveReqVO/TenantRespVO/TenantMapper</code> 不再承载 websites，<code>validTenantWebsiteDuplicate</code> 删除；DB/DO 字段保留芋道兼容，不改库结构。</li>
+</ul>
+<h4>5.3 缺口登记</h4>
+<table><thead><tr><th>gap_id</th><th>缺口</th><th>前端当前处理</th><th>归属里程碑</th><th>验收条件</th></tr></thead><tbody>
+<tr><td>D-T-01</td><td>「有在途业务」判定规则需 S4 后确认数据来源（订单/运单服务）</td><td>服务端校验返回明确错误码，前端按码提示</td><td>S5 联调</td><td>造一条在途业务租户，停用被服务端拒绝</td></tr>
+<tr><td>D-T-02</td><td>操作记录审计日志未接入</td><td>详情 tab 明示「待接入」，禁拼假时间线</td><td>后续审计里程碑</td><td>接入后详情 tab 显示真实记录</td></tr>
+<tr><td>D-T-03</td><td>导入失败明细下载</td><td>后端 <code>/system/tenant/import-failure-export</code> 用公共 <code>ImportResult.downloadFailureExcel</code> 生成文件；前端导入有失败行时写入任务中心，按「失败明细」下载（TnImportDrawer 支持任务级 download 回调）</td><td>已闭环（S5）</td><td>造重复编码行导入，任务中心出现失败条目，点「失败明细」可下载 xlsx</td></tr>
+<tr><td>D-T-04</td><td>契约 <code>apis</code> 已于 S5 补登 import / export-task 系列端点（V1.1）</td><td>页面按契约调用真实接口；前端不自拼</td><td>已闭环（S5）</td><td><code>prototype_gate</code> 通过；契约补登为 V1.1，字段/语义区不变</td></tr>
+<tr><td>D-T-05</td><td><code>TenantExportTaskService</code> 已改走公共 <code>ExportTaskService</code>，交付抽象与内存实现</td><td>页面仍走任务中心交互；服务端返回任务号</td><td>已闭环（S5 抽象层）</td><td><code>ExportTaskService/ExportTaskStore</code> 抽象落地，内存实现可替换，租户 VO/路径由 <code>ExportSpec</code> 注入，下载带提交人归属校验</td></tr>
+<tr><td>D-T-06</td><td><code>ExportTaskStore</code> 持久化</td><td>页面交互不变；历史任务重启后暂不可查</td><td>后续持久化里程碑</td><td>持久化实现替换内存后，重启仍可查询/下载历史任务</td></tr>
+<tr><td>D-T-07</td><td>套餐降级 / 账号额度下调拦截规则（S5 已定）</td><td>规则：账号额度下调至已有账号数以下 → 服务端报 <code>1_002_015_008</code>（TENANT_ACCOUNT_COUNT_LOWER_THAN_USED）；套餐降级只影响菜单权限，不因账号数拦截。前端不加拦截，按服务端错误码提示</td><td>已闭环（S5）</td><td>降额度至已有账号数以下被服务端明确拒绝；降套餐正常保存且菜单权限重算</td></tr>
+</tbody></table>
+<h3>6. 代码文件落位清单</h3>
+<table><thead><tr><th>产物</th><th>固定路径</th><th>状态</th></tr></thead><tbody>
+<tr><td>页面</td><td><code>src/views/system/tenant/index.vue</code></td><td>修改</td></tr>
+<tr><td>契约</td><td><code>src/views/system/tenant/contract-tenant.yaml</code></td><td>修改（已登记 prototype_approval）</td></tr>
+<tr><td>列定义</td><td><code>src/views/system/tenant/tenant-columns.ts</code></td><td>修改</td></tr>
+<tr><td>选项字典</td><td><code>src/views/system/tenant/tenant-options.ts</code></td><td>新增</td></tr>
+<tr><td>表单抽屉</td><td><code>src/views/system/tenant/TenantForm.vue</code></td><td>修改</td></tr>
+<tr><td>详情抽屉</td><td><code>src/views/system/tenant/TenantDetail.vue</code></td><td>新增</td></tr>
+<tr><td>导入抽屉</td><td><code>src/views/system/tenant/TenantImport.vue</code></td><td>新增</td></tr>
+<tr><td>前端 API</td><td><code>src/api/system/tenant/index.ts</code></td><td>修改</td></tr>
+<tr><td>页面级 Mock</td><td><code>src/mock/tenant.ts</code></td><td>新增（S5 删除）</td></tr>
+<tr><td>后端 Controller</td><td><code>system/controller/admin/tenant/TenantController.java</code></td><td>修改</td></tr>
+<tr><td>后端 Service</td><td><code>system/service/tenant/TenantServiceImpl.java</code></td><td>修改</td></tr>
+<tr><td>后端导入 VO</td><td><code>system/controller/admin/tenant/vo/tenant/TenantImportExcelVO.java</code>、<code>TenantImportRespVO.java</code></td><td>新增</td></tr>
+<tr><td>后端 DO</td><td><code>system/dal/dataobject/tenant/TenantDO.java</code></td><td>修改</td></tr>
+<tr><td>后端 Mapper</td><td><code>system/dal/mysql/tenant/TenantMapper.java</code></td><td>修改</td></tr>
+<tr><td>公共能力 · 高级搜索解析</td><td><code>system/service/common/QueryConditionResolver.java</code></td><td>新增（S5 先封装后调用）</td></tr>
+<tr><td>公共能力 · 创建人昵称填充</td><td><code>system/service/common/UserDisplayUtils.java</code></td><td>新增（S5 先封装后调用）</td></tr>
+<tr><td>公共能力 · 异步导出任务</td><td><code>system/service/common/ExportTaskService.java</code>、<code>ExportTaskStore.java</code></td><td>新增（S5 先封装后调用，替换 <code>TenantExportTaskService</code> 硬编码实现）</td></tr>
+<tr><td>公共能力 · 导入失败明细</td><td><code>system/service/common/ImportResult.java</code></td><td>新增（S5 先封装后调用）</td></tr>
+<tr><td>公共能力 · 状态变更/唯一性校验</td><td><code>system/service/common/RecordStatusService.java</code>、<code>UniqueChecker.java</code></td><td>新增（S5 先封装后调用）</td></tr>
+</tbody></table>
+<h3>7. 测试要点</h3>
+<table><thead><tr><th>用例号</th><th>覆盖点</th><th>判定标准</th></tr></thead><tbody>
+<tr><td>TENANT-01</td><td>列表默认倒序</td><td>最新创建租户排首行；表头居中、创建人显示昵称</td></tr>
+<tr><td>TENANT-02</td><td>多关键字 + 高级搜索</td><td>逗号分隔命中编码/名称/联系人/手机/套餐；角标计数正确</td></tr>
+<tr><td>TENANT-03</td><td>新增必填</td><td>编码/名称/联系人/手机/管理员账号/套餐缺一拦截；套餐默认分公司套餐</td></tr>
+<tr><td>TENANT-04</td><td>编码唯一与只读</td><td>重复编码聚焦编码框；编辑时编码不可改；软删后重建同编码/同名称被拦截</td></tr>
+<tr><td>TENANT-05</td><td>启停 + 二次确认</td><td>取消/确认两态；停用红钮文案正确；有在途业务禁停（依赖 D-T-01：数据来源由 S5 联调确认）</td></tr>
+<tr><td>TENANT-06</td><td>删除/批量删除</td><td>红钮确认；启用中禁删、有在途业务禁删、平台租户无删除；批量跳过汇总</td></tr>
+<tr><td>TENANT-07</td><td>详情</td><td>上部两组主信息 + 单操作记录 tab；无裸 el-*</td></tr>
+<tr><td>TENANT-08</td><td>导入</td><td>模板下载、失败行单独拒绝、导入为待启用</td></tr>
+<tr><td>TENANT-09</td><td>导出</td><td>任务中心下载 .xlsx，无同步导出请求；猜他人任务 ID 下载被归属/权限校验拒绝</td></tr>
+<tr><td>TENANT-10</td><td>权限</td><td>分公司管理员不可见本菜单；平台租户无启停/删除</td></tr>
+<tr><td>TENANT-11</td><td>脏检查</td><td>改表单未保存离开抽屉被拦截二次确认</td></tr>
+<tr><td>TENANT-12</td><td>列设置</td><td>锁定列不可配置；显隐/冻结/排序生效</td></tr>
+</tbody></table>
+<h3>8. 开发自检</h3>
+<ul>
+<li>[ ] 字段、令牌、gates 与 <code>contract-tenant.yaml</code> 一致</li>
+<li>[ ] 列表默认 <code>create_time DESC, id DESC</code>，前端不本地重排</li>
+<li>[ ] 创建人显示 <code>creatorName</code>，无 user id / seed 透出</li>
+<li>[ ] 页面只调用 <code>capabilities.yaml</code> 已登记实现，公共块零手搓</li>
+<li>[ ] 后端先查 <code>layer: backend</code> 清单：available 直接调用；planned 先封装同名方法再调用，无逐菜单手搓</li>
+<li>[ ] <code>TenantExportTaskService</code> 未泛化前不复制到其他菜单；公共导出方法不写死租户 VO、文件名和下载地址</li>
+<li>[ ] 租户专属规则（联动建号/套餐授权/平台租户/在途业务判定）仍在 <code>TenantServiceImpl</code>，未塞进公共方法</li>
+<li>[ ] <code>code/name</code> 唯一校验包含逻辑删除数据；软删后重建同编码/同名称被拦截</li>
+<li>[ ] 导出任务下载有归属/权限校验，无猜 ID 越权</li>
+<li>[ ] 平台租户判定用项目侧常量（芋道常量/配置优先），无裸 <code>1L</code></li>
+<li>[ ] 写操作走 <code>ApiAccessLog</code>，详情操作记录走 <code>OperateLogApi.getOperateLogPage</code>，无假时间线</li>
+<li>[ ] 只调用 S3 冻结 tag <code>prototype-approved-20261126-2128</code> 对应的原型</li>
+<li>[ ] 必填校验挂带 <code>prop</code> 的表单项，空表单提交不发业务请求</li>
+<li>[ ] 导出走任务中心，无同步下载分支</li>
+<li>[ ] 缺口已登记，无静默假实现</li>
+</ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>概要设计 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>概要设计（P3 / G3）</h2>
+<blockquote>版本记录表：<code>版本 | 日期 | 更新内容 | 状态</code></blockquote>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>2026-11-25</td><td>基于 P0 章程 / P1 需求基线 / P2 功能清单建立概要设计</td><td>草稿（待 G3 确认）</td></tr>
+<tr><td>V0.2</td><td>2026-11-25</td><td>用户裁决：油价自动同步（一期接口）、个体司机独立承运主体一车一议价、V1.5 仅作参考</td><td>草稿（待 G3 确认）</td></tr>
+</tbody></table>
+<blockquote>输入真相源：<code>项目章程.md</code>、<code>需求规格.md</code> + <code>registries/requirements.yaml</code>、<code>功能清单.md</code> + <code>registries/features.yaml</code>。<code>佳禾甲方TMS系统概要设计-V1.5.md</code> 仅作背景参考，不作为设计依据；用户裁决（无应收、无毛利、无温控、承运商不可拒单、菜单结构）已体现在本文。</blockquote>
+<h3>1. 系统总体说明</h3>
+<p>禾丰甲方 TMS 是<strong>甲方货主自用的外调运力运输管理系统</strong>：禾丰把运输任务指派给<strong>承运主体</strong>（承运商公司，或个体司机本人），由承运主体自主排车、派司机并执行，禾丰负责计划、下达、在途监控、异常闭环与应付结算。系统不接触资金支付、不做应收、不做毛利、不做温控、不做智能排线。</p>
+<p>承运主体两类：①<strong>承运商公司</strong>（主力，签运输合同、按合同价/中标价结算）；②<strong>个体司机本人</strong>（独立承运主体，<strong>不与司机签合同</strong>，一车一议价、按运单直接结算/对账）。</p>
+<p>系统覆盖三端：</p>
+<ul>
+<li><strong>管理端</strong>：9 个一级菜单（工作台、基础资料、设置中心、运力资源、运输管理、异常管理、成本与结算、报表分析、系统管理），用户已确认的二级菜单为功能最小单元。</li>
+<li><strong>承运商端</strong>：6 个一级菜单（我的资料、运输管理、异常管理、应收管理、应付管理、报表管理〔本期不建〕）。</li>
+<li><strong>司机端</strong>：注册 / 我的 / 运单三块，运单下为装车打卡、卸车打卡等动作，零费用区块。</li>
+</ul>
+<p>本期（一期）交付以 P0 为主；P1/接口就绪后项按 P8 路线图排期。</p>
+<h3>2. 系统边界</h3>
+<p><strong>系统内做什么</strong>：租户与组织权限、基础资料与设置、运力资源与合同价格、订单到运单执行、在途只读监控、异常闭环、应付账单与在线对账、支付提报与核销回传记录、报表看板、三端协同。</p>
+<p><strong>系统不做什么</strong>（铁律与裁决）：</p>
+<table><thead><tr><th>不做项</th><th>依据</th></tr></thead><tbody>
+<tr><td>应收、毛利、温控</td><td>用户裁决（1/2/3/4/5/c）</td></tr>
+<tr><td>甲方配载、承运商拒单、待接单池</td><td>用户裁决 Q2；承运商端配载是其自主行为</td></tr>
+<tr><td>智能排线、客户询价、费用分摊、异常知识库、功能开关灰度</td><td>P2 剔除项留痕</td></tr>
+<tr><td>ERP/招采/小禾/地图/轨迹等接口本期开发</td><td>用户裁决 C：接口后置，一期手工兜底</td></tr>
+<tr><td>发改委油价自动同步</td><td><strong>例外：用户 2026-11-25 裁决改为一期接口开发</strong>；定时任务访问发改委官网、爬虫抓取市场油价</td></tr>
+<tr><td>TMS 直接支付资金</td><td>项目章程业务硬规则；ERP 付款</td></tr>
+</tbody></table>
+<h3>3. 核心业务流程</h3>
+<p>主链（端到端可演示、可测试）：</p>
+<pre><code>招采定标（手工导入兜底）
+  → ERP 发货计划（手工建单兜底）→ 订单（幂等去重）
+  → 禾丰指派承运商（不可拒单，指派即下达）
+  → 承运商端配载管理（自主排车、指派司机车辆）
+  → 运单生成（一车一单；拆/合单与中标价快照在此刻锁定）
+  → 司机端装车打卡/卸车打卡/拍照/签收/异常上报
+  → 管理端在途管理（只读地图监控）与异常闭环闸门
+  → 成本账单 → 成本对账单（承运商在线对账为唯一写动作）
+  → 对账确认锁账 → 支付提报 → ERP 核销回传 → 关账</code></pre>
+<p>关键闸门：异常未闭环不得进入对账与出账；锁账后禁止改价改单；中标价快照生成后不可改，改价走异常调整并留痕。</p>
+<h3>4. 系统上下文</h3>
+<table><thead><tr><th>参与方 / 系统</th><th>交互方向</th><th>内容</th><th>本期方式</th></tr></thead><tbody>
+<tr><td>集团物流部 / 分公司</td><td>使用管理端</td><td>租户内业务、集团跨租户只读汇总</td><td>Web</td></tr>
+<tr><td>承运商调度</td><td>使用承运商端</td><td>接指派、配载、派司机、在线对账</td><td>Web/小程序</td></tr>
+<tr><td>司机</td><td>使用司机端</td><td>注册实名、接任务、装卸打卡、签收、异常</td><td>微信小程序</td></tr>
+<tr><td>发改委官网</td><td>输入</td><td>市场油价自动同步</td><td><strong>一期接口开发</strong>：定时任务访问官网 + 爬虫抓取</td></tr>
+<tr><td>招采系统</td><td>输入</td><td>中标价同步</td><td>接口后置，Excel 导入兜底</td></tr>
+<tr><td>集团 ERP</td><td>双向</td><td>发货计划、锁价、回传、核销</td><td>接口后置，导入/导出兜底</td></tr>
+<tr><td>小禾到货小程序</td><td>输出</td><td>到货预约排队</td><td>接口后置，绕过兜底</td></tr>
+<tr><td>地图 / 轨迹服务</td><td>输入</td><td>地址解析、车辆定位</td><td>接口后置，一期用司机端定位</td></tr>
+<tr><td>芋道框架底座</td><td>依赖</td><td>租户、组织、用户、角色、菜单、字典、登录、日志</td><td>框架原生能力</td></tr>
+</tbody></table>
+<h3>5. 核心业务领域</h3>
+<p>按业务对象划分领域（与 P2 菜单对齐，领域内再分子模块，P6 细化）：</p>
+<table><thead><tr><th>领域</th><th>覆盖菜单</th><th>核心职责</th></tr></thead><tbody>
+<tr><td>平台与权限</td><td>系统管理</td><td>租户、组织、用户、角色、登录安全、数据权限、审计</td></tr>
+<tr><td>基础主数据</td><td>基础资料</td><td>项目、仓库、收货单位、货物、线路、作业要求</td></tr>
+<tr><td>价格设置</td><td>设置中心</td><td>市场油价登记、联动系数、联动任务、合同价系数结果</td></tr>
+<tr><td>运力与合同</td><td>运力资源</td><td>承运商、司机、车辆、资源池、运输合同管理（合同台账+合同价合并）</td></tr>
+<tr><td>运输执行</td><td>运输管理</td><td>订单、运单、在途、派单/调度的页内动作</td></tr>
+<tr><td>异常</td><td>异常管理</td><td>异常事件、异常规则</td></tr>
+<tr><td>应付结算</td><td>成本与结算</td><td>成本账单、成本对账单、进项票管理、支付提报、支付管理</td></tr>
+<tr><td>报表</td><td>报表分析</td><td>运输看板、成本分析、报表订阅</td></tr>
+<tr><td>工作台</td><td>工作台</td><td>我的桌面（待办卡片 + 小地图）</td></tr>
+<tr><td>外部协作</td><td>承运商端 / 司机端 / 外部对接占位</td><td>三端协同与接口兜底</td></tr>
+</tbody></table>
+<h3>6. 主要业务实体</h3>
+<table><thead><tr><th>实体</th><th>关键属性</th><th>归属领域</th><th>说明</th></tr></thead><tbody>
+<tr><td>租户（Tenant）</td><td>租户ID、分公司、状态</td><td>平台与权限</td><td>与组织分开，芋道原生命名</td></tr>
+<tr><td>组织（Dept/Org）</td><td>组织ID、层级、片区</td><td>平台与权限</td><td>芋道部门原生，与租户分开</td></tr>
+<tr><td>项目（Project）</td><td>项目ID、5级树、末级业务</td><td>基础主数据</td><td>订单与价格挂末级</td></tr>
+<tr><td>线路（Route）</td><td>线路ID、收货单位集合、里程快照</td><td>基础主数据</td><td>里程接口查+存快照</td></tr>
+<tr><td>承运商（Carrier）</td><td>ID、资质、合作状态</td><td>运力与合同</td><td>外部账号，签运输合同</td></tr>
+<tr><td>个体司机（独立承运主体）</td><td>ID、证件效期、一车一议价</td><td>运力与合同</td><td>不签合同，按运单直接结算/对账</td></tr>
+<tr><td>司机（Driver）</td><td>ID、证件效期、所属承运主体</td><td>运力与合同</td><td>小程序实名认证；可为承运商下属司机或独立承运主体</td></tr>
+<tr><td>车辆（Vehicle）</td><td>车牌、车型、载重、来源</td><td>运力与合同</td><td>自有/外协用来源字段</td></tr>
+<tr><td>运输合同（Contract）</td><td>合同ID、承运商、生效期、中标价</td><td>运力与合同</td><td>台账与合同价合并</td></tr>
+<tr><td>油价联动系数（OilFactor）</td><td>项目、承运主体、涨降幅阈值、系数</td><td>价格设置</td><td>发改委自动同步油价 + 定时任务生成新价版</td></tr>
+<tr><td>订单（Order）</td><td>订单ID、项目、货物、时间窗、上游单号</td><td>运输执行</td><td>幂等去重</td></tr>
+<tr><td>运单（Waybill）</td><td>运单ID、订单、承运主体、司机车辆、12态、快照价/议价</td><td>运输执行</td><td>承运主体配载后生成；运单=派车单=一车货；个体司机按一车一议价取价</td></tr>
+<tr><td>异常事件（Exception）</td><td>类型、等级、责任、闭环状态</td><td>异常</td><td>未闭环阻断对账出账</td></tr>
+<tr><td>成本账单（CostBill）</td><td>账期、承运主体、明细、执行价</td><td>应付结算</td><td>承运商按中标价 vs 执行价；个体司机按一车一议价</td></tr>
+<tr><td>对账单（Reconcile）</td><td>账期、差异、确认状态</td><td>应付结算</td><td>承运商唯一写动作</td></tr>
+<tr><td>核销记录（Settlement）</td><td>支付提报、ERP核销回传、关账</td><td>应付结算</td><td>ERP 接口后置手工兜底</td></tr>
+</tbody></table>
+<h3>7. 核心模块划分</h3>
+<p>与 P6 模块拆分对齐的初步划分（P6 以 Registry 固化）：</p>
+<table><thead><tr><th>模块代号</th><th>模块名称</th><th>对应领域</th></tr></thead><tbody>
+<tr><td>MOD-001</td><td>平台与权限</td><td>平台与权限</td></tr>
+<tr><td>MOD-002</td><td>基础主数据</td><td>基础主数据</td></tr>
+<tr><td>MOD-003</td><td>价格设置</td><td>设置中心</td></tr>
+<tr><td>MOD-004</td><td>运力与合同</td><td>运力与合同</td></tr>
+<tr><td>MOD-005</td><td>运输执行</td><td>运输执行</td></tr>
+<tr><td>MOD-006</td><td>异常管理</td><td>异常</td></tr>
+<tr><td>MOD-007</td><td>应付结算</td><td>应付结算</td></tr>
+<tr><td>MOD-008</td><td>报表与工作台</td><td>报表、工作台</td></tr>
+<tr><td>MOD-009</td><td>承运商端</td><td>外部协作</td></tr>
+<tr><td>MOD-010</td><td>司机端</td><td>外部协作</td></tr>
+<tr><td>MOD-011</td><td>外部对接占位</td><td>外部协作</td></tr>
+</tbody></table>
+<h3>8. 模块职责</h3>
+<ul>
+<li><strong>MOD-001</strong>：租户/组织/用户/角色/菜单/字典/登录/审计/数据权限；不承载业务单据。</li>
+<li><strong>MOD-002</strong>：项目5级树、仓库、收货单位、货物、线路、作业要求；维护主数据一致性，不产生账务。</li>
+<li><strong>MOD-003</strong>：定时任务访问发改委官网 + 爬虫抓取市场油价、油价版本入库、联动系数、定时任务生成合同价新版本；不改已锁价运单。</li>
+<li><strong>MOD-004</strong>：承运商/个体司机/司机/车辆/资源池、运输合同台账与合同价（仅承运商）、一车一议价（仅个体司机）；对外提供运力与价格快照。</li>
+<li><strong>MOD-005</strong>：订单创建/导入/审核/变更、订单指派承运商、运单生成（承运商配载后）与状态机、在途只读投影；承运商不可拒单，不实现拒单/待接单池。</li>
+<li><strong>MOD-006</strong>：异常类型与规则、事件生成与派单、定责闭环；向结算提供闭环闸门。</li>
+<li><strong>MOD-007</strong>：计费、成本账单、在线对账、锁账、支付提报、核销回传记录；无应收、无毛利、不执行资金支付。</li>
+<li><strong>MOD-008</strong>：待办卡片、小地图、运输看板、成本分析（无毛利）、报表订阅；只读投影，不改业务数据。</li>
+<li><strong>MOD-009</strong>：承运商端资料/合同/司机车辆/配载/运单/异常/收入账单对账/发票/成本视图/支付记录；在线对账为唯一写动作。</li>
+<li><strong>MOD-010</strong>：司机注册实名、我的资料车辆、运单执行打卡拍照签收异常；零费用字段。</li>
+<li><strong>MOD-011</strong>：外部系统适配层占位；本期只实现手工导入/导出兜底与接口契约预留。</li>
+</ul>
+<h3>9. 模块交互关系</h3>
+<pre><code>MOD-001 ──权限/租户──&gt; 所有模块
+MOD-002 ──项目/线路/货物──&gt; MOD-005, MOD-003, MOD-004
+MOD-003 ──油价/合同价版本──&gt; MOD-004 ──中标价快照──&gt; MOD-005 ──&gt; MOD-007
+MOD-005 ──运单/状态──&gt; MOD-009, MOD-010, MOD-008, MOD-006
+MOD-009 ──配载/司机指派/在线对账──&gt; MOD-005, MOD-007
+MOD-010 ──打卡/签收/异常上报──&gt; MOD-005, MOD-006
+MOD-006 ──闭环闸门──&gt; MOD-007
+MOD-007 ──核销回传──&gt; MOD-011（ERP，后置）
+MOD-011 ──兜底导入──&gt; MOD-003 / MOD-005</code></pre>
+<p>交互原则：模块通过明确输入/输出协作，不跨模块直写对方数据表；在途与看板为只读投影；集团跨租户只读汇总。</p>
+<h3>10. 关键业务流程</h3>
+<p>（与第 3 节主链互补的跨模块细节）</p>
+<table><thead><tr><th>流程</th><th>模块序列</th><th>闸门/约束</th></tr></thead><tbody>
+<tr><td>订单到指派</td><td>MOD-005：订单审核 → 指派承运商</td><td>未审核不可指派；重复上游单号幂等；承运商不可拒单</td></tr>
+<tr><td>配载到运单</td><td>MOD-009 配载（排车/派司机）→ MOD-005 运单生成 → 价快照</td><td>运单在配载后生成；中标价快照此刻锁定</td></tr>
+<tr><td>执行到签收</td><td>MOD-005 → MOD-010（装卸打卡/拍照/签收）</td><td>司机端零费用</td></tr>
+<tr><td>异常到结算</td><td>MOD-010/管理端上报 → MOD-006 闭环 → MOD-007</td><td>异常未闭环不得对账出账</td></tr>
+<tr><td>对账到关账</td><td>MOD-007 → MOD-009（在线对账）→ MOD-007 锁账 → 支付提报 → 核销回传</td><td>锁账后禁止改价改单；改价留痕</td></tr>
+<tr><td>油价联动</td><td>MOD-003 定时任务爬虫抓取发改委官网油价 → 油价版本入库 → 系数 → 定时任务 → 新一版合同价 → MOD-004</td><td>不追溯已锁价运单</td></tr>
+<tr><td>个体司机一车一议价</td><td>MOD-004 登记个体司机 → MOD-005 运单按车议价 → MOD-007 直接结算对账</td><td>不签运输合同；无合同价版本</td></tr>
+</tbody></table>
+<h3>11. 外部系统依赖</h3>
+<table><thead><tr><th>外部系统</th><th>依赖内容</th><th>本期能力</th><th>开发能力判断（P7 细化）</th></tr></thead><tbody>
+<tr><td>发改委官网</td><td>定时任务访问官网 + 爬虫抓取市场油价</td><td><strong>一期接口开发</strong>（爬虫方式）；需处理页面结构变化与抓取失败重试</td><td>mockable（爬虫目标页面不稳定）</td></tr>
+<tr><td>招采系统</td><td>中标价同步</td><td>Excel 导入兜底</td><td>contract_pending</td></tr>
+<tr><td>集团 ERP</td><td>发货计划、锁价、回传、核销</td><td>手工建单/导出兜底</td><td>contract_pending</td></tr>
+<tr><td>小禾到货小程序</td><td>到货预约排队</td><td>绕过，线下预约</td><td>contract_pending</td></tr>
+<tr><td>地图/轨迹服务</td><td>地址解析、定位</td><td>一期用司机端定位</td><td>mockable</td></tr>
+<tr><td>芋道框架底座</td><td>租户/组织/用户/角色/登录/日志</td><td>直接使用</td><td>real_integration</td></tr>
+</tbody></table>
+<h3>12. 关键设计约束</h3>
+<ol>
+<li><strong>业务铁律</strong>：无应收、无毛利、无温控；承运商不可拒单；甲方不配载；TMS 不支付资金。</li>
+<li><strong>菜单基线</strong>：一二级菜单以用户确认为准，功能模块按 P2 FEAT 对齐，按钮/页签不升级为菜单。</li>
+<li><strong>状态权威</strong>：运单 12 态以运行代码为权威源；状态字典文档仅参考；禁止态不得出现。</li>
+<li><strong>价源单一</strong>：承运商以中标价（合同价）为唯一价源，默认执行价＝中标价；油价联动（发改委自动同步油价）只生成新版本合同价，不改已锁价运单；个体司机不签合同，按一车一议价取价并留痕。</li>
+<li><strong>租户隔离</strong>：分公司＝租户；集团跨租户只读；数据权限与组织树分开。</li>
+<li><strong>接口后置例外</strong>：ERP/招采/小禾/地图等外部接口本期不开发、全部手工兜底；<strong>发改委油价自动同步为一期接口开发的例外</strong>，实现方式为定时任务访问官网 + 爬虫抓取，需处理页面结构变化、抓取失败重试与告警，并保留人工录入兜底。</li>
+<li><strong>追踪闭合</strong>：REQ → FEAT → MOD → API → TC → EV，非显式 N/A 不得断链。</li>
+<li><strong>配置固定</strong>：PC 端芋道 Vue3 + Element Plus、JDK 17；不在概要设计阶段变更技术选型（P4 细化）。</li>
+</ol>
+</div>
+</body>
+</html>

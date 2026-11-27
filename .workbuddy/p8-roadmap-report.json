@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "tool": "planning_gate.mjs",
+  "sub": "roadmap",
+  "generated_at": "2026-11-25T15:44:25.342Z",
+  "blocking": [],
+  "warnings": [],
+  "checks": [
+    {
+      "ok": true,
+      "code": "ROADMAP-DONE",
+      "msg": "路线图已生成（structural，source_hash=e5897a7bb31f）"
+    }
+  ]
+}

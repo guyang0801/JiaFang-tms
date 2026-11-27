@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>模块清单 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>模块清单与边界（P6）</h2>
+<blockquote>版本记录表：<code>版本 | 日期 | 更新内容 | 状态</code></blockquote>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>2026-11-25</td><td>按技术域划分模块</td><td>已作废</td></tr>
+<tr><td>V0.2</td><td>2026-11-25</td><td>按用户要求改为按菜单一级列模块，名称/顺序/口径与 P2 功能清单一致</td><td>草稿</td></tr>
+</tbody></table>
+<blockquote>机器真相源：<code>registries/modules.yaml</code> + <code>dependency-graph.yaml</code>。<strong>模块＝用户确认菜单的一级菜单</strong>，管理端 9 个 + 承运商端 6 个 + 司机端 1 个 + 外部对接 1 个 = 17 个模块。</blockquote>
+<h3>1. 模块清单</h3>
+<h4>管理端（9 个一级菜单）</h4>
+<table><thead><tr><th>模块</th><th>菜单一级</th><th>优先级</th><th>风险</th><th>MVP</th><th>二级菜单（FEAT）</th></tr></thead><tbody>
+<tr><td>MOD-009</td><td>09 系统管理</td><td>P0</td><td>high</td><td>是</td><td>租户管理/组织管理/用户管理/角色管理/岗位管理/菜单管理/字典管理/行政区划/企业信息管理/承运商账号管理/消息中心/单据编号规则/操作日志与审计/定时任务/系统监控/数据备份与容灾（16）</td></tr>
+<tr><td>MOD-002</td><td>02 基础资料</td><td>P0</td><td>medium</td><td>是</td><td>项目管理/仓库信息管理/收货单位管理/货物信息/线路管理/作业要求配置（6）</td></tr>
+<tr><td>MOD-003</td><td>03 设置中心</td><td>P0</td><td>high</td><td>是</td><td>市场油价登记/油价联动系数/油价联动任务（3）</td></tr>
+<tr><td>MOD-004</td><td>04 运力资源</td><td>P0</td><td>high</td><td>是</td><td>承运商档案/司机档案/车辆档案/运力资源池/运输合同管理（5）</td></tr>
+<tr><td>MOD-005</td><td>05 运输管理</td><td>P0</td><td>high</td><td>是</td><td>订单管理/运单管理/在途管理（3）</td></tr>
+<tr><td>MOD-006</td><td>06 异常管理</td><td>P0</td><td>medium</td><td>否</td><td>异常事件/异常规则配置（2）</td></tr>
+<tr><td>MOD-007</td><td>07 成本与结算</td><td>P0</td><td>high</td><td>否</td><td>成本账单/成本对账单/进项票管理/支付提报/支付管理（5）</td></tr>
+<tr><td>MOD-008</td><td>08 报表分析</td><td>P0</td><td>low</td><td>否</td><td>运输看板/成本分析/报表订阅配置（3）</td></tr>
+<tr><td>MOD-001</td><td>01 工作台</td><td>P0</td><td>low</td><td>否</td><td>我的桌面（1）</td></tr>
+</tbody></table>
+<h4>承运商端（6 个一级菜单）</h4>
+<table><thead><tr><th>模块</th><th>菜单一级</th><th>优先级</th><th>风险</th><th>二级菜单（FEAT）</th></tr></thead><tbody>
+<tr><td>MOD-010</td><td>01 我的资料</td><td>P0</td><td>medium</td><td>企业资料/我的合同/司机管理/车辆管理/我的考核（5）</td></tr>
+<tr><td>MOD-011</td><td>02 运输管理</td><td>P0</td><td>medium</td><td>订单管理/配载管理/运单管理/在途管理（4）</td></tr>
+<tr><td>MOD-012</td><td>03 异常管理</td><td>P0</td><td>medium</td><td>收入事件管理/成本事件管理（2）</td></tr>
+<tr><td>MOD-013</td><td>04 应收管理</td><td>P0</td><td>medium</td><td>收入账单/收入对账单/发票管理（3）</td></tr>
+<tr><td>MOD-014</td><td>05 应付管理</td><td>P0</td><td>medium</td><td>成本账单/成本对账单/支付管理（3）</td></tr>
+<tr><td>MOD-015</td><td>06 报表管理</td><td>P1</td><td>low</td><td>待定，本期不建（0）</td></tr>
+</tbody></table>
+<h4>司机端 / 外部对接</h4>
+<table><thead><tr><th>模块</th><th>端</th><th>优先级</th><th>风险</th><th>功能块（FEAT）</th></tr></thead><tbody>
+<tr><td>MOD-016</td><td>司机端</td><td>P0</td><td>medium</td><td>注册/我的/运单（3）</td></tr>
+<tr><td>MOD-017</td><td>外部对接</td><td>P1</td><td>low</td><td>招采/ERP/小禾/地图轨迹/其他占位（5）</td></tr>
+</tbody></table>
+<p>共 17 模块、69 个有效 FEAT（另 7 个留痕 FEAT 不进模块）。</p>
+<h3>2. 模块边界</h3>
+<p>每个模块的职责、数据归属、验收标准详见 <code>registries/modules.yaml</code>。边界原则：</p>
+<ul>
+<li><strong>模块＝菜单一级</strong>：二级菜单＝FEAT，按钮/页签不升级为模块或 FEAT，口径与 P2 功能清单完全一致。</li>
+<li>系统管理（MOD-009）是底座，租户与组织分开；承运商账号为外部账号挂租户内。</li>
+<li>设置中心（MOD-003）管油价与价版；发改委官网爬虫是一期例外能力；不改已锁价运单。</li>
+<li>运力资源（MOD-004）双轨：承运商签合同按合同价、个体司机不签合同一车一议价。</li>
+<li>运输管理（MOD-005）管主链 12 态；承运商不可拒单；在途只读投影。</li>
+<li>成本与结算（MOD-007）只做应付；账单由成本条目汇总；无应收无毛利不支付资金。</li>
+<li>承运商端 6 模块是承运商视角，三端同源不另建业务表；在线对账为唯一写动作。</li>
+<li>司机端零金额；外部对接仅占位+手工兜底。</li>
+</ul>
+<h3>3. 依赖关系</h3>
+<pre><code>MOD-009 系统管理（底座，无依赖）
+  ├─&gt; MOD-002 基础资料 ─&gt; MOD-003 设置中心 ─&gt; MOD-004 运力资源 ─&gt; MOD-005 运输管理
+  │                                                          ├─&gt; MOD-006 异常管理 ─┐
+  │                                                          ├─&gt; MOD-010/011/012 承运商端
+  │                                                          ├─&gt; MOD-016 司机端   │
+  │                                                          └─&gt; MOD-001 工作台   │
+  └─&gt; MOD-007 成本与结算 &lt;───────────────────────────────────────┘
+        ├─&gt; MOD-008 报表分析
+        └─&gt; MOD-013/014 承运商端应收/应付
+MOD-017 外部对接 横切（依赖 003/005/007/009，接口后置）</code></pre>
+<p>完整有向图见 <code>dependency-graph.yaml</code>；P7 将做 DAG 校验、环检测与结构关键链分析（无工期估算，只输出拓扑链，不是工期关键路径）。</p>
+<h3>4. 数据归属</h3>
+<table><thead><tr><th>模块</th><th>数据归属</th></tr></thead><tbody>
+<tr><td>MOD-009 系统管理</td><td>Tenant/Dept/User/Role/Menu/Dict/OperateLog</td></tr>
+<tr><td>MOD-002 基础资料</td><td>Project/Warehouse/Consignee/Goods/Route/WorkRule</td></tr>
+<tr><td>MOD-003 设置中心</td><td>OilPriceVersion/OilFactor/ContractPriceVersion</td></tr>
+<tr><td>MOD-004 运力资源</td><td>Carrier/IndepDriver/Driver/Vehicle/Contract</td></tr>
+<tr><td>MOD-005 运输管理</td><td>Order/Waybill/WaybillStateTrack</td></tr>
+<tr><td>MOD-006 异常管理</td><td>Exception/ExceptionRule</td></tr>
+<tr><td>MOD-007 成本与结算</td><td>CostItem/CostBill/Reconcile/PayRequest/Settlement</td></tr>
+<tr><td>其余模块</td><td>无独立业务主表（只读投影或复用业务表）</td></tr>
+</tbody></table>
+<h3>5. 验收标准</h3>
+<p>每模块验收见 <code>registries/modules.yaml</code> 的 <code>acceptance</code> 字段。全局约束：模块间无职责重叠、无数据归属不清、无循环依赖、无不必要跨模块直调；任一违反由 P7 DAG 门禁阻断。</p>
+</div>
+</body>
+</html>

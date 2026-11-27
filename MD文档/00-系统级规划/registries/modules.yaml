@@ -1,0 +1,159 @@
+# 模块 Registry（机器真相源）
+# 模块 = 用户确认菜单的一级菜单，名称/顺序/口径与 P2 功能清单一致
+# 17 个模块（管理端9 + 承运商端6 + 司机端1 + 外部对接1），69 个有效 FEAT 全覆盖
+schema_version: 1
+system_baseline: SYS-1.0.0
+modules:
+  - id: MOD-001
+    name: 工作台
+    goal: 待办卡片与小地图入口
+    responsibility: 只读投影，不改业务数据
+    features: [FEAT-M-DESK-001]
+    data_owner: []
+    risk: low
+    priority: P0
+    acceptance: 待办卡片与小地图可用；不含待接单语义
+  - id: MOD-002
+    name: 基础资料
+    goal: 维护项目/仓库/收货单位/货物/线路/作业要求档案
+    responsibility: 项目5级树、线路里程快照、作业要求租户默认+项目覆盖；不产生账务
+    features: [FEAT-M-BASE-001, FEAT-M-BASE-002, FEAT-M-BASE-003, FEAT-M-BASE-004, FEAT-M-BASE-005, FEAT-M-BASE-006]
+    data_owner: [Project, Warehouse, Consignee, Goods, Route, WorkRule]
+    risk: medium
+    priority: P0
+    acceptance: 项目5级树末级挂业务；线路存里程快照；作业要求可默认+覆盖
+  - id: MOD-003
+    name: 设置中心
+    goal: 发改委油价官网爬虫抓取 + 油价联动系数 + 定时任务生成合同价新版本
+    responsibility: 油价版本入库、联动系数、价版生成；不改已锁价运单；抓取失败告警+人工兜底
+    features: [FEAT-M-SET-001, FEAT-M-SET-002, FEAT-M-SET-003]
+    data_owner: [OilPriceVersion, OilFactor, ContractPriceVersion]
+    risk: high
+    priority: P0
+    acceptance: 定时任务访问发改委官网爬虫抓油价；联动系数按项目×承运主体；自动生成新价版且不追溯已锁价运单
+  - id: MOD-004
+    name: 运力资源
+    goal: 承运商/个体司机/司机车辆/资源池/运输合同管理
+    responsibility: 承运商签合同按合同价；个体司机独立承运主体不签合同、一车一议价；对外提供运力与价格快照
+    features: [FEAT-M-RES-001, FEAT-M-RES-002, FEAT-M-RES-003, FEAT-M-RES-004, FEAT-M-RES-005]
+    data_owner: [Carrier, IndepDriver, Driver, Vehicle, Contract, ContractPriceVersion]
+    risk: high
+    priority: P0
+    acceptance: 承运合同台账与合同价合并为运输合同管理；个体司机无合同按运单议价；价格快照可被运单引用
+  - id: MOD-005
+    name: 运输管理
+    goal: 订单→指派→承运主体配载→运单→在途主链
+    responsibility: 订单审核与幂等、订单指派承运主体、运单生成与12态、在途只读投影；承运商不可拒单
+    features: [FEAT-M-TRN-001, FEAT-M-TRN-002, FEAT-M-TRN-003]
+    data_owner: [Order, Waybill, WaybillStateTrack]
+    risk: high
+    priority: P0
+    acceptance: 订单→指派→配载→运单→司机执行顺序正确；12态唯一；无拒单/待接单池
+  - id: MOD-006
+    name: 异常管理
+    goal: 异常类型与规则、事件生成派单定责闭环；向结算提供闭环闸门
+    responsibility: 异常上报/自动监控/派单限时/定责/闭环；未闭环不得进入对账出账
+    features: [FEAT-M-EXC-001, FEAT-M-EXC-002]
+    data_owner: [Exception, ExceptionRule]
+    risk: medium
+    priority: P0
+    acceptance: 异常未闭环时对账/锁账被阻断；异常条目可进入成本条目
+  - id: MOD-007
+    name: 成本与结算
+    goal: 计费、成本账单、在线对账、锁账、支付提报、支付管理
+    responsibility: 成本条目汇总账单；承运商在线对账为唯一写动作；无应收无毛利不支付资金
+    features: [FEAT-M-SET-004, FEAT-M-SET-005, FEAT-M-SET-006, FEAT-M-SET-007, FEAT-M-SET-008]
+    data_owner: [CostItem, CostBill, Reconcile, PayRequest, Settlement]
+    risk: high
+    priority: P0
+    acceptance: 账单金额由成本条目汇总；中标价vs执行价或个体司机议价；锁账后禁改；支付管理留痕
+  - id: MOD-008
+    name: 报表分析
+    goal: 运输看板、成本分析（无毛利）、报表订阅配置
+    responsibility: 只读投影，不改业务数据；成本分析不含毛利
+    features: [FEAT-M-RPT-001, FEAT-M-RPT-002, FEAT-M-RPT-003]
+    data_owner: []
+    risk: low
+    priority: P0
+    acceptance: 看板只读；成本分析不含毛利
+  - id: MOD-009
+    name: 系统管理
+    goal: 芋道原生命名：租户/组织/用户/角色/岗位/菜单/字典/行政区划/企业信息/承运商账号/消息中心/单据编号/操作日志/定时任务/系统监控/备份容灾
+    responsibility: 芋道底座原生能力；租户与组织分开；承运商外部账号挂租户内；不承载业务单据
+    features: [FEAT-M-SYS-001, FEAT-M-SYS-002, FEAT-M-SYS-003, FEAT-M-SYS-004, FEAT-M-SYS-005, FEAT-M-SYS-006, FEAT-M-SYS-007, FEAT-M-SYS-008, FEAT-M-SYS-009, FEAT-M-SYS-010, FEAT-M-SYS-011, FEAT-M-SYS-012, FEAT-M-SYS-013, FEAT-M-SYS-014, FEAT-M-SYS-015, FEAT-M-SYS-016]
+    data_owner: [Tenant, Dept, User, Role, Menu, Dict, OperateLog]
+    risk: high
+    priority: P0
+    acceptance: 租户全表强隔离零泄露；组织与租户分开；承运商为外部账号挂租户内；核心字典12态只读
+  - id: MOD-010
+    name: 承运商端-我的资料
+    goal: 企业资料/我的合同/司机管理/车辆管理/我的考核
+    responsibility: 承运商自维护资料与运力；只读考核结果
+    features: [FEAT-C-INFO-001, FEAT-C-INFO-002, FEAT-C-INFO-003, FEAT-C-INFO-004, FEAT-C-INFO-005]
+    data_owner: []
+    risk: medium
+    priority: P0
+    acceptance: 承运商只读自己的合同与考核；司机车辆自维护
+  - id: MOD-011
+    name: 承运商端-运输管理
+    goal: 订单管理/配载管理/运单管理/在途管理
+    responsibility: 承运商自主配载派司机；不可拒单；在途只读自己车辆
+    features: [FEAT-C-TRN-001, FEAT-C-TRN-002, FEAT-C-TRN-003, FEAT-C-TRN-004]
+    data_owner: []
+    risk: medium
+    priority: P0
+    acceptance: 配载管理为承运商自主排车；无拒单/待接单池；在途只看自己的车
+  - id: MOD-012
+    name: 承运商端-异常管理
+    goal: 收入事件管理/成本事件管理
+    responsibility: 承运商上报与查看收入侧/成本侧异常
+    features: [FEAT-C-EXC-001, FEAT-C-EXC-002]
+    data_owner: []
+    risk: medium
+    priority: P0
+    acceptance: 收入/成本事件分类上报；与管理端异常事件同源
+  - id: MOD-013
+    name: 承运商端-应收管理
+    goal: 收入账单/收入对账单/发票管理
+    responsibility: 承运商侧应收镜像（只读为主）；在线对账为唯一写动作
+    features: [FEAT-C-AR-001, FEAT-C-AR-002, FEAT-C-AR-003]
+    data_owner: []
+    risk: medium
+    priority: P0
+    acceptance: 在线对账为承运商端唯一写动作；发票管理二期
+  - id: MOD-014
+    name: 承运商端-应付管理
+    goal: 成本账单/成本对账单/支付管理
+    responsibility: 承运商对下属司机的成本视图；不进甲方账
+    features: [FEAT-C-AP-001, FEAT-C-AP-002, FEAT-C-AP-003]
+    data_owner: []
+    risk: medium
+    priority: P0
+    acceptance: 成本视图不进甲方应付账；支付管理二期
+  - id: MOD-015
+    name: 承运商端-报表管理
+    goal: 一期不建（二级内容待定）
+    responsibility: 一期仅占位，二期再立
+    features: []
+    data_owner: []
+    risk: low
+    priority: P1
+    acceptance: 本期不建一级菜单，不生成任何 FEAT
+  - id: MOD-016
+    name: 司机端
+    goal: 微信小程序：注册/我的/运单
+    responsibility: 独立登录态；只产生执行数据；零费用字段，接口不返回金额
+    features: [FEAT-D-001, FEAT-D-002, FEAT-D-003]
+    data_owner: []
+    risk: medium
+    priority: P0
+    acceptance: 注册实名/我的资料车辆/运单装卸打卡；页面与接口零金额字段
+  - id: MOD-017
+    name: 外部对接
+    goal: 外部系统适配层占位与一期手工兜底
+    responsibility: 招采/ERP/小禾/地图/电子签章接口预留；本期不开发真实对接；发改委油价爬虫归 MOD-003
+    features: [FEAT-EXT-001, FEAT-EXT-002, FEAT-EXT-003, FEAT-EXT-004, FEAT-EXT-005]
+    data_owner: []
+    risk: low
+    priority: P1
+    acceptance: 所有外部依赖有手工兜底通道；接口超时不阻断建单；适配层可替换实现不改业务
