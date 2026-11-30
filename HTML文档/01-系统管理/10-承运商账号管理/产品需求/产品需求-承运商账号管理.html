@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>产品需求-承运商账号管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///c:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>承运商账号管理 · 产品需求（PRD · S2 单文档）</h2>
+<blockquote>v2.25：S2 全部内容并入本文件——需求沟通、人话评审、正式 PRD、决策记录、交付清单都是本文的章节，不再拆成多份文档。 落盘名：<code>产品需求-承运商账号管理.md</code>；两次 <code>await S2</code> 均用本文件同时作为 <code>--artifact</code> 和 <code>--delivery-list</code>。 来源基线：<code>FEAT-M-SYS-010</code> / <code>REQ-011</code>；用户管理已冻结决策 DEC-013（承运商账号独立菜单）。</blockquote>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>2026-11-27</td><td>沟通 + 人话评审稿（§1~§7）：存量盘点完成，三项异议待需求方裁决</td><td>草稿</td></tr>
+<tr><td>V1.0</td><td>2026-11-27</td><td>并入 Q01~Q03 裁决（均按推荐 A 通过）；正式 PRD §8~§17 定稿</td><td>已冻结</td></tr>
+</tbody></table>
+<table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody>
+<tr><td>需求编号</td><td>FEAT-M-SYS-010（REQ-011）</td></tr>
+<tr><td>版本</td><td>V1.0</td></tr>
+<tr><td>来源</td><td>用户 2026-11-27 指令「承运商账号管理开发」；<code>features.yaml</code>；<code>requirements.yaml</code> REQ-011；<code>PRD-30-系统管理.md</code>；用户管理 PRD DEC-013/014/015</td></tr>
+<tr><td>提出人</td><td>需求方（用户）</td></tr>
+<tr><td>冻结状态</td><td>已冻结（2026-11-27 12:43，用户原话「冻结通过，进 S3」）</td></tr>
+</tbody></table>
+<h3>0. 交付清单（本文件内）</h3>
+<blockquote>每次必停点更新一行；<code>state.py</code> 按 basename 匹配本文件名并校验 <code>[x]</code> 与真实推送时间。 推送给用户的是本文件的 HTML 镜像 + <code>导航脑图.html</code>，不是 md 路径。</blockquote>
+<table><thead><tr><th>轮次</th><th>产出物</th><th>是否已推送</th><th>推送时间</th><th>用户确认原话</th></tr></thead><tbody>
+<tr><td>S2 沟通</td><td><code>产品需求-承运商账号管理.md</code> §1~§7</td><td>[x]</td><td>2026-11-27 12:33</td><td>「A 文本字段（推荐）」「A 固定挂根组织（推荐）」「A 精简集（推荐）」（Q01~Q03 均按推荐 A 通过）</td></tr>
+<tr><td>S2 冻结</td><td><code>产品需求-承运商账号管理.md</code> §8~§17（V1.0）</td><td>[x]</td><td>2026-11-27 12:43</td><td>「冻结通过，进 S3」</td></tr>
+</tbody></table>
+<h3>1. 用户原始需求（S2 第 1 步）</h3>
+<blockquote>用户原话照录，不加工：</blockquote>
+<ul>
+<li>「承运商账号管理开发」（2026-11-27）</li>
+</ul>
+<blockquote>需求基线原文（不重建第二份需求源）：</blockquote>
+<ul>
+<li><code>features.yaml</code>：<code>FEAT-M-SYS-010</code> / 承运商账号管理 / 管理端·09 系统管理 / P0 / 一期 / requirements <code>[REQ-011]</code> / actions「外部账号; 启停/到期回收」。</li>
+<li><code>requirements.yaml</code>：<code>REQ-011 承运商与外部账号管理</code> / P0 / 角色「物流部管理员、承运商」/ 来源「客户原始清单 V3.0/M1-05」/ 验收「承运商 A 登录只能看到自己的派车单与账单；访问他人单号返回无权限」。</li>
+<li><code>PRD-30-系统管理.md</code>：承运商账号是外部账号但<strong>不是租户</strong>（tenant 只按分公司），是同一套系统同一份数据的端视图，隔离靠角色+数据范围；账号字段含「账号类型/关联承运商」「到期日/状态：到期自动回收、离职停用」；越权访问被中间件拦截并写审计。</li>
+<li>用户管理 PRD 已冻结决策（同模块先例）：DEC-013「承运商账号独立（菜单）」；DEC-014「只挂角色、数据范围归角色管理」；DEC-015「初始密码沿用全局配置、不做通知下发」。</li>
+</ul>
+<h3>2. 助手复述的理解</h3>
+<ul>
+<li>要做的是：系统管理下新增独立菜单「承运商账号管理」，专门管理<strong>外部承运商账号</strong>（<code>system_users</code> 中 <code>account_type=2</code> 的用户）：新建、编辑、启停、到期日维护、重置密码、删除；到期自动回收复用已入库的「用户到期回收」定时任务；账号挂当前租户内、数据可见范围由角色+数据权限决定（DEC-014），本菜单不建租户、不建业务表。</li>
+<li>不在这次范围内的：承运商档案（<code>FEAT-M-RES-001</code>，运力资源模块，尚未开发）；承运商端各业务页面（我的运单/账单等，MOD-010~015）；数据权限五级配置（归角色管理）；短信/消息通知下发（DEC-015 同口径）；租户隔离本身（已由租户管理承接）。</li>
+<li>存量盘点（v2.21 先查存量）：</li>
+<li>后端 <code>AdminUserDO</code> 已扩展 <code>account_type</code>（1=内部 2=承运商）、<code>expire_time</code>、<code>lock_status</code>，迁移 SQL <code>2026-11-27-user-account-extend.sql</code> 已入库并注册「用户到期回收」任务——<strong>不新建表、不加列</strong>；</li>
+<li>前端用户管理（<code>src/views/system/user/</code>）已是 Tn 范式毕业页，含账号类型选项与启停/重置密码交互，本菜单参照其装配但独立成页；</li>
+<li>后端<strong>无任何承运商档案代码</strong>（无 Carrier Controller/DO）——「关联承运商」字段本期按 Q01 裁决采用文本字段。</li>
+<li>三项异议已于 2026-11-27 由用户裁决均按推荐 A 通过（详见 §4、§15、§16）。</li>
+</ul>
+<h3>3. 字段作用预检</h3>
+<table><thead><tr><th>页面</th><th>字段</th><th>谁填</th><th>干什么用</th><th>不填会怎样</th><th>结论</th></tr></thead><tbody>
+<tr><td>列表/表单</td><td>username 账号</td><td>管理员</td><td>承运商登录标识，全局唯一</td><td>无法登录</td><td>保留（必填）</td></tr>
+<tr><td>列表/表单</td><td>nickname 姓名</td><td>管理员</td><td>联系人姓名，列表与审计显示</td><td>无法辨认是谁</td><td>保留（必填）</td></tr>
+<tr><td>列表/表单</td><td>mobile 手机号</td><td>管理员</td><td>联系方式 + 登录关联</td><td>联系不上承运商</td><td>保留（必填）</td></tr>
+<tr><td>列表/表单</td><td>carrier_name 承运商名称</td><td>管理员</td><td>标记账号属于哪家承运商，数据范围/对账按此辨认；Q01 裁决本期为文本字段，档案上线后升级引用下拉</td><td>账号无法与承运商主体关联，越权排查无据</td><td>保留（必填）</td></tr>
+<tr><td>列表/表单</td><td>role_ids 角色</td><td>管理员</td><td>决定承运商端能看到什么（功能+数据范围，DEC-014）</td><td>登录后无任何菜单权限</td><td>保留（必填）</td></tr>
+<tr><td>列表/表单</td><td>expire_time 到期日</td><td>管理员</td><td>账号有效期，到期自动回收停用</td><td>合作结束账号永久可用，风险</td><td>保留（选填，空=长期）</td></tr>
+<tr><td>列表/表单</td><td>status 状态</td><td>管理员</td><td>启停：停用即时不能登录</td><td>无法临时冻结合作方</td><td>保留（必填）</td></tr>
+<tr><td>列表</td><td>lock_status 锁定状态</td><td>系统</td><td>连续错密 5 次锁定 30 分钟（PRD-30 口径），只读展示</td><td>—</td><td>保留（不进表单）</td></tr>
+<tr><td>列表</td><td>account_type 账号类型</td><td>系统固定</td><td>本页恒=2（承运商），不展示选择</td><td>—</td><td>保留（不进表单不进列表，作固定过滤）</td></tr>
+<tr><td>列表</td><td>create_time / creator</td><td>系统</td><td>追溯开号时间与操作人</td><td>审计无据</td><td>保留（仅列表）</td></tr>
+<tr><td>表单动作</td><td>password 重置密码</td><td>管理员动作</td><td>忘密重置，初始密码沿用全局配置（DEC-015）</td><td>承运商忘密无法恢复</td><td>保留（动作不进列表）</td></tr>
+</tbody></table>
+<h3>4. 异议清单（抬杠留痕）</h3>
+<table><thead><tr><th>编号</th><th>维度</th><th>异议</th><th>依据</th><th>建议方案＋不采纳后果</th><th>用户裁决</th><th>落点</th></tr></thead><tbody>
+<tr><td>Q01</td><td>范围边界</td><td>「关联承运商」本期用什么数据源？承运商档案（运力资源模块）尚未开发，做不了引用下拉</td><td>存量盘点：后端无 Carrier 代码；<code>PRD-30</code> 说来源=03 档案</td><td>A：本期新增 <code>carrier_name</code> 文本字段，手工录入+列表可搜可筛，档案模块上线后升级为引用下拉；B：等档案模块做完再做本菜单（阻塞 P0）</td><td>A（通过，2026-11-27）</td><td>§16 DEC-CA-001</td></tr>
+<tr><td>Q02</td><td>口径一致性</td><td>承运商外部账号挂在组织树哪个节点？</td><td><code>PRD-30</code>：外部账号挂租户内、非租户；账号字段表无组织要求</td><td>A：创建时固定归属当前租户根组织，表单不出现组织选择（区别于用户管理）；B：放开选择组织（外部账号混进内部组织树，口径混乱）</td><td>A（通过，2026-11-27）</td><td>§16 DEC-CA-002</td></tr>
+<tr><td>Q03</td><td>范围边界</td><td>字段与操作集是否精简？用户管理含岗位/邮箱/批量开号/导入，承运商账号未必都要</td><td>字段作用预检 §3；<code>PRD-30</code> 承运商账号仅要求启停/到期/绑承运商</td><td>A：精简集——账号/姓名/手机号/承运商名称/角色/到期日/状态，操作=新增、编辑、启停、重置密码、删除、导出（任务中心）；不做导入/批量开号/岗位/邮箱；B：照搬用户管理全量字段与操作（表单冗余，承运商填岗位无意义）</td><td>A（通过，2026-11-27）</td><td>§16 DEC-CA-003</td></tr>
+</tbody></table>
+<h3>5. 按默认方案处理的小项</h3>
+<table><thead><tr><th>小项</th><th>默认怎么处理</th><th>理由</th></tr></thead><tbody>
+<tr><td>到期回收</td><td>复用已注册的「用户到期回收」定时任务，到期当日自动停用，不新建任务</td><td>迁移 SQL 已入库；v2.21 禁自造等价能力</td></tr>
+<tr><td>锁定策略</td><td>连续 5 次错密锁定 30 分钟，沿用底座策略，本页只读展示锁定状态</td><td><code>PRD-30</code> 异常口径；不重复造轮子</td></tr>
+<tr><td>初始密码</td><td>沿用全局密码配置生成，不做短信/消息通知下发</td><td>用户管理 DEC-015 同口径</td></tr>
+<tr><td>操作人列</td><td>列表展示操作人（creator 后端翻译昵称）</td><td>用户 2026-11-26「系统管理菜单补操作人列」先例</td></tr>
+<tr><td>账号唯一性</td><td>username 全局唯一，手机号格式 11 位校验</td><td>用户管理同口径，复用底座校验</td></tr>
+<tr><td>公共块</td><td>见 §6「公共块口径」，一律调用 <code>capabilities.yaml</code> 登记件</td><td>需求方公共块铁律 2026-11-26</td></tr>
+</tbody></table>
+<h3>6. 公共块口径</h3>
+<blockquote>正本锚点来自 <code>tms-frontend/DESIGN.md</code>，公共能力实现来自 <code>capabilities.yaml</code>；清单内强制能力一律调用登记件，页面不手搓。本节随沟通稿预置，冻结稿如范围变更则同步更新。</blockquote>
+<table><thead><tr><th>项</th><th>本菜单口径</th><th>正本锚点（DESIGN.md 章节/文件名）</th><th>差异或裁决来源</th></tr></thead><tbody>
+<tr><td>关键字搜索</td><td>调用 <code>TnSearch</code> 做关键字查询，与高级搜索同源</td><td><code>DESIGN.md</code> §三、§六；<code>capabilities.yaml</code> → <code>query.keyword</code></td><td>项目公共块铁律 2026-11-26</td></tr>
+<tr><td>高级搜索</td><td>调用 <code>TnQueryDrawer</code>，条件一字段一行、清空按钮接线、与列同源</td><td><code>DESIGN.md</code> §三、§六；<code>capabilities.yaml</code> → <code>query.advanced</code></td><td>同上</td></tr>
+<tr><td>列设置</td><td>调用 <code>TnColumnSetting</code>，序号/操作列恒冻结，业务列可显隐与排序</td><td><code>DESIGN.md</code> §四、§六；<code>capabilities.yaml</code> → <code>table.columns</code></td><td>项目公共块铁律 2026-11-26</td></tr>
+<tr><td>批量操作条</td><td>调用 <code>TnTableToolbar</code>，批量删除危险动作置最右，选中计数放标题区</td><td><code>DESIGN.md</code> §四、§六；<code>capabilities.yaml</code> → <code>table.toolbar</code></td><td>需求方公共块裁决 2026-11-26</td></tr>
+<tr><td>分页</td><td>调用 <code>TnPagination</code>，默认每页 10 条，六段 layout 右下角</td><td><code>DESIGN.md</code> §四、§六；<code>capabilities.yaml</code> → <code>table.pagination</code></td><td>正本基线</td></tr>
+<tr><td>脏检查</td><td>调用 <code>useDirtyCheck</code>，编辑抽屉未保存关闭前拦截并二次确认；只读详情豁免</td><td><code>DESIGN.md</code> §六、§八；<code>capabilities.yaml</code> → <code>ui.dirty-check</code></td><td>正本基线</td></tr>
+<tr><td>二次确认</td><td>调用 <code>TnDialog</code> + <code>useConfirm</code>，删除/停用与未保存离开均需确认</td><td><code>DESIGN.md</code> §六、§八；<code>capabilities.yaml</code> → <code>ui.confirm</code></td><td>正本基线</td></tr>
+<tr><td>表单抽屉</td><td>调用 <code>TnDrawer</code> 三段式，宽度按契约 <code>form.width</code>，必填星号与校验规则一一对应</td><td><code>DESIGN.md</code> §五、§六；<code>capabilities.yaml</code> → <code>form.drawer</code></td><td>正本基线</td></tr>
+<tr><td>表单抽屉分组</td><td>本菜单字段少，单组即可；若分组必须用 <code>TnFormSection</code>，不手写分组标题</td><td><code>DESIGN.md</code> §五、§六；<code>capabilities.yaml</code> → <code>form.drawer-group</code></td><td>正本基线；本期单组</td></tr>
+<tr><td>详情抽屉</td><td>调用 <code>TnDetailDrawer</code>：上部账号信息、下部仅操作记录；无真实审计时写「待接入」</td><td><code>DESIGN.md</code> §五、§六；<code>capabilities.yaml</code> → <code>ui.detail-drawer</code></td><td>与岗位/字典管理同口径</td></tr>
+<tr><td>导入导出</td><td>导出调用 <code>useExportTask</code> 走任务中心异步，禁前端同步下载、禁 .csv；导入不做（Q03-A 口径）</td><td><code>DESIGN.md</code> §六；<code>capabilities.yaml</code> → <code>io.export</code></td><td>导出走任务中心铁律；Q03</td></tr>
+<tr><td>状态标签</td><td>状态/锁定状态调用 <code>TnStatusTag</code> 渲染</td><td><code>DESIGN.md</code> §八、§九</td><td>正本基线</td></tr>
+</tbody></table>
+<h3>7. 人话评审卡（S2 第 1 步给用户看）</h3>
+<blockquote>页面级卡片，业务语言；本卡不是验收依据，正式口径见 §8~§17。</blockquote>
+<h4>卡片 1：承运商账号管理（列表 + 表单抽屉）</h4>
+<ul>
+<li><strong>谁会用到</strong>：物流部管理员——给合作承运商开通/关闭系统账号的人。</li>
+<li><strong>一进来能看到什么</strong>：一张承运商账号列表——账号、姓名、手机号、承运商名称、角色、到期日、状态（启用/停用）、锁定状态（正常/已锁定）、创建时间、操作人；顶部能按关键字搜、按条件高级筛选；本页只有承运商账号（内部账号不在这里，去用户管理）。</li>
+<li><strong>能做什么操作</strong>：新增承运商账号（填账号/姓名/手机号/承运商名称/挂角色/设到期日）；编辑；启用/停用（二次确认）；重置密码；删除（二次确认）；导出清单（进任务中心异步下载）；点姓名看详情。</li>
+<li><strong>做完之后变成什么状态</strong>：新账号立即生效可登录（初始密码按全局配置）；停用/到期后该承运商立即登不进来；到期由系统任务自动停用，续用需管理员手动重新启用并改到期日。</li>
+<li><strong>没数据/出错时看到什么</strong>：空列表提示「暂无承运商账号，点新增开号」；账号重复/手机号格式错在表单里就地报错；锁定中的账号在列表亮「已锁定」黄标，30 分钟后自动恢复。</li>
+<li><strong>有疑问的地方</strong>：①承运商名称本期手工填文本（承运商档案模块还没做，Q01 已裁决 A）；②账号固定挂当前公司（租户）名下，表单里不选组织（Q02 已裁决 A）；③不做导入和批量开号（Q03 已裁决 A）。</li>
+</ul>
+<h3>8. 背景与目标</h3>
+<p>合作承运商需要登录系统看自己的派车单与账单（REQ-011），但他们是外部人员：不能进内部组织/用户管理混排，也不能给独立租户（PRD-30 拍板「非租户」）。目标：给物流部管理员一个专页，集中开号、绑承运商、控有效期、随时启停；数据可见范围由角色+数据权限兜底，越权由底座拦截并写审计。</p>
+<h3>9. 角色与权限</h3>
+<table><thead><tr><th>角色</th><th>可见范围</th><th>可操作</th><th>禁止操作</th></tr></thead><tbody>
+<tr><td>物流部管理员</td><td>本租户全部承运商账号</td><td>新增/编辑/启停/重置密码/删除/导出</td><td>不可改内部账号（不在本页）；不可建租户</td></tr>
+<tr><td>其他内部角色</td><td>按菜单权限分配（默认无）</td><td>只读（如授权）</td><td>同上</td></tr>
+<tr><td>承运商（外部账号）</td><td>只看本单位单/账单（由所挂角色决定，本菜单不配）</td><td>无本菜单权限</td><td>—</td></tr>
+</tbody></table>
+<h3>10. 页面与切片</h3>
+<table><thead><tr><th>页面</th><th>路由</th><th>形态</th><th>冻结原型出处</th><th>首期/后续</th></tr></thead><tbody>
+<tr><td>承运商账号管理主页面</td><td><code>/system/carrier-account</code></td><td>Tn 单列表页（无左树），查询区+列表+分页+列设置</td><td><code>FEAT-M-SYS-010</code>、本文 §3/§6</td><td>首期</td></tr>
+<tr><td>新增/编辑账号抽屉（D1）</td><td>主页面内抽屉</td><td>三段式表单抽屉，编辑时账号只读</td><td><code>DESIGN.md</code> §五/§六</td><td>首期</td></tr>
+<tr><td>详情抽屉</td><td>姓名超链接</td><td>上部账号信息 + 下部仅操作记录</td><td><code>DESIGN.md</code> §五/§六</td><td>首期</td></tr>
+<tr><td>导出任务中心抽屉</td><td>卡头「导出」</td><td><code>useExportTask</code> 任务中心，提交任务后轮询下载</td><td><code>DESIGN.md</code> §六</td><td>首期</td></tr>
+</tbody></table>
+<h3>11. 业务流程</h3>
+<ul>
+<li><strong>开号</strong>：管理员新增 → 填账号/姓名/手机号/承运商名称/角色/到期日（默认长期）→ 校验唯一性 → 初始密码按全局配置生成 → 立即可登录；账号固定归属当前租户根组织（DEC-CA-002），表单不出现组织/岗位/邮箱（DEC-CA-003）。</li>
+<li><strong>启停</strong>：停用二次确认 → 即时生效（该账号无法登录，会话失效由底座承接）；启用恢复。</li>
+<li><strong>到期回收</strong>：到期日当日由「用户到期回收」任务自动停用；列表状态变停用；续用=管理员启用并顺延到期日，留操作日志。</li>
+<li><strong>锁定/解锁</strong>：连续 5 次错密锁定 30 分钟，自动解锁；列表亮黄标，本页不提供手动解锁入口（底座策略）。</li>
+<li><strong>越权兜底</strong>：承运商账号越权访问他单位数据 → 底座数据权限拦截返回无权限并写审计（归属角色管理，本菜单只保证「账号→角色→数据范围」链路可配置）。</li>
+<li><strong>删除</strong>：二次确认；已有业务留痕的账号建议停用而非删除（删除后审计仍保留操作日志）。</li>
+</ul>
+<h3>12. 字段字典</h3>
+<table><thead><tr><th>中文标签</th><th>key</th><th>doField</th><th>类型</th><th>必填</th><th>inList</th><th>inForm</th><th>inSearch</th><th>默认值</th><th>作用</th></tr></thead><tbody>
+<tr><td>账号</td><td>username</td><td>username</td><td>text</td><td>是</td><td>是</td><td>是</td><td>是</td><td>—</td><td>登录标识，全局唯一</td></tr>
+<tr><td>姓名</td><td>nickname</td><td>nickname</td><td>text</td><td>是</td><td>是</td><td>是</td><td>是</td><td>—</td><td>联系人识别</td></tr>
+<tr><td>手机号</td><td>mobile</td><td>mobile</td><td>text</td><td>是</td><td>是</td><td>是</td><td>是</td><td>—</td><td>联系方式，11 位校验</td></tr>
+<tr><td>承运商名称</td><td>carrier_name</td><td>carrier_name</td><td>text</td><td>是</td><td>是</td><td>是</td><td>是</td><td>—</td><td>归属承运商标识（Q01：本期文本，档案上线后升级引用）</td></tr>
+<tr><td>角色</td><td>role_ids</td><td>role_ids</td><td>multi-select</td><td>是</td><td>是</td><td>是</td><td>是</td><td>—</td><td>功能+数据范围授权</td></tr>
+<tr><td>到期日</td><td>expire_time</td><td>expire_time</td><td>date</td><td>否</td><td>是</td><td>是</td><td>是</td><td>空=长期</td><td>到期自动停用</td></tr>
+<tr><td>状态</td><td>status</td><td>status</td><td>select</td><td>是</td><td>是</td><td>是</td><td>是</td><td>启用</td><td>启停</td></tr>
+<tr><td>锁定状态</td><td>lock_status</td><td>lock_status</td><td>select</td><td>否</td><td>是</td><td>否</td><td>是</td><td>正常</td><td>错密锁定只读展示</td></tr>
+<tr><td>创建时间</td><td>create_time</td><td>create_time</td><td>datetime</td><td>否</td><td>是</td><td>否</td><td>是</td><td>—</td><td>开号追溯</td></tr>
+<tr><td>操作人</td><td>creator</td><td>creator</td><td>text</td><td>否</td><td>是</td><td>否</td><td>否</td><td>—</td><td>开号人追溯</td></tr>
+<tr><td>重置密码</td><td>password</td><td>password</td><td>password</td><td>否</td><td>否</td><td>动作</td><td>否</td><td>—</td><td>忘密重置（动作不进列表）</td></tr>
+</tbody></table>
+<blockquote>账号类型 <code>account_type</code> 本页恒=2，作为固定过滤条件，不进列表/表单/搜索。</blockquote>
+<h3>13. 公共块口径</h3>
+<p>见 §6（v2.25 单文档：公共块口径在 §6 一处成文，不重复）。</p>
+<h3>14. 验收口径</h3>
+<table><thead><tr><th>编号</th><th>验收点</th><th>判定标准</th><th>证据</th></tr></thead><tbody>
+<tr><td>A1</td><td>开号</td><td>新增承运商账号后立即可登录；初始密码按全局配置；账号/手机号校验就地报错</td><td>S6 走查</td></tr>
+<tr><td>A2</td><td>启停</td><td>停用即时生效（登录被拒）；启用恢复；均有二次确认与操作日志</td><td>S6 走查 + 审计</td></tr>
+<tr><td>A3</td><td>到期回收</td><td>到期日当日账号被任务自动停用；续用后重新启用并顺延到期日</td><td>任务运行记录</td></tr>
+<tr><td>A4</td><td>本页只含承运商账号</td><td>列表恒 <code>account_type=2</code>；内部账号不出现在本页；用户新增的内部账号不串页</td><td>S6 走查</td></tr>
+<tr><td>A5</td><td>关联承运商</td><td>每个账号必填承运商名称（文本），可搜索/筛选</td><td>S6 走查</td></tr>
+<tr><td>A6</td><td>越权兜底</td><td>承运商 A 登录访问 B 单位数据返回无权限并写审计（链路可配）</td><td>REQ-011（随承运商端切片联测）</td></tr>
+<tr><td>A7</td><td>导出</td><td>导出走任务中心异步下载，无前端同步导出</td><td>S6 走查</td></tr>
+</tbody></table>
+<h3>15. 决策记录（S2 全程裁决台账）</h3>
+<table><thead><tr><th>编号</th><th>阶段</th><th>议题</th><th>结论</th><th>裁决人</th><th>日期</th><th>落点</th></tr></thead><tbody>
+<tr><td>DEC-CA-001</td><td>S2</td><td>关联承运商数据源（档案未建）</td><td>本期 <code>carrier_name</code> 文本字段（必填、可搜可筛），档案上线后升级引用下拉</td><td>需求方</td><td>2026-11-27</td><td>§3/§12/§14-A5</td></tr>
+<tr><td>DEC-CA-002</td><td>S2</td><td>外部账号组织归属</td><td>创建时固定归属当前租户根组织，表单不出现组织选择</td><td>需求方</td><td>2026-11-27</td><td>§11/§12</td></tr>
+<tr><td>DEC-CA-003</td><td>S2</td><td>字段与操作集精简</td><td>精简集；不做导入/批量开号/岗位/邮箱</td><td>需求方</td><td>2026-11-27</td><td>§3/§10/§12</td></tr>
+<tr><td>DEC-CA-004</td><td>S3</td><td>承运商是否分角色</td><td>分角色：账号挂角色多选；承运商角色模板（查看/业务/财务等）由甲方在角色管理统一维护，本菜单只挂角色不配权限（沿 DEC-014）；字段清单无变化，不重新冻结</td><td>需求方</td><td>2026-11-27</td><td>§9/§11/§12</td></tr>
+<tr><td>继承</td><td>S2</td><td>承运商账号独立菜单</td><td>用户管理 DEC-013（已冻结）</td><td>需求方</td><td>2026-11-26</td><td>§2</td></tr>
+<tr><td>继承</td><td>S2</td><td>只挂角色、数据范围归角色管理</td><td>用户管理 DEC-014（已冻结）</td><td>需求方</td><td>2026-11-26</td><td>§9/§11</td></tr>
+<tr><td>继承</td><td>S2</td><td>初始密码沿用全局配置、不通知下发</td><td>用户管理 DEC-015（已冻结）</td><td>需求方</td><td>2026-11-26</td><td>§5/§11</td></tr>
+</tbody></table>
+<h3>16. 开放问题与裁决</h3>
+<table><thead><tr><th>问题</th><th>结论</th><th>裁决人</th><th>日期</th></tr></thead><tbody>
+<tr><td>Q01 关联承运商数据源</td><td>A：本期 <code>carrier_name</code> 文本，档案上线后升级引用</td><td>需求方</td><td>2026-11-27</td></tr>
+<tr><td>Q02 外部账号组织归属</td><td>A：固定挂当前租户根组织，表单不选</td><td>需求方</td><td>2026-11-27</td></tr>
+<tr><td>Q03 字段与操作集</td><td>A：精简集，不做导入/批量开号/岗位/邮箱</td><td>需求方</td><td>2026-11-27</td></tr>
+<tr><td>承运商是否分角色（S3 追问）</td><td>A：分角色；角色模板归角色管理，本菜单只挂角色（DEC-CA-004）</td><td>需求方</td><td>2026-11-27</td></tr>
+</tbody></table>
+<h3>17. 变更记录</h3>
+<table><thead><tr><th>版本</th><th>变更内容</th><th>影响</th><th>是否重新冻结</th></tr></thead><tbody>
+<tr><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

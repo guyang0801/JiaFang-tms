@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>交付清单-承运商账号管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///c:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>交付清单-承运商账号管理</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>首版登记（S2~S7 推送清单）</td><td>已推送</td></tr>
+<tr><td>V1.1</td><td>2026-11-30</td><td>补登 S5 真接口毕业与 S6 测试/视觉证据产物，刷新 HTML 镜像与导航脑图</td><td>已推送</td></tr>
+<tr><td>V1.2</td><td>2026-11-30</td><td>补登 S7 交付说明、门禁报告与 S6 确认记录，刷新 HTML 镜像与导航脑图</td><td>已推送</td></tr>
+</tbody></table>
+<blockquote><code>state.py</code> 按 basename 匹配本文件并校验 <code>[x]</code> 与真实推送时间；每轮必停点更新一行。 推送给用户的是本文件的 HTML 镜像 + <code>导航脑图.html</code>，不是 md 路径。 需求基线：<code>MD文档/01-系统管理/10-承运商账号管理/产品需求/产品需求-承运商账号管理.md</code>（V1.0 已冻结，DEC-CA-001~004）。</blockquote>
+<h3>交付轮次</h3>
+<table><thead><tr><th>轮次</th><th>产出物</th><th>是否已推送</th><th>推送时间</th><th>用户确认原话</th></tr></thead><tbody>
+<tr><td>S2 沟通+冻结</td><td><code>MD文档/01-系统管理/10-承运商账号管理/产品需求/产品需求-承运商账号管理.md</code>（V1.0，Q01~Q03 均按推荐 A 裁决）</td><td>[x]</td><td>2026-11-27 12:43</td><td>「冻结通过，进 S3」</td></tr>
+<tr><td>S3 原型+冻结</td><td><code>tms-frontend/src/views/system/carrier-account/</code>（index.vue + Form/Detail/Export/columns/project-allow + contract-carrier-account.yaml，prototype_approval 冻结 13:28）+ <code>src/api/system/carrier-account.ts</code> + <code>src/mock/carrier-account.ts</code> + 菜单 SQL <code>2026-11-27-carrier-account-menu.sql</code>（29011~29015 入库）</td><td>[x]</td><td>2026-11-27 13:28</td><td>「通过，进 S4」</td></tr>
+<tr><td>S4 设计 V1.0</td><td><code>MD文档/01-系统管理/10-承运商账号管理/开发设计/开发设计-承运商账号管理.md</code>（V1.0：契约对齐、复用对账、专用 Controller、carrier_name 扩列、代码落位）</td><td>[x]</td><td>2026-11-27 13:37</td><td>「我要审核设计」（review-choice）</td></tr>
+<tr><td>S4 设计修订 V1.1</td><td>正本 <code>MD文档/01-系统管理/10-承运商账号管理/开发设计/开发设计-承运商账号管理.md</code>（V1.1：按评审意见修订——①Service 层统一目标账号校验入口；②创建/编辑+角色分配同事务编排（待核实 V1=@DSTransactional 嵌套传播，T05/T09 验证）；③role_ids 分页前过滤、废除内存过滤；④密码重置交付闭环+旧会话失效补强；⑤承运商专用 VO 三件、通用用户 VO 不加 carrierName（修订 V1.0 §5.2-1）；⑥到期/停用/续期规则矩阵+模型限制明示；⑦迁移与回滚（幂等闸门/验证 SQL/结构回滚 vs 业务数据回滚/菜单回滚/发布顺序）；⑧删除策略实态（逻辑删+关联清理+username 不复用）；⑨导出任务归属与数据范围双隔离；⑩事实台账 F1~F22/待核实 V1~V8/待决策 P1~P3；⑪T01~T15/S01~S10/一致性清单/DoD 落章）；版本在正本文件内滚动，不另建副本</td><td>[x]</td><td>2026-11-27 14:20</td><td>评审文件《V1.1修订评审意见》（82 分修改后通过）</td></tr>
+<tr><td>S4 设计修订 V1.2</td><td>正本同上（V1.2：按复审报告修订——P0-01 补偿弃用裸 Mapper 删除改委托 deleteUser 完整副作用链+失败告警；P0-02 编辑编排补 status 真实变更（契约 in_form 冻结）、创建固定启用；P0-03 迁移改「备份门禁→前置检查→DDL→验证」人工三步、删伪备份；P0-04 角色筛选规则表+空并集 Service 短路返回空页；P0-05 异步导出租户上下文闭环（F23/F24/F25 真实代码依据）+ownerKey 复合租户用户+readGuard 租户校验；P1：VO 校验矩阵/密码风险台账/状态口径统一/导出执行时数据口径/销项表 9.1；测试补 T16~T25）</td><td>[x]</td><td>2026-11-27 15:05</td><td>复审报告《V1.1复审报告及V1.2修订任务》（87 分暂不通过，5 项 P0）</td></tr>
+<tr><td>S4 设计修订 V1.3</td><td>正本同上（V1.3：按复审报告修订——P0-01 事务补偿双轨设计（方案 A 同事务原子由 V1 实测裁决/方案 B 分步提交+无活动事务的后置补偿独立持久化）+V9 告警落点+T26~T28；P1-01 编辑顺序/行数检查/同事务最新值/Token 回滚声明（T29~T31）；P1-02 创建 expireTime 服务端强制校验（T32~T34）；P1-03 角色筛选严格拒绝/去重/上限 20（T35~T37）；P1-04 迁移回滚去重+人工闸门与 SQL 幂等分别表述+完整定义核验+执行记录（T38~T39）；P1-05 VO 矩阵修正；4.1 Token 清理失败路径（T40）；4.2 批量删除整批原子（契约 deleteList 在）；4.3 EXISTS 转换阈值；4.4 导出 S11~S15；4.5 台账确认等级+§10 编码前置门禁；§五 八条一致性修正；文末 V1.3 自检清单）</td><td>[x]</td><td>2026-11-27 15:40</td><td>复审报告《V1.2复审报告及V1.3修订任务》（90 分暂不通过，1 项 P0）</td></tr>
+<tr><td>S5 实现+毕业</td><td><code>tms-frontend/src/views/system/carrier-account/</code>（index.vue + Form/Detail/columns + project-allow.txt）、<code>src/api/system/carrier-account.ts</code>；后端 <code>CarrierAccountController/Service/ServiceImpl/Mapper/ExportTaskService</code>、专用 VO、DO/错误码、字段/角色索引/菜单 SQL；mock 与开关已删；11 契约 API 真链路 2xx</td><td>[x]</td><td>2026-11-30 22:11</td><td>「确认 S4，进 S5（推荐）」后实现，S5 由机器门禁毕业</td></tr>
+<tr><td>S6 测试+视觉证据</td><td><code>MD文档/01-系统管理/10-承运商账号管理/测试/测试用例-承运商账号管理.md</code>、<code>测试记录-承运商账号管理.md</code>、<code>逐屏对照清单-承运商账号管理.md</code>；证据 <code>.workbuddy/ui-smoke-report-carrier-account.json</code>、<code>.workbuddy/form-validate-carrier-account.json</code>、<code>测试证据/承运商账号-毕业-*.png</code></td><td>[x]</td><td>2026-11-30 22:16</td><td>「确认 S6，进 S7」</td></tr>
+<tr><td>S7 交付说明</td><td><code>MD文档/01-系统管理/10-承运商账号管理/测试/交付说明-承运商账号管理.md</code>（上线前必做 7 项、欠账 6 项、回归入口 8 项）；证据 <code>.workbuddy/evidence-carrier-account.txt</code>、两份门禁报告</td><td>[x]</td><td>2026-11-30 22:27</td><td>待用户确认 S7（本轮不代填）</td></tr>
+</tbody></table>
+<h3>机器门禁记录</h3>
+<table><thead><tr><th>轮次</th><th>门禁</th><th>结果</th></tr></thead><tbody>
+<tr><td>S3</td><td>prototype_gate ①②层</td><td>PASS（2026-11-27 复核）</td></tr>
+<tr><td>S4 V1.1</td><td>文档身份闸门</td><td>PASS（正本按菜单命名，V1.1 于本文件内滚动演进）</td></tr>
+<tr><td>S4 V1.1</td><td>build_nav_map --full</td><td>PASS（75 个 md→html，导航脑图重建）</td></tr>
+<tr><td>S5</td><td>ui_smoke_gate + prototype_gate --mode graduated</td><td>PASS（99 步、11/11 契约 API 2xx、0 阻断）</td></tr>
+<tr><td>S6</td><td>form_validate_gate + visual-evidence S6</td><td>PASS（4/4 检查、5 条必填提示、0 业务请求；9 屏逐屏对照已登记）</td></tr>
+<tr><td>S7</td><td>doc_layout_gate --reader</td><td>PASS（菜单正本 96、规划正本 9、豁免区 7、镜像已校验）；报告 <code>.workbuddy/doc-layout-report-carrier-account.json</code></td></tr>
+<tr><td>S7</td><td>code_layout_gate --stage S7</td><td>PASS（menu=carrier-account、module=system；后端分层未配置 backend_enabled，门禁跳过，按 yudao-module-system 多模块布局人工核对）；报告 <code>.workbuddy/code-layout-report-carrier-account.json</code></td></tr>
+</tbody></table>
+<blockquote>S6 已由用户原话「确认 S6，进 S7」确认并完成；S7 产物已推送，等待需求方确认后才 complete S7。</blockquote>
+</div>
+</body>
+</html>

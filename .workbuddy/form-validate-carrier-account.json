@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "tool": "form_validate_gate.mjs",
+  "generated_at": "2026-11-30T14:12:10.494Z",
+  "pass": true,
+  "url": "http://localhost/system/carrier-account",
+  "submit": ".el-drawer:visible .foot-actions button.el-button--primary",
+  "pre_steps": 11,
+  "forbid": [
+    "admin-api/"
+  ],
+  "error_selector": ".el-form-item__error",
+  "min_errors": 1,
+  "checks": [
+    {
+      "name": "页面标题",
+      "ok": true,
+      "detail": "document.title=\"宝奇平台 - 承运商账号管理\" 需包含「宝奇平台」"
+    },
+    {
+      "name": "空提交不发请求",
+      "ok": true,
+      "detail": "窗口期内未命中 [\"admin-api/\"]（共 0 个请求）"
+    },
+    {
+      "name": "校验提示 ≥1 条",
+      "ok": true,
+      "detail": "命中选择器「.el-form-item__error」：请输入账号 / 请输入姓名 / 请输入手机号 / 请输入承运商名称 / 请选择角色"
+    },
+    {
+      "name": "pageerror=0",
+      "ok": true,
+      "detail": "无 pageerror"
+    }
+  ],
+  "error_texts": [
+    "请输入账号",
+    "请输入姓名",
+    "请输入手机号",
+    "请输入承运商名称",
+    "请选择角色"
+  ],
+  "requests_after_submit": [],
+  "pageerrors": []
+}

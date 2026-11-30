@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>测试用例-承运商账号管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///c:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>测试用例 · 承运商账号管理（10-承运商账号管理）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-30</td><td>S6 用例落档：TC-CA-01~16，来源为开发设计 V1.3、契约 contract-carrier-account.yaml、S5 真链路冒烟与 S6 表单门禁</td><td>已执行</td></tr>
+</tbody></table>
+<blockquote>执行方式：<strong>自动</strong>=真浏览器脚本/门禁实测；<strong>代码审查</strong>=静态核对，待人工故障注入；<strong>人工</strong>=需真实业务环境确认。 契约：<code>tms-frontend/src/views/system/carrier-account/contract-carrier-account.yaml</code>（prototype_approval confirmed）。</blockquote>
+<table><thead><tr><th>用例号</th><th>覆盖点</th><th>判定标准</th><th>执行方式</th><th>关联证据</th></tr></thead><tbody>
+<tr><td>TC-CA-01</td><td>列表与租户隔离</td><td>仅展示 account_type=2 承运商账号；跨租户 id 查不到统一报不存在</td><td>自动 / 代码审查</td><td><code>ui-smoke-report-carrier-account.json</code> page 200；F1 租户拦截器代码核实</td></tr>
+<tr><td>TC-CA-02</td><td>新增承运商账号</td><td>必填字段完整提交后创建成功，服务端固定启用、挂租户根组织、写 carrier_name</td><td>自动</td><td>冒烟 create 200（3 次）；<code>承运商账号-毕业-新增抽屉.png</code></td></tr>
+<tr><td>TC-CA-03</td><td>编辑账号</td><td>修改姓名/手机号/承运商名/角色/到期日后列表更新；username 禁止修改</td><td>自动</td><td>冒烟 update 200；<code>承运商账号-毕业-编辑后.png</code></td></tr>
+<tr><td>TC-CA-04</td><td>详情查询</td><td>点击名称打开详情，真实调用 <code>GET /get</code>，字段与契约一致</td><td>自动</td><td>冒烟 get 200；<code>承运商账号-毕业-详情.png</code></td></tr>
+<tr><td>TC-CA-05</td><td>角色分配校验</td><td>角色去重、上限 20、跨租户/禁用/内置角色拒绝；失败时事务回滚或补偿无残留</td><td>自动 / 代码审查</td><td>冒烟 create/update 内含角色分配；V1 故障注入见「受限项」</td></tr>
+<tr><td>TC-CA-06</td><td>到期时间校验</td><td>创建时 expireTime 严格晚于当前时间；过期账号启用被拒</td><td>自动 / 代码审查</td><td>表单禁用过去日期；服务端 <code>validateExpireTimeOnCreate</code> 代码审查</td></tr>
+<tr><td>TC-CA-07</td><td>启停</td><td>二次确认后状态变更；停用清 Token，启用校验到期日</td><td>自动</td><td>冒烟 update-status 200；<code>承运商账号-毕业-停用确认.png</code></td></tr>
+<tr><td>TC-CA-08</td><td>重置密码</td><td>二次确认后调用原生 reset-password，密码回到全局初始密码，Token 清理</td><td>自动</td><td>冒烟 reset-password 200；<code>承运商账号-毕业-重置密码确认.png</code></td></tr>
+<tr><td>TC-CA-09</td><td>单条删除</td><td>委托 <code>adminUserService.deleteUser</code> 完整副作用链；逻辑删后 username 不复用</td><td>自动</td><td>冒烟 delete 200；<code>承运商账号-毕业-单条删除确认.png</code></td></tr>
+<tr><td>TC-CA-10</td><td>批量删除</td><td>勾选多行整批原子删除，复用 delete 端点逐条循环；无部分成功</td><td>自动</td><td>冒烟 delete-list 200；<code>承运商账号-毕业-批量删除确认.png</code></td></tr>
+<tr><td>TC-CA-11</td><td>导出任务</td><td>提交→轮询→下载全链；ownerKey 复合租户+用户；服务端 fetcher 全量</td><td>自动</td><td>冒烟 export-task / exportTaskGet / exportTaskDownload 均 200；<code>承运商账号-毕业-导出任务成功.png</code></td></tr>
+<tr><td>TC-CA-12</td><td>高级搜索</td><td>高级搜索抽屉逐字段条件，留空条件不参与查询</td><td>自动</td><td><code>承运商账号-毕业-主页面.png</code>；契约 <code>menuAdvanced</code> 等价能力</td></tr>
+<tr><td>TC-CA-13</td><td>列设置</td><td>业务列显隐/排序，锁定列保持</td><td>自动</td><td><code>承运商账号-毕业-主页面.png</code></td></tr>
+<tr><td>TC-CA-14</td><td>脏检查</td><td>编辑未保存关闭时被拦截</td><td>代码审查</td><td><code>CarrierAccountForm.vue</code> <code>useDirtyCheck.guard</code></td></tr>
+<tr><td>TC-CA-15</td><td>空表单校验</td><td>新增抽屉空提交不发业务请求，出现 ≥1 条校验提示，标题含品牌，pageerror=0</td><td>自动</td><td><code>.workbuddy/form-validate-carrier-account.json</code>（5 条提示）</td></tr>
+<tr><td>TC-CA-16</td><td>数据清理</td><td>冒烟创建的 S5GRADC01/02/03 全部删除，页面 0 行无残留</td><td>自动</td><td>冒烟报告 + 最终页面复核 rows=0</td></tr>
+</tbody></table>
+<h3>受限项（不阻塞本菜单交付）</h3>
+<table><thead><tr><th>事项</th><th>说明</th><th>归属</th></tr></thead><tbody>
+<tr><td>V1 事务传播故障注入</td><td><code>@DSTransactional</code> 嵌套外层 <code>@Transactional</code> 的 A/B 裁决尚未做运行时故障注入；当前按方案 A 实现，补偿切换点与告警落点已预留</td><td>S6 人工走查 / 后续里程碑</td></tr>
+<tr><td>V2 索引</td><td><code>system_user_role</code> 补 role_id 索引 SQL 已提供，未在生产库执行</td><td>DBA 发版</td></tr>
+<tr><td>V8 全局唯一</td><td>代码已用 <code>TenantUtils.executeIgnore</code> 实现 username 全局查重，跨租户实测待人工</td><td>测试同学</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>交付说明-承运商账号管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///c:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>交付说明 · 承运商账号管理（系统管理 10 · S7）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-30</td><td>首版：S2~S6 全链交付说明（上线前必做、已知问题与欠账、回归入口）</td><td>已冻结</td></tr>
+</tbody></table>
+<h3>一、交付范围一句话</h3>
+<p>系统管理 → <strong>承运商账号管理</strong>：新增独立承运商账号菜单与专用 Controller/Service/Mapper/VO/导出任务适配器，复用芋道原生用户表与 <code>adminUserService</code> 生命周期副作用；登录账号固定挂当前租户根组织、承运商名称本期为文本字段、只分配角色不新建角色模板；前端以项目登记组件拼装主列表、关键字/高级搜索、列设置、新增/编辑/详情抽屉、启停/重置密码/单条与批量删除二次确认，以及任务中心异步导出。S5 已删除页面 mock 并接 11 个真接口，S6 真浏览器 99 步冒烟与空表单门禁均 PASS。</p>
+<h3>二、上线前必做（配置项与发布顺序）</h3>
+<table><thead><tr><th>#</th><th>事项</th><th>说明</th><th>影响面</th></tr></thead><tbody>
+<tr><td>1</td><td>后端完整重建与发布</td><td>使用全量 Maven 重建的 <code>yudao-server.jar</code>；不要手工向旧 fat jar 打补丁（曾导致 <code>OAuth2TokenCommonApi</code> 注入失败）</td><td>容器启动失败或旧类残留</td></tr>
+<tr><td>2</td><td>字段迁移</td><td>执行 <code>sql/mysql/tms-upgrade/2026-11-27-carrier-account-field.sql</code>，为 <code>system_users</code> 增加 <code>carrier_name varchar(64)</code>；脚本幂等</td><td>承运商名称保存/回显失败</td></tr>
+<tr><td>3</td><td>菜单与权限</td><td>执行 <code>sql/mysql/tms-upgrade/2026-11-27-carrier-account-menu.sql</code>，确认导出按钮权限 ID 为 29017（29016 已被占用）</td><td>路由 <code>/system/carrier-account</code> 或导出按钮不可见</td></tr>
+<tr><td>4</td><td>角色索引（DBA）</td><td>执行 <code>sql/mysql/tms-upgrade/2026-11-27-carrier-account-user-role-index.sql</code>，为 <code>system_user_role.role_id</code> 补索引</td><td>角色筛选在大数据量下退化为全表扫描</td></tr>
+<tr><td>5</td><td>初始密码与站内信</td><td>初始密码沿用全局配置；账号创建后由承运商自行改密，通知口径按 PRD 的站内信为主</td><td>用户不知道初始密码</td></tr>
+<tr><td>6</td><td>导出任务中心</td><td>发布后确认导出任务中心可访问、任务 ownerKey 含租户+用户、下载接口有权限</td><td>导出提交成功但无法下载</td></tr>
+<tr><td>7</td><td>租户上下文</td><td>登录租户选择需与账号所属租户一致；后端跨租户按不存在处理</td><td>列表查不到或接口报不存在</td></tr>
+</tbody></table>
+<h3>三、已知问题与欠账（显式化，不静默）</h3>
+<table><thead><tr><th>#</th><th>类型</th><th>内容</th><th>归属里程碑</th><th>验收条件</th></tr></thead><tbody>
+<tr><td>1</td><td>待人工验证</td><td>V1 事务传播故障注入未做：<code>@DSTransactional</code> 嵌套外层 <code>@Transactional</code> 的 A/B 方案尚未运行时裁决；当前按方案 A 单外层事务实现，方案 B 切换点与 V9 告警落点已在 <code>CarrierAccountServiceImpl</code> 预留</td><td>后端/测试同学</td><td>注入角色分配失败后，账号与角色关系无残留；必要时切方案 B 并触发告警</td></tr>
+<tr><td>2</td><td>待人工验证</td><td>V8 username 全局唯一跨租户实测未执行；代码已用 <code>TenantUtils.executeIgnore</code> 查询</td><td>测试同学</td><td>租户 A 创建 <code>foo</code> 后，租户 B 再建 <code>foo</code> 被服务端拒绝</td></tr>
+<tr><td>3</td><td>发版动作</td><td>角色索引 SQL 已在代码仓提供，未在目标库执行</td><td>DBA 发版</td><td><code>system_user_role.role_id</code> 有索引，执行计划不再全表扫描</td></tr>
+<tr><td>4</td><td>环境注记</td><td>全局菜单注入产生 7 条 <code>[菜单路由] 未找到菜单</code> console.error；已列入 S5 冒烟 plan 白名单，与本菜单无关</td><td>前端/脚本维护者</td><td>其他菜单组件补齐后白名单移除并复跑</td></tr>
+<tr><td>5</td><td>版本动作</td><td>三仓本轮改动尚未提交/推送；按用户要求后续仅推 <code>dev</code>，不推 <code>master</code></td><td>本流程后续授权步骤</td><td>前端/后端/主仓 <code>dev</code> 均有对应提交，远端 HEAD 可核对</td></tr>
+<tr><td>6</td><td>范围边界</td><td>承运商名称本期为文本字段，档案上线后再升级为引用；角色模板归角色管理，本菜单只挂角色</td><td>后续里程碑</td><td>需求方确认升级切片后再变更，不擅自改冻结契约</td></tr>
+</tbody></table>
+<h3>四、回归入口</h3>
+<table><thead><tr><th>回归场景</th><th>入口</th><th>机器证据</th></tr></thead><tbody>
+<tr><td>11 契约 API 全链（99 步）</td><td><code>.workbuddy/carrier-account-grad-plan.json</code> → <code>ui_smoke_gate.mjs</code></td><td><code>.workbuddy/ui-smoke-report-carrier-account.json</code>（PASS）</td></tr>
+<tr><td>毕业门禁</td><td><code>prototype_gate.mjs --mode graduated</code></td><td>命令输出 PASS（0 阻断 / 1 条与本菜单无关 warning）</td></tr>
+<tr><td>空表单必填校验</td><td><code>form_validate_gate.mjs --url http://localhost/system/carrier-account</code></td><td><code>.workbuddy/form-validate-carrier-account.json</code>（PASS）</td></tr>
+<tr><td>逐屏对照与截图</td><td><code>逐屏对照清单-承运商账号管理.md</code></td><td><code>测试证据/承运商账号-毕业-*.png</code>（11 张）</td></tr>
+<tr><td>页面与契约</td><td><code>tms-frontend/src/views/system/carrier-account/</code></td><td><code>contract-carrier-account.yaml</code>（tag <code>prototype-approved-20261127-1328</code>）</td></tr>
+<tr><td>后端实现与迁移</td><td><code>tms-backend/yudao-module-system/</code>、<code>sql/mysql/tms-upgrade/</code></td><td>编译通过 + 本地库迁移已执行</td></tr>
+<tr><td>文档布局</td><td><code>doc_layout_gate.mjs --config project.config.yaml --reader</code></td><td><code>.workbuddy/doc-layout-report-carrier-account.json</code></td></tr>
+<tr><td>代码落位</td><td><code>code_layout_gate.mjs --config project.config.yaml --stage S7 --contract ...</code></td><td><code>.workbuddy/code-layout-report-carrier-account.json</code></td></tr>
+</tbody></table>
+<h3>五、自检四问</h3>
+<ol>
+<li><strong>都推了吗</strong>：S2 PRD / S4 设计 / S6 三件套 / S7 交付说明均以 HTML 镜像 + 导航脑图入口交付，详见《交付清单-承运商账号管理》。</li>
+<li><strong>都验了吗</strong>：16 条用例 0 失败（14 条自动实测、2 条自动 + 代码审查）；11 契约 API 2xx；空表单门禁 4/4；逐屏对照 9 屏一致。</li>
+<li><strong>退出码全 0 吗</strong>：ui_smoke_gate、prototype_gate、form_validate_gate、visual-evidence、doc_layout_gate --reader、code_layout_gate S7 均为 exit 0。</li>
+<li><strong>还有欠账吗</strong>：有——§三 1~6 显式登记，写明归属与验收条件；其中 1~3 属人工/发版动作，4 为环境噪声，5 为版本动作，6 为范围边界，均不阻塞本菜单交付。</li>
+</ol>
+</div>
+</body>
+</html>

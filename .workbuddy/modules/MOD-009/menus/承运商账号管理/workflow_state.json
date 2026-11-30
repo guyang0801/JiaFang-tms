@@ -1,0 +1,242 @@
+{
+  "policy": "balanced",
+  "mode": "legacy",
+  "config_path": null,
+  "system_baseline": null,
+  "stages": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7"
+  ],
+  "current": "S7",
+  "status": "confirmed",
+  "awaiting_reason": "",
+  "confirmations": [
+    {
+      "stage": "S2",
+      "by": "user",
+      "note": "Q01沿用租户名称;Q02 12项+任务注册位;Q03账号只管生命周期;承运商登录三字段挂靠租户名;Q04站内信为主;登录页人话卡片通过",
+      "at": "2026-11-26T12:10:31"
+    },
+    {
+      "stage": "S2",
+      "by": "user",
+      "note": "登录页 PRD 冻结通过，进 S3 做登录页原型",
+      "at": "2026-11-26T12:14:23"
+    },
+    {
+      "stage": "S2",
+      "menu": "承运商账号管理",
+      "by": "user",
+      "note": "用户裁决 Q01/Q02/Q03 均按推荐 A 通过（承运商名称文本字段；固定挂当前租户根组织；字段与操作集精简）",
+      "at": "2026-11-27T12:39:43"
+    },
+    {
+      "stage": "S2",
+      "menu": "承运商账号管理",
+      "by": "user",
+      "note": "「冻结通过，进 S3」（Q01~Q03 已按推荐 A 裁决，V1.0 定稿）",
+      "at": "2026-11-27T12:42:59"
+    },
+    {
+      "stage": "S3",
+      "menu": "承运商账号管理",
+      "by": "user",
+      "note": "「通过，进 S4」（S3 追问裁决 DEC-CA-004：分角色，角色模板归角色管理，本菜单只挂角色）",
+      "at": "2026-11-27T13:28:59"
+    },
+    {
+      "stage": "S4",
+      "menu": "承运商账号管理",
+      "by": "user",
+      "note": "确认 S4，进 S5（推荐）",
+      "at": "2026-11-30T21:27:55"
+    },
+    {
+      "stage": "S6",
+      "menu": "承运商账号管理",
+      "by": "user",
+      "note": "确认 S6，进 S7",
+      "at": "2026-11-30T22:25:54"
+    },
+    {
+      "stage": "S7",
+      "menu": "承运商账号管理",
+      "by": "user",
+      "note": "确认 S7，完成交付",
+      "at": "2026-11-30T22:36:39"
+    }
+  ],
+  "stage_log": {
+    "S0": {
+      "entered_at": "2026-11-26T00:00:33",
+      "completed_at": "2026-11-26T00:00:38",
+      "complete_note": ""
+    },
+    "S1": {
+      "entered_at": "2026-11-26T00:00:47",
+      "completed_at": "2026-11-26T00:02:26",
+      "complete_note": ""
+    },
+    "S2": {
+      "entered_at": "2026-11-27T12:29:01",
+      "artifact": "C:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\10-承运商账号管理\\产品需求\\产品需求-承运商账号管理.md",
+      "artifact_bytes": 20220,
+      "completed_at": "2026-11-27T12:42:59",
+      "complete_note": ""
+    },
+    "S3": {
+      "entered_at": "2026-11-27T12:43:30",
+      "artifact": "C:\\工作文件\\15-天枢甲方TMS2026\\tms-frontend\\src\\views\\system\\carrier-account\\index.vue",
+      "artifact_bytes": 23482,
+      "completed_at": "2026-11-27T13:28:59",
+      "complete_note": ""
+    },
+    "S4": {
+      "entered_at": "2026-11-27T13:28:59",
+      "review_choice": "review",
+      "review_choice_note": "「我要审核设计」（用户选择自行审阅开发设计后再进 S5）",
+      "artifact": "c:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\10-承运商账号管理\\开发设计\\开发设计-承运商账号管理.md",
+      "artifact_bytes": 71081,
+      "completed_at": "2026-11-30T21:27:55",
+      "complete_note": "V1.3 双轨设计确认：A/B 由 S5 首日 V1 实测裁决，V9 告警落点 S5 核实"
+    },
+    "S5": {
+      "entered_at": "2026-11-30T21:27:56",
+      "artifact": "c:\\工作文件\\15-天枢甲方TMS2026\\tms-frontend\\src\\views\\system\\carrier-account\\index.vue",
+      "completed_at": "2026-11-30T22:11:38",
+      "complete_note": "S5 mock 毕业：11 API 真链路全通，ui_smoke PASS，prototype_gate graduated PASS；导出 pageSize 修正为 10"
+    },
+    "S6": {
+      "entered_at": "2026-11-30T22:11:45",
+      "form_report": "c:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\form-validate-carrier-account.json",
+      "visual_evidence": "c:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\10-承运商账号管理\\测试\\逐屏对照清单-承运商账号管理.md",
+      "completed_at": "2026-11-30T22:25:55",
+      "complete_note": ""
+    },
+    "S7": {
+      "entered_at": "2026-11-30T22:25:55",
+      "artifact": "c:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\10-承运商账号管理\\测试\\交付说明-承运商账号管理.md",
+      "completed_at": "2026-11-30T22:36:41",
+      "complete_note": "S7 交付说明与交付清单已推送，doc_layout/code_layout 门禁 PASS，文档镜像已收口"
+    }
+  },
+  "review_choices": {
+    "S4": {
+      "choice": "review",
+      "note": "「我要审核设计」（用户选择自行审阅开发设计后再进 S5）",
+      "by": "user",
+      "at": "2026-11-27T13:37:47"
+    }
+  },
+  "visual_evidence": {
+    "checklist": "c:\\工作文件\\15-天枢甲方TMS2026\\MD文档\\01-系统管理\\10-承运商账号管理\\测试\\逐屏对照清单-承运商账号管理.md",
+    "bytes": 7322,
+    "note": "",
+    "at": "2026-11-30T22:15:51"
+  },
+  "env_lock": {
+    "stage": "S5",
+    "status": "released",
+    "reason": "MySQL80 服务指向的 mysqld.exe 已不存在，3306 无法启动；需安装 MySQL 8 或提供可用远程库与测试账号，才能做真实登录毕业",
+    "started_at": "2026-11-26T13:49:17",
+    "report": "c:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\env-check-current.json",
+    "report_summary": {
+      "pass": true,
+      "failed": [],
+      "generated_at": "2026-11-26T06:15:47.981Z"
+    },
+    "ready_at": "2026-11-26T14:15:52"
+  },
+  "module_index": {},
+  "changes": [
+    {
+      "change": null,
+      "id": null,
+      "status": "approved",
+      "impact_report": "C:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\impact-report-MOD-009.json",
+      "affected": {},
+      "note": "忘记密码改成短信自助重置，接口先做好，短信采购到位后配置即可用",
+      "approved_at": "2026-11-26T14:59:49"
+    },
+    {
+      "change": "MOD",
+      "id": "MOD-009",
+      "status": "approved",
+      "impact_report": "C:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\change-impact-MOD-009.json",
+      "affected": {
+        "feats": [],
+        "mods": [
+          "MOD-009",
+          "MOD-001",
+          "MOD-002",
+          "MOD-003",
+          "MOD-004",
+          "MOD-005",
+          "MOD-006",
+          "MOD-007",
+          "MOD-008",
+          "MOD-013",
+          "MOD-014",
+          "MOD-017",
+          "MOD-012",
+          "MOD-011",
+          "MOD-016",
+          "MOD-010",
+          "MOD-015"
+        ],
+        "apis": [],
+        "tcs": [],
+        "evs": []
+      },
+      "note": "忘记密码改成短信自助重置，接口先做好，短信采购到位后配置即可用",
+      "approved_at": "2026-11-26T14:59:58"
+    },
+    {
+      "change": "MOD",
+      "id": "MOD-009",
+      "status": "approved",
+      "impact_report": "C:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\change-impact-login-code.json",
+      "affected": {
+        "feats": [],
+        "mods": [
+          "MOD-009",
+          "MOD-001",
+          "MOD-002",
+          "MOD-003",
+          "MOD-004",
+          "MOD-005",
+          "MOD-006",
+          "MOD-007",
+          "MOD-008",
+          "MOD-013",
+          "MOD-014",
+          "MOD-017",
+          "MOD-012",
+          "MOD-011",
+          "MOD-016",
+          "MOD-010",
+          "MOD-015"
+        ],
+        "apis": [],
+        "tcs": [],
+        "evs": []
+      },
+      "note": "先返工登录页吧",
+      "approved_at": "2026-11-26T16:00:21"
+    }
+  ],
+  "archived": false,
+  "version": 2,
+  "updated_at": "2026-11-30T22:36:41",
+  "current_menu": "承运商账号管理",
+  "contract": "C:\\工作文件\\15-天枢甲方TMS2026\\tms-frontend\\src\\views\\system\\carrier-account\\contract-carrier-account.yaml",
+  "menu_switches": [],
+  "menu_scope": "承运商账号管理",
+  "base_state": "C:\\工作文件\\15-天枢甲方TMS2026\\.workbuddy\\modules\\MOD-009\\workflow_state.json"
+}

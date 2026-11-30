@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>开发设计-承运商账号管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///c:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>开发设计 · 10 承运商账号管理（MOD-009）· V1.3</h2>
+<blockquote>本文件为菜单级设计正本，v1.x 版本演进在本文件内滚动（字典管理同口径），不另建版本副本文件。</blockquote>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>首版：契约对齐、复用原生口径对账、专用 Controller + 委托 AdminUserService、carrier_name 扩列、导出任务接入公共 ExportTaskService、代码文件落位清单</td><td>评审 82 分「修改后通过」</td></tr>
+<tr><td>V1.1</td><td>2026-11-27</td><td>按评审意见修订：①Service 层统一目标账号校验入口（4.1）；②创建/编辑+角色分配同事务编排（4.2）；③role_ids 分页前 SQL 过滤、废除内存过滤（4.3）；④密码重置交付闭环+旧会话失效（4.4）；⑤承运商专用 VO、通用用户 VO 不加 carrierName（4.5）；⑥到期/停用/续期规则矩阵（4.6）；⑦迁移与回滚（5.1）；⑧删除策略实态核实（5.2）；⑨导出任务与数据范围双隔离（5.3）；⑩原生能力逐项核实并标注状态（5.4）；⑪测试用例 T01~T15/S01~S10、查询一致性清单、DoD 落章节</td><td>复审 87 分「暂不通过」</td></tr>
+<tr><td>V1.2</td><td>2026-11-27</td><td>按复审报告修订：P0-01 补偿弃用裸 Mapper 删除→委托 <code>adminUserService.deleteUser</code> 完整副作用链+失败告警；P0-02 编辑编排补 status 真实变更（契约 in_form 冻结，status 变化委托原生 updateUserStatus，含到期校验+Token 清理），创建时服务端固定启用；P0-03 迁移 SQL 删伪备份、改「备份门禁→DDL→验证」三步人工执行+幂等跳过规则；P0-04 角色筛选规则表+Service 层空并集短路返回空页（不依赖 inIfPresent 空集语义）；P0-05 异步导出租户上下文闭环（已核实公共层实现 F23：提交捕获租户→TenantUtils.execute 显式带上下文→finally 恢复，ownerKey 复合租户+用户+readGuard 租户校验+提交门禁）；P1：VO 字段校验矩阵、密码风险台账、状态口径统一、导出快照口径=执行时数据、核实销项表；测试补 T16~T25</td><td>复审 90 分「暂不通过」</td></tr>
+<tr><td>V1.3</td><td>2026-11-27</td><td>按复审报告修订：P0-01 事务补偿重构为「方案 A 同事务原子回滚（V1 实测证明）/方案 B 分步提交+事务外后置补偿（deleteUser 在无活动事务时独立提交，持久化保证）」双轨设计+补偿失败持久化告警落点（待核实 V9）+T26~T28；P1-01 编辑编排顺序收口（行数检查/同事务最新值/T29~T31）；P1-02 创建时 expireTime 服务端强制校验（T32~T34）；P1-03 角色筛选非法/跨租户/重复 roleId 严格策略+上限（T35~T37）；P1-04 迁移回滚去重、区分「人工闸门可重复执行」与「SQL 自身幂等」、字段完整定义核验+执行记录（T38~T39）；P1-05 VO 校验矩阵修正（@NotBlank/username 正则/status 枚举/roleIds 去重）；4.1 密码重置 Token 清理失败路径（T40）；4.2 批量删除整批原子（契约 deleteList 在）；4.3 roleIds 上限与 EXISTS 转换阈值；4.4 导出测试补 S11~S15；4.5 事实台账确认等级细分；一致性修正八条；文末 V1.3 自检清单</td><td>待复审</td></tr>
+</tbody></table>
+<table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody>
+<tr><td>需求编号</td><td>FEAT-M-SYS-010（REQ-011）</td></tr>
+<tr><td>上游</td><td><code>产品需求-承运商账号管理.md</code> V1.0（已冻结，本轮不修改）；<code>contract-carrier-account.yaml</code>（S3 已过 prototype_gate，prototype_approval 四字段冻结 2026-11-27T13:28，本轮不修改）</td></tr>
+<tr><td>决策依据</td><td>DEC-CA-001（carrier_name 文本）/ 002（固定挂租户根组织）/ 003（精简集）/ 004（分角色，模板归角色管理）；继承用户管理 DEC-013/014/015</td></tr>
+<tr><td>评审依据</td><td><code>MOD-009-承运商账号管理-V1.1修订评审意见.md</code>（2026-11-27，综合 82 分「修改后通过」）</td></tr>
+</tbody></table>
+<h3>0. 事实台账（已确认 / 待核实 / 待决策）</h3>
+<blockquote>评审 5.4 要求：原生能力逐项核实真实代码。下表为本轮核实结果，<strong>已确认</strong>=已读真实代码并给出出处；<strong>待核实</strong>=S5 编码首日必须实测；<strong>待决策</strong>=涉及范围/冻结口径变更，需需求方裁决。</blockquote>
+<h4>0.1 已确认（真实代码核实）</h4>
+<table><thead><tr><th>#</th><th>事实</th><th>出处</th></tr></thead><tbody>
+<tr><td>F1</td><td><code>AdminUserDO</code> 映射 <code>system_users</code>，继承 <code>TenantBaseDO</code>——该表全部 MyBatis-Plus 查询自动追加 <code>tenant_id=当前租户</code>，<strong>selectById 查不到即视为跨租户或不存在</strong></td><td><code>dal/dataobject/user/AdminUserDO.java</code> L22-30</td></tr>
+<tr><td>F2</td><td><code>AdminUserDO</code> 已含 <code>expireTime/accountType(1内部 2承运商)/lockStatus</code></td><td>同上 L87-102</td></tr>
+<tr><td>F3</td><td><code>AdminUserServiceImpl.createUser(UserSaveReqVO)</code>：<code>@Transactional(rollbackFor=Exception.class)</code>；校验租户账号数上限（<code>tenant.getAccountCount()</code>）；<code>validateUserForCreateOrUpdate</code>（username 查重、部门/岗位校验）；密码从 VO 取明文 BCrypt 加密；status 强制启用；<code>BeanUtils.toBean</code> 按字段名拷贝</td><td><code>service/user/AdminUserServiceImpl.java</code> L104-133</td></tr>
+<tr><td>F4</td><td><code>UserSaveReqVO</code> 字段实态：id/username/nickname/remark/deptId/postIds/email/mobile/sex/avatar/password——<strong>不含 carrierName、accountType、expireTime</strong> → 创建/更新后需同事务补写承运商专属字段</td><td><code>controller/admin/user/vo/user/UserSaveReqVO.java</code> L22-71</td></tr>
+<tr><td>F5</td><td><code>updateUser(UserSaveReqVO)</code>：<code>@Transactional</code>；<code>setPassword(null)</code> 不动密码；<strong>无禁改 username 校验</strong>（原生允许改名）→ 本菜单禁改 username 必须由专用服务兜底</td><td>同上 L159-180</td></tr>
+<tr><td>F6</td><td><code>updateUserPassword(id, password)</code>：<code>@LogRecord</code> 审计 + BCrypt 落库；<strong>不清理目标账号 token</strong></td><td>同上 L242-257</td></tr>
+<tr><td>F7</td><td><code>resetUserPassword(id)</code>：服务端读全局配置 <code>USER_INIT_PASSWORD_KEY</code> 生成初始密码（未配置抛 <code>USER_INIT_PASSWORD_NOT_SET</code>），明文不出后端——<strong>DEC-015 的原生落点已存在</strong></td><td>同上 L288-297</td></tr>
+<tr><td>F8</td><td><code>updateUserStatus(id, status)</code>：<code>@Transactional(READ_COMMITTED)</code>；停用→<code>validateUserNotAdmin</code> + <code>removeAdminUserTokens</code>（<strong>会话即时失效</strong>）；启用→校验 <code>expireTime &gt; now</code>（过期账号必须先顺延到期日，防回收 Job 下周期循环停用）</td><td>同上 L259-286</td></tr>
+<tr><td>F9</td><td><code>deleteUser(id)</code>：<code>@Transactional(READ_COMMITTED)</code> <strong>逻辑删除</strong>（<code>deleteById</code>→deleted 标志）；校验非管理员、未锁定；删除 token；<code>permissionService.processUserDeleted(id)</code> 清角色关联；清岗位关联</td><td>同上 L337-364</td></tr>
+<tr><td>F10</td><td>username 删除后不回收：<code>selectIdByUsernameIncludingDeleted</code> 原生 <code>@Select</code> 含已删行查重（G-U03/DEC-017），软删后重建同 username 被拦截</td><td><code>dal/mysql/user/AdminUserMapper.java</code> L78-84</td></tr>
+<tr><td>F11</td><td><code>PermissionServiceImpl.assignUserRole(userId, roleIds)</code>：<code>@DSTransactional</code> + <code>@CacheEvict(USER_ROLE_ID_LIST)</code>；<strong>只做差集增删，无任何角色合法性校验</strong>（不校验角色存在/租户/状态）→ 角色校验必须本菜单自建</td><td><code>service/permission/PermissionServiceImpl.java</code> L211-234</td></tr>
+<tr><td>F12</td><td>原生用户管理<strong>没有</strong>「创建+角色」统一编排：<code>UserController.createUser</code> 只调 <code>userService.createUser</code>，角色分配是独立请求（<code>PermissionController</code> /assign-user-role）→ 本菜单必须自建编排服务</td><td><code>controller/admin/user/UserController.java</code> L62-68</td></tr>
+<tr><td>F13</td><td><code>UserExpireRecycleJob</code>：每小时（infra_job 已注册）、<code>@TenantIgnore</code> 跨租户，委托 <code>disableExpiredUsers()</code>：扫描条件=<code>expireTime &lt; now 且 status=启用</code>（<code>selectListByExpiredBeforeAndStatus</code>）→ <strong>不区分账号类型（内部+承运商全覆盖）</strong>、<strong>只动「启用中」账号</strong>（人工停用账号永不被 Job 碰、也永不被自动启用）、置停用+清 token</td><td><code>job/user/UserExpireRecycleJob.java</code> L10-30；<code>AdminUserServiceImpl</code> L311-330；<code>AdminUserMapper</code> L104-108</td></tr>
+<tr><td>F14</td><td><code>AdminUserMapper.selectPage</code>：<code>BaseMapperX.selectPage</code> + <code>LambdaQueryWrapperX</code>；高级搜索走 <code>QueryConditionResolver.applyKeyword/applyConditions</code>，白名单 <code>fieldMetas()</code>=username/nickname/mobile（关键字列）+status/expireTime/createTime；<strong>无 accountType 过滤、无 carrierName、无角色过滤方法</strong></td><td><code>AdminUserMapper.java</code> L35-76</td></tr>
+<tr><td>F15</td><td>原生按角色查用户的路径：<code>getUserPage</code> 里 <code>roleId→permissionService.getUserRoleIdListByRoleId→userIds→inIfPresent(AdminUserDO::getId, userIds)</code>——<strong>id 集合在分页 SQL 内过滤（分页前），总数由同条件 COUNT 得出</strong>（非内存过滤）</td><td><code>AdminUserServiceImpl</code> L420-428；<code>AdminUserMapper</code> L44</td></tr>
+<tr><td>F16</td><td><code>UserPageReqVO</code> 已含 keyword/status/createTime[]/expireTime[]/deptId/roleId/conditions；<code>UserRespVO</code> 已含 creator/expireTime/accountType/lockStatus</td><td><code>vo/user/UserPageReqVO.java</code> L26-55；<code>UserRespVO.java</code> L75-89</td></tr>
+<tr><td>F17</td><td><code>ExportTaskService</code>（公共）：<code>submit/get/download</code>；下载前 <code>readableTask</code> 按 <code>spec.ownerKey</code> 归属校验，非本人任务拒绝；数据由 <code>spec.getFetcher().apply(reqVO)</code> 取、按 <code>head</code> 列定义写出 Excel</td><td><code>service/common/ExportTaskService.java</code> L25-89</td></tr>
+<tr><td>F18</td><td>用户导出先例 <code>UserExportTaskService</code>：<code>buildSpec()</code> 定义列头、<code>ownerKey=当前登录用户</code>、fetcher 复用 <code>getUserPage</code>——本菜单照此适配</td><td><code>service/user/UserExportTaskService.java</code> L27-52</td></tr>
+<tr><td>F19</td><td><code>QueryConditionResolver.apply/applyKeyword/applyConditions</code>：按白名单 <code>FieldMeta</code> 过滤条件，<code>eq/like/between/in</code> 映射为 <code>LambdaQueryWrapper</code> 条件</td><td><code>service/common/QueryConditionResolver.java</code> L33-121</td></tr>
+<tr><td>F20</td><td><code>UserDisplayUtils.fillCreatorNames(list, creatorGetter, creatorNameSetter, userMap)</code> + <code>parseUserId(creator)</code></td><td><code>service/common/UserDisplayUtils.java</code> L21-51</td></tr>
+<tr><td>F21</td><td>后端无任何 <code>CarrierAccount*</code> 代码；<code>carrierName</code> 列尚不存在（仅菜单 SQL <code>2026-11-27-carrier-account-menu.sql</code> 已入库 29011~29015，幂等可重跑）</td><td>全仓检索；<code>sql/mysql/tms-upgrade/</code></td></tr>
+<tr><td>F22</td><td>迁移 SQL 先例：<code>2026-11-27-user-account-extend.sql</code>（ALTER 直执 + 注明「执行前备份」，非幂等）；菜单 SQL 用 <code>WHERE NOT EXISTS</code> 幂等</td><td><code>sql/mysql/tms-upgrade/</code> 两文件</td></tr>
+<tr><td>F23</td><td><strong>异步导出租户上下文已有公共实现</strong>：<code>ExportTaskService.submit</code> 提交时捕获 <code>TenantContextHolder.getTenantId()</code>，异步线程经 <code>TenantUtils.execute(tenantId, ...)</code> 显式带上下文执行 fetcher；异常被捕获置任务「失败」，不向线程外抛</td><td><code>service/common/ExportTaskService.java</code> L38-50</td></tr>
+<tr><td>F24</td><td><code>TenantUtils.execute</code> 在 finally 中恢复原租户/ignore 值——<strong>异常与正常路径都会恢复上下文，线程复用无串租户残留</strong></td><td><code>yudao-spring-boot-starter-biz-tenant/.../TenantUtils.java</code> L73-89</td></tr>
+<tr><td>F25</td><td><code>ExportSpec</code> 提供 <code>submitGuard</code>（提交权限门禁）/<code>readGuard</code>（读取门禁）/<code>ownerKey</code>（归属），三个钩子由菜单适配器注入</td><td><code>service/common/ExportSpec.java</code> L17-28</td></tr>
+</tbody></table>
+<blockquote><strong>确认等级说明（复审 4.5）</strong>：F1~F25 均为「<strong>代码阅读确认</strong>」（给出文件:行号），不代替仓库运行复核。其中 F1（租户拦截器覆盖范围）、F11（跨事务行为）、F23/F24（异步租户上下文）的关键路径<strong>必须由自动化测试最终证明</strong>（T05/T09/T16/T22/T23）——测试通过前，这四项状态为「代码阅读确认，待测试证明」；仅设计假设一律记入 0.2（待核实）/0.3（待决策），不冒充已确认。</blockquote>
+<h4>0.2 待核实（S5 编码首日实测，未核实不写「已具备」）</h4>
+<table><thead><tr><th>#</th><th>待核实项</th><th>核实方法</th></tr></thead><tbody>
+<tr><td>V1</td><td><code>assignUserRole</code> 的 <code>@DSTransactional</code>（F11）嵌套在外层 <code>@Transactional(rollbackFor=Exception.class)</code> 内时是否随外层回滚（多数据源代理与 Spring 事务管理器的传播行为）</td><td>集成测试 T05/T09/T16：构造角色分配失败（传入不存在角色触发自建校验抛错）与「角色部分执行后失败」故障注入，断言用户行、角色关联、岗位关联、Token 等全部状态无残留</td></tr>
+<tr><td>V2</td><td><code>system_user_role</code> 表索引实态（user_id / role_id 是否有索引），评估角色过滤 in-ids 方案执行计划</td><td><code>SHOW INDEX FROM system_user_role</code>；不足则补索引迁移 SQL</td></tr>
+<tr><td>V3</td><td>取「当前租户根部门」的可用方法（<code>DeptService</code> 是否有按租户取根部门/最顶层部门的方法）</td><td>读 <code>DeptService</code> 接口；DEC-CA-002 落点</td></tr>
+<tr><td>V4</td><td><code>RoleDO</code> 租户模型（是否 TenantBaseDO，<code>selectBatchIds</code> 是否自动租户过滤）；角色内置标记字段（super_admin type）</td><td>读 <code>RoleDO</code>/<code>RoleService.validateRoleList</code></td></tr>
+<tr><td>V5</td><td><code>deleteUserList</code>（批量删除）实现细节：是否逐条复用 <code>deleteUser</code> 校验链（管理员/锁定）</td><td>读 <code>AdminUserServiceImpl</code> L365-394</td></tr>
+<tr><td>V6</td><td>mobile 唯一性是否在 <code>validateUserForCreateOrUpdate</code> 内校验（用户管理先例口径）</td><td>读该方法</td></tr>
+<tr><td>V7</td><td><code>infra_job</code> 失败重试/告警配置实态（当前 retry_count=0）</td><td>查 <code>infra_job</code> 行 + Quartz 配置</td></tr>
+<tr><td>V8</td><td>DB 层 username 是否有唯一索引（当前唯一性靠 F10 服务层查询；<code>@Select</code> 原生 SQL 会被租户拦截器改写追加 <code>tenant_id</code>，实际唯一性作用域需实测：租户内唯一 vs 全局唯一）</td><td>查建表 DDL + 跨租户实测；与 PRD「username 全局唯一」口径对齐，如有差异在 S5 立项决策，不擅自改冻结 PRD</td></tr>
+<tr><td>V9</td><td>补偿失败<strong>持久化告警落点</strong>：项目是否有可注入的异常日志/告警 API（候选：<code>ApiErrorLogApi</code>→<code>infra_api_error_log</code>、<code>OperateLogApi</code>）</td><td>读 framework/system 模块可用 API；核实前最低兜底=ERROR 应用日志+人工核查入口，不臆造</td></tr>
+</tbody></table>
+<h4>0.3 待决策（不假设能力存在，评审 4.4/九-8）</h4>
+<table><thead><tr><th>#</th><th>事项</th><th>现状</th><th>建议</th><th>影响面</th></tr></thead><tbody>
+<tr><td>P1</td><td>重置密码后新凭证的<strong>交付渠道</strong></td><td>系统当前无可用安全通知渠道：短信通道未采购到位（登录页「短信自助重置」已立项但不可用）；无承运商端站内信能力</td><td><strong>本期口径（DEC-015 冻结，无需改 PRD）</strong>：重置=账号密码回到全局初始密码（管理员在密码策略页可见该配置），由管理员线下安全告知承运商联系人——与内部用户重置同流程，不算「通知下发」</td><td>无；若需求方要求线上交付，另立变更单</td></tr>
+<tr><td>P2</td><td><strong>首登强制改密</strong></td><td>底座无「首次登录强制改密」机制（无 force-change 标记位）</td><td>本期不做，列为验收遗留项；临时凭证有效性即全局初始密码本身的保密管理</td><td>密码策略页已有「首次登录强制修改」配置位的真实性随 V7 一并核实；若存在则评估开启</td></tr>
+<tr><td>P3</td><td>到期停用/人工停用在列表上<strong>不区分</strong>（status 无停用原因字段，评审 4.6 模型限制）</td><td><code>system_users.status</code> 仅 0/1，无停用原因维度；新增字段违反评审边界「不为局部问题引入过度设计」</td><td>接受模型限制：列表只展示「停用」，不区分原因；操作指引=停用账号恢复前必须核对到期日</td><td>展示层；无数据结构改动</td></tr>
+</tbody></table>
+<h3>1. 契约对齐</h3>
+<p>契约 <code>src/views/system/carrier-account/contract-carrier-account.yaml</code>（menu=carrier-account，单列表配方）：11 字段，冻结不改。</p>
+<table><thead><tr><th>契约字段</th><th>doField</th><th>AdminUserDO 字段</th><th>差异申报</th></tr></thead><tbody>
+<tr><td>username</td><td>username</td><td>username</td><td>无；编辑只读+后端兜底（§5.3 编排，保留 DB 原值）</td></tr>
+<tr><td>nickname</td><td>nickname</td><td>nickname</td><td>无</td></tr>
+<tr><td>mobile</td><td>mobile</td><td>mobile</td><td>无；11 位后端兜底</td></tr>
+<tr><td>carrier_name</td><td>carrier_name（formField=carrierName）</td><td><strong>carrierName（新列，§5.9 迁移）</strong></td><td>本期文本字段（DEC-CA-001）</td></tr>
+<tr><td>role_ids</td><td>role_ids（formField=roleIds）</td><td>非本表——<code>PermissionApi</code>/<code>assignUserRole</code></td><td>查询过滤见 §5.4</td></tr>
+<tr><td>expire_time</td><td>expire_time（formField=expireTime）</td><td>expireTime（已有列）</td><td>空=长期</td></tr>
+<tr><td>status</td><td>status</td><td>status（CommonStatusEnum 0/1）</td><td>无</td></tr>
+<tr><td>lock_status</td><td>lock_status（formField=lockStatus）</td><td>lockStatus（已有列）</td><td>只读，不进表单</td></tr>
+<tr><td>create_time</td><td>create_time</td><td>BaseDO.createTime</td><td>只读</td></tr>
+<tr><td>creator</td><td>creator</td><td>BaseDO.creator（翻译昵称 creatorName）</td><td>RespVO 补 creatorName</td></tr>
+<tr><td>password</td><td>password</td><td>不落明文——重置走 §5.5 闭环</td><td>动作字段，不进列表/表单</td></tr>
+<tr><td>account_type</td><td>—（契约固定过滤）</td><td>accountType（恒=2）</td><td>不进 VO 透出，服务端强制（§5.2）</td></tr>
+</tbody></table>
+<h3>2. UI 一致性承诺（V1.0 有效内容保留）</h3>
+<ul>
+<li>S3 冻结产物即实现基座：<code>index.vue</code> + <code>CarrierAccountForm/Detail/Export</code> + <code>carrier-account-columns.ts</code> + 契约同目录；prototype_gate ①②层 PASS（2026-11-27 复核）。</li>
+<li>公共块全部为登记件：<code>TnSearch</code>/<code>TnQueryDrawer</code>/<code>TnColumnSetting</code>/<code>TnTableToolbar</code>/<code>TnPagination</code>/<code>TnDrawer</code>+<code>TnForm(TnFormSection)</code>/<code>TnDetailDrawer</code>/<code>TnDialog</code>+<code>useConfirm</code>/<code>useDirtyCheck</code>/<code>useExportTask</code>；无裸 <code>el-*</code>。</li>
+<li>必填校验挂 <code>TnForm</code> 带 prop 表单项（username/nickname/mobile/carrier_name/role_ids/status），空提交零业务请求（S6 <code>form_validate_gate</code> 机检）；前端必填规则与后端校验一致（§7.3 一致性清单）。</li>
+<li>表单不含组织/岗位/邮箱（DEC-CA-002/003）；编辑时 username 只读。</li>
+<li><code>VITE_APP_TITLE</code> 与品牌栏一致。</li>
+</ul>
+<h3>3. 按钮与状态</h3>
+<table><thead><tr><th>位置</th><th>按钮</th><th>权限串</th><th>行为</th></tr></thead><tbody>
+<tr><td>卡头</td><td>新增账号（主按钮）</td><td><code>system:carrier-account:create</code>（菜单 29013）</td><td>打开表单抽屉</td></tr>
+<tr><td>卡头</td><td>导出</td><td><code>system:carrier-account:export</code>（S5 菜单 SQL 补 29016 按钮位）</td><td>提交导出任务 → 任务中心（§5.8 隔离口径）</td></tr>
+<tr><td>行内</td><td>编辑 / 重置密码 / 停用·启用 / 删除</td><td><code>system:carrier-account:update</code>（29014）/ <code>update</code> / <code>update</code> / <code>system:carrier-account:delete</code>（29015）</td><td>停用、删除二次确认（useConfirm）；重置密码二次确认</td></tr>
+<tr><td>姓名超链接</td><td>详情</td><td><code>system:carrier-account:query</code>（29012）</td><td>详情只读抽屉</td></tr>
+</tbody></table>
+<h4>3.1 状态与到期规则矩阵（评审 4.6，依据 F8/F13）</h4>
+<table><thead><tr><th>场景</th><th>规则</th><th>依据</th></tr></thead><tbody>
+<tr><td>停用（人工）</td><td>二次确认 → status=停用 → <strong>立即清理该账号全部 token，会话即时失效</strong></td><td>F8 原生链路</td></tr>
+<tr><td>启用（人工）</td><td>校验 <code>expireTime &gt; now</code>，过期账号必须先改到期日再启用（原生拦截 <code>USER_EXPIRE_TIME_ALREADY_PAST</code>）</td><td>F8</td></tr>
+<tr><td>到期自动回收</td><td>Job 每小时扫「启用中且 expire_time&lt;now」→ 置停用 + 清 token；<strong>覆盖全部账号类型</strong>（内部账号同规则，系用户管理既有语义），承运商账号天然覆盖，本菜单零改动</td><td>F13</td></tr>
+<tr><td>人工停用 + 修改到期时间</td><td><strong>保持停用</strong>：Job 只动「启用中」账号，改到期日不触发任何状态变化</td><td>F13</td></tr>
+<tr><td>到期停用账号续期恢复</td><td>管理员顺延到期日 → 启用（两步操作，顺序不可反；先启用会被原生校验拦截）</td><td>F8</td></tr>
+<tr><td>人工停用账号恢复</td><td>直接启用（若已到期仍需先顺延到期日）</td><td>F8</td></tr>
+<tr><td>自动恢复</td><td><strong>不存在</strong>：任何停用账号都不会被 Job 自动启用</td><td>F13</td></tr>
+<tr><td>锁定</td><td>连续错密 5 次锁定 30 分钟自动解锁；列表只读展示；删除锁定中账号被原生拦截（先解锁）</td><td>F9</td></tr>
+<tr><td>停用原因区分</td><td><strong>模型限制（P3 待决策）</strong>：status 无原因字段，列表不区分到期停用/人工停用</td><td>0.3</td></tr>
+</tbody></table>
+<h3>4. 前端设计（V1.0 有效内容保留）</h3>
+<ul>
+<li>S5 毕业动作：删除 <code>src/mock/carrier-account.ts</code> + <code>registry.ts</code> 的 <code>CARRIER_ACCOUNT</code> 记录行（双向对账）；<code>.env.local</code> 删 <code>VITE_MOCK_CARRIER_ACCOUNT</code>；API <code>src/api/system/carrier-account.ts</code> 端点不变（专用路径 + export-task 三件套）。</li>
+<li>高级搜索 <code>conditions</code> 结构由后端 <code>QueryConditionResolver</code> 翻译（F19）；搜索字段白名单前后端一致。</li>
+<li>角色下拉：S5 起走真接口 <code>/system/role/simple-list</code>（原生，mock 拦截随毕业消失）。</li>
+<li>导出文件列：序号/账号/姓名/手机号/承运商名称/角色/状态/到期日/锁定状态/创建时间/操作人（同列表口径）。</li>
+</ul>
+<h3>5. 后端设计</h3>
+<h4>5.1 复用对账（V1.0 框架保留，按 F 系列实态修订）</h4>
+<table><thead><tr><th>能力</th><th>原生实现（实态）</th><th>结论</th></tr></thead><tbody>
+<tr><td>用户创建/更新/状态/删除</td><td><code>AdminUserService.createUser/updateUser/updateUserStatus/deleteUser</code>（F3/F5/F8/F9，均有 <code>@Transactional</code>）</td><td><strong>复用，不复制业务逻辑</strong>；专用 Service 委托 + 同事务编排（§5.3）</td></tr>
+<tr><td>初始密码/改密</td><td><code>resetUserPassword</code>（F7：全局配置生成，明文不出后端）/ <code>updateUserPassword</code>（F6）</td><td><strong>复用</strong>；token 清理由本菜单补强（§5.5）</td></tr>
+<tr><td>角色挂载</td><td><code>PermissionService.assignUserRole</code>（F11：差集增删，无角色校验）/ <code>getUserRoleIdListByUserId</code> / <code>getUserRoleIdListByRoleId</code>（F15）</td><td>复用；<strong>角色合法性校验自建</strong>（§5.3 要点 4）</td></tr>
+<tr><td>到期回收</td><td><code>UserExpireRecycleJob</code> + <code>disableExpiredUsers</code>（F13）</td><td>复用，零新增零修改</td></tr>
+<tr><td>高级搜索条件解析</td><td><code>QueryConditionResolver</code>（F19）</td><td>复用同一入口，白名单自建</td></tr>
+<tr><td>操作人昵称</td><td><code>UserDisplayUtils.fillCreatorNames</code>（F20）</td><td>复用</td></tr>
+<tr><td>导出任务</td><td><code>ExportTaskService</code>（F17）+ <code>UserExportTaskService</code> 适配先例（F18）</td><td>复用，ownerKey 归属校验必接（§5.8）</td></tr>
+<tr><td>Excel 写出</td><td><code>ExportTaskService</code> 内部统一走 <code>ExcelUtils.write</code> 生成 xlsx（F17/F18），承运商侧只传 <code>ExportSpec</code>（head 列同 §4 导出文件列）</td><td>复用，禁在专用 Controller 直接写响应流</td></tr>
+<tr><td>审计</td><td><code>@LogRecord</code>（原生用户服务已带）+ <code>@ApiAccessLog</code></td><td>复用，禁删审计</td></tr>
+<tr><td>分页原语</td><td><code>BaseMapperX.selectPage</code> + <code>LambdaQueryWrapperX</code>（F14）</td><td>复用；专用 Mapper 自建查询（§5.4）</td></tr>
+</tbody></table>
+<p><strong>专用 Controller 决策不变（DEC-S4-1）</strong>：①权限串独立（29012~29016），内外账号操作面分离；②契约 apis 是唯一真相源；③页面恒 <code>account_type=2</code> 服务端强制。业务逻辑零复制，全部委托 AdminUserService/PermissionService。</p>
+<h4>5.2 Service 层统一目标账号校验（评审 4.1，P0）</h4>
+<blockquote>核心原则：<strong>复用原生能力 ≠ 继承原生能力的全部权限和业务范围</strong>。专用模块始终把操作范围限制在当前租户 + <code>account_type=2</code>。</blockquote>
+<p>新建 <code>CarrierAccountServiceImpl</code>，统一校验入口（单点实现，杜绝各接口各自校验产生遗漏）：</p>
+<pre><code>/** 统一目标账号校验：所有单对象操作（get/update/update-status/reset-password/delete/export 取数）入口必过 */
+private AdminUserDO validateTargetAccount(Long id, CarrierAccountAction action) {
+    AdminUserDO user = carrierAccountMapper.selectById(id);   // F1：租户拦截自动生效，查不到=跨租户或不存在
+    if (user == null) {
+        throw exception(USER_NOT_EXISTS);                      // 不区分「不存在」与「跨租户」，避免探测
+    }
+    if (!Integer.valueOf(2).equals(user.getAccountType())) {   // 内部账号一律拒绝（S03/S04/S06）
+        throw exception(CARRIER_ACCOUNT_TYPE_MISMATCH);
+    }
+    // 前置条件按动作：delete→未锁定（原生再拦一次）；update-status→见 §3.1 矩阵；reset-password→无额外
+    return user;
+}</code></pre>
+<ul>
+<li><strong>租户隔离依赖 F1（TenantBaseDO 自动过滤）</strong>，不手写 tenant_id 条件；跨租户 id 表现为「查不到」→ 统一 <code>USER_NOT_EXISTS</code>（S01/S02 预期）。</li>
+<li><strong>批量删除</strong>：契约含 <code>deleteList</code>（yaml L125）→ <strong>整批原子</strong>语义：先逐条 <code>validateTargetAccount</code> 全部通过，再同一事务逐条委托 <code>deleteUser</code>，任一失败整批回滚（详见 §5.7）——传入 id 列表不能绕过数据范围检查（S08）。</li>
+<li><strong>Controller 层</strong>：<code>page</code> 结果恒附加 <code>account_type=2</code>（服务端强制，禁前端可信，S07）；<code>create/update</code> 忽略前端传入的 accountType/deptId（§5.3-2）。</li>
+<li>适配项目现有租户与用户服务，不臆造新公共框架。</li>
+</ul>
+<h4>5.3 创建/编辑与角色分配事务一致（评审 4.2，P0；复审 P0-01/P1-01/P1-02 收口）</h4>
+<p>依据 F12：原生无「创建+角色」统一事务，必须自建编排。依据 F3/F4：<code>UserSaveReqVO</code> 不含承运商专属字段，创建后需同事务补写。</p>
+<pre><code>@Override
+@Transactional(rollbackFor = Exception.class)   // 方案 A：统一编排事务边界（成立与否由 V1 实测裁决，见要点 3）
+public Long createCarrierAccount(CarrierAccountSaveReqVO reqVO) {
+    validateRoleAssign(reqVO.getRoleIds());                  // ① 角色分配校验（§要点 4，失败即全回滚）
+    validateExpireTimeOnCreate(reqVO.getExpireTime());       // ② 创建到期校验（P1-02）：null=长期；非空必须严格晚于 now（T32/T33），拒绝则零落库
+    UserSaveReqVO userVO = toBaseUserVO(reqVO);              // 仅映射 UserSaveReqVO 支持的字段（status 不透传，服务端固定启用）
+    userVO.setDeptId(resolveTenantRootDeptId());             // DEC-CA-002：服务端取根组织，V3 核实方法
+    Long userId = adminUserService.createUser(userVO);       // ③ F3：@Transactional REQUIRED，加入本事务
+    int updated = carrierAccountMapper.updateById(new AdminUserDO()   // ④ 同事务补写承运商专属字段（F4），行数必须=1
+            .setId(userId).setAccountType(2).setCarrierName(reqVO.getCarrierName())
+            .setExpireTime(reqVO.getExpireTime()));
+    if (updated != 1) throw exception(CARRIER_ACCOUNT_UPDATE_MISS);   // 行数 0 视为异常，终止后续步骤（P1-01-3，T30 同口径）
+    permissionService.assignUserRole(userId, reqVO.getRoleIds());     // ⑤ F11
+    return userId;
+}
+
+@Override
+@Transactional(rollbackFor = Exception.class)
+public void updateCarrierAccount(CarrierAccountSaveReqVO reqVO) {
+    AdminUserDO old = validateTargetAccount(reqVO.getId(), UPDATE);   // ① 目标账号校验
+    validateRoleAssign(reqVO.getRoleIds());                           // ② 角色分配校验
+    UserSaveReqVO userVO = toBaseUserVO(reqVO);
+    userVO.setId(old.getId());
+    userVO.setUsername(old.getUsername());                   // 禁改 username（F5 原生无禁改校验→保留 DB 原值）
+    adminUserService.updateUser(userVO);                     // ③ 基本字段
+    int updated = carrierAccountMapper.updateById(new AdminUserDO()   // ④ 承运商字段（carrierName/expireTime），行数必须=1
+            .setId(old.getId()).setCarrierName(reqVO.getCarrierName()).setExpireTime(reqVO.getExpireTime()));
+    if (updated != 1) throw exception(CARRIER_ACCOUNT_UPDATE_MISS);   // 行数 0 → 终止，不执行后续步骤（P1-01-3，T30）
+    permissionService.assignUserRole(old.getId(), reqVO.getRoleIds()); // ⑤ 角色差集增删
+    if (!java.util.Objects.equals(old.getStatus(), reqVO.getStatus())) { // ⑥ status 真实变更（契约 in_form 冻结，T17）
+        // 顺序保证（P1-01-2）：expireTime 已在第 ④ 步落库，同事务同连接读取必为最新值——
+        // 「同次顺延到期日并启用」时 updateUserStatus 的 expireTime&gt;now 校验读到的是新到期日（T29 验证）
+        adminUserService.updateUserStatus(old.getId(), reqVO.getStatus()); // F8：到期校验+Token 清理内建
+    }
+}</code></pre>
+<p><strong>要点与风险</strong>：</p>
+<ol>
+<li><strong>原子性验证（方案 A，P0-01 主方案）</strong>：任一步骤抛异常（角色校验失败、username 冲突、账号数超限、启用过期账号、行数缺失）整体回滚——T05/T09/T16 验证，<strong>验收断言数据库最终状态</strong>（user/user_role/user_post/token/缓存全查），不只断言抛异常。<strong>V1 待核实项</strong>（@DSTransactional 与外层 @Transactional 的传播行为）由这三个用例裁决。</li>
+<li><strong>status 口径（P0-02 收口）</strong>：契约 <code>status</code> 为 <code>in_form: true</code>（冻结），编辑表单含状态——编辑编排第 ⑥ 步对 status 变化做真实更新：委托原生 <code>updateUserStatus</code>（F8：启用校验 <code>expireTime&gt;now</code>、停用清理存量 Token），<strong>不静默忽略</strong>（T17）。status 未变化时不调用。创建时 status 由服务端固定为启用（<code>createUser</code> 强制 ENABLE，F3；前端传入的 status 在创建场景被忽略，S07 同口径）。</li>
+</ol>
+<ul>
+<li>已知副作用声明（P1-01-4）：第 ⑥ 步的 Token 清理在事务提交前执行，若事务随后回滚，已清理的 Token 不恢复——影响仅为该账号需重新登录，<strong>安全上可接受</strong>；审计与接口返回如实记录该路径（T31 验证）；恢复策略=账号重新登录即可，无需数据修复。</li>
+</ul>
+<ol>
+<li><strong>事务补偿（P0-01 收口，双轨设计，禁止裸 Mapper 删除）</strong>：</li>
+</ol>
+<ul>
+<li><strong>方案 A（若 V1 实测成立）</strong>：<code>assignUserRole</code> 与外层事务处于同一可靠事务边界 → 失败原子回滚，<strong>无需补偿删除</strong>。证据=T05/T09/T16 + 数据库最终状态核验（T28 口径）。</li>
+<li><strong>方案 B（若实测确认角色分配独立提交）</strong>：<strong>撤销外层 <code>@Transactional</code></strong>，改「分步提交 + 事务外后置补偿」——①createUser（自身事务独立提交）→ ②承运商字段补写（独立提交）→ ③assignUserRole（DSTransactional 独立提交）；任一步失败 → 在<strong>无活动 Spring 事务</strong>的状态下调用 <strong><code>adminUserService.deleteUser(userId)</code></strong>（F9 完整副作用链：逻辑删用户+清 Token+<code>processUserDeleted</code> 清角色关联+清岗位关联+前置校验）——此时 deleteUser 的自身 <code>@Transactional</code> 即为独立事务，<strong>补偿必然持久化，不会加入任何即将回滚的外层事务</strong>（T26 验证：补偿后核验 user/user_role/user_post/token/缓存最终状态，T28）。补偿执行时点=编排方法捕获异常之后、重抛业务异常之前；事务管理器/数据源=项目单一 MySQL 数据源 + Spring DataSourceTransactionManager（V1 实测确认记录）。</li>
+<li><strong>分步提交的已知窗口</strong>：①②提交后、③之前进程崩溃 → 残留「已启用但无角色」的承运商账号——登录后无任何菜单权限（最小权限），风险可接受；随 T27/人工核查入口覆盖。</li>
+<li><strong>补偿失败处理（T27）</strong>：补偿调用 deleteUser 抛错 → <strong>不得吞异常冒充成功</strong>：记录 ERROR + 写入持久化告警落点（<strong>待核实 V9</strong>：候选 <code>ApiErrorLogApi</code>→<code>infra_api_error_log</code> 或 <code>OperateLogApi</code>，S5 核实可用注入点后择一；核实前最低兜底=ERROR 应用日志 + S5 交付说明中给出人工核查入口），并重抛原业务异常。<strong>禁止</strong>用 <code>carrierAccountMapper.deleteById</code> 等裸 Mapper 删除替代 deleteUser。</li>
+</ul>
+<ol>
+<li><strong>角色分配校验（自建，F11 原生没有）</strong>：<code>validateRoleAssign(roleIds)</code>——①非空；②服务端去重归一化（重复 id 去重后校验，不拒绝，P1-05 口径）；③数量上限 20（超出拒绝，防查询放大，T37）；④<code>roleService</code> 按 id 批量查询，命中数=去重后数量（<code>RoleDO</code> 租户模型 V4 核实后即为租户内校验，跨租户角色 id 表现为查不到→拒绝）；⑤全部启用状态；⑥排除内置 super_admin。「角色是否适用承运商」无专门字段，按 DEC-CA-004 本菜单不设额外限制（模板归角色管理维护），校验止于存在+启用+非内置（S05）。</li>
+<li><strong>创建到期校验（P1-02 收口）</strong>：<code>validateExpireTimeOnCreate</code>——<code>expireTime == null</code> → 长期账号放行（T34）；非空且 <code>!expireTime.isAfter(LocalDateTime.now())</code> → 拒绝创建、零落库（T32 早于、T33 等于当前时间）；时间取服务端时钟，统一时区（项目全局 Asia/Shanghai）与秒级精度，与启用校验（F8）同一口径。<strong>不得用 updateUserStatus 的启用校验推断 createUser 也会校验</strong>（F3 无此校验，本菜单显式补齐）。</li>
+<li>停用/启用（独立接口）/删除/重置密码沿用原生原子操作（F8/F9 各自 <code>@Transactional</code>），无需编排。</li>
+</ol>
+<h4>5.4 查询与 role_ids 过滤（评审 4.3，P0）</h4>
+<p><strong>废除 V1.0「必要时 selectList 内存过滤」表述</strong>。查询顺序：筛选 → 排序 → 分页 → 统计总数，角色条件必须在数据库分页前完成。</p>
+<ul>
+<li>新建专用 <code>CarrierAccountPageReqVO</code>（含 <code>roleIds: List&lt;Long&gt;</code> 多选过滤，契约 in_search）。</li>
+<li>专用 <code>CarrierAccountMapper</code>（extends <code>BaseMapperX&lt;AdminUserDO&gt;</code>，同表专用查询，非复制业务逻辑）：</li>
+</ul>
+<pre><code>default PageResult&lt;AdminUserDO&gt; selectCarrierAccountPage(CarrierAccountPageReqVO reqVO, Collection&lt;Long&gt; userIds) {
+    LambdaQueryWrapperX&lt;AdminUserDO&gt; query = new LambdaQueryWrapperX&lt;AdminUserDO&gt;()
+            .eq(AdminUserDO::getAccountType, 2)              // 恒定过滤（S07 服务端强制）
+            .likeIfPresent(AdminUserDO::getUsername, reqVO.getUsername())
+            .likeIfPresent(AdminUserDO::getNickname, reqVO.getNickname())
+            .likeIfPresent(AdminUserDO::getMobile, reqVO.getMobile())
+            .likeIfPresent(AdminUserDO::getCarrierName, reqVO.getCarrierName())
+            .eqIfPresent(AdminUserDO::getStatus, reqVO.getStatus())
+            .betweenIfPresent(AdminUserDO::getCreateTime, reqVO.getCreateTime())
+            .betweenIfPresent(AdminUserDO::getExpireTime, reqVO.getExpireTime())
+            .inIfPresent(AdminUserDO::getId, userIds)        // 角色过滤：分页 SQL 内生效
+            ;
+    QueryConditionResolver.applyKeyword(query, reqVO.getKeyword(), fieldMetas());      // F19
+    QueryConditionResolver.applyConditions(query, toConditions(reqVO.getConditions()), fieldMetas());
+    return selectPage(reqVO, query.orderByDesc(AdminUserDO::getId));
+}</code></pre>
+<ul>
+<li><strong>roleIds 多选语义 = 拥有任一所选角色（OR），空集规则（P0-04 收口）</strong>：</li>
+</ul>
+<table><thead><tr><th>输入情况</th><th>行为</th><th>实现层</th></tr></thead><tbody>
+<tr><td>roleIds 为 null 或空集合</td><td><strong>不加角色过滤条件</strong>（查全部承运商账号）</td><td>Service 判空后 userIds=null 传入</td></tr>
+<tr><td>roleIds 去重归一化</td><td>服务端去重后参与并集（重复 id 不放大查询，T37）</td><td>Service</td></tr>
+<tr><td>roleIds 数量上限</td><td><strong>去重后 &gt;20 拒绝</strong>（400 参数错误，防查询放大，T37）</td><td>Service</td></tr>
+<tr><td>单角色且有用户</td><td>按该角色用户 id 集过滤</td><td><code>getUserRoleIdListByRoleId</code>（F15）</td></tr>
+<tr><td>多角色（均合法）</td><td>各角色用户 id 取<strong>并集</strong>过滤</td><td>逐角色取集合并集</td></tr>
+<tr><td>合法角色中部分无用户</td><td>仍按其余角色用户并集正确查询，总数一致（T19）</td><td>同上</td></tr>
+<tr><td><strong>已选角色但并集为空</strong></td><td><strong>Service 层直接返回 <code>PageResult.empty()</code>，不进 Mapper</strong>——杜绝 <code>inIfPresent</code> 空集忽略条件导致的全量查询</td><td>Service 短路</td></tr>
+<tr><td><strong>roleId 不存在/跨租户/非法类型</strong>（筛选参数含任一）</td><td><strong>严格拒绝（400 参数校验错误）</strong>——与角色分配校验口径一致，不静默忽略：防止掩盖前端错误与恶意参数探测（角色存在性不泄露，T35/T36）</td><td>Service <code>validateRoleFilter</code>（复用 V4 租户模型核实结论）</td></tr>
+</tbody></table>
+<p>Service 侧保证：<strong>进入 Mapper 的 userIds 永远非空或为 null（null=不过滤）</strong>，不依赖 <code>inIfPresent</code> 对空集合的自动行为承担业务语义；<code>.in(id)</code> 在分页 SQL 内过滤，COUNT 同条件 → 总数/页码/当前页一致。测试 T18（空并集→空页）/T19（多角色部分无用户）验证。</p>
+<ul>
+<li>该方案与原生 <code>getUserPage</code> 的 roleId 路径（F15）同构，不引入裸 SQL/JOIN，跨库行为可控；<strong>性能边界（复审 4.3）</strong>：V2 核实索引时同步记录——数据规模（承运商账号数/角色绑定总数）、执行计划、耗时、IN 列表大小；<strong>转换阈值=去重后 userIds 并集 &gt; 1000 时评估转 XML <code>EXISTS</code> 子查询</strong>（<code>system_user_role</code> 关联 + <code>deleted=0</code>），S5 实测后择一实现，不并存。</li>
+<li><strong>导出取数复用同一 <code>selectCarrierAccountPage</code> + 相同条件翻译</strong> → 列表筛选与导出筛选语义一致（§5.8、§7.3）。</li>
+<li>高级搜索白名单：username/nickname/mobile（关键字列）+ carrierName/status/expireTime/createTime/lockStatus（扩展 <code>fieldMetas()</code>），禁拼接非法列。</li>
+<li>字典/翻译：role_ids 列表展示走角色 simple-list 映射，creator 翻译走 F20。</li>
+</ul>
+<h4>5.5 密码重置交付闭环（评审 4.4，P0）</h4>
+<table><thead><tr><th>环节</th><th>设计</th><th>依据/状态</th></tr></thead><tbody>
+<tr><td>重置动作</td><td><code>CarrierAccountService.resetPassword(id)</code>：<code>validateTargetAccount</code> → 委托 <code>adminUserService.resetUserPassword(id)</code>——服务端读 <code>USER_INIT_PASSWORD_KEY</code> 生成初始密码、BCrypt 落库、<strong>明文不出后端</strong></td><td>F7 已确认；DEC-015 冻结口径</td></tr>
+<tr><td>旧会话失效</td><td><strong>本菜单补强</strong>：重置成功后追加 <code>oauth2TokenService.removeAdminUserTokens(id)</code>——原生 <code>updateUserPassword</code> 不清 token（F6），承运商为外部账号，重置后必须踢掉存量会话（T10）。<strong>失败路径（复审 4.1/T40）</strong>：两步非原子——若密码已更新但 Token 清理抛错，<strong>不回滚密码</strong>（已生效）、接口返回成功，但必须：①记录 ERROR 告警（含目标账号）；②审计 detail 标注「会话清理失败」（与成功路径可区分）；③恢复=管理员<strong>再次执行重置</strong>（重置动作本身幂等，T40 验证重试链路）；④承运商侧旧会话在 Token 自然过期前仍有效——由告警驱动人工跟进再重置</td><td>F6/F8 同链路先例</td></tr>
+<tr><td>交付机制</td><td>重置后账号密码=全局初始密码（管理员在密码策略配置处可见），由管理员<strong>线下安全告知</strong>承运商联系人——与内部用户重置同流程，不构成「通知下发」（DEC-015）。短信/站内信线上交付=<strong>待决策 P1</strong>（短信通道未到位，不假设能力存在）</td><td>0.3</td></tr>
+<tr><td>临时凭证有效期</td><td>即全局初始密码本身的保密管理；无独立临时凭证机制</td><td>0.3 P2</td></tr>
+<tr><td>首登强制改密</td><td>底座无该机制，本期不做，列验收遗留项（待决策 P2）</td><td>0.3</td></tr>
+<tr><td>审计</td><td>原生 <code>@LogRecord</code>（F6）+ 专用 Controller <code>@ApiAccessLog</code>；记录操作者/目标账号/时间/结果</td><td>已确认</td></tr>
+<tr><td>日志安全</td><td>LogRecord 上下文只记 bizNo/nickname（F6），<strong>任何日志不落明文密码、临时凭证或哈希</strong>（T25 验证）</td><td>已确认</td></tr>
+</tbody></table>
+<p><strong>安全风险台账（P1-02，冻结 DEC-015 口径下的已接受风险，不构成完整临时凭证机制）</strong>：</p>
+<table><thead><tr><th>风险点</th><th>现状</th><th>等级</th><th>接受人</th><th>后续计划</th></tr></thead><tbody>
+<tr><td>全局初始密码长期固定</td><td>所有重置后账号密码=同一全局配置值</td><td>中</td><td>需求方（DEC-015 冻结口径）</td><td>后续版本评估「首登强制改密」（见 P2 待决策）</td></tr>
+<tr><td>多账号重置后同密码</td><td>同上；账号间横向风险由角色数据范围收敛</td><td>中</td><td>需求方</td><td>随首登强制改密一并评估</td></tr>
+<tr><td>初始密码配置变更影响</td><td>只影响<strong>之后</strong>的重置动作，不追溯已交付账号</td><td>低</td><td>需求方</td><td>密码策略页变更时由管理员线下同步告知</td></tr>
+<tr><td>线下交付核验与保密</td><td>无系统约束，依赖管理员流程规范</td><td>中</td><td>需求方</td><td>管理操作规范随交付培训落地</td></tr>
+<tr><td>泄露紧急处置</td><td>立即停用（会话即时失效）+重置为新初始密码</td><td>低</td><td>需求方</td><td>本菜单停用/重置能力已覆盖</td></tr>
+</tbody></table>
+<h4>5.6 承运商专用 VO（评审 4.5，P1，修订 V1.0 §5.2-1）</h4>
+<p><strong>V1.0 修订声明</strong>：V1.0 计划在共享 <code>UserSaveReqVO/UserRespVO/UserPageReqVO/UserQueryConditionVO</code> 白名单补 <code>carrierName</code>——<strong>废弃</strong>。承运商字段不进通用用户接口（内部用户管理接口不透出、不接受 carrierName，缩小字段暴露面）。</p>
+<table><thead><tr><th>VO</th><th>定位</th><th>字段</th></tr></thead><tbody>
+<tr><td><code>CarrierAccountSaveReqVO</code></td><td>创建/编辑请求</td><td>id（编辑必填）、username、nickname、mobile（<code>@Mobile</code> 11 位）、carrierName、roleIds（非空）、expireTime（选填，启用校验晚于当前）、status</td></tr>
+<tr><td><code>CarrierAccountRespVO</code></td><td>分页/详情响应</td><td>契约 11 字段口径：username/nickname/mobile/carrierName/roleIds（含角色名映射）/expireTime/status/lockStatus/createTime/creator+creatorName；<strong>不含 accountType/deptId/postIds/email/sex 等内部字段</strong></td></tr>
+<tr><td><code>CarrierAccountPageReqVO</code></td><td>分页/导出请求</td><td>username/nickname/mobile/carrierName/status/expireTime[]/createTime[]/roleIds/keyword/conditions（结构同 <code>UserPageReqVO</code>，独立类，不加共享 VO 字段）</td></tr>
+</tbody></table>
+<p><strong>字段校验矩阵（P1-05 修正，与冻结契约/用户管理规则对齐，不改契约；前后端口径一一对应）</strong>：</p>
+<table><thead><tr><th>字段</th><th>前端校验（TnForm rules）</th><th>后端校验</th><th>业务规则</th></tr></thead><tbody>
+<tr><td>username</td><td>必填、4~30 位、字母/数字/下划线/点、编辑只读</td><td>必填 + <code>@Pattern</code>（<code>^[a-zA-Z0-9_.]{4,30}$</code>，与前端同则）+ 长度；唯一性走原生查重（含已删行，F10）；大小写敏感（原生 Like/eq 精确比对口径）；唯一性作用域随 V8 实测</td><td>创建时唯一；编辑服务端保留 DB 原值（禁改）</td></tr>
+<tr><td>nickname</td><td>必填、非空白、长度上限 30</td><td><code>@NotBlank</code>（拦截空串/全空格）+ <code>@Size(max=30)</code></td><td>不允许空白值（T02/T03 同口径）</td></tr>
+<tr><td>mobile</td><td>必填、11 位</td><td><code>@Mobile</code>（必填、格式）</td><td>唯一性口径随 V6 核实（与用户管理一致）</td></tr>
+<tr><td>carrierName</td><td>必填、最大 64、提交前 trim</td><td><code>@NotBlank</code>（<strong>非 @NotNull</strong>——空串/全空格同样拦截，T02 断言口径）+ <code>@Size(max=64)</code>，服务端去首尾空格后落库</td><td>列对应 varchar(64)（§5.9）</td></tr>
+<tr><td>roleIds</td><td>至选一个</td><td>非空；<strong>服务端去重归一化</strong>（重复 id 去重后校验，不拒绝）；数量上限 20；<code>validateRoleAssign</code>（§5.3 要点 4：租户内存在/启用/非内置）</td><td>决定功能+数据范围（DEC-CA-004）</td></tr>
+<tr><td>expireTime</td><td>选填</td><td><strong>创建：服务端强制校验（P1-02）——非空必须严格晚于当前时间（T32/T33），空=长期（T34）</strong>；编辑/启用：原生拦截过期启用（F8）</td><td>空=长期；服务端时钟统一时区与秒级精度</td></tr>
+<tr><td>status</td><td>必填（创建固定启用；编辑可选值=启用/停用）</td><td><strong>枚举校验：合法值集合={0 启用, 1 停用}（<code>CommonStatusEnum</code>）</strong>，越界 400</td><td><strong>编辑编排第 ⑥ 步真实执行状态变更</strong>（§5.3 要点 2，T17）；创建时服务端固定 ENABLE 忽略前端值</td></tr>
+</tbody></table>
+<ul>
+<li>共享点收敛到 <strong>DO 层</strong>：<code>AdminUserDO</code> 增 <code>carrierName</code> 属性（唯一共享改动）；通用用户接口 VO 一律不动（<code>UserRespVO/UserPageReqVO</code> 已有的 accountType/expireTime 是用户管理既有字段，不动）。</li>
+<li><code>AdminUserService.createUser/updateUser</code> 参数类型限制（F3/F4）通过 §5.3 映射适配解决：<code>CarrierAccountSaveReqVO → UserSaveReqVO</code>（仅基础字段）+ 同事务补写专属字段；取舍=多一次 updateById，换取通用 VO 零污染。</li>
+<li>转换：<code>CarrierAccountConvert</code>（或手工映射）承担 VO↔DO；RespVO 组装在专用 Service 完成（含 creatorName 批量翻译）。</li>
+</ul>
+<h4>5.7 删除策略（评审 5.2）</h4>
+<table><thead><tr><th>问题</th><th>结论</th><th>依据</th></tr></thead><tbody>
+<tr><td>逻辑删 or 物理删</td><td><strong>逻辑删除</strong>（deleted 标志），原生行为如实采纳</td><td>F9</td></tr>
+<tr><td>角色关联处理</td><td>原生 <code>processUserDeleted</code> 同事务清理 user_role 绑定</td><td>F9/F11</td></tr>
+<tr><td>岗位关联</td><td>原生同事务清理（本菜单无岗位，防御性清理无害）</td><td>F9</td></tr>
+<tr><td>历史业务数据</td><td>用户行软删保留，creator 等审计引用不悬空</td><td>F9</td></tr>
+<tr><td>已有业务留痕的账号</td><td>可删除（逻辑删保审计）；PRD §11 口径「建议停用而非删除」进二次确认文案</td><td>PRD 冻结口径</td></tr>
+<tr><td>操作审计</td><td><code>@LogRecord</code>（原生）+ <code>@ApiAccessLog</code>，删除后审计保留</td><td>F9</td></tr>
+<tr><td>删除后 username 复用</td><td><strong>不允许</strong>：含已删行查重（F10），软删后重建同 username 被拦截</td><td>F10</td></tr>
+<tr><td>批量删除逐条校验</td><td><strong>契约 apis 含 <code>deleteList: /system/carrier-account/delete-list</code>（已核对 yaml L125）→ 保留批量设计（复审 4.2）</strong>：<strong>整批原子，不部分成功</strong>——先逐条 <code>validateTargetAccount</code> 全部通过（任一跨租户/非承运商/锁定 → 整批拒绝、零删除），再在同一事务内逐条委托 <code>deleteUser</code>（其 <code>@Transactional</code> REQUIRED 加入外层，任一条失败整批回滚）；<strong>无逐条成功/失败结果结构</strong>（前端二次确认文案提示「整批删除」）；V5 核实原生 deleteUserList 实现后若已满足则直接复用</td><td>F9 + §5.2；契约 L125</td></tr>
+<tr><td>锁定中账号</td><td>原生拦截，必须先解锁再删</td><td>F9</td></tr>
+</tbody></table>
+<h4>5.8 导出任务与数据范围双隔离 + 异步租户上下文闭环（评审 5.3 / 复审 P0-05）</h4>
+<ul>
+<li>新建 <code>CarrierAccountExportTaskService</code>（适配 F18 先例）：<code>submit/get/download</code> 委托公共 <code>ExportTaskService</code>；<code>buildSpec()</code> 列头同 §4 导出文件列。</li>
+<li><strong>异步租户上下文（P0-05 收口，公共层已实现并有真实代码依据 F23/F24）</strong>：</li>
+</ul>
+<ol>
+<li>提交时公共层捕获当前租户 id（F23 L39）；</li>
+<li>异步执行时经 <code>TenantUtils.execute(tenantId, ...)</code> 恢复并校验租户上下文（F23 L42）——fetcher 查询自动限定<strong>任务所属租户</strong>（F1）+ <code>account_type=2</code>（§5.4）；</li>
+<li>执行完成或异常，<code>TenantUtils.execute</code> finally 恢复原上下文（F24）——<strong>线程复用无串租户残留</strong>（T23 验证）；</li>
+<li>提交门禁：适配器 <code>submitGuard</code> 校验 <code>TenantContextHolder.getTenantId() != null</code> 且具备 <code>system:carrier-account:export</code> 权限——上下文缺失直接拒绝提交（T22：不存在无租户范围查询）。</li>
+</ol>
+<ul>
+<li><strong>ownerKey 复合归属（任务归属 ⊇ 租户+用户）</strong>：适配器构建 spec 时 <code>ownerKey = &quot;t&quot; + 当前租户Id + &quot;:u&quot; + 当前用户Id</code>；<code>readableTask</code> 全等比对天然覆盖「任务属于当前操作者且属于当前租户」；<code>readGuard</code> 追加校验 ownerKey 租户段 = 当前置上下文租户，不一致拒绝（S09：租户 B 用租户 A 任务号下载被拒）。</li>
+<li><strong>数据范围（独立于任务归属，两者不可互替）</strong>：fetcher 调用 <code>CarrierAccountService</code> 分页查询——恒 <code>account_type=2</code> + 租户过滤（F1/F23）+ <strong>与列表完全一致的筛选条件翻译</strong>（同一 <code>selectCarrierAccountPage</code>、同一 conditions 白名单、同一角色 OR 并集语义、同一默认排序 <code>id desc</code>，T24）；本菜单无行级数据权限（管理员=全租户承运商账号），数据范围=租户 ∩ accountType=2 ∩ 筛选条件。</li>
+<li><strong>快照口径（P1-04）</strong>：公共层 submit 立即异步执行 fetcher（F23）→ 导出数据为<strong>执行时数据</strong>（非提交时快照）；本模块沿用该口径不额外实现快照（快照语义若需要属公共能力变更，另立变更单）；异步执行期间数据变化的差异在 T24 记录。</li>
+<li><strong>下载时重新校验</strong>：<code>download</code> 走公共 <code>readableTask</code>（ownerKey 归属+readGuard 租户校验，F25）+ 下载接口 <code>@PreAuthorize(&#x27;system:carrier-account:export&#x27;)</code>（S09/S10）；不提供跨菜单任务下载。</li>
+</ul>
+<h4>5.9 数据库迁移与回滚（评审 5.1）</h4>
+<p><strong>迁移流程（P0-03 收口）：人工分三步执行，禁止把三步合成一个无条件脚本</strong>（<code>sql/mysql/tms-upgrade/2026-11-27-carrier-account-field.sql</code>，S5 落盘时按此三段编写并在头部注明执行方式）：</p>
+<blockquote><strong>第 0 步 · 备份门禁（前置，不写进 DDL 脚本）</strong>：真实备份由 DBA / 标准备份机制完成（mysqldump 全表或快照），<strong>备份完成确认是执行 DDL 的前置门禁</strong>——未确认备份不得执行第 2 步。文档中<strong>不出现任何伪备份 SQL</strong>（V1.1 的 <code>CREATE TABLE ... WHERE 1=0</code> 占位语句已删除：它既引用尚不存在的 <code>carrier_name</code> 列（首跑必报错），也不备份任何数据）。</blockquote>
+<pre><code>-- ========= 第 1 步 · 前置检查（人工执行，肉眼确认结果后再走第 2 步） =========
+-- 期望 col_exists = 0 才允许执行第 2 步；若 = 1（列已存在）→ 跳过第 2 步，直接做第 3 步验证
+SELECT COUNT(*) AS col_exists FROM information_schema.COLUMNS
+ WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = &#x27;system_users&#x27; AND COLUMN_NAME = &#x27;carrier_name&#x27;;
+
+-- ========= 第 2 步 · DDL 执行（仅在第 1 步结果为 0 且第 0 步备份已确认后执行） =========
+ALTER TABLE `system_users`
+    ADD COLUMN `carrier_name` varchar(64) NULL COMMENT &#x27;承运商名称（FEAT-M-SYS-010，DEC-CA-001 本期文本；档案上线后升级引用）&#x27; AFTER `lock_status`;
+
+-- ========= 第 3 步 · 迁移后验证（列存在 + 完整定义核验，复审 P1-04/T38） =========
+SELECT COLUMN_TYPE, IS_NULLABLE, COLUMN_COMMENT, ORDINAL_POSITION FROM information_schema.COLUMNS
+ WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = &#x27;system_users&#x27; AND COLUMN_NAME = &#x27;carrier_name&#x27;;
+-- 期望：COLUMN_TYPE=varchar(64)、IS_NULLABLE=YES、COLUMN_COMMENT 含「承运商名称（FEAT-M-SYS-010，DEC-CA-001」、
+--       ORDINAL_POSITION 紧随 lock_status（AFTER 位置正确）
+-- T39：若列已存在但定义与上不符（类型/长度/NULL/注释/位置任一不对）→ **停止迁移并转人工修复**，不得继续
+-- 存量承运商账号（account_type=2）carrier_name 允许 NULL（本期无存量承运商账号则恒 0 行）
+SELECT COUNT(*) FROM system_users WHERE account_type = 2 AND carrier_name IS NULL;</code></pre>
+<ul>
+<li><strong>可重复执行（人工闸门控制，非 SQL 自身幂等）</strong>：ALTER 本身不可重跑（MySQL 8 无 <code>ADD COLUMN IF NOT EXISTS</code>），<strong>SQL 不自带幂等</strong>——可重复执行靠第 1 步人工闸门：列已存在（col_exists=1）时<strong>必须跳过第 2 步</strong>、只做第 3 步验证；若执行人跳过检查直接 ALTER 将报重复加列错误并中止（T21 正向=按规程执行成功、反向=跳闸门报错即停）。操作规程写在脚本头部注释与本文档，执行人不得跳过检查无条件 ALTER。</li>
+<li><strong>可执行性验收（T20）</strong>：在无 <code>carrier_name</code> 的干净库按第 0→1→2→3 步从头执行成功（第 0 步备份不引用任何新列）；在列已存在的库重复执行按闸门跳过 DDL、不报重复加列错误；备份责任与结果可追溯。</li>
+<li><strong>执行记录（复审 P1-04）</strong>：每次迁移登记——环境、数据库实例、备份编号/时间、第 1 步检查结果、DDL 执行人、第 3 步验证结果（附执行记录表随迁移 SQL 归档于 <code>sql/mysql/tms-upgrade/</code>）。</li>
+<li><strong>结构回滚</strong>：<code>ALTER TABLE system_users DROP COLUMN carrier_name;</code>——仅在「尚无业务数据」时可直接执行。</li>
+<li><strong>业务数据回滚限制</strong>：carrier_name 已录入数据后，删列即数据丢失；回滚<strong>只引用第 0 步 DBA 正式备份/恢复流程</strong>（mysqldump/快照），<strong>不出现 <code>CREATE TABLE ... AS SELECT</code> 等脚本内备份替代</strong>（V1.2 残留的重复条目已删除），<strong>不默认直接删列</strong>（评审 5.1）。</li>
+<li><strong>菜单/按钮权限回滚</strong>：<code>UPDATE system_menu SET deleted = 1 WHERE id IN (29011,29012,29013,29014,29015,29016);</code>（软删，与框架删除口径一致）；如角色已分配这些菜单，同步清理 <code>system_role_menu</code> 对应行；硬删仅限未分配场景。</li>
+<li><strong>多环境执行顺序</strong>：①各环境先执行字段 SQL（人工闸门三步流程，§5.9 上文）→ ②再执行菜单 SQL（<strong>SQL 自身幂等</strong>：<code>WHERE NOT EXISTS</code> 防重，与字段 SQL 的「人工闸门」机制<strong>不同</strong>，各自按各自规程重复执行，复审 P1-04/§五-8）→ ③后端新版本发布。回滚口径：菜单软删（deleted=1）、字段按结构回滚并区分业务数据。兼容性：<strong>旧后端 + 新列 = 无害</strong>（DO 未映射即忽略）；<strong>新后端 + 旧列 = 必须禁止</strong>（DO 含 carrierName 映射，缺列启动/查询报错）→ 发布顺序=先迁移后发版；回滚发版=旧后端可跑在新列库上，无需先删列。</li>
+<li>索引：<code>carrier_name</code> 为 like 过滤文本列，本期不建索引（承运商账号量级小；如 S5 实测慢查询再评估，不在本轮引入）。</li>
+</ul>
+<h4>5.10 代码文件落位清单（code_layout_gate CL1~CL6，V1.0 修订）</h4>
+<table><thead><tr><th>类型</th><th>路径</th><th>说明</th></tr></thead><tbody>
+<tr><td>前端页面</td><td><code>tms-frontend/src/views/system/carrier-account/index.vue</code>（+同目录 Form/Detail/Export/columns/contract/project-allow）</td><td>不变</td></tr>
+<tr><td>前端 API</td><td><code>tms-frontend/src/api/system/carrier-account.ts</code></td><td>不变</td></tr>
+<tr><td>Mock（S5 删）</td><td><code>tms-frontend/src/mock/carrier-account.ts</code> + <code>registry.ts</code> 记录</td><td>不变</td></tr>
+<tr><td>后端 Controller</td><td><code>yudao-module-system/.../controller/admin/user/CarrierAccountController.java</code></td><td>不变；<code>@PreAuthorize</code> 权限串同 §3</td></tr>
+<tr><td>后端 VO</td><td>同包 <code>vo/carrieraccount/</code>：<strong>CarrierAccountSaveReqVO / CarrierAccountRespVO / CarrierAccountPageReqVO</strong>（§5.6）</td><td>V1.0 的「共享 VO 补 carrierName」方案废弃</td></tr>
+<tr><td>后端 Mapper</td><td><code>.../dal/mysql/user/CarrierAccountMapper.java</code>（extends BaseMapperX\&lt;AdminUserDO\&gt;，专用查询）</td><td><strong>新增</strong>（评审 4.3）</td></tr>
+<tr><td>后端 Service</td><td><code>.../service/user/CarrierAccountService(+Impl)</code>（编排 + 校验 + 导出适配）</td><td>修订：编排事务、统一校验入口</td></tr>
+<tr><td>迁移 SQL</td><td><code>tms-backend/sql/mysql/tms-upgrade/2026-11-27-carrier-account-field.sql</code>（列，§5.9）+ <code>2026-11-27-carrier-account-menu.sql</code>（菜单，已入库+29016 追加）</td><td>field SQL 细化幂等与回滚</td></tr>
+</tbody></table>
+<h3>6. 测试用例（评审 §六 全量落章）</h3>
+<h4>6.1 核心业务（T01~T15）</h4>
+<table><thead><tr><th>编号</th><th>场景</th><th>预期</th><th>依据</th></tr></thead><tbody>
+<tr><td>T01</td><td>创建承运商账号</td><td>创建成功，account_type 服务端固定=2、deptId=租户根组织</td><td>§5.2/§5.3，F1</td></tr>
+<tr><td>T02</td><td>创建不填承运商名称</td><td>服务端校验失败（<strong>@NotBlank</strong>——空串/全空格均拦截，矩阵 §5.6），零落库</td><td>契约 required</td></tr>
+<tr><td>T03</td><td>创建不选角色</td><td>服务端校验失败（validateRoles 非空校验），零落库</td><td>§5.3-3</td></tr>
+<tr><td>T04</td><td>创建重复用户名</td><td>拒绝（原生查重，含已删行）</td><td>F3/F10</td></tr>
+<tr><td>T05</td><td>创建时角色分配失败</td><td><strong>用户行+承运商字段+角色关联+岗位关联+Token 全部回滚（方案 A）或被完整持久化补偿（方案 B），数据库最终状态无残留</strong>（裁决「V1 待核实项」传播行为的验证用例）</td><td>§5.3 要点 1/3</td></tr>
+<tr><td>T06</td><td>编辑基本信息</td><td>允许字段（nickname/mobile/carrierName/expireTime/roleIds）更新成功；status 未变化时不触发状态服务</td><td>§5.3-2</td></tr>
+<tr><td>T07</td><td>编辑时修改用户名</td><td>服务端拒绝/不生效（保留 DB 原值）</td><td>F5 兜底</td></tr>
+<tr><td>T08</td><td>编辑更换角色</td><td>角色关系正确差集更新</td><td>F11</td></tr>
+<tr><td>T09</td><td>编辑时角色更新失败</td><td>整体事务回滚（方案 A）或完整补偿持久化（方案 B），最终状态无残留（裁决「V1 待核实项」）</td><td>§5.3 要点 1/3</td></tr>
+<tr><td>T10</td><td>重置密码</td><td>密码=全局初始密码；<strong>旧会话失效</strong>；不回传明文；审计留痕</td><td>§5.5，F6/F7</td></tr>
+<tr><td>T11</td><td>删除账号</td><td>逻辑删除；角色/岗位关联清理；token 清理；username 不可复用</td><td>F9/F10</td></tr>
+<tr><td>T12</td><td>停用账号</td><td>存量会话即时失效；再启用需校验到期日</td><td>F8</td></tr>
+<tr><td>T13</td><td>账号到期</td><td>下轮 Job 自动停用+清 token</td><td>F13</td></tr>
+<tr><td>T14</td><td>到期账号续期</td><td>顺延到期日→启用（顺序反了被拦）；恢复后可登录</td><td>F8</td></tr>
+<tr><td>T15</td><td>人工停用账号续期</td><td>改到期日<strong>不</strong>触发自动启用，保持停用</td><td>F13</td></tr>
+<tr><td>T16</td><td>角色分配部分执行后失败（故障注入）</td><td>方案 A：全部回滚无残留；方案 B：补偿（deleteUser 副作用链）独立持久化，无残留；补偿失败有持久化告警（V9 落点）</td><td>§5.3 要点 3，F9</td></tr>
+<tr><td>T17</td><td>编辑请求携带 status 变更</td><td>编排第 ⑥ 步真实执行状态变更（含到期校验+Token 清理）；不静默忽略；启用过期账号被原生拦截</td><td>§5.3 要点 2，F8</td></tr>
+<tr><td>T18</td><td>已选角色但用户 id 并集为空</td><td>Service 短路返回空页，<strong>不得退化为全量查询</strong></td><td>§5.4 规则表</td></tr>
+<tr><td>T19</td><td>多角色筛选其中一个无用户</td><td>仍按其余角色用户并集正确查询，总数一致</td><td>§5.4 规则表</td></tr>
+<tr><td>T20</td><td>干净库按第 0~3 步执行迁移</td><td>全流程成功；第 0 步备份不引用尚不存在的 carrier_name</td><td>§5.9</td></tr>
+<tr><td>T21</td><td>字段已存在时重复执行迁移</td><td>按前置检查闸门跳过 DDL，不报重复加列错误；反向（跳闸门直跑 ALTER）报错即停</td><td>§5.9</td></tr>
+<tr><td>T22</td><td>异步导出提交时租户上下文缺失</td><td>submitGuard 拒绝提交，不存在无租户范围查询</td><td>§5.8，F25</td></tr>
+<tr><td>T23</td><td>异步导出线程复用</td><td>前一任务租户上下文不污染后一任务（finally 恢复，F24）</td><td>§5.8</td></tr>
+<tr><td>T24</td><td>列表与导出使用相同多角色条件</td><td>数据范围、筛选语义、排序一致；执行时数据口径下差异可解释</td><td>§5.4/§5.8</td></tr>
+<tr><td>T25</td><td>重置密码后检查日志</td><td>不记录明文、哈希或敏感凭证</td><td>§5.5，F6</td></tr>
+<tr><td>T26</td><td>角色关联独立提交后外层创建事务回滚（方案 B 场景）</td><td>后置补偿在<strong>无活动事务</strong>状态下独立持久化，最终无用户/角色/岗位/Token 残留（断言数据库最终状态）</td><td>§5.3 要点 3</td></tr>
+<tr><td>T27</td><td>补偿删除本身失败</td><td>有持久化异常记录/告警（V9 落点）与人工处理入口，不误报成功</td><td>§5.3 要点 3</td></tr>
+<tr><td>T28</td><td>补偿后全副作用核验</td><td>user、user_role、user_post、token、角色缓存最终状态符合预期</td><td>§5.3 要点 3</td></tr>
+<tr><td>T29</td><td>编辑同次顺延到期时间并启用</td><td>状态校验读取同事务内最新到期时间（第 ④ 步已落库），启用成功</td><td>§5.3 编排顺序注释，F8</td></tr>
+<tr><td>T30</td><td>承运商专属字段更新失败（行数 0）</td><td>抛错终止，不继续执行状态/角色操作</td><td>§5.3 编排（updated!=1）</td></tr>
+<tr><td>T31</td><td>停用清 Token 后事务回滚</td><td>按声明执行（Token 不恢复、影响=重新登录），审计与接口返回如实记录该路径</td><td>§5.3 要点 2</td></tr>
+<tr><td>T32</td><td>创建时 expireTime 早于当前时间</td><td>拒绝创建，零落库</td><td>§5.3 要点 5（P1-02）</td></tr>
+<tr><td>T33</td><td>创建时 expireTime 等于当前时间</td><td>拒绝创建（严格 isAfter）</td><td>§5.3 要点 5</td></tr>
+<tr><td>T34</td><td>创建时 expireTime 为空</td><td>按长期账号规则创建成功</td><td>§5.3 要点 5</td></tr>
+<tr><td>T35</td><td>角色筛选包含有效与非法 roleId</td><td>严格拒绝（400），不返回任何数据</td><td>§5.4 规则表（P1-03）</td></tr>
+<tr><td>T36</td><td>角色筛选包含跨租户 roleId</td><td>严格拒绝，不泄露角色存在性或用户信息</td><td>§5.4 规则表</td></tr>
+<tr><td>T37</td><td>roleIds 重复、超量（&gt;20）或格式非法</td><td>重复→去重归一化；超量/非法→400 拒绝，不造成查询放大</td><td>§5.4 规则表/§5.3 要点 4</td></tr>
+<tr><td>T38</td><td>迁移后核验字段完整定义</td><td>类型 varchar(64)/NULL/注释/位置（AFTER lock_status）全部正确</td><td>§5.9 第 3 步</td></tr>
+<tr><td>T39</td><td>carrier_name 已存在但定义错误</td><td>停止迁移并提示人工修复，不继续</td><td>§5.9 第 3 步</td></tr>
+<tr><td>T40</td><td>密码重置成功但 Token 清理失败</td><td>接口返回成功+密码已生效；ERROR 告警+审计标注「会话清理失败」；再次重置可恢复闭环</td><td>§5.5 旧会话失效行</td></tr>
+</tbody></table>
+<h4>6.2 数据隔离与越权（S01~S15）</h4>
+<table><thead><tr><th>编号</th><th>场景</th><th>预期</th><th>依据</th></tr></thead><tbody>
+<tr><td>S01</td><td>查询其他租户账号（get/page 混入他租户 id）</td><td>查不到/不返回（统一 USER_NOT_EXISTS）</td><td>F1</td></tr>
+<tr><td>S02</td><td>修改其他租户账号</td><td>拒绝（validateTargetAccount）</td><td>§5.2</td></tr>
+<tr><td>S03</td><td>删除内部管理员账号</td><td>拒绝（accountType≠2 + 原生非管理员拦截）</td><td>F9</td></tr>
+<tr><td>S04</td><td>重置内部账号密码</td><td>拒绝（accountType≠2）</td><td>§5.2</td></tr>
+<tr><td>S05</td><td>分配其他租户/不存在/停用/内置角色</td><td>拒绝（validateRoleAssign）</td><td>§5.3 要点 4，F11</td></tr>
+<tr><td>S06</td><td>导出包含内部账号</td><td>不允许（数据范围恒 accountType=2）</td><td>§5.8</td></tr>
+<tr><td>S07</td><td>请求伪造 accountType</td><td>服务端强制固定/忽略</td><td>§5.2/§5.4</td></tr>
+<tr><td>S08</td><td>批量删除混入他租户 id</td><td>整批拒绝、零删除（整批原子），不得越权操作</td><td>§5.2/§5.7</td></tr>
+<tr><td>S09</td><td>使用他人导出任务 id 下载</td><td>拒绝（readableTask ownerKey）</td><td>F17</td></tr>
+<tr><td>S10</td><td>无按钮权限直接调接口</td><td>服务端拒绝（@PreAuthorize）</td><td>§5.10</td></tr>
+<tr><td>S11</td><td>同租户不同用户下载任务</td><td>ownerKey 全等比对不匹配 → 拒绝（ownerKey 复合租户+用户）</td><td>§5.8，F25</td></tr>
+<tr><td>S12</td><td>不同租户相同用户 id 下载任务</td><td>ownerKey 租户段不匹配 + readGuard 租户校验 → 必须拒绝</td><td>§5.8</td></tr>
+<tr><td>S13</td><td>租户上下文缺失时读取任务</td><td>readGuard/权限校验失败关闭，不进行无租户范围查询</td><td>§5.8</td></tr>
+<tr><td>S14</td><td>导出权限撤销后再次下载</td><td>下载接口 <code>@PreAuthorize</code> 失效 → 拒绝（权限在下载时重新校验）</td><td>§5.8</td></tr>
+<tr><td>S15</td><td>任务不存在/失败/ownerKey 异常</td><td>安全失败（统一「无任务访问权限」），不泄露其他任务信息</td><td>F17 readableTask</td></tr>
+</tbody></table>
+<h4>6.3 查询与一致性清单</h4>
+<ul>
+<li>[ ] 角色筛选在数据库分页前生效（in-ids 进分页 SQL，T 佐证：总数=同条件 COUNT）</li>
+<li>[ ] 总数、页码、当前页记录正确（翻页边界：末页删数、筛选切换重置页码）</li>
+<li>[ ] 列表与导出使用一致筛选语义（同一查询方法、同一白名单）</li>
+<li>[ ] 高级搜索字段严格白名单（越界字段被 QueryConditionResolver 过滤）</li>
+<li>[ ] 前端必填规则与后端校验一致（契约 required 逐字段对账）</li>
+<li>[ ] 列表、详情、导出字段口径一致（11 字段）</li>
+<li>[ ] 契约 API、请求字段、响应字段一致（apis 三件套逐一比对）</li>
+<li>[ ] Mock 退出后真实接口可用（registry/env.local 双清理）</li>
+<li>[ ] 按钮显隐与后端权限校验一致（29012~29016 权限串逐一）</li>
+</ul>
+<h3>7. 越权与异常用例（V1.0 X 系列保留，映射 S 系列）</h3>
+<table><thead><tr><th>V1.0 编号</th><th>用例</th><th>预期</th><th>对应</th></tr></thead><tbody>
+<tr><td>X1</td><td>无 29011 权限角色访问</td><td>菜单不可见；接口 403</td><td>S10</td></tr>
+<tr><td>X2</td><td>承运商账号调本菜单接口</td><td>权限串未分配→403</td><td>S10</td></tr>
+<tr><td>X3</td><td>create 传 accountType=1/deptId=其他组织</td><td>服务端强制覆盖/忽略</td><td>S07</td></tr>
+<tr><td>X4</td><td>update 改 username/accountType/deptId</td><td>400 业务错误，字段不被修改</td><td>T07/S07</td></tr>
+<tr><td>X5</td><td>他人导出任务号 download</td><td>拒绝</td><td>S09</td></tr>
+<tr><td>X6</td><td>停用账号登录</td><td>会话拒绝（底座）；列表状态停用</td><td>T12</td></tr>
+<tr><td>X7</td><td>到期账号</td><td>Job 置停用；续用=启用+顺延到期日</td><td>T13/T14</td></tr>
+</tbody></table>
+<h3>8. 公共能力落点（capability_gate S4 对账，V1.0 保留）</h3>
+<table><thead><tr><th>能力 id</th><th>能力名</th><th>落点</th></tr></thead><tbody>
+<tr><td>backend.page</td><td>分页查询</td><td>CarrierAccountMapper.selectCarrierAccountPage（§5.4）</td></tr>
+<tr><td>backend.query.advanced</td><td>高级搜索条件解析</td><td>QueryConditionResolver.applyKeyword/applyConditions（§5.4）</td></tr>
+<tr><td>backend.user.lookup</td><td>用户批量查询</td><td>AdminUserApi.getUserMap（creatorName 批量）</td></tr>
+<tr><td>backend.creator.nickname</td><td>操作人昵称填充</td><td>UserDisplayUtils.fillCreatorNames（§5.1）</td></tr>
+<tr><td>backend.excel.write</td><td>Excel 导出写出</td><td>导出任务生成 xlsx 由公共 <code>ExportTaskService</code> 内部统一走 <code>ExcelUtils.write</code>；承运商侧只传 <code>ExportSpec</code>（§5.8），禁在专用 Controller 直接写响应流</td></tr>
+<tr><td>backend.excel.read</td><td>Excel 导入读取</td><td><strong>本菜单不调用</strong>：承运商账号无导入（DEC-CA-003 精简集，PRD 非目标），<code>ExcelUtils.read</code> 不接入（理由登记，同字典管理口径）</td></tr>
+<tr><td>backend.export.task</td><td>异步导出任务中心</td><td>ExportTaskService + ownerKey 归属校验（§5.8）</td></tr>
+<tr><td>backend.audit.log</td><td>审计日志</td><td>@LogRecord（原生）+ @ApiAccessLog（§5.1）</td></tr>
+</tbody></table>
+<h3>9. 模块完成定义（DoD，评审 §八）</h3>
+<ul>
+<li>[ ] 冻结产品需求和 API 契约未被擅自修改</li>
+<li>[ ] 数据库迁移脚本可重复执行（前置检查闸门）并通过验证 SQL</li>
+<li>[ ] 回滚方案及数据保留限制已明确（§5.9：结构回滚 vs 业务数据回滚分开）</li>
+<li>[ ] Controller 权限和 Service 数据隔离均已验证（S01~S10）</li>
+<li>[ ] 用户与角色更新事务一致性已验证（T05/T09/T16/T26~T28，「V1 待核实项」结论落交付说明，断言数据库最终状态）</li>
+<li>[ ] 密码重置及交付闭环已验证（T10：旧会话失效+不回传明文+审计；T40：Token 清理失败路径）</li>
+<li>[ ] 角色筛选在数据库分页前执行（§6.3 首项）</li>
+<li>[ ] 列表、详情、导出数据范围一致（§6.3）</li>
+<li>[ ] 删除语义及关联数据处理已验证（T11；批量删除整批原子，§5.7）</li>
+<li>[ ] 到期、人工停用和续期规则已验证（T12~T15；创建到期校验 T32~T34；同次顺延+启用 T29）</li>
+<li>[ ] 核心业务及越权测试通过（T01~T40/S01~S15 适用用例）</li>
+<li>[ ] 前端真实接口联调通过</li>
+<li>[ ] Mock 清理及 Mock 退出验证通过</li>
+<li>[ ] 后端编译、前端生产构建通过（后端打包 <code>-Dmaven.test.skip=true</code>，既有 TenantServiceImplTest 坏点不阻塞）</li>
+<li>[ ] 关键回归测试通过（用户管理既有链路不受 VO/Mapper 新增影响）</li>
+<li>[ ] 未核实事项均已关闭或明确列为验收遗留项（V1~V9、P1~P3 按 §9.1 销项表逐项销号，每项有状态、证据、结论）</li>
+<li>[ ] 不存在裸 Mapper 删除替代业务删除的补偿逻辑；补偿具备可证明的持久化边界（T16/T26/T27/T28）</li>
+<li>[ ] 编辑字段与 Service 编排一致：status 变更真实执行、不静默忽略（T17）；行数检查生效（T30）</li>
+<li>[ ] 角色空集合不会导致过滤条件失效（T18/T19）</li>
+<li>[ ] 数据库迁移在干净库可完整执行、已有库可幂等重跑（T20/T21）</li>
+<li>[ ] 异步导出任务租户上下文传递、恢复、清理经过验证（T22/T23，F23/F24 代码依据）</li>
+<li>[ ] 列表与导出筛选语义一致（T24）</li>
+</ul>
+<h4>9.1 待核实/待决策销项表（P1-05，编码前阻断项必须关闭；每项销号时补「状态」与「结论」）</h4>
+<table><thead><tr><th>编号</th><th>事项</th><th>核实角色</th><th>核实方法</th><th>证据</th><th>是否阻断</th><th>关闭时点</th><th>状态</th><th>结论</th></tr></thead><tbody>
+<tr><td>V1</td><td>@DSTransactional 嵌套传播（裁决方案 A/B）</td><td>后端开发</td><td>集成测试 T05/T09/T16/T26~T28</td><td>测试报告+S5 交付说明</td><td><strong>阻断（编码前置门禁）</strong></td><td>S5 编码首日</td><td>待核实</td><td>—</td></tr>
+<tr><td>V9</td><td>补偿失败持久化告警落点</td><td>后端开发</td><td>读 framework/system 可用 API（ApiErrorLogApi/OperateLogApi）</td><td>代码引用记录</td><td><strong>阻断</strong>（方案 B 依赖）</td><td>S5 编码首日</td><td>待核实</td><td>—</td></tr>
+<tr><td>V3</td><td>取租户根部门方法（DEC-CA-002 落点）</td><td>后端开发</td><td>读 DeptService+实测</td><td>代码引用记录</td><td><strong>阻断</strong></td><td>S5 编码首日</td><td>待核实</td><td>—</td></tr>
+<tr><td>V4</td><td>RoleDO 租户模型/内置标记</td><td>后端开发</td><td>读 RoleDO/RoleService</td><td>代码引用记录</td><td><strong>阻断</strong>（validateRoleAssign 依赖）</td><td>S5 编码首日</td><td>待核实</td><td>—</td></tr>
+<tr><td>V8</td><td>username 唯一性作用域（租户内 vs 全局）</td><td>后端+测试</td><td>建表 DDL+跨租户实测</td><td>实测记录</td><td><strong>阻断</strong>（与 PRD「全局唯一」如有差异需需求方决策，不改冻结 PRD）</td><td>S5 编码首日</td><td>待核实</td><td>—</td></tr>
+<tr><td>V5</td><td>deleteUserList 批量校验链</td><td>后端开发</td><td>读 AdminUserServiceImpl</td><td>代码引用记录</td><td>非阻断（本菜单校验前置+整批原子自建）</td><td>S5</td><td>待核实</td><td>—</td></tr>
+<tr><td>V6</td><td>mobile 唯一性</td><td>后端开发</td><td>读 validateUserForCreateOrUpdate</td><td>代码引用记录</td><td>非阻断</td><td>S5</td><td>待核实</td><td>—</td></tr>
+<tr><td>V2</td><td>system_user_role 索引+性能边界（规模/执行计划/耗时/IN 大小/EXISTS 阈值 1000）</td><td>后端开发</td><td>SHOW INDEX+执行计划实测</td><td>实测记录</td><td>非阻断（按结果评估补索引/转 EXISTS）</td><td>S5</td><td>待核实</td><td>—</td></tr>
+<tr><td>V7</td><td>infra_job 重试/告警配置</td><td>后端+运维</td><td>查 infra_job 行+Quartz 配置</td><td>配置记录</td><td>非阻断</td><td>S5</td><td>待核实</td><td>—</td></tr>
+<tr><td>P1</td><td>密码交付渠道</td><td>需求方</td><td>决策记录（DEC-015 沿用，风险台账 §5.5）</td><td>PRD/变更单</td><td>非阻断</td><td>冻结口径已覆盖</td><td>已覆盖</td><td>DEC-015 冻结口径+风险台账</td></tr>
+<tr><td>P2</td><td>首登强制改密</td><td>需求方</td><td>验收遗留项登记</td><td>§0.3/§5.5</td><td>非阻断</td><td>S7 验收</td><td>待验收</td><td>—</td></tr>
+<tr><td>P3</td><td>停用原因模型限制</td><td>需求方</td><td>已接受（§0.3）</td><td>本表</td><td>非阻断</td><td>已接受</td><td>已接受</td><td>模型限制，展示层不区分</td></tr>
+</tbody></table>
+<h3>10. 开发依赖顺序（评审 §七，按仓库实态微调；<strong>核心编码前置门禁</strong>，复审 §五-7）</h3>
+<ol>
+<li><strong>数据库与数据模型</strong>：carrier_name 迁移 SQL（§5.9）→ <code>AdminUserDO.carrierName</code> → 验证 SQL</li>
+<li><strong>后端安全边界</strong>：专用 VO 三件（§5.6）→ CarrierAccountMapper（§5.4）→ CarrierAccountService（§5.2 校验入口 + §5.3 编排）→ CarrierAccountController</li>
+<li><strong>核心业务</strong>：创建/编辑事务、角色校验、密码重置闭环、状态操作（T01~T12）</li>
+<li><strong>查询与导出</strong>：角色过滤实态（V2）、导出适配器（S06/S09/S11~S15）</li>
+<li><strong>前端真实接口接入</strong>：页面/表单/详情/搜索/按钮权限（Mock→真接口切换）</li>
+<li><strong>联调与验收</strong>：契约对账、越权回归、迁移验证、生产构建、Mock 退出</li>
+</ol>
+<blockquote><strong>核心编码前置门禁（复审 4.5/§五-7）</strong>：步骤 3 开工前必须先完成——①V1 事务边界实测（裁决 §5.3 方案 A/B）；②V9 告警落点核实；③V3/V4 核实；④F1 租户拦截覆盖范围抽查（S01 佐证）。门禁未过不进入核心业务编码。 依赖顺序与仓库构建关系冲突时，以真实代码为准并记录调整原因。</blockquote>
+<h3>11. V1.3 自检清单（逐项对应复审报告）</h3>
+<table><thead><tr><th>复审条目</th><th>落点</th><th>状态</th></tr></thead><tbody>
+<tr><td>P0-01 事务补偿持久化边界</td><td>§5.3 要点 3 双轨设计（A=同事务原子/V1 实测裁决；B=分步提交+无活动事务的后置补偿，独立持久化）；V9 告警落点；T26/T27/T28</td><td>已收口（B 方案持久化性由「无活动事务时 deleteUser 自身事务独立提交」保证，T26 验证）</td></tr>
+<tr><td>P1-01 编辑顺序/行数/Token 回滚</td><td>§5.3 编排（updated!=1 终止；同事务最新值注释）；T29/T30/T31</td><td>已收口</td></tr>
+<tr><td>P1-02 创建到期校验</td><td>§5.3 要点 5 <code>validateExpireTimeOnCreate</code>（严格 isAfter/null=长期/统一时钟）；T32/T33/T34</td><td>已收口</td></tr>
+<tr><td>P1-03 角色筛选非法值</td><td>§5.4 规则表（严格拒绝 400/去重归一化/上限 20）；T35/T36/T37</td><td>已收口</td></tr>
+<tr><td>P1-04 迁移回滚重复矛盾</td><td>§5.9 重写：删重复条目与 <code>CREATE TABLE AS SELECT</code>；「人工闸门可重复执行」≠「SQL 自身幂等」分别表述；完整定义核验+T38/T39+执行记录表</td><td>已收口</td></tr>
+<tr><td>P1-05 VO 校验矩阵</td><td>§5.6 矩阵修正（@NotBlank/username 正则/nickname 空白/status 枚举集合/roleIds 去重归一化+上限）；T02 口径同步</td><td>已收口</td></tr>
+<tr><td>4.1 密码重置 Token 失败路径</td><td>§5.5 旧会话失效行（不回滚/告警/审计标注/重试幂等）；T40</td><td>已收口</td></tr>
+<tr><td>4.2 批量删除原子性</td><td>§5.7/§5.2：契约 deleteList 在 → 保留批量，整批原子零部分成功，无逐条结果结构</td><td>已收口</td></tr>
+<tr><td>4.3 角色筛选性能边界</td><td>§5.4：V2 扩展为规模/执行计划/耗时/IN 大小记录 + EXISTS 转换阈值 1000</td><td>已收口</td></tr>
+<tr><td>4.4 导出权限测试</td><td>S11~S15 新增；T22/T23 保留</td><td>已收口</td></tr>
+<tr><td>4.5 台账确认等级</td><td>§0.1 确认等级说明（代码阅读确认 vs 测试证明）；§10 编码前置门禁</td><td>已收口</td></tr>
+<tr><td>§五 一致性八条</td><td>编号去重（§5.3 要点 1~6）；T05/T09「V1 待核实项」表述；§5.10 表头改「说明」；§5.9 两种重复执行机制分别描述；DoD 与销项表关联；§10 门禁</td><td>已收口</td></tr>
+<tr><td>测试 T26~T40/S11~S15</td><td>§6.1/§6.2 全部落章；DoD 范围更新为 T01~T40/S01~S15</td><td>已收口</td></tr>
+<tr><td>销项表</td><td>§9.1 增 V9 + 状态/结论列</td><td>已收口</td></tr>
+</tbody></table>
+<blockquote>未解决事项：V1/V9/V3/V4/V8 五个阻断项需 S5 编码首日实测销号（见 §9.1）；本轮均为设计层收口，<strong>未自行宣布通过</strong>，提请复审。</blockquote>
+</div>
+</body>
+</html>

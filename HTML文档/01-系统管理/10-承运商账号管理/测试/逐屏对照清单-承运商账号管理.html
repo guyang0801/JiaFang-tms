@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>逐屏对照清单-承运商账号管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///c:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>承运商账号管理 逐屏对照清单（S6 视觉证据登记件）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-30</td><td>S6 逐屏对照登记：主列表/新增/详情/编辑/启停/密码/删除/导出共 9 屏，真浏览器毕业截图归档</td><td>已登记</td></tr>
+</tbody></table>
+<blockquote>用于 <code>state.py visual-evidence S6 --checklist</code> 登记，是 <code>complete S6</code> 的硬前置。 对照对象：S3 已确认冻结的 <code>.vue</code> 页面（<code>contract-carrier-account.yaml</code>，prototype_approval tag <code>prototype-approved-20261127-1328</code>，冻结时间 2026-11-27T13:28）与 S5 接真接口后的当前实现；黄金实现以项目 <code>project.config.yaml</code> 登记的组件清单为准。 证据来自真实浏览器实际操作：Playwright-core + 系统 Edge 无头，登录 JH-HEAD/admin 后进入 <code>/system/carrier-account</code>，逐屏打开抽屉/弹层并真实点击新增、编辑、启停、重置密码、删除与导出任务。</blockquote>
+<ul>
+<li>项目/菜单：天枢甲方 TMS / 系统管理 / 承运商账号管理（10-承运商账号管理）</li>
+<li>冻结页面/路由：<code>tms-frontend/src/views/system/carrier-account/index.vue</code>、路由 <code>/system/carrier-account</code></li>
+<li>契约：<code>tms-frontend/src/views/system/carrier-account/contract-carrier-account.yaml</code>（V1.0，tag <code>prototype-approved-20261127-1328</code>）</li>
+<li>黄金实现登记：<code>project.config.yaml</code> 中项目组件与 Tn 公共块登记</li>
+<li>浏览器实测环境：<code>ui_smoke_gate.mjs</code> + <code>form_validate_gate.mjs</code>（Playwright-core + Edge，1440×900）</li>
+<li>对照日期：2026-11-30</li>
+</ul>
+<h3>1. 逐屏结论</h3>
+<table><thead><tr><th>#</th><th>屏/组件</th><th>打开方式（真实操作）</th><th>结论</th><th>契约/令牌核对</th><th>说明</th></tr></thead><tbody>
+<tr><td>1</td><td>主列表（空态）</td><td>登录 → 进入 <code>/system/carrier-account</code>，等待列表加载完成</td><td>一致</td><td>搜索区、工具栏、序号/账号/姓名/手机号/承运商名称/角色/状态/操作列与分页均按冻结页；公共块走 TnSearch/TnQueryDrawer/TnTable/TnPagination/TnColumnSetting</td><td>空态文案与「新增账号」入口可见，列表接口 200</td></tr>
+<tr><td>2</td><td>主列表（有数据与勾选）</td><td>创建 2 条承运商账号后刷新，勾选两行</td><td>一致</td><td>列表仅 account_type=2；操作列显式呈现编辑/重置密码/停用或启用/删除</td><td>批量删除按钮随勾选启用；账号 S5GRADC01/02 真实落库</td></tr>
+<tr><td>3</td><td>新增抽屉</td><td>点击「新增账号」真实打开，账号/姓名/手机号/承运商名称/角色逐项填写</td><td>一致</td><td>账号全局唯一且建后不可改；承运商名称、角色、状态、到期日字段与契约一致；角色多选去重</td><td>提交 create 200；截图记录角色下拉与已选「调度员」</td></tr>
+<tr><td>4</td><td>空表单校验态</td><td>新增抽屉不填任何字段直接点「确定」</td><td>一致</td><td>5 条必填提示（账号/姓名/手机号/承运商名称/角色）挂在带 prop 的表单项上</td><td>form_validate_gate 4 项检查全绿，窗口期内业务请求 0，pageerror=0</td></tr>
+<tr><td>5</td><td>详情抽屉</td><td>点击列表账号名超链接真实打开</td><td>一致</td><td>账号信息、授权与有效期、操作记录三段；账号/姓名/手机号/承运商名称/角色/到期日与契约字段一一对应</td><td>详情 get 200；到期日为空显示「长期」</td></tr>
+<tr><td>6</td><td>编辑抽屉</td><td>点击行内「编辑」真实打开，修改姓名并提交</td><td>一致</td><td>账号只读；其余字段与新增抽屉同构；状态与到期日可编辑</td><td>update 200，列表姓名刷新为「改」后缀；脏检查由 <code>useDirtyCheck.guard</code> 覆盖</td></tr>
+<tr><td>7</td><td>停用二次确认与状态刷新</td><td>点击行内「停用」打开确认框，点「确定」</td><td>一致</td><td>确认文案说明立即无法登录、历史回收按停用处理；取消/确定按钮齐</td><td>update-status 200；列表状态由「启用」变「停用」，操作列出现「启用」</td></tr>
+<tr><td>8</td><td>重置密码与删除确认</td><td>分别点「重置密码」「删除」「批量删除」打开确认框</td><td>一致</td><td>三类二次确认文案与冻结口径一致；批量删除明确整批原子、不部分成功、历史审计保留</td><td>reset-password/delete/delete-list 均 200；逻辑删后测试账号不再展示</td></tr>
+<tr><td>9</td><td>导出确认与导出任务中心</td><td>点「导出」提交任务，打开任务中心并轮询至成功</td><td>一致</td><td>服务端 fetcher 全量导出；前端不传超大 pageSize，任务中心展示任务号/文件/状态/结果/提交时间/下载</td><td>export-task/exportTaskGet/exportTaskDownload 均 200；截图显示「成功 / 生成完成，可下载 .xlsx」</td></tr>
+</tbody></table>
+<h3>2. 差异清单</h3>
+<table><thead><tr><th>#</th><th>屏</th><th>差异内容</th><th>豁免类别</th><th>原因/依据</th><th>处理</th></tr></thead><tbody>
+<tr><td>D1</td><td>新增抽屉</td><td>无差异</td><td>无</td><td>冻结契约与实际字段、必填提示、角色多选行为一致；空表单门禁 4 项通过</td><td>无需处理</td></tr>
+<tr><td>D2</td><td>导出任务中心</td><td>历史 BUG-CA-01（pageSize 10000 超 PageParam 上限 200）已修复</td><td>无</td><td>修复后 <code>tms-frontend/src/views/system/carrier-account/index.vue</code> handleExport 传 <code>pageSize: 10</code>，服务端 fetcher 仍置 <code>PAGE_SIZE_NONE</code>；本轮 9/9 行复验一致</td><td>无需处理，保留测试记录</td></tr>
+</tbody></table>
+<h3>3. 截图引用</h3>
+<blockquote>S3 冻结版：<code>prototype-approved-20261127-1328</code>（<code>contract-carrier-account.yaml</code> + 同 tag 的 <code>index.vue</code>），契约 note 记录「列表/新增抽屉截图走查通过」；冻结后 UI 外壳未改，仅接真接口与修正导出 pageSize。当前实现截图均为 S5 毕业真浏览器同视角采集。</blockquote>
+<ul>
+<li>屏 1：冻结 <code>tag prototype-approved-20261127-1328</code> / 当前 <code>测试证据/承运商账号-毕业-主页面.png</code></li>
+<li>屏 2：冻结 <code>tag prototype-approved-20261127-1328</code> / 当前 <code>测试证据/承运商账号-毕业-批量删除确认.png</code></li>
+<li>屏 3：冻结 <code>tag prototype-approved-20261127-1328</code> / 当前 <code>测试证据/承运商账号-毕业-新增抽屉.png</code></li>
+<li>屏 4：冻结 <code>tag prototype-approved-20261127-1328</code> / 当前 <code>测试证据/承运商账号-毕业-新增抽屉.png</code></li>
+<li>屏 5：冻结 <code>tag prototype-approved-20261127-1328</code> / 当前 <code>测试证据/承运商账号-毕业-详情.png</code></li>
+<li>屏 6：冻结 <code>tag prototype-approved-20261127-1328</code> / 当前 <code>测试证据/承运商账号-毕业-编辑抽屉.png</code></li>
+<li>屏 7：冻结 <code>tag prototype-approved-20261127-1328</code> / 当前 <code>测试证据/承运商账号-毕业-停用确认.png</code></li>
+<li>屏 8：冻结 <code>tag prototype-approved-20261127-1328</code> / 当前 <code>测试证据/承运商账号-毕业-重置密码确认.png</code>、<code>测试证据/承运商账号-毕业-单条删除确认.png</code>、<code>测试证据/承运商账号-毕业-批量删除确认.png</code></li>
+<li>屏 9：冻结 <code>tag prototype-approved-20261127-1328</code> / 当前 <code>测试证据/承运商账号-毕业-导出确认.png</code>、<code>测试证据/承运商账号-毕业-导出任务成功.png</code></li>
+</ul>
+<h3>4. pageerror 与控制台</h3>
+<ul>
+<li>浏览器 pageerror 计数：0（承运商页面自身；<code>form_validate_gate.mjs</code> 亦为 0）</li>
+<li>控制台相关报错：全局菜单注入产生 7 条 <code>[菜单路由] 未找到菜单</code> console.error，已在 S5 冒烟 plan 白名单登记，与本菜单无关。</li>
+</ul>
+<h3>5. 登记回执</h3>
+<ul>
+<li>登记命令：<code>python scripts/gates/state.py visual-evidence S6 --checklist MD文档/01-系统管理/10-承运商账号管理/测试/逐屏对照清单-承运商账号管理.md</code></li>
+<li>豁免仅可由用户本人提出；本轮 D1/D2 均为「无差异/已修复」结论，未申请豁免。</li>
+<li>未登记本清单时，<code>complete S6</code> 必须拒绝。</li>
+</ul>
+</div>
+</body>
+</html>
