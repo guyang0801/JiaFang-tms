@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>开发设计-菜单管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///c:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>开发设计 · 06 菜单管理（MOD-009）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-27</td><td>S4 设计定稿：基于 PRD V1.0（Q01 复用原生/Q02 删除引用拦截/Q03 导入导出不做）与 S3 冻结原型</td></tr>
+</tbody></table>
+<h3>1. 契约对齐</h3>
+<ul>
+<li>唯一真相源：<code>tms-frontend/src/views/system/menu/contract-menu.yaml</code>（15 字段 + 6 接口：list/simple-list/get/create/update/delete）。</li>
+<li>字段映射：契约 15 字段 ↔ 原生 <code>MenuDO</code> 一一对应（<code>id/permission/type/sort/parentId/path/icon/component/componentName/status/visible/keepAlive/alwaysShow</code>）；<code>creatorName</code> 为展示字段（DO 只存 <code>creator</code>，后端转换时翻译昵称）；<code>createTime</code> 走 BaseDO。</li>
+<li>prototype_approval：confirmed（2026-11-27，证据 <code>测试证据/菜单管理-原型-*.jpg</code>）。</li>
+</ul>
+<h3>2. UI 一致性承诺</h3>
+<ul>
+<li>页面/表单/详情三件以 S3 冻结原型为准（<code>index.vue</code>/<code>MenuForm.vue</code>/<code>MenuDetail.vue</code>），S5 不改布局与交互，只做「接真接口 + mock 毕业」。</li>
+<li>树表整树不分页（DEC-MENU-004 豁免）；关键字与高级条件均为前端树过滤（§5.4 登记）。</li>
+</ul>
+<h3>3. 按钮与状态</h3>
+<table><thead><tr><th>按钮/状态</th><th>语义</th><th>门禁语义</th></tr></thead><tbody>
+<tr><td>新增菜单 / 新增下级</td><td><code>menuCreate</code></td><td>目录/菜单下可挂子级，按钮类型下不可（前端拦 + 后端 <code>MENU_PARENT_NOT_DIR_OR_MENU</code> 原生兜底）</td></tr>
+<tr><td>编辑</td><td><code>menuUpdate</code></td><td>打开抽屉全字段回显，脏检查拦截</td></tr>
+<tr><td>停用/启用</td><td><code>menuToggle</code></td><td>二次确认含影响面；停用后导航与下游 simple-list 均不出现</td></tr>
+<tr><td>删除（单删/批删）</td><td><code>menuDelete</code></td><td>三道闸：子菜单 → 角色引用 → 租户套餐引用（§5.2）</td></tr>
+<tr><td>详情</td><td><code>menuDetail</code></td><td>只读抽屉 + 引用关系页签</td></tr>
+</tbody></table>
+<h3>4. 前端设计</h3>
+<ul>
+<li>S3 已冻结；S5 改动仅两件：①删除 <code>src/mock/menu.ts</code> + registry <code>MENU</code> 组 + <code>.env.local</code> 的 <code>VITE_MOCK_MENU</code>；②批量删除按 §5.2 口径把「逐条循环」改为「预检-执行」两段式（保持走原生 delete 端点，不新增请求）。</li>
+<li>契约 apis 判据：页面请求覆盖 list/simple-list/create/update/delete/get 六端点（get 用于详情兜底）。</li>
+</ul>
+<h3>5. 后端设计</h3>
+<h4>5.1 复用对账（v2.21 先查存量）</h4>
+<ul>
+<li><code>MenuController</code>（/system/menu 六端点）、<code>MenuServiceImpl</code>（子菜单校验、禁用过滤、缓存清理）、<code>MenuDO</code>（<code>@TenantIgnore</code> 全局共享）全部沿用，<strong>禁改动字段语义与端点路径</strong>。</li>
+<li>下游消费：<code>RoleAssignMenuForm</code>（simple-list 建树）、<code>TenantPackageForm</code>（同）、动态路由（登录拉取）——本菜单变更经原生缓存清理即时生效，无需新缓存机制。</li>
+</ul>
+<h4>5.2 项目侧增强（S5 改动清单，共 2 点）</h4>
+<ol>
+<li><strong>删除引用拦截（DEC-MENU-002）</strong>：<code>MenuServiceImpl.deleteMenu</code> 在「子菜单校验」之后新增两步——</li>
+</ol>
+<ul>
+<li>角色引用：<code>RoleMenuMapper.selectList(menuId IN ...)</code> 命中则收集 <code>RoleDO.name</code>；</li>
+<li>租户套餐引用：<code>TenantPackageDO.menuIds</code>（JSON 串）包含该 id 则收集套餐名（套餐表行数小，全量内存判断，禁逐 id 查库）。</li>
+<li>命中任一：抛新错误码 <code>MENU_REFERENCED_BY_ROLE_OR_PACKAGE</code>（ErrorCodeConstants 新增），msg 带引用清单（角色：超管、xx；套餐：全套套餐）；<code>delete-list</code> 逐条复用同一校验。</li>
+<li>前端批删配套「预检-执行」：先逐条调 <code>get</code>（或直接本地树判断子菜单）+ 服务端逐条预检不可行时退化为循环删除遇拦截即停、提示「已删 N 条，M 条被拦截及原因」——S5 以实测原生 <code>delete-list</code> 行为定稿，两段式仅为优先方案。</li>
+</ul>
+<ol>
+<li><strong>操作人昵称（操作人列）</strong>：<code>/system/menu/list</code> 转换处接 <code>UserDisplayUtils.fillCreatorNames</code>（四参公共实现，空白→<code>-</code> 兜底），<code>MenuRespVO</code> 增加 <code>creatorName</code> 字段；禁逐行查用户。</li>
+</ol>
+<h4>5.3 校验与数据</h4>
+<ul>
+<li>必填与契约一致：名称/类型/上级/排序/状态（原生 <code>@NotEmpty</code>/<code>@NotNull</code> 已覆盖）；路由地址目录/菜单必填由原生 <code>updateMenuStatus</code>? ——以原生 <code>MenuSaveReqVO</code> 校验为准，S5 只在引用拦截处补刀，不重写校验。</li>
+<li>权限串沿用 <code>system:menu:*</code> 原生；操作日志沿用全局 OperateLog 切面，不新增注解。</li>
+<li>种子数据：P8 菜单骨架 SQL 属环境准备（不在本菜单 S5 范围），删除/停用预置菜单不加密锁（§5 PRD 口径），仅靠引用拦截兜底。</li>
+</ul>
+<h4>5.4 公共能力调用清单（S5 必读）</h4>
+<table><thead><tr><th>能力 id</th><th>状态</th><th>S5 调用落点</th><th>不调用/约束说明</th></tr></thead><tbody>
+<tr><td><code>backend.page</code></td><td>available</td><td><strong>本菜单不调用</strong></td><td>树表整树不分页（DEC-MENU-004 豁免），<code>/list</code> 返回全量</td></tr>
+<tr><td><code>backend.query.advanced</code></td><td>available</td><td><strong>本菜单不调用</strong></td><td>关键字/高级条件为前端树过滤（字段少、数据量小），不接 <code>QueryConditionResolver</code></td></tr>
+<tr><td><code>backend.user.lookup</code></td><td>available</td><td><code>fillCreatorNames</code> 内部经 <code>AdminUserApi.getUserMap</code> 批量取昵称</td><td>禁逐行查用户</td></tr>
+<tr><td><code>backend.creator.nickname</code></td><td>available</td><td><code>/system/menu/list</code> 转换处 <code>UserDisplayUtils.fillCreatorNames</code></td><td>增强 #2 唯一落点</td></tr>
+<tr><td><code>backend.excel.read/write</code>、<code>backend.export.task</code>、<code>backend.import.failure</code></td><td>available/planned</td><td><strong>本菜单不调用</strong></td><td>DEC-MENU-003：导入导出本期不做</td></tr>
+<tr><td><code>backend.record.status</code></td><td>planned</td><td><strong>本菜单不消费</strong></td><td>停启用走原生 <code>updateMenu</code>（含缓存清理），强接绕开原生语义</td></tr>
+<tr><td><code>backend.audit.log</code></td><td>available</td><td>沿用全局操作日志切面</td><td>详情「引用关系」页签为说明性内容，非审计时间线，禁拼假记录</td></tr>
+</tbody></table>
+<h4>5.5 缺口登记</h4>
+<table><thead><tr><th>gap_id</th><th>缺口</th><th>处理</th><th>归属</th></tr></thead><tbody>
+<tr><td>G-MENU-01</td><td>原生 <code>MenuRespVO</code> 无 <code>creatorName</code></td><td>S5 增强 #2 补字段 + 转换填充</td><td>本菜单 S5</td></tr>
+<tr><td>G-MENU-02</td><td>原生无删除引用校验</td><td>S5 增强 #1 实现（错误码 + 两 Mapper 检查）</td><td>本菜单 S5</td></tr>
+<tr><td>G-MENU-03</td><td>预置菜单骨架 SQL 未落库</td><td>P8 基础设施专项，不在本菜单范围</td><td>环境准备里程碑</td></tr>
+<tr><td>G-MENU-04</td><td>整树 3400+ 行（演示库规模）时 el-table 更新路径主线程卡顿 2~3 分钟（dev 模式实测）</td><td>页面已做 Map 化 O(n²) 修复；TnTable 虚拟滚动/el-table-v2 属公共组件专项，另立专项；真实项目菜单规模（数百条）不受影响</td><td>公共组件专项</td></tr>
+</tbody></table>
+<h3>6. 代码文件落位清单</h3>
+<table><thead><tr><th>产物</th><th>固定路径</th><th>状态</th></tr></thead><tbody>
+<tr><td>页面</td><td><code>src/views/system/menu/index.vue</code></td><td>S3 冻结（S5 仅批删两段式微调）</td></tr>
+<tr><td>契约</td><td><code>src/views/system/menu/contract-menu.yaml</code></td><td>S3 冻结</td></tr>
+<tr><td>列定义/选项</td><td><code>menu-columns.ts</code>、<code>menu-options.ts</code></td><td>S3 冻结</td></tr>
+<tr><td>表单/详情</td><td><code>MenuForm.vue</code>、<code>MenuDetail.vue</code></td><td>S3 冻结</td></tr>
+<tr><td>前端 API</td><td><code>src/api/system/menu/index.ts</code></td><td>原生沿用（S5 复验）</td></tr>
+<tr><td>页面级 Mock</td><td><code>src/mock/menu.ts</code> + registry <code>MENU</code> 组 + <code>.env.local</code> <code>VITE_MOCK_MENU</code></td><td>S5 毕业 = 全部删除 + 对账</td></tr>
+<tr><td>后端 Service</td><td><code>MenuServiceImpl.java</code></td><td>修改（引用拦截）</td></tr>
+<tr><td>后端 VO/错误码</td><td><code>MenuRespVO.java</code>、<code>ErrorCodeConstants.java</code></td><td>修改（creatorName / 新错误码）</td></tr>
+<tr><td>公共能力（复用）</td><td><code>UserDisplayUtils</code>、<code>RoleMenuMapper</code>、<code>TenantPackageMapper</code></td><td>复用，禁复制</td></tr>
+</tbody></table>
+<h3>7. 测试要点</h3>
+<ul>
+<li>树表：三层渲染、展开收起、关键字命中+祖先链、高级条件（类型/状态）。</li>
+<li>表单：三类型字段联动、必填校验、脏检查、按钮类型挂子级被拦（前后端）。</li>
+<li>删除三道闸：子菜单拦（原生文案）→ 角色引用拦（清单）→ 套餐引用拦（清单）；批删部分拦截时「已删 N 拦 M」口径成立。</li>
+<li>停启联动：停用后角色分配/租户套餐菜单树不再出现该节点（下游 simple-list）。</li>
+<li>操作人列：昵称显示、空 creator 显示 <code>-</code>。</li>
+<li>空表单提交零业务请求 + 字段级提示（form_validate_gate）。</li>
+<li>mock 毕业：<code>src/mock/menu.ts</code> 删除、registry 无 MENU、<code>VITE_MOCK_MENU</code> 移除、ui-smoke 走真接口 PASS。</li>
+</ul>
+<h3>8. 开发自检</h3>
+<ul>
+<li>[ ] 契约 15 字段 ↔ MenuDO/RespVO 映射逐条对账（creatorName 为转换字段）</li>
+<li>[ ] 引用拦截覆盖单删与 delete-list 两路径，msg 含引用清单</li>
+<li>[ ] 批删「预检-执行」口径与原生 <code>delete-list</code> 实测行为一致后定稿</li>
+<li>[ ] <code>fillCreatorNames</code> 批量填充，无 N+1</li>
+<li>[ ] 不新增端点、不改原生校验语义、公共类无 menu 硬编码</li>
+<li>[ ] S5 毕业：mock 删除 + registry 对账 + ui-smoke PASS + 契约 apis 覆盖</li>
+</ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>交付清单-菜单管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///c:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>交付清单 · 菜单管理（06-菜单管理 · S7）</h2>
+<blockquote>落位：<code>MD文档/01-系统管理/06-菜单管理/测试/交付清单-菜单管理.md</code>。S6/S7 由用户 2026-11-30 原话「继续 菜单管理吧」授权推进。</blockquote>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-30</td><td>S7 交付初稿：S2~S7 全阶段产物清点、门禁证据、遗留移交项；需求方确认收口</td><td>已交付（需求方 2026-11-30 确认收口）</td></tr>
+</tbody></table>
+<h3>1. 本阶段产出与推送</h3>
+<table><thead><tr><th>阶段</th><th>产出物</th><th>文件路径</th><th>是否已推送</th><th>用户查看入口</th></tr></thead><tbody>
+<tr><td>S2 PRD</td><td>产品需求-菜单管理.md（V1.0 已冻结）</td><td>MD文档/01-系统管理/06-菜单管理/产品需求/产品需求-菜单管理.md</td><td>[x]</td><td>导航脑图</td></tr>
+<tr><td>S3 原型</td><td>contract-menu.yaml + index.vue（prototype-approved-2026-11-27）</td><td>tms-frontend/src/views/system/menu/</td><td>[x]</td><td>浏览器 http://localhost/system/menu</td></tr>
+<tr><td>S4 设计</td><td>开发设计-菜单管理.md（V1.0）</td><td>MD文档/01-系统管理/06-菜单管理/开发设计/开发设计-菜单管理.md</td><td>[x]</td><td>导航脑图</td></tr>
+<tr><td>S5 实现</td><td>页面/表单/详情组件 + 后端删除引用拦截与 creatorName 填充</td><td>tms-frontend/src/views/system/menu/、tms-backend</td><td>[x]</td><td>代码仓</td></tr>
+<tr><td>S6 测试</td><td>测试用例-菜单管理.md（TC-M-01~12）</td><td>MD文档/01-系统管理/06-菜单管理/测试/测试用例-菜单管理.md</td><td>[x]</td><td>导航脑图</td></tr>
+<tr><td>S6 测试</td><td>逐屏对照清单-菜单管理.md（一致 6/差异 0/未观测 0）</td><td>MD文档/01-系统管理/06-菜单管理/测试/逐屏对照清单-菜单管理.md</td><td>[x]</td><td>导航脑图</td></tr>
+<tr><td>S6 测试</td><td>测试记录-菜单管理.md + form-validate-menu.json + menu-grad-report.json</td><td>MD文档/.../测试/；.workbuddy/</td><td>[x]</td><td>导航脑图 / 证据目录</td></tr>
+<tr><td>S7 交付</td><td>交付说明-菜单管理.md（上线前必做 3 项、已知问题 3 项、回归入口）</td><td>MD文档/01-系统管理/06-菜单管理/测试/交付说明-菜单管理.md</td><td>[x]</td><td>导航脑图</td></tr>
+<tr><td>S7 交付</td><td>本交付清单 + 导航脑图</td><td>HTML文档/导航脑图.html</td><td>[x]</td><td>双击导航脑图.html</td></tr>
+</tbody></table>
+<h3>2. 交付前自检</h3>
+<ul>
+<li>[x] 本阶段每个产出都已落盘</li>
+<li>[x] 上表「是否已推送」全部勾选</li>
+<li>[x] 必停阶段确认齐备：S2「冻结」、S3「好的，按这个方案来」、S4「冻结」（用户原话已登记状态机）；S6/S7 由 2026-11-30「继续 菜单管理吧」授权推进</li>
+<li>[x] 与 <code>project.config.yaml</code> 范围一致（MOD-009 / 06-菜单管理）</li>
+<li>[x] ui_smoke_gate exit 0（<code>.workbuddy/menu-grad-report.json</code>）</li>
+<li>[x] form_validate_gate exit 0（<code>.workbuddy/form-validate-menu.json</code>）</li>
+<li>[x] doc_layout_gate --reader exit 0，报告见 <code>.workbuddy/doc-layout-report-menu.json</code>（DOC-LAYOUT PASS：菜单正本 92 / 规划正本 9 / 镜像已校验）</li>
+<li>[x] code_layout_gate S7 exit 0（按契约机器名 <code>menu</code>，报告 <code>.workbuddy/code-layout-report-menu.json</code>；CODE-LAYOUT PASS）</li>
+</ul>
+<h3>3. 推送记录</h3>
+<table><thead><tr><th>时间</th><th>推送的文件</th><th>对应阶段</th><th>用户确认原话</th></tr></thead><tbody>
+<tr><td>2026-11-27 12:51</td><td>PRD V1.0</td><td>S2</td><td>「冻结」</td></tr>
+<tr><td>2026-11-27 16:18</td><td>原型页面+契约+截图</td><td>S3</td><td>「好的，按这个方案来」</td></tr>
+<tr><td>2026-11-27 16:21</td><td>开发设计 V1.0</td><td>S4</td><td>「冻结」</td></tr>
+<tr><td>2026-11-27 20:10</td><td>S5 实现+毕业截图</td><td>S5</td><td>S4 冻结授权</td></tr>
+<tr><td>2026-11-30 20:38</td><td>S6 三件套+表单门禁+逐屏截图</td><td>S6</td><td>「继续 菜单管理吧」</td></tr>
+<tr><td>2026-11-30 20:40</td><td>交付说明+本交付清单+导航脑图</td><td>S7</td><td>「继续 菜单管理吧」；收口确认「确认收口」</td></tr>
+</tbody></table>
+<p>核验人（用户）：已确认收口（用户原话「确认收口」，2026-11-30 20:43）　日期：2026-11-30</p>
+<h3>4. 遗留移交项（不阻塞本菜单交付）</h3>
+<table><thead><tr><th>#</th><th>事项</th><th>移交对象</th><th>依据</th></tr></thead><tbody>
+<tr><td>1</td><td>删除引用拦截故障注入未人工执行</td><td>需求方/测试同学</td><td>交付说明 §三-1</td></tr>
+<tr><td>2</td><td>导入导出本期不做</td><td>后续里程碑</td><td>DEC-MENU-003 / PRD Q03B</td></tr>
+<tr><td>3</td><td>旧冒烟脚本登录字段名与新登录页不一致</td><td>脚本维护者</td><td>交付说明 §三-3</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

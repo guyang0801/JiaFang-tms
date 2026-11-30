@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>测试用例-菜单管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///c:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>测试用例 · 菜单管理（06-菜单管理）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-30</td><td>S6 用例落档：TC-M-01~12，来源为开发设计 V1.0、契约 contract-menu.yaml、S5 毕业冒烟与 S6 门禁实测</td><td>已执行</td></tr>
+</tbody></table>
+<blockquote>执行方式：<strong>自动</strong>=真浏览器脚本/门禁实测；<strong>代码审查</strong>=经静态核对待人工走查；<strong>人工</strong>=需真实业务环境人工确认。 契约：<code>tms-frontend/src/views/system/menu/contract-menu.yaml</code>（prototype_approval confirmed）。</blockquote>
+<table><thead><tr><th>用例号</th><th>覆盖点</th><th>判定标准</th><th>执行方式</th><th>关联证据</th></tr></thead><tbody>
+<tr><td>TC-M-01</td><td>主列表与整树加载</td><td>进入 <code>/system/menu</code> 后树表渲染，列齐备（名称/类型/图标/状态/创建时间/操作人），操作列右冻结；整树不分页</td><td>自动</td><td><code>menu-grad-report.json</code> 步骤 1~6；<code>菜单管理-毕业-主页面.png</code></td></tr>
+<tr><td>TC-M-02</td><td>关键字搜索</td><td>关键字命中菜单名称并刷新列表；重置恢复</td><td>自动</td><td><code>menu-grad-plan.json</code> 搜索步骤；<code>menu-grad-report.json</code> PASS</td></tr>
+<tr><td>TC-M-03</td><td>高级搜索抽屉</td><td>逐字段条件行展开、留空条件不参与查询；关闭后列表恢复</td><td>自动</td><td><code>菜单管理-S6-高级搜索.png</code></td></tr>
+<tr><td>TC-M-04</td><td>列设置</td><td>业务列显隐/排序可改，锁定列保持；设置后列表刷新</td><td>自动</td><td><code>菜单管理-S6-列设置.png</code></td></tr>
+<tr><td>TC-M-05</td><td>空表单必填校验</td><td>新增抽屉空提交不发 <code>/admin-api/</code> 请求，<code>.el-form-item__error</code> ≥1 条，标题含「宝奇平台」，pageerror=0</td><td>自动</td><td><code>.workbuddy/form-validate-menu.json</code>（form_validate_gate PASS，2026-11-30T12:37:14.357Z）</td></tr>
+<tr><td>TC-M-06</td><td>新增菜单</td><td>填写必填项提交后列表出现新菜单，<code>POST /system/menu/create</code> 成功</td><td>自动</td><td><code>menu-grad-report.json</code> 步骤 7~14；<code>菜单管理-毕业-新增抽屉.png</code></td></tr>
+<tr><td>TC-M-07</td><td>编辑菜单</td><td>修改名称提交后列表更新，<code>PUT /system/menu/update</code> 成功</td><td>自动</td><td><code>menu-grad-report.json</code> 步骤 15~21；<code>菜单管理-毕业-编辑.png</code></td></tr>
+<tr><td>TC-M-08</td><td>详情抽屉</td><td>点击名称链接打开「菜单详情」，字段与契约 fields 一致，<code>GET /system/menu/get</code> 兜底</td><td>自动</td><td><code>menu-grad-report.json</code> 步骤 22~25；<code>菜单管理-毕业-详情.png</code></td></tr>
+<tr><td>TC-M-09</td><td>启停二次确认</td><td>启停弹确认层，取消无副作用；确认后状态更新</td><td>自动</td><td><code>menu-grad-report.json</code> PASS；逐屏对照清单第 6 行</td></tr>
+<tr><td>TC-M-10</td><td>删除与引用拦截</td><td>无引用菜单删除后列表消失；存在角色/套餐引用时拦截并提示 <code>MENU_REFERENCED_BY_ROLE_OR_PACKAGE</code></td><td>自动 / 代码审查</td><td><code>menu-grad-report.json</code> 步骤 28~33；<code>菜单管理-毕业-删除确认.png</code>；引用拦截为 S5 后端增强，代码审查确认，故障注入待人工</td></tr>
+<tr><td>TC-M-11</td><td>批量删除</td><td>勾选多行后两段式确认，逐条复用原生 delete 端点</td><td>自动 / 代码审查</td><td>逐屏对照清单第 7 行；后端循环删除实现审查</td></tr>
+<tr><td>TC-M-12</td><td>操作人列与脏检查</td><td>列表展示 <code>creatorName</code>；编辑未保存关闭时弹出脏检查确认</td><td>自动 / 代码审查</td><td><code>菜单管理-毕业-主页面.png</code> 含「操作人」；<code>MenuForm.vue</code> <code>useDirtyCheck.guard</code></td></tr>
+</tbody></table>
+<h3>范围外（已冻结裁决，不算缺陷）</h3>
+<ul>
+<li>导入导出：PRD Q03B 本期不做（DEC-MENU-003），无用例。</li>
+<li>分页器：整树加载不分页（DEC-MENU-004），<code>table.pagination</code> 能力豁免。</li>
+</ul>
+</div>
+</body>
+</html>

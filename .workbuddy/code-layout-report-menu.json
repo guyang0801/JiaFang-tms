@@ -1,0 +1,22 @@
+{
+  "gate": "code_layout_gate",
+  "version": "1.1.0",
+  "stage": "S7",
+  "menu": "menu",
+  "module": "system",
+  "backend_enabled": false,
+  "backend_edition": "boot",
+  "frontend_root": "tms-frontend",
+  "backend_root": "tms-backend",
+  "checked": {
+    "page": "src/views/system/menu/index.vue",
+    "contract": "src/views/system/menu/contract-menu.yaml",
+    "api": "src/api/system/menu/index.ts",
+    "mock_stray": 0,
+    "backend": 0,
+    "forbidden": 0
+  },
+  "violations": [],
+  "warnings": [],
+  "status": "PASS"
+}

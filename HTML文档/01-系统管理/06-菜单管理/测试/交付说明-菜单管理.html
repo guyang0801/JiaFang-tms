@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>交付说明-菜单管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///c:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>交付说明 · 菜单管理（系统管理 06 · S7）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-30</td><td>首版：S2~S6 全链交付说明（上线前必做/已知问题/回归入口）</td><td>已冻结</td></tr>
+</tbody></table>
+<h3>一、交付范围一句话</h3>
+<p>系统管理 → <strong>菜单管理</strong>：复用芋道原生 <code>system_menu</code> 表与 7 个接口（DEC-MENU-001），以 Tn 组件体系重做整树列表、关键字+高级搜索、列设置、三类抽屉（新增/编辑/详情）、行内启停、删除与批量删除两段式确认、操作人列；S5 后端增强删除引用拦截（<code>MENU_REFERENCED_BY_ROLE_OR_PACKAGE</code>）与 creatorName 填充；按 PRD 裁决本期不做导入导出、不启用分页器。</p>
+<h3>二、上线前必做（配置项，不改代码）</h3>
+<table><thead><tr><th>#</th><th>事项</th><th>说明</th><th>影响面</th></tr></thead><tbody>
+<tr><td>1</td><td>菜单权限</td><td>沿用芋道原生 <code>system:menu:*</code> 权限串；非管理员账号需经角色管理授权</td><td>未授权账号看不到按钮</td></tr>
+<tr><td>2</td><td>种子菜单</td><td>菜单入口随 MOD-009 种子数据落库（2026-11-27-no-rule-menu.sql 等），目标库需同步</td><td>路由 <code>/system/menu</code> 不可见</td></tr>
+<tr><td>3</td><td>删除引用拦截</td><td>后端增强已实现，目标库部署需同步后端代码，否则删除有引用的菜单无拦截提示</td><td>角色/套餐授权残留引用</td></tr>
+</tbody></table>
+<h3>三、已知问题与欠账（显式化，不静默）</h3>
+<table><thead><tr><th>#</th><th>类型</th><th>内容</th><th>归属里程碑</th><th>验收条件</th></tr></thead><tbody>
+<tr><td>1</td><td>待人工验证</td><td>删除引用拦截仅经代码审查，未人工构造角色/租户套餐引用故障注入</td><td>需求方/测试同学</td><td>有引用时返回 <code>MENU_REFERENCED_BY_ROLE_OR_PACKAGE</code> 且列表不删除</td></tr>
+<tr><td>2</td><td>范围外</td><td>导入导出本期不做（DEC-MENU-003，PRD Q03B 已冻结）</td><td>后续里程碑</td><td>需求方另行确认后进入新切片</td></tr>
+<tr><td>3</td><td>环境注记</td><td>旧 <code>.workbuddy/pw/*.mjs</code> 使用「请输入分公司编码」，当前登录页字段为「请输入组织编码」；S6 门禁已按当前字段实测通过</td><td>脚本维护者</td><td>旧脚本统一更新后复跑</td></tr>
+</tbody></table>
+<h3>四、回归入口</h3>
+<table><thead><tr><th>回归场景</th><th>入口</th><th>机器证据</th></tr></thead><tbody>
+<tr><td>CRUD 全链 33 步（列表/新增/编辑/详情/删除）</td><td><code>.workbuddy/pw/menu-grad-plan.json</code>（ui_smoke_gate）</td><td><code>.workbuddy/menu-grad-report.json</code></td></tr>
+<tr><td>空表单必填校验</td><td><code>form_validate_gate.mjs --url http://localhost/system/menu</code>，前置步骤登录并打开新增抽屉</td><td><code>.workbuddy/form-validate-menu.json</code></td></tr>
+<tr><td>逐屏对照与截图</td><td><code>逐屏对照清单-菜单管理.md</code></td><td><code>测试证据/菜单管理-毕业-*.png</code>、<code>菜单管理-S6-*.png</code></td></tr>
+<tr><td>页面实现</td><td><code>tms-frontend/src/views/system/menu/index.vue</code>、<code>MenuForm.vue</code>、<code>MenuDetail.vue</code>、契约 <code>contract-menu.yaml</code></td><td>代码仓</td></tr>
+</tbody></table>
+<h3>五、自检四问</h3>
+<ol>
+<li><strong>都推了吗</strong>：是——S2 PRD / S4 设计 / S6 三件套 / S7 交付说明均以 HTML 镜像+导航脑图入口交付，详见交付清单 §3。</li>
+<li><strong>都验了吗</strong>：是——12 条用例 0 失败（9 条自动实测、3 条自动+代码审查），pageerror=0，表单门禁 exit 0。</li>
+<li><strong>退出码全 0 吗</strong>：是——ui_smoke_gate、form_validate_gate 均 exit 0；doc_layout_gate --reader 见交付清单 §2。</li>
+<li><strong>还有欠账吗</strong>：有——§三 1~3 显式登记，均写明归属与验收条件，不阻塞本菜单交付。</li>
+</ol>
+</div>
+</body>
+</html>

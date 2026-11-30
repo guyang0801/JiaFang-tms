@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>产品需求-菜单管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///c:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>菜单管理 · 产品需求（PRD · S2 单文档）</h2>
+<blockquote>v2.25：S2 全部内容并入本文件——需求沟通、人话评审、正式 PRD、决策记录、交付清单都是本文的章节，不再拆成多份文档。 落盘名：<code>产品需求-菜单管理.md</code>；两次 <code>await S2</code> 均用本文件同时作为 <code>--artifact</code> 和 <code>--delivery-list</code>。 来源基线：<code>FEAT-M-SYS-006</code>（<code>requirements: []</code>，底座配置类菜单）。</blockquote>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>2026-11-27</td><td>沟通 + 人话评审稿（§1~§7）：存量盘点完成，三项异议待需求方裁决</td><td>草稿</td></tr>
+<tr><td>V1.0</td><td>2026-11-27</td><td>并入 Q01~Q03 裁决（均按推荐通过）；正式 PRD §8~§17</td><td>已冻结（12:55 用户原话「冻结」）</td></tr>
+</tbody></table>
+<table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody>
+<tr><td>需求编号</td><td>FEAT-M-SYS-006</td></tr>
+<tr><td>版本</td><td>V1.0</td></tr>
+<tr><td>来源</td><td>用户 2026-11-27 指令「本菜单开启菜单管理吧」及裁决（Q01~Q03 均按推荐）；<code>features.yaml</code>；<code>禾丰客户需求/PRD-30-系统管理.md</code>；开发路线图 P8「菜单骨架按 P2 features.yaml 初始化芋道菜单，权限串对齐 RBAC」</td></tr>
+<tr><td>提出人</td><td>需求方（用户）</td></tr>
+<tr><td>冻结状态</td><td>已冻结（2026-11-27，用户原话「冻结」）</td></tr>
+</tbody></table>
+<h3>0. 交付清单（本文件内）</h3>
+<blockquote>每次必停点更新一行；<code>state.py</code> 按 basename 匹配本文件名并校验 <code>[x]</code> 与真实推送时间。 推送给用户的是本文件的 HTML 镜像 + <code>导航脑图.html</code>，不是 md 路径。</blockquote>
+<table><thead><tr><th>轮次</th><th>产出物</th><th>是否已推送</th><th>推送时间</th><th>用户确认原话</th></tr></thead><tbody>
+<tr><td>S2 沟通</td><td><code>产品需求-菜单管理.md</code> §1~§7</td><td>[x]</td><td>2026-11-27 12:30</td><td>「Q01 A 复用原生（推荐）；Q02 A 加引用拦截（推荐）；Q03 B 不做（推荐）」</td></tr>
+<tr><td>S2 冻结</td><td><code>产品需求-菜单管理.md</code> §8~§17（V1.0，含裁决并入）</td><td>[x]</td><td>2026-11-27 12:55</td><td>「冻结」</td></tr>
+</tbody></table>
+<h3>1. 用户原始需求（S2 第 1 步）</h3>
+<blockquote>用户原话照录，不加工：</blockquote>
+<ul>
+<li>「按照依赖关系，下一步应该开发哪个菜单？」（2026-11-27）</li>
+<li>「本菜单开启菜单管理吧」（2026-11-27）</li>
+</ul>
+<blockquote>需求基线原文（不重建第二份需求源）：</blockquote>
+<ul>
+<li><code>MD文档/00-系统级规划/registries/features.yaml</code>：<code>FEAT-M-SYS-006</code> / 菜单管理 / <code>管理端 / 09 系统管理 / 菜单管理</code> / P0 / 一期 / <code>requirements: []</code> / actions「芋道原生命名」。</li>
+<li><code>禾丰客户需求/PRD-30-系统管理.md</code>：「字典/行政区划/企业信息/菜单＋消息中心/编号规则 | M0-03/04/06 及天枢已有 | 复用/新建/P1」——菜单属「天枢已有、复用为主」。</li>
+<li>开发路线图 P8 基础设施前置第 5 条：「菜单骨架：按 P2 features.yaml 的 9+6+3 菜单树初始化芋道菜单，权限串对齐 RBAC」——菜单管理是承载该骨架维护的入口。</li>
+<li>芋道原生盘点（v2.21 先查存量，2026-11-27）：</li>
+<li>后端 <code>MenuDO</code>（<code>@TenantIgnore</code>，表 <code>system_menu</code>，字段 id/name/permission/type/sort/parentId/path/icon/component/componentName/status/visible/keepAlive/alwaysShow）+ <code>MenuController</code>（create/update/delete/<strong>delete-list</strong>/list/simple-list/get）+ <code>MenuServiceImpl</code>（子菜单校验、禁用菜单过滤、缓存清理）全套原生齐备，无 TMS 定制扩展字段；</li>
+<li>前端原生页 <code>src/views/system/menu/index.vue</code>（323 行）+ <code>MenuForm.vue</code>（257 行）与 <code>src/api/system/menu/index.ts</code> 齐备，接口覆盖上表 7 个端点，无 mock 残留、无 registry 登记；</li>
+<li><strong>下游消费方</strong>：<code>RoleAssignMenuForm.vue</code>（角色分配菜单权限，走 <code>getSimpleMenusList</code> 建树）、<code>TenantPackageForm.vue</code>（租户套餐勾选菜单，同一数据源）——本菜单是 RBAC 与租户套餐的权限数据源，删除/停用会直接影响这两处与动态路由。</li>
+</ul>
+<h3>2. 助手复述的理解</h3>
+<ul>
+<li>要做的是：在芋道原生菜单能力上做项目侧口径对齐——目录/菜单/按钮三级树维护（P0 一期底座），承载 P8 菜单骨架（9+6+3 菜单树）与 RBAC 权限串的维护入口；后端复用原生表与接口，不新建业务表；前端页面按项目 UI 正本（<code>DESIGN.md</code>）与 tn 范式重做装配（与其他已毕业菜单一致）。</li>
+<li>不在这次范围内的：菜单数据的初始化（预置菜单骨架属环境准备，走 SQL 种子，不在页面开发内）；角色与菜单的分配关系维护（在角色管理，已毕业）；租户套餐（独立菜单，原生页）；菜单对应的 API 权限串开发（随各业务菜单 S5 各自实现）。</li>
+<li>三个问题已于 2026-11-27 由用户裁决，Q01=A 复用原生、Q02=A 加引用拦截、Q03=B 导入导出不做（均按推荐通过，详见 §4、§15、§16）。</li>
+<li>用户确认原话（沟通裁决）：「Q01 A 复用原生（推荐）；Q02 A 加引用拦截（推荐）；Q03 B 不做（推荐）」。</li>
+</ul>
+<h3>3. 字段作用预检</h3>
+<blockquote>字段以芋道原生 <code>MenuDO</code> 为基线；讲不清作用的字段不写进正式 PRD。</blockquote>
+<table><thead><tr><th>页面</th><th>字段</th><th>谁填</th><th>干什么用</th><th>不填会怎样</th><th>结论</th></tr></thead><tbody>
+<tr><td>菜单表单</td><td>菜单名称（<code>name</code>）</td><td>超级管理员</td><td>树上与左侧导航显示的名字</td><td>无法识别，禁止提交</td><td>保留</td></tr>
+<tr><td>菜单表单</td><td>菜单类型（<code>type</code>）</td><td>超级管理员</td><td>目录/菜单/按钮三态：目录只挂层级，菜单挂路由与页面，按钮挂权限串</td><td>类型决定其余字段是否出现，禁止提交</td><td>保留（原生枚举 1/2/3）</td></tr>
+<tr><td>菜单表单</td><td>上级菜单（<code>parentId</code>）</td><td>超级管理员</td><td>挂载层级，树形结构的骨架</td><td>默认根节点</td><td>保留</td></tr>
+<tr><td>菜单表单</td><td>路由地址（<code>path</code>）</td><td>超级管理员</td><td>前端路由路径（目录/菜单类型必填）</td><td>菜单无法生成路由，禁提交（按钮类型隐藏）</td><td>保留（条件必填）</td></tr>
+<tr><td>菜单表单</td><td>组件路径（<code>component</code>）</td><td>超级管理员</td><td>菜单类型对应的 <code>.vue</code> 视图路径</td><td>动态路由无法定位页面</td><td>保留（仅菜单类型）</td></tr>
+<tr><td>菜单表单</td><td>组件名称（<code>componentName</code>）</td><td>超级管理员</td><td>vue 组件名，用于 <code>keepAlive</code> 缓存匹配</td><td>开启缓存时页面不缓存</td><td>保留（选填）</td></tr>
+<tr><td>菜单表单</td><td>权限标识（<code>permission</code>）</td><td>超级管理员</td><td>RBAC 权限串（如 <code>system:menu:create</code>），按钮类型的主用途</td><td>按钮权限无法下发</td><td>保留（按钮类型建议必填）</td></tr>
+<tr><td>菜单表单</td><td>显示图标（<code>icon</code>）</td><td>超级管理员</td><td>目录/菜单在导航栏的图标</td><td>默认无图标</td><td>保留（选填，沿用原生图标选择器）</td></tr>
+<tr><td>菜单表单</td><td>显示排序（<code>sort</code>）</td><td>超级管理员</td><td>同级节点的展示顺序</td><td>默认 0</td><td>保留</td></tr>
+<tr><td>菜单表单</td><td>状态（<code>status</code>）</td><td>超级管理员</td><td>启停；停用后导航与路由不再下发该菜单（树里可见、下游 simple-list 过滤）</td><td>默认启用</td><td>保留</td></tr>
+<tr><td>菜单表单</td><td>是否可见（<code>visible</code>）</td><td>超级管理员</td><td>路由仍生效但导航栏隐藏（隐藏页签场景）</td><td>默认显示</td><td>保留（仅菜单类型）</td></tr>
+<tr><td>菜单表单</td><td>是否缓存（<code>keepAlive</code>）</td><td>超级管理员</td><td>页签切换时保留页面状态</td><td>默认不缓存</td><td>保留（仅菜单类型）</td></tr>
+<tr><td>菜单表单</td><td>总是显示（<code>alwaysShow</code>）</td><td>超级管理员</td><td>目录即使只有一个子节点也显示为父层级</td><td>默认跟随原生策略</td><td>保留（仅目录类型）</td></tr>
+<tr><td>菜单列表</td><td>操作人 / 创建时间</td><td>系统</td><td>追溯谁建的菜单（<code>creatorName</code> 后端翻译昵称）；与系统管理其他菜单「补操作人列」裁决一致</td><td>无法追溯维护者</td><td>保留，列表展示、不进表单</td></tr>
+</tbody></table>
+<h3>4. 异议清单（抬杠留痕）</h3>
+<table><thead><tr><th>编号</th><th>维度</th><th>异议</th><th>依据</th><th>建议方案＋不采纳后果</th><th>用户裁决</th><th>落点</th></tr></thead><tbody>
+<tr><td>Q01</td><td>一致性冲突</td><td>菜单直接复用芋道 <code>system_menu</code> 与原生 7 个接口，还是新建项目菜单表？</td><td>FEAT-M-SYS-006 actions「芋道原生命名」；PRD-30 明确菜单属「天枢已有、复用为主」；角色分配与租户套餐两处下游已消费原生菜单树</td><td>推荐 A：复用原生表与接口，后端零改动（除 Q02 的删除校验增强）；页面按项目 UI 正本重做；不采纳会与角色/套餐/动态路由三处下游双写分裂</td><td>A（通过）</td><td>§15 DEC-MENU-001</td></tr>
+<tr><td>Q02</td><td>完整性遗漏</td><td>删除菜单时，原生只校验「有子菜单禁删」，<strong>不校验</strong>该菜单是否已被角色（system_role_menu）或租户套餐（system_tenant_package）引用——删掉被引用菜单后角色权限静默失效。要不要加引用检查？</td><td>芋道 <code>MenuServiceImpl.deleteMenu</code> 原生口径；本菜单是 RBAC 与租户套餐的权限数据源（§1 盘点）</td><td>推荐 A：S5 在删除前增加「角色/套餐引用检查」，命中则拦截并返回引用清单（接口小增强，仍走原生 delete 语义）；选 B 保持原生口径则接受静默失效风险、靠操作纪律兜底</td><td>A（通过）</td><td>§15 DEC-MENU-002</td></tr>
+<tr><td>Q03</td><td>范围边界</td><td>导入/导出是否纳入本期？</td><td>用户岗位管理先例是「导入导出都要做」，但菜单与字典性质不同：菜单是权限骨架配置，变动频率极低、通常随环境用 SQL 同步，核对诉求弱；原生也无此端点，纳入需新增导出任务链路</td><td>推荐 B：本期不做导入导出（菜单树用 Excel 传递意义有限，层级结构在表格里失真）；如需留档核对可后续挂账；不采纳则 S4 需补导出任务三件套设计</td><td>B（通过）</td><td>§15 DEC-MENU-003</td></tr>
+</tbody></table>
+<h3>5. 按默认方案处理的小项</h3>
+<table><thead><tr><th>小项</th><th>默认怎么处理</th><th>理由</th></tr></thead><tbody>
+<tr><td>页面布局</td><td>单页树形表格（全树加载、展开/收起），不做双栏联动</td><td>菜单是单树结构，双栏无第二数据集可联动；原生同构</td></tr>
+<tr><td>分页</td><td>树形表格整树展示，<strong>不分页</strong>；关键字搜索按过滤树节点实现（命中节点及其祖先链保留）</td><td>树表分页会切断父子链，原生同为整树</td></tr>
+<tr><td>菜单类型</td><td>沿用原生三态（目录/菜单/按钮），表单按类型联动显隐字段（§3 结论列）</td><td>原生枚举够用</td></tr>
+<tr><td>表单形态</td><td>原生 Dialog 改为 <code>TnDrawer</code> 三段式抽屉，字段联动与校验规则按契约</td><td>项目 UI 正本与四件套纪律</td></tr>
+<tr><td>状态两态</td><td>复用 <code>CommonStatusEnum</code> 启停，不新增状态机</td><td>原生够用</td></tr>
+<tr><td>操作人列</td><td>列表展示操作人（<code>creatorName</code> 后端翻译昵称）与创建时间，不进表单</td><td>用户 2026-11-26 裁决「系统管理菜单补操作人列」（岗位/字典同口径）</td></tr>
+<tr><td>批量删除</td><td>列表勾选 + <code>TnTableToolbar</code> 批量删除（走原生 <code>delete-list</code>），二次确认同单删</td><td>原生端点已有，不白放</td></tr>
+<tr><td>预置菜单保护</td><td>P8 预置的 9+6+3 菜单骨架<strong>不加</strong>字典式编码锁定，可自由调整；但删除/停用一律二次确认 + 影响面提示（影响哪些角色/套餐，随 Q02 落地深度）</td><td>菜单是运维配置而非业务数据口径，锁定会挡住分公司个性化调整</td></tr>
+<tr><td>刷新缓存入口</td><td>不做（原生页面亦无此操作；菜单无 Redis 缓存刷新诉求，动态路由随登录/刷新拉取）</td><td>避免为不存在的端点编造 UI</td></tr>
+</tbody></table>
+<h3>6. 公共块口径</h3>
+<blockquote>正本锚点来自 <code>tms-frontend/DESIGN.md</code>，公共能力实现来自 <code>capabilities.yaml</code>；清单内强制能力一律调用登记件，页面不手搓。本节随沟通稿预置，冻结稿如范围变更则同步更新。</blockquote>
+<table><thead><tr><th>项</th><th>本菜单口径</th><th>正本锚点（DESIGN.md 章节/文件名）</th><th>差异或裁决来源</th></tr></thead><tbody>
+<tr><td>关键字搜索</td><td>调用 <code>TnSearch</code> 做菜单名/权限标识关键字过滤（前端过滤树节点，命中节点及祖先链保留）</td><td><code>DESIGN.md</code> §三、§六；<code>capabilities.yaml</code> → <code>query.keyword</code></td><td>项目公共块铁律 2026-11-26</td></tr>
+<tr><td>高级搜索</td><td>树表场景字段少（名称/类型/状态），条件并入 <code>TnQueryDrawer</code> 统一承接，与关键字同源</td><td><code>DESIGN.md</code> §三、§六；<code>capabilities.yaml</code> → <code>query.advanced</code></td><td>同上；如实测冗余在 S3 评审可降级为单条件区</td></tr>
+<tr><td>列设置</td><td>调用 <code>TnColumnSetting</code>，序号/操作列恒冻结，业务列可显隐与排序</td><td><code>DESIGN.md</code> §四、§六；<code>capabilities.yaml</code> → <code>table.columns</code></td><td>项目公共块铁律 2026-11-26</td></tr>
+<tr><td>批量操作条</td><td>调用 <code>TnTableToolbar</code>：新增/展开收起放左侧，勾选后批量删除置右（危险色恒最后）</td><td><code>DESIGN.md</code> §四、§六；<code>capabilities.yaml</code> → <code>table.toolbar</code></td><td>需求方公共块裁决 2026-11-26</td></tr>
+<tr><td>分页</td><td>树表整树加载不分页，<code>TnPagination</code> 本菜单<strong>不启用</strong>（登记豁免，S3 契约 <code>signature</code> 显式声明）</td><td><code>DESIGN.md</code> §四、§六；<code>capabilities.yaml</code> → <code>table.pagination</code></td><td>树表结构豁免；门禁按名字对账、S3 声明豁免</td></tr>
+<tr><td>脏检查</td><td>调用 <code>useDirtyCheck</code>，编辑抽屉未保存关闭前拦截并二次确认；只读场景豁免</td><td><code>DESIGN.md</code> §六、§八；<code>capabilities.yaml</code> → <code>ui.dirty-check</code></td><td>正本基线</td></tr>
+<tr><td>二次确认</td><td>调用 <code>TnDialog</code> + <code>useConfirm</code>：删除（单删/批删，含引用影响面提示）、停用均需确认</td><td><code>DESIGN.md</code> §六、§八；<code>capabilities.yaml</code> → <code>ui.confirm</code></td><td>正本基线</td></tr>
+<tr><td>表单抽屉</td><td>调用 <code>TnDrawer</code> 三段式，宽度按契约 <code>form.width</code>，必填星号与校验规则一一对应</td><td><code>DESIGN.md</code> §五、§六；<code>capabilities.yaml</code> → <code>form.drawer</code></td><td>正本基线</td></tr>
+<tr><td>表单抽屉分组</td><td>菜单表单按「基本信息 / 路由与组件 / 权限与展示」三组，必须用 <code>TnFormSection</code>，不手写分组标题</td><td><code>DESIGN.md</code> §五、§六；<code>capabilities.yaml</code> → <code>form.drawer-group</code></td><td>正本基线</td></tr>
+<tr><td>下拉菜单</td><td>行操作用 <code>TnDropdown</code>「更多」收纳（新增下级/详情等次要操作），删除/编辑为主按钮</td><td><code>DESIGN.md</code> §四、§六；<code>capabilities.yaml</code> → <code>ui.dropdown</code></td><td>正本基线</td></tr>
+<tr><td>详情抽屉</td><td>调用 <code>TnDetailDrawer</code>：行内「详情」以只读抽屉查看菜单完整配置（类型/路由/权限串/操作人），只读场景豁免脏检查</td><td><code>DESIGN.md</code> §六、§八；<code>capabilities.yaml</code> → <code>ui.detail-drawer</code></td><td>正本基线</td></tr>
+<tr><td>导入</td><td>菜单为权限骨架配置，本期<strong>不启用</strong>导入（<code>TnImportDrawer</code> 不接线，登记豁免）；如后续需要随 Q03 裁决补设计</td><td><code>DESIGN.md</code> §六；<code>capabilities.yaml</code> → <code>io.import</code></td><td>Q03 推荐 B：原生无导入端点，纳入需新增链路</td></tr>
+<tr><td>导出</td><td>同上，本期<strong>不启用</strong>导出（<code>useExportTask</code> 不接线，登记豁免）；菜单树层级结构在 Excel 中失真，留档核对诉求弱</td><td><code>DESIGN.md</code> §六；<code>capabilities.yaml</code> → <code>io.export</code></td><td>Q03 推荐 B：同上</td></tr>
+</tbody></table>
+<h3>7. 人话评审卡（S2 第 1 步给用户看）</h3>
+<blockquote>页面级卡片，业务语言；本卡不是验收依据，正式口径见冻结稿 §8 以下。</blockquote>
+<h4>卡片 1：菜单管理</h4>
+<ul>
+<li><strong>谁会用到</strong>：超级管理员 / 集团 IT 运维——管的是「系统里有哪些菜单、谁能看到什么按钮」的骨架。</li>
+<li><strong>一进来能看到什么</strong>：一棵完整的菜单树（管理端 9 组 + 承运商端 6 组 + 司机端 + 外部对接占位），每行有类型标签（目录/菜单/按钮）、状态、排序、权限标识、操作人。</li>
+<li><strong>能做什么操作</strong>：新增（选上级、选类型、填路由和权限串）、编辑、删除（有子菜单会被拦；被角色/套餐引用时的拦截策略见 Q02）、停用/启用、勾选批量删除；左侧工具条支持展开/收起全树。</li>
+<li><strong>做完之后变成什么状态</strong>：新菜单保存后，被授权的角色用户重新登录（或刷新）即可在导航里看到它；停用的菜单从导航消失但配置还在。</li>
+<li><strong>没数据/出错时看到什么</strong>：树为空时给「暂无菜单，点右上角新增」空态；删除失败给出具体原因（有子菜单 / 被角色或套餐引用清单）。</li>
+<li><strong>有疑问的地方</strong>：三个待裁决项已于 2026-11-27 全部裁决（Q01/Q02/Q03 均按推荐通过），见 §4。</li>
+</ul>
+<h3>8. 背景与目标</h3>
+<ul>
+<li><strong>业务问题</strong>：菜单是 RBAC 的骨架数据——角色分配菜单权限（<code>RoleAssignMenuForm</code>）、租户套餐勾选菜单（<code>TenantPackageForm</code>）、动态路由下发，全部消费 <code>system_menu</code>。开发路线图 P8 要求「按 P2 features.yaml 的 9+6+3 菜单树初始化芋道菜单，权限串对齐 RBAC」，骨架落库后必须有一个可维护入口。</li>
+<li><strong>目标用户</strong>：超级管理员 / 集团 IT 运维。</li>
+<li><strong>预期收益</strong>：菜单结构可视、可调（新增业务菜单/按钮权限串不再改库）；删除有引用保护，权限不再静默失效；与系统管理其他已毕业菜单同一 UI 范式。</li>
+</ul>
+<h3>9. 非目标</h3>
+<ul>
+<li>不做菜单数据初始化（预置骨架走 SQL 种子，属环境准备）。</li>
+<li>不做角色-菜单分配、租户套餐维护（各自独立菜单）。</li>
+<li>不做菜单的导入/导出（Q03=B，DEC-MENU-003）。</li>
+<li>不新增业务字段/接口改造（Q01=A 复用原生；Q02 引用拦截为唯一后端增强）。</li>
+<li>不做菜单国际化、多主题、移动端适配。</li>
+</ul>
+<h3>10. 角色与权限</h3>
+<table><thead><tr><th>角色</th><th>可见范围</th><th>可操作</th><th>禁止操作</th></tr></thead><tbody>
+<tr><td>超级管理员</td><td>全部菜单树（原生 <code>/system/menu/list</code> 超管不受租户套餐限制）</td><td>新增/编辑/删除/批量删除/停用/启用/详情</td><td>无</td></tr>
+<tr><td>集团 IT 运维</td><td>按角色分配的菜单权限（<code>system:menu:*</code> 权限串控制按钮）</td><td>按权限串授权的操作</td><td>未授权按钮不渲染</td></tr>
+<tr><td>分公司管理员</td><td>不可见（系统管理菜单仅集团侧授权）</td><td>—</td><td>无菜单管理入口</td></tr>
+</tbody></table>
+<h3>11. 页面与切片</h3>
+<table><thead><tr><th>页面</th><th>路由</th><th>形态</th><th>冻结原型出处</th><th>首期/后续</th></tr></thead><tbody>
+<tr><td>菜单管理</td><td><code>/system/menu</code></td><td>单页树形表格 + 表单抽屉 + 详情抽屉</td><td>S3 原型 <code>src/views/system/menu/index.vue</code></td><td>首期（本期唯一切片）</td></tr>
+</tbody></table>
+<h3>12. 业务流程</h3>
+<ul>
+<li><strong>主流程（新增/编辑）</strong>：工具条「新增」或行内「编辑」→ <code>TnDrawer</code> 三段式表单（基本信息：名称/类型/上级/排序；路由与组件：path/component/componentName，按类型联动；权限与展示：permission/icon/status/visible/keepAlive/alwaysShow，按类型联动）→ 校验通过提交 → 树即时刷新。</li>
+<li>类型联动规则：目录→path/sort/icon/status/alwaysShow；菜单→全量（component/componentName/visible/keepAlive 仅菜单）；按钮→permission/status/sort（路由组件区隐藏）。</li>
+<li><strong>状态流转（停用/启用）</strong>：行内切换 <code>status</code> → 二次确认（<code>TnDialog</code>+<code>useConfirm</code>）→ 停用后该菜单从导航与下游 <code>simple-list</code>（角色分配/租户套餐）中消失，配置保留，可随时启用。</li>
+<li><strong>删除流程</strong>：单删或勾选批删 → 二次确认（含影响面提示）→ 后端校验：①有子菜单禁删（原生）；②被角色（system_role_menu）或租户套餐（system_tenant_package）引用禁删并返回引用清单（Q02=A 新增）；③通过则删除并清理关联。</li>
+<li><strong>异常与空态</strong>：删除失败返回具体原因与引用清单；树为空给「暂无菜单」空态；表单校验失败不发业务请求（S6 form_validate_gate 硬门禁）。</li>
+</ul>
+<h3>13. 字段字典</h3>
+<table><thead><tr><th>中文标签</th><th>key</th><th>doField</th><th>类型</th><th>必填</th><th>inList</th><th>inForm</th><th>inSearch</th><th>默认值</th><th>作用</th></tr></thead><tbody>
+<tr><td>菜单名称</td><td>name</td><td>name</td><td>string</td><td>是</td><td>✓</td><td>✓</td><td>✓（关键字）</td><td>—</td><td>树上与导航显示名</td></tr>
+<tr><td>菜单类型</td><td>type</td><td>type</td><td>enum(1目录/2菜单/3按钮)</td><td>是</td><td>✓</td><td>✓</td><td>✓（高级）</td><td>1</td><td>决定其余字段联动显隐</td></tr>
+<tr><td>上级菜单</td><td>parentId</td><td>parentId</td><td>long</td><td>是</td><td>—（树形展示）</td><td>✓（树选择）</td><td>—</td><td>根节点</td><td>挂载层级</td></tr>
+<tr><td>路由地址</td><td>path</td><td>path</td><td>string</td><td>类型=目录/菜单时必填</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>前端路由路径</td></tr>
+<tr><td>组件路径</td><td>component</td><td>component</td><td>string</td><td>否（仅菜单）</td><td>—</td><td>✓</td><td>—</td><td>—</td><td>动态路由定位 <code>.vue</code> 视图</td></tr>
+<tr><td>组件名称</td><td>componentName</td><td>componentName</td><td>string</td><td>否（仅菜单）</td><td>—</td><td>✓</td><td>—</td><td>—</td><td>keepAlive 缓存匹配</td></tr>
+<tr><td>权限标识</td><td>permission</td><td>permission</td><td>string</td><td>按钮类型建议必填</td><td>✓</td><td>✓</td><td>✓（关键字）</td><td>—</td><td>RBAC 权限串</td></tr>
+<tr><td>显示图标</td><td>icon</td><td>icon</td><td>string</td><td>否（目录/菜单）</td><td>✓</td><td>✓</td><td>—</td><td>无</td><td>导航图标</td></tr>
+<tr><td>显示排序</td><td>sort</td><td>sort</td><td>int</td><td>是</td><td>✓</td><td>✓</td><td>—</td><td>0</td><td>同级展示顺序</td></tr>
+<tr><td>状态</td><td>status</td><td>status</td><td>enum(0启用/1停用)</td><td>是</td><td>✓</td><td>✓</td><td>✓（高级）</td><td>0</td><td>启停；停用不下发</td></tr>
+<tr><td>是否可见</td><td>visible</td><td>visible</td><td>boolean</td><td>否（仅菜单）</td><td>✓</td><td>✓</td><td>—</td><td>true</td><td>路由生效但导航隐藏</td></tr>
+<tr><td>是否缓存</td><td>keepAlive</td><td>keepAlive</td><td>boolean</td><td>否（仅菜单）</td><td>—</td><td>✓</td><td>—</td><td>false</td><td>页签切换保留状态</td></tr>
+<tr><td>总是显示</td><td>alwaysShow</td><td>alwaysShow</td><td>boolean</td><td>否（仅目录）</td><td>—</td><td>✓</td><td>—</td><td>false</td><td>单子节点也显示父层级</td></tr>
+<tr><td>操作人</td><td>creatorName</td><td>creator（后端翻译）</td><td>string</td><td>—</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>追溯维护者（§5 裁决）</td></tr>
+<tr><td>创建时间</td><td>createTime</td><td>createTime</td><td>datetime</td><td>—</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>追溯创建时间</td></tr>
+</tbody></table>
+<h3>14. 验收口径</h3>
+<table><thead><tr><th>编号</th><th>验收点</th><th>判定标准</th><th>证据</th></tr></thead><tbody>
+<tr><td>AT-01</td><td>树表渲染</td><td>整树加载、类型标签/状态/权限标识/操作人列齐、展开收起可用</td><td>S3 prototype_gate + S6 ui-smoke 截图</td></tr>
+<tr><td>AT-02</td><td>新增三类型联动</td><td>目录/菜单/按钮三种类型的表单字段显隐与必填规则按 §13 落地</td><td>S6 走查</td></tr>
+<tr><td>AT-03</td><td>编辑回显</td><td>打开编辑抽屉全字段回显，脏检查拦截未保存离开</td><td>S6 走查</td></tr>
+<tr><td>AT-04</td><td>删除拦截</td><td>有子菜单禁删（原生文案）；被角色/套餐引用禁删且提示引用清单（DEC-MENU-002）</td><td>S5 接口验证 + S6 走查</td></tr>
+<tr><td>AT-05</td><td>批量删除</td><td>勾选走原生 <code>delete-list</code>，二次确认，成功后树刷新</td><td>S6 ui-smoke</td></tr>
+<tr><td>AT-06</td><td>停启联动</td><td>停用后角色分配/租户套餐的菜单树不再出现该节点</td><td>S6 走查（下游 simple-list）</td></tr>
+<tr><td>AT-07</td><td>关键字过滤</td><td><code>TnSearch</code> 按名称/权限标识过滤，命中节点及祖先链保留</td><td>S6 走查</td></tr>
+<tr><td>AT-08</td><td>表单校验必达</td><td>空表单点提交不发业务请求、出现字段级校验提示、标题含品牌</td><td>S6 form_validate_gate</td></tr>
+<tr><td>AT-09</td><td>操作人列</td><td>列表展示 <code>creatorName</code>（后端翻译昵称），无值显示 <code>-</code></td><td>S5 接口验证</td></tr>
+<tr><td>AT-10</td><td>门禁全过</td><td>prototype_gate 三层 + ui_smoke_gate + code_layout_gate exit 0</td><td>门禁报告 JSON</td></tr>
+</tbody></table>
+<h3>15. 决策记录（S2 全程裁决台账）</h3>
+<table><thead><tr><th>编号</th><th>阶段</th><th>议题</th><th>结论</th><th>裁决人</th><th>日期</th><th>落点</th></tr></thead><tbody>
+<tr><td>DEC-MENU-001</td><td>S2</td><td>菜单表与接口来源</td><td>A：全盘复用原生 <code>system_menu</code> + 7 接口，后端零改动；页面按正本重做</td><td>需求方</td><td>2026-11-27</td><td>§1/§4 Q01</td></tr>
+<tr><td>DEC-MENU-002</td><td>S2</td><td>删除引用拦截</td><td>A：删除前校验角色（system_role_menu）与租户套餐（system_tenant_package）引用，命中拦截并返回引用清单；S5 实现</td><td>需求方</td><td>2026-11-27</td><td>§4 Q02/§12/§14 AT-04</td></tr>
+<tr><td>DEC-MENU-003</td><td>S2</td><td>导入导出</td><td>B：本期不做，登记豁免；后续有留档核对诉求再挂账</td><td>需求方</td><td>2026-11-27</td><td>§4 Q03/§6/§9</td></tr>
+<tr><td>DEC-MENU-004</td><td>S2</td><td>默认方案打包确认</td><td>树表整树不分页（分页豁免）、<code>TnDrawer</code> 三段式表单、<code>TnFormSection</code> 三分组、预置菜单不加编码锁定、不做刷新缓存入口、批量删除走 delete-list</td><td>需求方（随三项裁决整体通过）</td><td>2026-11-27</td><td>§5/§6</td></tr>
+</tbody></table>
+<h3>16. 开放问题与裁决</h3>
+<table><thead><tr><th>问题</th><th>结论</th><th>裁决人</th><th>日期</th></tr></thead><tbody>
+<tr><td>Q01 复用原生 vs 新建表</td><td>A 复用原生</td><td>需求方</td><td>2026-11-27</td></tr>
+<tr><td>Q02 删除引用拦截</td><td>A 加拦截</td><td>需求方</td><td>2026-11-27</td></tr>
+<tr><td>Q03 导入导出</td><td>B 不做</td><td>需求方</td><td>2026-11-27</td></tr>
+</tbody></table>
+<h3>17. 变更记录</h3>
+<table><thead><tr><th>版本</th><th>变更内容</th><th>影响</th><th>是否重新冻结</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>沟通稿（§1~§7）：存量盘点、人话卡、公共块口径预置</td><td>无</td><td>否</td></tr>
+<tr><td>V1.0</td><td>并入 Q01~Q03 裁决（均按推荐通过）；正式 PRD §8~§17</td><td>Q02 引入删除引用拦截的后端增强点，随 S4 设计细化</td><td>已冻结</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

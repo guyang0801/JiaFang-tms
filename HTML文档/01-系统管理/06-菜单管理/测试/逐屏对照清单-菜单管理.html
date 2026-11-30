@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>逐屏对照清单-菜单管理 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///c:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>菜单管理 逐屏对照清单（S6 视觉证据登记件）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-30</td><td>S6 登记：6 屏逐屏对照（一致 6 / 差异 0 / 未观测 0），当前截图 7 张、冻结版截图 2 张</td><td>已登记</td></tr>
+</tbody></table>
+<ul>
+<li>项目/菜单：MOD-009 系统管理 / 06-菜单管理</li>
+<li>冻结页面/路由：<code>tms-frontend/src/views/system/menu/index.vue</code>、路由 <code>/system/menu</code></li>
+<li>契约：<code>tms-frontend/src/views/system/menu/contract-menu.yaml</code>（prototype_approval: confirmed，2026-11-27）</li>
+<li>黄金实现登记：<code>project.config.yaml</code> <code>golden_sources</code>；本菜单复用芋道原生 <code>system_menu</code> 表与 7 个接口（DEC-MENU-001）</li>
+<li>浏览器实测环境：Playwright-core + 系统 Edge，1440×900，无头；登录态 JH-HEAD/admin</li>
+<li>对照日期：2026-11-30</li>
+</ul>
+<h3>1. 逐屏结论</h3>
+<table><thead><tr><th>#</th><th>屏/组件</th><th>打开方式（真实操作）</th><th>结论</th><th>契约/令牌核对</th><th>说明</th></tr></thead><tbody>
+<tr><td>1</td><td>主列表（整树+工具条+操作列）</td><td>登录 → 进入 <code>/system/menu</code></td><td>一致</td><td>契约 15 个 data-token 中列出的列齐备；<code>menuSearch</code> gate 命中；操作人列可见；操作列右冻结</td><td>整树不分页（DEC-MENU-004）；3526 行渲染正常</td></tr>
+<tr><td>2</td><td>高级搜索抽屉</td><td>点击「高级搜索」真实打开</td><td>一致</td><td><code>menuAdvanced</code> gate 命中；字段随可见列自适应，条件行逐字段排列</td><td>截图 <code>菜单管理-S6-高级搜索.png</code></td></tr>
+<tr><td>3</td><td>列设置抽屉</td><td>点击「列设置」真实打开</td><td>一致</td><td><code>menuColumns</code> gate 命中；锁定列保持、业务列显隐排序可用</td><td>截图 <code>菜单管理-S6-列设置.png</code></td></tr>
+<tr><td>4</td><td>新增菜单抽屉</td><td>点击「新增菜单」真实打开并空提交</td><td>一致</td><td><code>menuCreate</code> gate 命中；契约必填 name/type/path/sort/status 挂 <code>prop</code>；空提交提示 2 条、业务请求 0</td><td>截图 <code>菜单管理-S6-空表单校验.png</code>、<code>菜单管理-毕业-新增抽屉.png</code></td></tr>
+<tr><td>5</td><td>编辑抽屉</td><td>点击目标行「编辑」真实打开并提交</td><td>一致</td><td><code>menuUpdate</code> gate 命中；PUT /system/menu/update 成功；列表名称更新</td><td>截图 <code>菜单管理-毕业-编辑.png</code></td></tr>
+<tr><td>6</td><td>详情与启停确认</td><td>点击菜单名称打开详情；点击行内「停用」打开确认层</td><td>一致</td><td><code>menuDetail</code> / <code>menuToggle</code> gate 命中；详情字段与契约 fields 相符；确认层文案为「停用菜单」</td><td>截图 <code>菜单管理-毕业-详情.png</code></td></tr>
+<tr><td>7</td><td>删除确认与批量删除</td><td>点击行内「删除」打开确认层；勾选两行触发批量删除入口</td><td>一致</td><td><code>menuDelete</code> gate 命中；确认文案含引用拦截提示；批量删除两段式</td><td>截图 <code>菜单管理-毕业-删除确认.png</code></td></tr>
+</tbody></table>
+<h3>2. 差异清单</h3>
+<table><thead><tr><th>#</th><th>屏</th><th>差异内容</th><th>豁免类别</th><th>原因/依据</th><th>处理</th></tr></thead><tbody>
+<tr><td>（无）</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table>
+<blockquote>冻结契约与当前实现无差异；S5 阶段删除引用拦截与 creatorName 填充属 S4 设计冻结的后端增强，非未授权差异。</blockquote>
+<h3>3. 截图引用</h3>
+<ul>
+<li>屏 1（主列表）：冻结 <code>测试证据/菜单管理-原型-主页面.jpg</code> / 当前 <code>MD文档/01-系统管理/06-菜单管理/测试证据/菜单管理-毕业-主页面.png</code></li>
+<li>屏 4（新增抽屉）：冻结 <code>测试证据/菜单管理-原型-编辑抽屉.jpg</code> / 当前 <code>MD文档/01-系统管理/06-菜单管理/测试证据/菜单管理-S6-空表单校验.png</code></li>
+<li>屏 2（高级搜索）：当前 <code>MD文档/01-系统管理/06-菜单管理/测试证据/菜单管理-S6-高级搜索.png</code></li>
+<li>屏 3（列设置）：当前 <code>MD文档/01-系统管理/06-菜单管理/测试证据/菜单管理-S6-列设置.png</code></li>
+<li>屏 5（编辑）：当前 <code>MD文档/01-系统管理/06-菜单管理/测试证据/菜单管理-毕业-编辑.png</code></li>
+<li>屏 6（详情）：当前 <code>MD文档/01-系统管理/06-菜单管理/测试证据/菜单管理-毕业-详情.png</code></li>
+<li>屏 7（删除确认）：当前 <code>MD文档/01-系统管理/06-菜单管理/测试证据/菜单管理-毕业-删除确认.png</code></li>
+</ul>
+<blockquote>冻结版截图摄于 S3 原型确认（2026-11-27），当前截图摄于 S5/S6 实现后（2026-11-27~2026-11-30）。</blockquote>
+<h3>4. pageerror 与控制台</h3>
+<ul>
+<li>浏览器 pageerror 计数：0（33 步 CRUD 冒烟、form_validate_gate 实测均为 0）</li>
+<li>控制台相关报错：无</li>
+</ul>
+<h3>5. 登记回执</h3>
+<ul>
+<li>登记命令：<code>python scripts/gates/state.py --state .workbuddy/modules/MOD-009/menus/菜单管理/workflow_state.json visual-evidence S6 --checklist MD文档/01-系统管理/06-菜单管理/测试/逐屏对照清单-菜单管理.md</code></li>
+<li>豁免仅可由用户本人提出：<code>--waiver --note &quot;&lt;用户原话&gt;&quot;</code>，AI 不得代提、不得代填原话（本轮无豁免）。</li>
+<li>未登记本清单时 <code>complete S6</code> 被状态机拒绝。</li>
+</ul>
+</div>
+</body>
+</html>
