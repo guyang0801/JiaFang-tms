@@ -32,6 +32,7 @@
 <tr><td>V1.0</td><td>2026-11-27</td><td>首版登记（S2~S7 推送清单）</td><td>已推送</td></tr>
 <tr><td>V1.1</td><td>2026-11-30</td><td>补登 S5 真接口毕业与 S6 测试/视觉证据产物，刷新 HTML 镜像与导航脑图</td><td>已推送</td></tr>
 <tr><td>V1.2</td><td>2026-11-30</td><td>补登 S7 交付说明、门禁报告与 S6 确认记录，刷新 HTML 镜像与导航脑图</td><td>已推送</td></tr>
+<tr><td>V1.3</td><td>2026-11-30</td><td>补登三仓 <code>dev</code> 提交/推送记录与远端 HEAD 核对，刷新 HTML 镜像与导航脑图</td><td>已推送</td></tr>
 </tbody></table>
 <blockquote><code>state.py</code> 按 basename 匹配本文件并校验 <code>[x]</code> 与真实推送时间；每轮必停点更新一行。 推送给用户的是本文件的 HTML 镜像 + <code>导航脑图.html</code>，不是 md 路径。 需求基线：<code>MD文档/01-系统管理/10-承运商账号管理/产品需求/产品需求-承运商账号管理.md</code>（V1.0 已冻结，DEC-CA-001~004）。</blockquote>
 <h3>交付轮次</h3>
@@ -44,7 +45,8 @@
 <tr><td>S4 设计修订 V1.3</td><td>正本同上（V1.3：按复审报告修订——P0-01 事务补偿双轨设计（方案 A 同事务原子由 V1 实测裁决/方案 B 分步提交+无活动事务的后置补偿独立持久化）+V9 告警落点+T26~T28；P1-01 编辑顺序/行数检查/同事务最新值/Token 回滚声明（T29~T31）；P1-02 创建 expireTime 服务端强制校验（T32~T34）；P1-03 角色筛选严格拒绝/去重/上限 20（T35~T37）；P1-04 迁移回滚去重+人工闸门与 SQL 幂等分别表述+完整定义核验+执行记录（T38~T39）；P1-05 VO 矩阵修正；4.1 Token 清理失败路径（T40）；4.2 批量删除整批原子（契约 deleteList 在）；4.3 EXISTS 转换阈值；4.4 导出 S11~S15；4.5 台账确认等级+§10 编码前置门禁；§五 八条一致性修正；文末 V1.3 自检清单）</td><td>[x]</td><td>2026-11-27 15:40</td><td>复审报告《V1.2复审报告及V1.3修订任务》（90 分暂不通过，1 项 P0）</td></tr>
 <tr><td>S5 实现+毕业</td><td><code>tms-frontend/src/views/system/carrier-account/</code>（index.vue + Form/Detail/columns + project-allow.txt）、<code>src/api/system/carrier-account.ts</code>；后端 <code>CarrierAccountController/Service/ServiceImpl/Mapper/ExportTaskService</code>、专用 VO、DO/错误码、字段/角色索引/菜单 SQL；mock 与开关已删；11 契约 API 真链路 2xx</td><td>[x]</td><td>2026-11-30 22:11</td><td>「确认 S4，进 S5（推荐）」后实现，S5 由机器门禁毕业</td></tr>
 <tr><td>S6 测试+视觉证据</td><td><code>MD文档/01-系统管理/10-承运商账号管理/测试/测试用例-承运商账号管理.md</code>、<code>测试记录-承运商账号管理.md</code>、<code>逐屏对照清单-承运商账号管理.md</code>；证据 <code>.workbuddy/ui-smoke-report-carrier-account.json</code>、<code>.workbuddy/form-validate-carrier-account.json</code>、<code>测试证据/承运商账号-毕业-*.png</code></td><td>[x]</td><td>2026-11-30 22:16</td><td>「确认 S6，进 S7」</td></tr>
-<tr><td>S7 交付说明</td><td><code>MD文档/01-系统管理/10-承运商账号管理/测试/交付说明-承运商账号管理.md</code>（上线前必做 7 项、欠账 6 项、回归入口 8 项）；证据 <code>.workbuddy/evidence-carrier-account.txt</code>、两份门禁报告</td><td>[x]</td><td>2026-11-30 22:27</td><td>待用户确认 S7（本轮不代填）</td></tr>
+<tr><td>S7 交付说明</td><td><code>MD文档/01-系统管理/10-承运商账号管理/测试/交付说明-承运商账号管理.md</code>（上线前必做 7 项、欠账/已完成 6 项、回归入口 8 项）；证据 <code>.workbuddy/evidence-carrier-account.txt</code>、两份门禁报告</td><td>[x]</td><td>2026-11-30 22:27</td><td>「确认 S7，完成交付」</td></tr>
+<tr><td>版本推送</td><td>后端 <code>f438b76f56</code>、前端 <code>7dc3dbcf7</code>、主仓 <code>a93ae2c</code>；均只推 <code>dev</code>，远端 HEAD 核对一致</td><td>[x]</td><td>2026-11-30 22:39</td><td>「授权提交并只推 dev」</td></tr>
 </tbody></table>
 <h3>机器门禁记录</h3>
 <table><thead><tr><th>轮次</th><th>门禁</th><th>结果</th></tr></thead><tbody>
@@ -56,7 +58,7 @@
 <tr><td>S7</td><td>doc_layout_gate --reader</td><td>PASS（菜单正本 96、规划正本 9、豁免区 7、镜像已校验）；报告 <code>.workbuddy/doc-layout-report-carrier-account.json</code></td></tr>
 <tr><td>S7</td><td>code_layout_gate --stage S7</td><td>PASS（menu=carrier-account、module=system；后端分层未配置 backend_enabled，门禁跳过，按 yudao-module-system 多模块布局人工核对）；报告 <code>.workbuddy/code-layout-report-carrier-account.json</code></td></tr>
 </tbody></table>
-<blockquote>S6 已由用户原话「确认 S6，进 S7」确认并完成；S7 产物已推送，等待需求方确认后才 complete S7。</blockquote>
+<blockquote>S6 原话「确认 S6，进 S7」、S7 原话「确认 S7，完成交付」均已登记；三仓已按原话「授权提交并只推 dev」完成推送，流程收口。</blockquote>
 </div>
 </body>
 </html>

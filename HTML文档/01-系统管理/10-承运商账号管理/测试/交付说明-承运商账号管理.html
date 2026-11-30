@@ -49,7 +49,7 @@
 <tr><td>2</td><td>待人工验证</td><td>V8 username 全局唯一跨租户实测未执行；代码已用 <code>TenantUtils.executeIgnore</code> 查询</td><td>测试同学</td><td>租户 A 创建 <code>foo</code> 后，租户 B 再建 <code>foo</code> 被服务端拒绝</td></tr>
 <tr><td>3</td><td>发版动作</td><td>角色索引 SQL 已在代码仓提供，未在目标库执行</td><td>DBA 发版</td><td><code>system_user_role.role_id</code> 有索引，执行计划不再全表扫描</td></tr>
 <tr><td>4</td><td>环境注记</td><td>全局菜单注入产生 7 条 <code>[菜单路由] 未找到菜单</code> console.error；已列入 S5 冒烟 plan 白名单，与本菜单无关</td><td>前端/脚本维护者</td><td>其他菜单组件补齐后白名单移除并复跑</td></tr>
-<tr><td>5</td><td>版本动作</td><td>三仓本轮改动尚未提交/推送；按用户要求后续仅推 <code>dev</code>，不推 <code>master</code></td><td>本流程后续授权步骤</td><td>前端/后端/主仓 <code>dev</code> 均有对应提交，远端 HEAD 可核对</td></tr>
+<tr><td>5</td><td>版本动作（已完成）</td><td>三仓已按用户授权提交并只推 <code>dev</code>：后端 <code>f438b76f56</code>、前端 <code>7dc3dbcf7</code>、主仓 <code>a93ae2c</code>；远端 HEAD 已核对一致，未推 <code>master</code></td><td>2026-11-30 22:39 完成</td><td>远端 <code>refs/heads/dev</code> 与本地 HEAD 一致；<code>.workbuddy-tmp-jar/</code> 未纳入提交</td></tr>
 <tr><td>6</td><td>范围边界</td><td>承运商名称本期为文本字段，档案上线后再升级为引用；角色模板归角色管理，本菜单只挂角色</td><td>后续里程碑</td><td>需求方确认升级切片后再变更，不擅自改冻结契约</td></tr>
 </tbody></table>
 <h3>四、回归入口</h3>
