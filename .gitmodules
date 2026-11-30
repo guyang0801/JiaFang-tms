@@ -1,0 +1,8 @@
+[submodule "tms-frontend"]
+	path = tms-frontend
+	url = https://github.com/guyang0801/JiaFang-tms-frontend.git
+	branch = master
+[submodule "tms-backend"]
+	path = tms-backend
+	url = https://github.com/guyang0801/JiaFang-tms-backend.git
+	branch = master-jdk17
