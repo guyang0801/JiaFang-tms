@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>测试用例-单据编号规则 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>测试用例 · 单据编号规则（12-单据编号规则）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-30</td><td>S6 用例落档：TC-NR-01~18；来源为 PRD V1.0、开发设计 V1.1、契约 <code>contract-no-rule.yaml</code>、S5/S6 真接口实测</td><td>已执行</td></tr>
+</tbody></table>
+<blockquote>执行方式：<strong>自动</strong>=真浏览器脚本/门禁实测；<strong>API</strong>=带登录态直接调用后端；<strong>代码审查</strong>=静态核对；<strong>人工</strong>=需真实业务环境确认。 契约：<code>tms-frontend/src/views/system/no-rule/contract-no-rule.yaml</code>（menu=no-rule，paradigm=tn）。 <code>generate</code> 为后端能力，前端无按钮；本轮用 API 单独验证，未加入 UI 冒烟 <code>expect_requests</code>。</blockquote>
+<h3>1. 覆盖检查</h3>
+<table><thead><tr><th>层次</th><th>是否覆盖</th><th>用例编号</th></tr></thead><tbody>
+<tr><td>正向主流程</td><td>[x]</td><td>TC-NR-01~09</td></tr>
+<tr><td>边界/空态/分页尾页</td><td>[x]</td><td>TC-NR-13、TC-NR-14</td></tr>
+<tr><td>异常 4xx/5xx/业务错误</td><td>[x]</td><td>TC-NR-10~12</td></tr>
+<tr><td>权限/数据范围</td><td>[x]</td><td>TC-NR-16</td></tr>
+<tr><td>状态流转/脏检查/二次确认</td><td>[x]</td><td>TC-NR-06、07、15</td></tr>
+<tr><td>契约令牌/列/联动键</td><td>[x]</td><td>TC-NR-17</td></tr>
+<tr><td>视觉与公共块</td><td>[x]</td><td>TC-NR-14、18；逐屏对照清单</td></tr>
+</tbody></table>
+<h3>2. 用例表</h3>
+<table><thead><tr><th>用例号</th><th>层次</th><th>类型</th><th>前置</th><th>步骤</th><th>预期</th><th>执行方式</th><th>证据</th></tr></thead><tbody>
+<tr><td>TC-NR-01</td><td>正向</td><td>功能</td><td>已登录 admin，迁移已执行</td><td>进入 <code>/system/no-rule</code></td><td>列表加载，5 条预置规则全部启用、分隔符 <code>-</code>、流水 4 位；<code>GET /page</code> 2xx</td><td>自动</td><td><code>.workbuddy/ui-smoke-report-no-rule.json</code>；<code>单据编号规则-毕业-主页面.png</code></td></tr>
+<tr><td>TC-NR-02</td><td>正向</td><td>功能</td><td>TC-NR-01</td><td>点「新增规则」，填 code/name/prefix，分隔符选 <code>-（连字符）</code>，流水 5，点「预览下一个编号」后提交</td><td><code>POST /preview</code> 返回只读编号；<code>POST /create</code> 成功，列表出现 <code>S5NR20261130A</code></td><td>自动</td><td><code>单据编号规则-毕业-新增与预览.png</code>；冒烟报告</td></tr>
+<tr><td>TC-NR-03</td><td>正向</td><td>功能</td><td>TC-NR-02</td><td>新增前预览一次，创建后对同 code 连续取号两次</td><td>预览不改流水；两次取号分别为 <code>JHQY-002-S5-20261130-00001</code>、<code>...00002</code>，证明行锁原子递增</td><td>API</td><td>测试记录 §2 <code>generate</code> 输出</td></tr>
+<tr><td>TC-NR-04</td><td>正向</td><td>功能</td><td>列表存在测试规则</td><td>点击规则名称打开详情</td><td>真实调用 <code>GET /get?id=...</code>，展示服务端最新规则信息与编号格式示例</td><td>自动</td><td><code>单据编号规则-毕业-详情.png</code>；冒烟报告</td></tr>
+<tr><td>TC-NR-05</td><td>正向</td><td>功能</td><td>TC-NR-04</td><td>关闭详情，点行内「编辑」，改名后提交</td><td>编辑态不渲染 code/ruleType；<code>PUT /update</code> 全量提交且不含 code/ruleType/serialNext；列表刷新为新名称</td><td>自动</td><td><code>单据编号规则-毕业-编辑抽屉.png</code>；冒烟报告</td></tr>
+<tr><td>TC-NR-06</td><td>状态</td><td>功能</td><td>TC-NR-05</td><td>点行内「停用」→ 确认框 →「确定」</td><td>仅停用需二次确认；确认文案提示新单取号将报错；<code>PUT /update</code> 后列表显示「停用」</td><td>自动</td><td><code>单据编号规则-毕业-停用确认.png</code>；冒烟报告</td></tr>
+<tr><td>TC-NR-07</td><td>状态</td><td>功能</td><td>TC-NR-06</td><td>点同一行「启用」</td><td>启用不再二次确认；状态恢复「启用」</td><td>自动</td><td>冒烟报告</td></tr>
+<tr><td>TC-NR-08</td><td>正向</td><td>功能</td><td>TC-NR-07</td><td>点工具栏「导出」→ 确认 → 任务中心轮询 → 下载</td><td><code>POST /export-task</code>、<code>GET /export-task/{id}</code>、下载端点全 2xx；任务中心显示可下载任务</td><td>自动</td><td><code>单据编号规则-毕业-导出确认.png</code>、<code>单据编号规则-毕业-导出任务.png</code>；冒烟报告</td></tr>
+<tr><td>TC-NR-09</td><td>异常</td><td>API</td><td>测试规则存在且启用</td><td><code>POST /generate</code> 连续两次</td><td>两次业务码均为 0，编号流水递增且不重复</td><td>API</td><td>测试记录 §2</td></tr>
+<tr><td>TC-NR-10</td><td>异常</td><td>API</td><td>测试规则已存在</td><td>用同一 code 再 <code>POST /create</code></td><td>业务码 <code>1019001001</code>，提示「单据类型编码【S5NR20261130A】已存在」</td><td>API</td><td>测试记录 §2</td></tr>
+<tr><td>TC-NR-11</td><td>异常</td><td>API</td><td>测试规则处于停用</td><td>停用后 <code>POST /generate</code></td><td>业务码 <code>1019001002</code>，提示「编号规则已停用，无法生成单据编号」；随后恢复启用</td><td>API</td><td>测试记录 §2</td></tr>
+<tr><td>TC-NR-12</td><td>异常</td><td>API</td><td>—</td><td><code>POST /generate</code> 传入不存在的 code</td><td>业务码 <code>1019001000</code>，提示「编号规则不存在」</td><td>API</td><td>测试记录 §2</td></tr>
+<tr><td>TC-NR-13</td><td>表单</td><td>机器</td><td>新增抽屉已打开且未填</td><td>空表单直接点「确定」</td><td>不发 <code>/admin-api/</code>；出现 3 条必填提示（编码/名称/前缀）；标题含「宝奇平台」；pageerror=0</td><td>自动</td><td><code>.workbuddy/form-validate-no-rule.json</code></td></tr>
+<tr><td>TC-NR-14</td><td>边界</td><td>功能</td><td>TC-NR-01</td><td>检查关键字搜索、高级搜索抽屉、列设置、分页控件</td><td>四个公共块均由登记件 TnSearch/TnQueryDrawer/TnColumnSetting/TnPagination 渲染；空条件不参与查询</td><td>自动/代码审查</td><td><code>单据编号规则-毕业-主页面.png</code>；逐屏对照清单</td></tr>
+<tr><td>TC-NR-15</td><td>状态</td><td>代码审查</td><td>新增/编辑抽屉</td><td>修改字段后点「取消」/关闭</td><td><code>useDirtyCheck</code> 拦截未保存修改；确认放弃后不提交业务请求</td><td>代码审查</td><td><code>NoRuleForm.vue</code> <code>useDirtyCheck.guard</code></td></tr>
+<tr><td>TC-NR-16</td><td>权限</td><td>功能</td><td>admin 登录</td><td>检查新增/编辑/导出/预览按钮与接口</td><td>admin 持有 <code>system:no-rule:*</code>；菜单 29016/29017 已落库；取号权限仅 API 使用，页面无按钮</td><td>API/代码审查</td><td><code>2026-11-27-no-rule-menu.sql</code>；冒烟报告</td></tr>
+<tr><td>TC-NR-17</td><td>契约</td><td>静态</td><td>—</td><td>跑 <code>prototype_gate --mode graduated</code></td><td>结构签名、token/gate、import 白名单、mock 毕业、UI 请求覆盖全 PASS（0 阻断）</td><td>自动</td><td>测试记录 §2</td></tr>
+<tr><td>TC-NR-18</td><td>视觉</td><td>功能</td><td>冻结版与当前实现</td><td>逐屏打开 9 个屏/弹层并对照</td><td>一致 9 / 差异 0 / 未观测 0；冻结版与当前实现同视角截图归档</td><td>自动</td><td><code>逐屏对照清单-单据编号规则.md</code></td></tr>
+</tbody></table>
+<h3>3. 视觉用例</h3>
+<table><thead><tr><th>用例号</th><th>页面/抽屉/弹层</th><th>对照对象</th><th>三态结论</th><th>截图</th></tr></thead><tbody>
+<tr><td>V-001</td><td>主列表</td><td>S3 冻结 <code>.vue</code> 页面</td><td>一致</td><td>冻结 <code>测试证据/单据编号规则-S3-列表.png</code> / 当前 <code>测试证据/单据编号规则-毕业-主页面.png</code></td></tr>
+<tr><td>V-002</td><td>新增抽屉与预览条</td><td>S3 冻结表单预览</td><td>一致</td><td>冻结 <code>测试证据/单据编号规则-S3-表单预览.png</code> / 当前 <code>测试证据/单据编号规则-毕业-新增与预览.png</code></td></tr>
+<tr><td>V-003</td><td>详情抽屉</td><td>冻结页契约字段</td><td>一致</td><td>当前 <code>测试证据/单据编号规则-毕业-详情.png</code></td></tr>
+<tr><td>V-004</td><td>编辑抽屉</td><td>冻结页契约字段</td><td>一致</td><td>当前 <code>测试证据/单据编号规则-毕业-编辑抽屉.png</code></td></tr>
+<tr><td>V-005</td><td>停用二次确认</td><td>冻结页确认口径</td><td>一致</td><td>当前 <code>测试证据/单据编号规则-毕业-停用确认.png</code></td></tr>
+<tr><td>V-006</td><td>导出确认与任务中心</td><td>公共任务中心口径</td><td>一致</td><td>当前 <code>测试证据/单据编号规则-毕业-导出确认.png</code>、<code>测试证据/单据编号规则-毕业-导出任务.png</code></td></tr>
+</tbody></table>
+<h3>4. 缺陷根因层次</h3>
+<table><thead><tr><th>缺陷号</th><th>根因层次</th><th>处理</th><th>回退阶段</th></tr></thead><tbody>
+<tr><td>BUG-NR-01</td><td>后端</td><td><code>NoRuleDO.separator</code> 未转义 MySQL 关键字，自动生成 SQL 语法错误</td><td>S5</td></tr>
+<tr><td>BUG-NR-02</td><td>环境</td><td>企业档案全部逻辑删除，公司段取不到编码</td><td>S5</td></tr>
+<tr><td>BUG-NR-03</td><td>前端</td><td>导出提交传 <code>pageSize: 10000</code>，超过 PageParam 上限 200</td><td>S5</td></tr>
+<tr><td>BUG-NR-04</td><td>前端</td><td>页面层裸 <code>&lt;small&gt;</code> 未登记，原型门禁 BLOCK</td><td>S5</td></tr>
+<tr><td>BUG-NR-05</td><td>测试</td><td>登录态过期、登录页占位符文案变更导致刷新登录态失败</td><td>S6</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+[
+  { "action": "goto", "path": "/login" },
+  { "action": "fill", "selector": "input[placeholder='请输入组织编码']", "value": "JH-HEAD" },
+  { "action": "fill", "selector": "input[placeholder='请输入账号']", "value": "admin" },
+  { "action": "fill", "selector": "input[placeholder='请输入密码']", "value": "admin123" },
+  { "action": "click", "selector": "button:has-text('登录')" },
+  { "action": "wait", "ms": 7000 },
+  { "action": "goto", "path": "/system/no-rule" },
+  { "action": "wait", "ms": 4000 },
+  { "action": "click", "selector": "[data-gate='noRuleCreate'] button:has-text('新增规则')" },
+  { "action": "wait", "ms": 1200, "selector": ".el-drawer:visible:has-text('新增编号规则')" },
+  { "action": "assert_visible", "selector": ".el-drawer:visible:has-text('新增编号规则')" }
+]

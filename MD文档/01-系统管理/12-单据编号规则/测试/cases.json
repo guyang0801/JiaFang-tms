@@ -1,0 +1,35 @@
+{
+  "menu": "no-rule",
+  "generated_at": "2026-11-30T23:30:00+08:00",
+  "requirement_baseline": "MD文档/01-系统管理/12-单据编号规则/产品需求/产品需求-单据编号规则.md (V1.0)",
+  "design_baseline": "MD文档/01-系统管理/12-单据编号规则/开发设计/开发设计-单据编号规则.md (V1.1)",
+  "contract": "tms-frontend/src/views/system/no-rule/contract-no-rule.yaml",
+  "cases": [
+    { "id": "TC-NR-01", "layer": "正向", "type": "功能", "precondition": "已登录 admin，迁移已执行", "steps": "进入 /system/no-rule", "expected": "GET /page 2xx；5 条预置规则启用、分隔符 -、流水 4 位", "evidence": ".workbuddy/ui-smoke-report-no-rule.json" },
+    { "id": "TC-NR-02", "layer": "正向", "type": "功能", "precondition": "TC-NR-01", "steps": "新增 S5NR20261130A，预览后提交", "expected": "POST /preview 与 /create 2xx，列表出现新规则", "evidence": "测试证据/单据编号规则-毕业-新增与预览.png" },
+    { "id": "TC-NR-03", "layer": "正向", "type": "功能", "precondition": "TC-NR-02", "steps": "预览一次，再连续 generate 两次", "expected": "预览不改流水；取号 00001、00002 递增不重复", "evidence": "测试记录-单据编号规则.md §2" },
+    { "id": "TC-NR-04", "layer": "正向", "type": "功能", "precondition": "列表存在测试规则", "steps": "点击规则名称打开详情", "expected": "GET /get?id 2xx，展示服务端最新规则与编号示例", "evidence": "测试证据/单据编号规则-毕业-详情.png" },
+    { "id": "TC-NR-05", "layer": "正向", "type": "功能", "precondition": "TC-NR-04", "steps": "编辑改名后提交", "expected": "PUT /update 2xx；code/ruleType/serialNext 不出现在请求体；列表刷新", "evidence": "测试证据/单据编号规则-毕业-编辑抽屉.png" },
+    { "id": "TC-NR-06", "layer": "状态", "type": "功能", "precondition": "TC-NR-05", "steps": "点停用→确认→确定", "expected": "仅停用有二次确认；PUT /update 后状态显示停用", "evidence": "测试证据/单据编号规则-毕业-停用确认.png" },
+    { "id": "TC-NR-07", "layer": "状态", "type": "功能", "precondition": "TC-NR-06", "steps": "点启用", "expected": "无二次确认，状态恢复启用", "evidence": ".workbuddy/ui-smoke-report-no-rule.json" },
+    { "id": "TC-NR-08", "layer": "正向", "type": "功能", "precondition": "TC-NR-07", "steps": "导出→确认→任务中心→下载", "expected": "export-task/create/get/download 三件套 2xx", "evidence": "测试证据/单据编号规则-毕业-导出任务.png" },
+    { "id": "TC-NR-09", "layer": "异常", "type": "API", "precondition": "测试规则启用", "steps": "POST /generate 两次", "expected": "业务码 0，编号流水递增", "evidence": "测试记录-单据编号规则.md §2" },
+    { "id": "TC-NR-10", "layer": "异常", "type": "API", "precondition": "测试规则已存在", "steps": "重复 code 调 /create", "expected": "业务码 1019001001", "evidence": "测试记录-单据编号规则.md §2" },
+    { "id": "TC-NR-11", "layer": "异常", "type": "API", "precondition": "测试规则停用", "steps": "停用后调 /generate，随后恢复启用", "expected": "业务码 1019001002", "evidence": "测试记录-单据编号规则.md §2" },
+    { "id": "TC-NR-12", "layer": "异常", "type": "API", "precondition": "—", "steps": "不存在的 code 调 /generate", "expected": "业务码 1019001000", "evidence": "测试记录-单据编号规则.md §2" },
+    { "id": "TC-NR-13", "layer": "表单", "type": "机器", "precondition": "新增抽屉打开且未填", "steps": "空表单点确定", "expected": "0 个 /admin-api/ 请求；≥3 条校验提示；标题含宝奇平台；pageerror=0", "evidence": ".workbuddy/form-validate-no-rule.json" },
+    { "id": "TC-NR-14", "layer": "边界", "type": "功能", "precondition": "TC-NR-01", "steps": "检查搜索/高级搜索/列设置/分页", "expected": "均由登记件 Tn 组件渲染；空条件不参与查询", "evidence": "测试证据/单据编号规则-毕业-主页面.png" },
+    { "id": "TC-NR-15", "layer": "状态", "type": "代码审查", "precondition": "新增/编辑抽屉", "steps": "修改字段后取消关闭", "expected": "useDirtyCheck 拦截未保存修改", "evidence": "NoRuleForm.vue useDirtyCheck.guard" },
+    { "id": "TC-NR-16", "layer": "权限", "type": "API", "precondition": "admin 登录", "steps": "检查按钮与菜单权限", "expected": "system:no-rule:* 可用；generate 仅 API 无页面按钮", "evidence": "2026-11-27-no-rule-menu.sql" },
+    { "id": "TC-NR-17", "layer": "契约", "type": "静态", "precondition": "—", "steps": "跑 prototype_gate --mode graduated", "expected": "0 阻断，mock 毕业与请求覆盖 PASS", "evidence": "测试记录-单据编号规则.md §2" },
+    { "id": "TC-NR-18", "layer": "视觉", "type": "功能", "precondition": "冻结版与当前实现", "steps": "逐屏打开 9 屏并对照", "expected": "一致 9 / 差异 0 / 未观测 0", "evidence": "逐屏对照清单-单据编号规则.md" }
+  ],
+  "visual_cases": [
+    { "id": "V-001", "screen": "主列表", "conclusion": "一致", "frozen": "测试证据/单据编号规则-S3-列表.png", "current": "测试证据/单据编号规则-毕业-主页面.png" },
+    { "id": "V-002", "screen": "新增抽屉与预览条", "conclusion": "一致", "frozen": "测试证据/单据编号规则-S3-表单预览.png", "current": "测试证据/单据编号规则-毕业-新增与预览.png" },
+    { "id": "V-003", "screen": "详情抽屉", "conclusion": "一致", "frozen": "测试证据/单据编号规则-S3-列表.png", "current": "测试证据/单据编号规则-毕业-详情.png" },
+    { "id": "V-004", "screen": "编辑抽屉", "conclusion": "一致", "frozen": "测试证据/单据编号规则-S3-表单预览.png", "current": "测试证据/单据编号规则-毕业-编辑抽屉.png" },
+    { "id": "V-005", "screen": "停用二次确认", "conclusion": "一致", "frozen": "测试证据/单据编号规则-S3-列表.png", "current": "测试证据/单据编号规则-毕业-停用确认.png" },
+    { "id": "V-006", "screen": "导出确认与任务中心", "conclusion": "一致", "frozen": "测试证据/单据编号规则-S3-列表.png", "current": "测试证据/单据编号规则-毕业-导出任务.png" }
+  ]
+}

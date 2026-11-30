@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>交付清单-单据编号规则 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>交付清单-单据编号规则</h2>
+<blockquote>S3~S7 独立交付清单（S2 清单内嵌 PRD §0）。每轮必停点产出后填写并推送，随汇报一起给用户。</blockquote>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V0.1</td><td>2026-11-27</td><td>S3 原型 + S4 设计产出登记</td><td>推进中</td></tr>
+<tr><td>V0.2</td><td>2026-11-27</td><td>S4 设计 V1.0 外部评审（82/100 暂不通过）→ V1.1 修订（P0×2/P1×8/P2×6 全部闭环，T11~T33 纳入测试计划）</td><td>推进中</td></tr>
+<tr><td>V0.3</td><td>2026-11-30</td><td>S5 实现产物登记：建表/菜单迁移、后端 norule 分层、前端真接口页面、毕业冒烟与门禁</td><td>已推送</td></tr>
+<tr><td>V0.4</td><td>2026-11-30</td><td>S6 测试产物登记：测试用例/cases.json/测试记录/逐屏对照、表单门禁、generate 与异常 API 实测</td><td>已推送</td></tr>
+<tr><td>V0.5</td><td>2026-11-30</td><td>S7 交付产物登记：交付说明、验收清单、DOC-001 文档布局报告、代码落位报告、导航脑图收口</td><td>本轮推送</td></tr>
+</tbody></table>
+<h3>1. 本阶段产出与推送</h3>
+<table><thead><tr><th>阶段</th><th>产出物</th><th>文件路径</th><th>是否已推送</th><th>用户查看入口</th></tr></thead><tbody>
+<tr><td>S3 原型</td><td>契约（唯一真相源）</td><td><code>tms-frontend/src/views/system/no-rule/contract-no-rule.yaml</code></td><td>[x]</td><td>S3 冻结轮已推送（页面/表单/预览走查截图）</td></tr>
+<tr><td>S3 原型</td><td>列表页原型</td><td><code>tms-frontend/src/views/system/no-rule/index.vue</code></td><td>[x]</td><td>S3 冻结轮已推送</td></tr>
+<tr><td>S3 原型</td><td>走查证据</td><td><code>测试证据/单据编号规则-S3-列表.png</code>、<code>测试证据/单据编号规则-S3-表单预览.png</code></td><td>[x]</td><td>S3 冻结轮已推送</td></tr>
+<tr><td>S4 设计</td><td>开发设计正本</td><td><code>MD文档/01-系统管理/12-单据编号规则/开发设计/开发设计-单据编号规则.md</code></td><td>[x]</td><td>S4 已推送</td></tr>
+<tr><td>S4 设计</td><td>HTML 镜像</td><td><code>HTML文档/01-系统管理/12-单据编号规则/开发设计/开发设计-单据编号规则.html</code></td><td>[x]</td><td>S4 已推送（含导航脑图入口）</td></tr>
+<tr><td>S5 实现</td><td>建表与菜单迁移</td><td><code>tms-backend/sql/mysql/tms-upgrade/2026-11-27-no-rule-table.sql</code>、<code>2026-11-27-no-rule-menu.sql</code></td><td>[x]</td><td>S5 已推送</td></tr>
+<tr><td>S5 实现</td><td>后端 norule 分层与配置</td><td><code>tms-backend/yudao-module-system/src/main/java/cn/iocoder/yudao/module/system/{controller/admin/norule,dal/dataobject/norule,dal/mysql/norule,service/norule}</code>、<code>application.yaml</code></td><td>[x]</td><td>S5 已推送</td></tr>
+<tr><td>S5 实现</td><td>前端真接口页面与 API</td><td><code>tms-frontend/src/views/system/no-rule/</code>、<code>tms-frontend/src/api/system/no-rule/index.ts</code></td><td>[x]</td><td>S5 已推送</td></tr>
+<tr><td>S5 实现</td><td>毕业冒烟与门禁报告</td><td><code>.workbuddy/no-rule-grad-plan.json</code>、<code>.workbuddy/ui-smoke-report-no-rule.json</code></td><td>[x]</td><td>S5 已推送</td></tr>
+<tr><td>S6 测试</td><td>测试用例</td><td><code>MD文档/01-系统管理/12-单据编号规则/测试/测试用例-单据编号规则.md</code></td><td>[x]</td><td>S6 已推送</td></tr>
+<tr><td>S6 测试</td><td>机器用例</td><td><code>MD文档/01-系统管理/12-单据编号规则/测试/cases.json</code></td><td>[x]</td><td>S6 已推送</td></tr>
+<tr><td>S6 测试</td><td>测试记录</td><td><code>MD文档/01-系统管理/12-单据编号规则/测试/测试记录-单据编号规则.md</code></td><td>[x]</td><td>S6 已推送</td></tr>
+<tr><td>S6 测试</td><td>逐屏对照清单</td><td><code>MD文档/01-系统管理/12-单据编号规则/测试/逐屏对照清单-单据编号规则.md</code></td><td>[x]</td><td>S6 已推送</td></tr>
+<tr><td>S6 测试</td><td>表单校验门禁报告</td><td><code>.workbuddy/form-validate-no-rule.json</code></td><td>[x]</td><td>S6 已推送</td></tr>
+<tr><td>S6 测试</td><td>毕业截图</td><td><code>测试证据/单据编号规则-毕业-*.png</code></td><td>[x]</td><td>S6 已推送</td></tr>
+<tr><td>S7 交付</td><td>交付说明</td><td><code>MD文档/01-系统管理/12-单据编号规则/测试/交付说明-单据编号规则.md</code></td><td>[x]</td><td>本轮推送</td></tr>
+<tr><td>S7 交付</td><td>验收清单（证据准备件）</td><td><code>MD文档/01-系统管理/12-单据编号规则/测试/验收清单-单据编号规则.md</code></td><td>[x]</td><td>本轮推送</td></tr>
+<tr><td>S7 交付</td><td>DOC-001 文档布局报告</td><td><code>.workbuddy/doc-layout-report-no-rule.json</code></td><td>[x]</td><td>本轮推送</td></tr>
+<tr><td>S7 交付</td><td>代码落位报告</td><td><code>.workbuddy/code-layout-report-no-rule.json</code></td><td>[x]</td><td>本轮推送</td></tr>
+<tr><td>S7 交付</td><td>HTML 镜像与导航脑图</td><td><code>HTML文档/01-系统管理/12-单据编号规则/测试/</code>、<code>HTML文档/导航脑图.html</code></td><td>[x]</td><td>本轮推送</td></tr>
+</tbody></table>
+<h3>2. 交付前自检</h3>
+<ul>
+<li>[x] 本阶段每个产出都已落盘</li>
+<li>[x] 上表&quot;是否已推送&quot;全部勾选</li>
+<li>[x] 汇报文字引用的路径与推送文件一致</li>
+<li>[x] 必停阶段已收到用户明确确认，未自验收（S3/S4/S6 原话均已登记；S7 待本轮确认）</li>
+<li>[x] 与配置 <code>project.config.yaml</code> 中的范围/菜单一致（系统管理 · 单据编号规则，MOD-009）</li>
+<li>[x] <code>doc_layout_gate.mjs</code> 已跑且 exit 0，报告 JSON 已归档（S7 交付前执行）</li>
+</ul>
+<h3>3. 待确认 / 待验证事项（v2.27）</h3>
+<table><thead><tr><th>编号</th><th>事项</th><th>不确定点</th><th>建议核实方式</th><th>裁决/核实结果</th></tr></thead><tbody>
+<tr><td>C01</td><td>公司段取值来源</td><td>V1.0 兜底租户编码语义有歧义</td><td>设计 V1.1 已收口：单主体部署前置 + 企业档案唯一档案 code，缺失报 1_019_001_004</td><td>已裁决（DEC-NR-010），S6 实测通过</td></tr>
+<tr><td>C02</td><td>TMS_PAYMENT 预置启停</td><td>Mock 示例数据为停用（status=1），种子按启用落库</td><td>设计 V1.1 §6.1 逐条口径：5 条全启用</td><td>已裁决（DEC-NR-015），S6 实测通过</td></tr>
+<tr><td>C03</td><td>本地测试规则留存</td><td>按设计无前端删除能力，<code>S5NR20261130A</code> 存在于本地库</td><td>生产迁移 seed 仅 5 条；发版前核对目标库</td><td>待 S7 发版检查</td></tr>
+<tr><td>C04</td><td>流水溢出运行时注入</td><td>本轮仅代码审查 <code>1019001005</code>，未做边界写入实测</td><td>测试同学注入 3 位流水 999 后取号</td><td>待验证，不阻断本菜单</td></tr>
+</tbody></table>
+<h3>4. 推送记录</h3>
+<table><thead><tr><th>时间</th><th>推送的文件</th><th>对应阶段</th><th>用户确认原话</th></tr></thead><tbody>
+<tr><td>2026-11-27 16:17</td><td>S3 原型页 + 走查截图 + 菜单种子</td><td>S3</td><td>「好的，冻结原型并进入 S4 开发设计」</td></tr>
+<tr><td>2026-11-27 16:30</td><td>开发设计-单据编号规则.md + HTML 镜像 + 导航脑图</td><td>S4</td><td>待用户复审</td></tr>
+<tr><td>2026-11-27</td><td>设计评审报告 V1.0（外部，82/100 暂不通过）归档决策记录</td><td>S4</td><td>用户上传</td></tr>
+<tr><td>2026-11-27</td><td>开发设计 V1.1（修订对照表 §9）+ HTML 镜像</td><td>S4</td><td>「好，同意，。继续吧」</td></tr>
+<tr><td>2026-11-30 23:22</td><td>S6 测试用例 + cases.json + 测试记录 + 逐屏对照 + 表单门禁报告 + 截图 + HTML 镜像</td><td>S6</td><td>「确认 S6，进入 S7」</td></tr>
+<tr><td>2026-11-30 23:25</td><td>S7 交付说明 + 验收清单 + DOC-001 报告 + 代码落位报告 + 导航脑图收口</td><td>S7</td><td>待用户确认</td></tr>
+</tbody></table>
+<h3>5. Git 版本动作</h3>
+<p>本轮未提交、未推送任何仓库；<code>dev</code> 工作区改动保留，<code>master</code> 未动。待用户明确授权后再按 <code>&lt;菜单&gt; &lt;动作&gt;：&lt;摘要&gt;</code> 格式提交并只推 <code>dev</code>。</p>
+</div>
+</body>
+</html>

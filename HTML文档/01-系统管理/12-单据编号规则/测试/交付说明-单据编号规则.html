@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>交付说明-单据编号规则 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>交付说明 · 单据编号规则（系统管理 12 · S7）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-30</td><td>首版：S2~S6 全链交付说明（上线前必做、已知问题与欠账、回归入口）</td><td>已归档</td></tr>
+</tbody></table>
+<h3>一、交付范围一句话</h3>
+<p>系统管理 → <strong>单据编号规则</strong>：新增全局单表 <code>system_no_rule</code> 与 5 条预置规则，提供列表/详情/新增/编辑/启停/只读预览/异步导出任务三件套，以及后端专用取号接口 <code>system:no-rule:generate</code>。编号固定四段 <code>[公司段?]+前缀+日期段+流水段</code>，由数据库行锁原子递增保证不重不跳；前端按项目登记组件拼装查询、高级搜索、列设置、表格、分页、二次确认与任务中心，无页面级取号按钮。S5 已删除 mock 并接真接口，S6 真浏览器 57 步冒烟、空表单门禁、生成递增与异常 API 均 PASS。</p>
+<h3>二、上线前必做（配置项与发布顺序）</h3>
+<table><thead><tr><th>#</th><th>事项</th><th>说明</th><th>影响面</th></tr></thead><tbody>
+<tr><td>1</td><td>后端完整重建与发布</td><td>使用全量 Maven 重建的 <code>yudao-server.jar</code>；旧 jar 曾因 Java 进程占用导致 repackage 失败</td><td>旧类残留或启动失败</td></tr>
+<tr><td>2</td><td>建表与种子迁移</td><td>执行 <code>sql/mysql/tms-upgrade/2026-11-27-no-rule-table.sql</code>，脚本幂等；种子为 5 条全启用、<code>-</code> 分隔、4 位流水</td><td>列表为空或种子口径不符</td></tr>
+<tr><td>3</td><td>菜单与按钮权限迁移</td><td>执行 <code>sql/mysql/tms-upgrade/2026-11-27-no-rule-menu.sql</code>，确认 29006 菜单与 29007~29010/29016/29017 按钮落库</td><td>路由 <code>/system/no-rule</code> 或按钮不可见</td></tr>
+<tr><td>4</td><td>企业档案前置</td><td>至少一条未删除企业档案且 <code>code</code> 非空；当前按 id 升序取首条作为公司段</td><td>预览/取号报 <code>1019001004</code></td></tr>
+<tr><td>5</td><td>时区与租户配置</td><td><code>application.yaml</code> 已配置 <code>tms.no-rule.zone-id: Asia/Shanghai</code>，<code>system_no_rule</code> 已加入租户忽略表</td><td>日期段跨日边界错误或租户过滤误伤</td></tr>
+<tr><td>6</td><td>取号权限授权</td><td>业务模块通过 <code>system:no-rule:generate</code> 调用；前端页面无取号按钮</td><td>业务模块取号被拒</td></tr>
+<tr><td>7</td><td>导出任务中心</td><td>发布后确认任务中心可访问、下载接口有权限；服务端 fetcher 置 <code>PAGE_SIZE_NONE</code></td><td>导出提交成功但无法下载</td></tr>
+</tbody></table>
+<h3>三、已知问题与欠账（显式化，不静默）</h3>
+<table><thead><tr><th>#</th><th>类型</th><th>内容</th><th>归属里程碑</th><th>验收条件</th></tr></thead><tbody>
+<tr><td>1</td><td>待人工验证</td><td>流水溢出故障注入未执行：<code>serialDigits=3</code> 且流水达 999 时后端应抛 <code>1019001005</code>，本轮为代码审查</td><td>测试同学</td><td>运行时写入边界值后 <code>generate</code> 被明确拒绝，不产生重复/越位编号</td></tr>
+<tr><td>2</td><td>待业务裁决</td><td>多主体企业档案选择口径：<code>getPrimaryCompanyInfo()</code> 按 id 升序取首条并告警，未提供主体切换</td><td>后续里程碑</td><td>需求方确认多主体规则后再变更，不擅自改冻结契约</td></tr>
+<tr><td>3</td><td>环境注记</td><td>本地测试规则 <code>S5NR20261130A</code> 仍存在（设计无前端删除能力）；生产迁移 seed 仅 5 条</td><td>发版前检查</td><td>目标库核对无测试数据，或按运维流程清理</td></tr>
+<tr><td>4</td><td>环境注记</td><td>全局菜单注入产生 7 条 <code>[菜单路由] 未找到菜单</code> console.error；已列入 S5 冒烟白名单，与本菜单无关</td><td>前端/脚本维护者</td><td>其他菜单组件补齐后白名单移除并复跑</td></tr>
+<tr><td>5</td><td>版本动作</td><td>本轮未提交、未推送任何仓库；<code>dev</code> 工作区改动保留，<code>master</code> 未动</td><td>待用户授权</td><td>用户明确授权后按 <code>&lt;菜单&gt; &lt;动作&gt;：&lt;摘要&gt;</code> 格式提交并只推 <code>dev</code></td></tr>
+<tr><td>6</td><td>范围边界</td><td><code>generate</code> 为后端能力，前端仅保留 API 封装但不调用；<code>ENTITY</code> 规则类型仅预留，本期锁 <code>BILL</code></td><td>后续里程碑</td><td>需求方确认扩展切片后再变更，不擅自改冻结契约</td></tr>
+</tbody></table>
+<h3>四、回归入口</h3>
+<table><thead><tr><th>回归场景</th><th>入口</th><th>机器证据</th></tr></thead><tbody>
+<tr><td>8 个 UI 契约 API 全链（57 步）</td><td><code>.workbuddy/no-rule-grad-plan.json</code> → <code>ui_smoke_gate.mjs</code></td><td><code>.workbuddy/ui-smoke-report-no-rule.json</code>（PASS）</td></tr>
+<tr><td>毕业门禁</td><td><code>prototype_gate.mjs --mode graduated</code></td><td>命令输出 PASS（0 阻断 / 1 条与本菜单无关 warning）</td></tr>
+<tr><td>空表单必填校验</td><td><code>form_validate_gate.mjs --url http://localhost/system/no-rule</code></td><td><code>.workbuddy/form-validate-no-rule.json</code>（PASS）</td></tr>
+<tr><td>取号与异常 API</td><td><code>POST /system/no-rule/generate</code> 及重复/停用/不存在规则</td><td><code>测试记录-单据编号规则.md</code> §2</td></tr>
+<tr><td>逐屏对照与截图</td><td><code>逐屏对照清单-单据编号规则.md</code></td><td><code>测试证据/单据编号规则-*.png</code>（冻结 2 张 + 当前 7 张）</td></tr>
+<tr><td>页面与契约</td><td><code>tms-frontend/src/views/system/no-rule/</code></td><td><code>contract-no-rule.yaml</code></td></tr>
+<tr><td>后端实现与迁移</td><td><code>tms-backend/yudao-module-system/</code>、<code>sql/mysql/tms-upgrade/</code></td><td><code>mvn package</code> PASS + 本地库迁移已执行</td></tr>
+<tr><td>文档布局</td><td><code>doc_layout_gate.mjs --config project.config.yaml --reader</code></td><td><code>.workbuddy/doc-layout-report-no-rule.json</code></td></tr>
+<tr><td>代码落位</td><td><code>code_layout_gate.mjs --config project.config.yaml --stage S7 --contract ...</code></td><td><code>.workbuddy/code-layout-report-no-rule.json</code></td></tr>
+</tbody></table>
+<h3>五、自检四问</h3>
+<ol>
+<li><strong>都推了吗</strong>：S3 契约/页面、S4 设计、S6 用例/测试记录/逐屏对照、S7 交付说明/验收清单均已登记《交付清单-单据编号规则》，并以 HTML 镜像 + 导航脑图作为用户查看入口。</li>
+<li><strong>都验了吗</strong>：18 条用例 0 失败；8 个 UI 契约 API 全 2xx；<code>generate</code> 两次递增；三条异常码实测；空表单门禁 4/4；逐屏一致 9 屏。</li>
+<li><strong>退出码全 0 吗</strong>：ui_smoke_gate、prototype_gate、form_validate_gate、visual-evidence、mvn package、vite build、doc_layout_gate --reader、code_layout_gate S7 均为 exit 0。</li>
+<li><strong>还有欠账吗</strong>：有——§三 1~6 显式登记，写明归属与验收条件；其中 1~3 属人工/发版动作，4 为环境噪声，5 为版本动作，6 为范围边界，均不阻塞本菜单交付。</li>
+</ol>
+</div>
+</body>
+</html>

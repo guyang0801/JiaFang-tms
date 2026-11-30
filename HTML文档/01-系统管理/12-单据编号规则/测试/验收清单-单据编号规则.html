@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>验收清单-单据编号规则 - HTML文档</title>
+<style>
+  body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; background:#fafaf8; color:#2c2c2a; margin:0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 48px 80px; background:#fff; min-height:100vh; box-shadow:0 0 12px rgba(0,0,0,.06); }
+  h2 { font-size:22px; font-weight:600; border-bottom:2px solid #185fa5; padding-bottom:8px; margin:8px 0 20px; }
+  h3 { font-size:17px; font-weight:600; margin:28px 0 12px; color:#0c447c; }
+  h4,h5 { font-size:15px; font-weight:600; margin:20px 0 10px; }
+  p,li { font-size:14px; line-height:1.8; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:13px; }
+  th { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  th,td { border:1px solid #d3d1c7; padding:7px 10px; text-align:left; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f7f5; }
+  code { background:#f1efe8; border-radius:4px; padding:1px 6px; font-family:Consolas,monospace; font-size:13px; color:#993c1d; }
+  pre { background:#2c2c2a; color:#e8e8e4; border-radius:8px; padding:14px 16px; overflow-x:auto; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid #ba7517; background:#faeeda; margin:12px 0; padding:10px 16px; border-radius:0 8px 8px 0; }
+  hr { border:none; border-top:1px solid #d3d1c7; margin:24px 0; }
+  .back { font-size:12px; color:#888780; text-decoration:none; }
+  .back:hover { color:#185fa5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="file:///C:/工作文件/15-天枢甲方TMS2026/HTML文档/导航脑图.html">&larr; 返回导航脑图</a>
+  <h2>验收清单 · 单据编号规则（12-单据编号规则 · S7）</h2>
+<h3>版本记录</h3>
+<table><thead><tr><th>版本</th><th>日期</th><th>更新内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-11-30</td><td>S7 验收清单证据准备件：机器证据已登记，签字待各角色确认</td><td>已归档</td></tr>
+</tbody></table>
+<table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody>
+<tr><td>验收对象</td><td>系统管理 → 单据编号规则；页面 <code>/system/no-rule</code>；契约 <code>contract-no-rule.yaml</code></td></tr>
+<tr><td>commit/tag</td><td>本轮未提交：本地 <code>dev</code> 工作区改动，无 commit/tag（待用户授权后再提交）</td></tr>
+<tr><td>验收环境</td><td>本地 dev：前端 <code>http://localhost</code>（80），后端 <code>http://127.0.0.1:48080</code>，MySQL <code>baoqi_tms_local</code></td></tr>
+<tr><td>验收日期</td><td>2026-11-30</td></tr>
+</tbody></table>
+<blockquote>本清单为<strong>证据准备件</strong>：AI 只登记机器与实测证据，不代替产品/前端/后端/测试/需求方代表签字。签字栏待对应角色确认后填写。</blockquote>
+<h3>逐项验收</h3>
+<table><thead><tr><th>#</th><th>验收项</th><th>判定标准</th><th>证据路径</th><th>结论(PASS/FAIL/NA)</th><th>验收人</th></tr></thead><tbody>
+<tr><td>1</td><td>需求覆盖</td><td>PRD V1.0 四段编号、DB 原子递增、5 条预置、只启停不删除、BILL 锁定均有实现与用例</td><td><code>产品需求-单据编号规则.md</code>；<code>测试用例-单据编号规则.md</code> TC-NR-01~12</td><td>PASS</td><td>待产品/需求方确认</td></tr>
+<tr><td>2</td><td>字段一致</td><td>13 个字段令牌/v-model/doField 与契约一致，编辑态不暴露 code/ruleType/serialNext</td><td><code>contract-no-rule.yaml</code>；<code>prototype_gate</code> PASS；<code>NoRuleForm.vue</code></td><td>PASS</td><td>待前端确认</td></tr>
+<tr><td>3</td><td>前端门禁</td><td>prototype_gate graduated 0 阻断；ESLint 0 error；vite build exit 0</td><td>命令输出；<code>.workbuddy/ui-smoke-report-no-rule.json</code></td><td>PASS</td><td>待前端确认</td></tr>
+<tr><td>4</td><td>真接口</td><td><code>src/mock/no-rule.ts</code> 删除、<code>VITE_MOCK_NO_RULE</code> 移除；8 个 UI API 真 2xx；<code>assert_no_mock=true</code></td><td><code>.workbuddy/ui-smoke-report-no-rule.json</code>；<code>src/mock/registry.ts</code></td><td>PASS</td><td>待测试确认</td></tr>
+<tr><td>5</td><td>浏览器实测</td><td>57 步冒烟 1 轮通过；页面自身 pageerror=0；全局菜单噪声在白名单</td><td><code>.workbuddy/ui-smoke-report-no-rule.json</code>；<code>逐屏对照清单-单据编号规则.md</code></td><td>PASS</td><td>待测试确认</td></tr>
+<tr><td>6</td><td>权限</td><td>菜单 29006 与 29007~29010/29016/29017 落库；generate 权限仅后端 API 使用</td><td><code>2026-11-27-no-rule-menu.sql</code>；<code>NoRuleController.java</code></td><td>PASS</td><td>待需求方确认</td></tr>
+<tr><td>7</td><td>异常</td><td>重复编码 <code>1019001001</code>、停用取号 <code>1019001002</code>、不存在规则 <code>1019001000</code>；空表单不发请求</td><td><code>.workbuddy/form-validate-no-rule.json</code>；<code>测试记录-单据编号规则.md</code> §2</td><td>PASS</td><td>待测试确认</td></tr>
+<tr><td>8</td><td>NFR</td><td>时区 <code>Asia/Shanghai</code>；<code>system_no_rule</code> 租户忽略；行锁事务；流水溢出为代码审查</td><td><code>application.yaml</code>；<code>NoRuleServiceImpl.java</code>；交付说明 §三</td><td>NA（溢出运行时注入未做）</td><td>待后端确认</td></tr>
+<tr><td>9</td><td>交付物</td><td>必停产出已登记交付清单并推送；HTML 镜像与导航脑图已收口</td><td><code>交付清单-单据编号规则.md</code>；<code>HTML文档/导航脑图.html</code></td><td>PASS</td><td>待需求方确认</td></tr>
+</tbody></table>
+<h3>签字</h3>
+<table><thead><tr><th>角色</th><th>姓名</th><th>结论</th><th>时间</th><th>备注</th></tr></thead><tbody>
+<tr><td>产品</td><td></td><td></td><td></td><td>待签</td></tr>
+<tr><td>前端</td><td></td><td></td><td></td><td>待签</td></tr>
+<tr><td>后端</td><td></td><td></td><td></td><td>待签</td></tr>
+<tr><td>测试</td><td></td><td></td><td></td><td>待签</td></tr>
+<tr><td>需求方代表</td><td></td><td></td><td></td><td>待签</td></tr>
+</tbody></table>
+<h3>遗留项</h3>
+<table><thead><tr><th>问题</th><th>归属</th><th>截止里程碑</th><th>是否阻断发布</th></tr></thead><tbody>
+<tr><td>流水溢出运行时故障注入未做</td><td>测试同学</td><td>后续测试补充</td><td>否</td></tr>
+<tr><td>多主体企业档案选择口径未裁决</td><td>需求方</td><td>后续里程碑</td><td>否</td></tr>
+<tr><td>本地测试规则 <code>S5NR20261130A</code> 留存</td><td>发版检查</td><td>S7 发版前</td><td>否</td></tr>
+<tr><td>本轮未提交/未推送</td><td>用户授权</td><td>用户授权后</td><td>否（不阻断交付评审，阻断版本发布）</td></tr>
+</tbody></table>
+</div>
+</body>
+</html>
