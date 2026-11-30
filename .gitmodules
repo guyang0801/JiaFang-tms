@@ -6,3 +6,9 @@
 	path = tms-backend
 	url = https://github.com/guyang0801/JiaFang-tms-backend.git
 	branch = master-jdk17
+[submodule "frameworks-backend"]
+	path = _frameworks/backend
+	url = https://gitee.com/zhijiantianya/ruoyi-vue-pro.git
+[submodule "frameworks-frontend"]
+	path = _frameworks/frontend
+	url = https://gitee.com/yudaocode/yudao-ui-admin-vue3.git
